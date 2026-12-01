@@ -15,3 +15,21 @@
 - Connectors needing auth (unusable now): data:amplitude, data:amplitude-eu, data:atlassian, data:hex, vercel
 - Failed to connect: data:bigquery (auth server incompatible), data:definite (endpoint not found)
 - Built-in: Bash, Read/Write/Edit, Glob/Grep, Agent, Artifact, PushNotification, SendUserFile, WebSearch/WebFetch (deferred)
+
+## Step 1: bin/setup-cloud.sh (took 3m09s wall clock; 2m30s of that was apt-get update timing out)
+```
+[setup] apt-get update failed or timed out: skipping apt
+[setup] ffmpeg ok: ffmpeg version 6.1.1-3ubuntu5 Copyright 
+[setup] chrome ok: /usr/bin/google-chrome
+[setup] uv ok
+[skill] node         ok (v22.23.5)
+[skill] ffmpeg       ok
+[skill] chrome       ok
+[skill] building the Python env in /root/.faceless-shorts/venv (a few minutes)...
+[skill] python-env   ok (/root/.faceless-shorts/venv)
+[skill] voice        ok (Kokoro, /root/.faceless-shorts/kokoro)
+[skill] whisper      ok (small.en)
+[skill] All set
+[setup] wrote ~/.factory-env
+```
+Notes: apt is blocked/slow here, but ffmpeg 6.1.1 and google-chrome were already installed on the image, so nothing needed apt. Downloads of uv, Python packages, Kokoro and Whisper models all worked through the proxy.
