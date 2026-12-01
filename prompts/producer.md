@@ -34,13 +34,18 @@ You run unattended in the cloud. Nobody will answer questions: decide sensibly a
    `ffmpeg -y -i renders/<id>.mp4 -c:v libx264 -crf 23 -preset slow -c:a aac -b:a 160k -movflags +faststart ../../out/<id>.mp4`
    (must be < 45 MB; raise crf if not) and a cover frame: `node tools/capture.mjs frames ../../out/cover-<id> "<t of the most striking frame>"`
    then move that jpg to `out/<id>.jpg`. Verify the mp4 with ffprobe (duration ≈ script, has an audio stream).
-11. **Log it.** Write the caption with `.claude/skills/ig-caption/SKILL.md`: the first 125 characters carry the hook (that's all the
+11. **Publish the file for scheduling.** The public media repo `zachcarino03/thewhyshow-media` is cloned next to this
+    one (find it with `ls ..` or `ls /home/user`). Copy `out/<id>.mp4` and `out/<id>.jpg` into its root, commit
+    `add <id>` and push to its `main`. The video's public link is then
+    `https://zachcarino03.github.io/thewhyshow-media/<id>.mp4` (live a minute after the push); store it as `media_url`
+    and the cover as `cover_url`. Only finished, QA-passed videos go there: it is public.
+12. **Log it.** Write the caption with `.claude/skills/ig-caption/SKILL.md`: the first 125 characters carry the hook (that's all the
     feed shows), one ask ("Follow for more"), plain search words people would type for this topic. Run
     `python3 .claude/skills/ig-caption/caption.py caption.txt --keywords "<2-3 search terms>"` until the verdict is not FIX
     (ignore the hashtag check for the TikTok set), then `python3 .claude/skills/ig-human/detect.py caption.txt` and
     rewrite anything it flags as machine-sounding (no em dashes, no slop words). Append to `content/videos.json`: title,
     style, topic, created, duration_s, file, `caption`, `hashtags` (TikTok: 5-8, incl. `channel.json` hashtag_base),
-    `hashtags_ig` (Instagram: max 5, most specific first), `hook_score`, sources, `"status": "ready"`. Queue item →
+    `hashtags_ig` (Instagram: max 5, most specific first), `hook_score`, `media_url`, `cover_url`, sources, `"status": "ready"`. Queue item →
     `done`. Commit `producer: <id>` (the project folder, out/<id>.mp4, out/<id>.jpg, content/) and push.
 
 Budget: if you're past ~2.5 hours, ship what you have only if QA passed; otherwise mark failed with the reason.

@@ -14,8 +14,9 @@ Three scheduled agents share this repo. Each run starts from a fresh clone: read
 
 ## Ground rules (all agents)
 - **Never post, upload or publish anything publicly.** Once a week the owner approves next week's list in a local
-  session ("schedule next week", see `prompts/poster.md`) and the videos are scheduled in TikTok Studio / Meta Business
-  Suite to go out twice a day. The cloud only prepares videos, captions and the lineup.
+  session ("schedule next week", see `prompts/poster.md`) and the videos are scheduled through Metricool (TikTok + Instagram)
+  to go out twice a day. Finished videos are also copied to the PUBLIC repo zachcarino03/thewhyshow-media so Metricool
+  can fetch them: put nothing there that isn't a finished, QA-passed video. The cloud only prepares videos, captions and the lineup.
 - Never spend money or credits. Never use AI image/video generation. Never copy another creator's script or shots.
 - Every fact is checked against a reliable source and listed in the video's `script.json` "sources". Health topics:
   accurate, no gore, no scary misinformation. True crime / mysteries: no graphic detail, respectful to real people.

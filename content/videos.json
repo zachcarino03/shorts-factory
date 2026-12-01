@@ -37,7 +37,9 @@
         "sciencefacts",
         "thewhyshow"
       ],
-      "hook_score": 37.8
+      "hook_score": 37.8,
+      "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-01-swallow-gum.mp4",
+      "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-01-swallow-gum.jpg"
     },
     {
       "id": "2026-12-01-brain-freeze",
@@ -70,7 +72,9 @@
         "American Physiological Society / ScienceDaily (Serrador 2012)",
         "Scientific American"
       ],
-      "notes": "first cloud render (CPU, SOFTWARE_GL, res 0.6, 24 fps): 983 frames in 448 s; QA: fixed broken eyelids on wince, pain glow moved to 2D, pill off the cone"
+      "notes": "first cloud render (CPU, SOFTWARE_GL, res 0.6, 24 fps): 983 frames in 448 s; QA: fixed broken eyelids on wince, pain glow moved to 2D, pill off the cone",
+      "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-01-brain-freeze.mp4",
+      "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-01-brain-freeze.jpg"
     }
   ]
 }
