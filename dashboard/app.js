@@ -1,0 +1,173 @@
+// The Why Show studio: one page, six views, all data from /api/state (the repo's content files).
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const STYLE_NAME = { 'deep-dive': 'Deep Dive', 'night-file': 'Night File', 'tall-tale': 'Tall Tale', 'inside-out': 'Inside Out', 'stick-story': 'Stick Story', 'paper-atlas': 'Paper Atlas' };
+const sw = (style) => `--sw: var(--${style}, #B4BFCC)`;
+const TZ = 'Asia/Saigon', SLOTS = [9, 18];
+let S = null, view = 'home';
+
+async function load() {
+  const r = await fetch('/api/state'); S = await r.json();
+  $('#handle').textContent = S.channel.tiktok_handle || '';
+  const ready = S.videos.filter((v) => v.status === 'ready').length; $('#n-ready').textContent = ready || '';
+  $('#sync-note').textContent = S.sync?.at ? `${S.sync.msg}, ${ago(S.sync.at)}` : S.sync?.msg || '';
+  render();
+}
+async function post(name, body = {}) {
+  const r = await fetch('/api/' + name, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const j = await r.json(); if (!r.ok) throw new Error(j.error || 'Something went wrong.'); return j;
+}
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600); }
+const ago = (iso) => { const s = (Date.now() - new Date(iso)) / 1000; if (s < 90) return 'just now'; if (s < 3600) return `${Math.round(s / 60)} min ago`; if (s < 86400 * 2) return `${Math.round(s / 3600)} h ago`; return `${Math.round(s / 86400)} days ago`; };
+const fmt = (n) => n == null ? '–' : n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1).replace('.0', '') + 'K' : String(n);
+const cover = (v) => v.file ? '/' + v.file.replace(/\.mp4$/, '.jpg') : '';
+const styleTag = (s) => `<span class="tag" style="${sw(s)}"><i></i>${esc(STYLE_NAME[s] || s)}</span>`;
+const stateTag = (s) => `<span class="state ${esc(s)}">${esc({ ready: 'Ready to post', scheduled: 'Scheduled', posted: 'Posted', failed: 'Failed', queued: 'Queued', producing: 'Being made', done: 'Made', skipped: 'Skipped' }[s] || s)}</span>`;
+
+// ── local time helpers (Asia/Saigon is UTC+7, no DST) ──
+const local = (d) => new Date(d.getTime() + 7 * 3600e3);
+function slotDate(dayOffset, hour) { const n = local(new Date()); const d = new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate() + dayOffset, hour - 7)); return d; }
+const dayLabel = (d) => d.toLocaleDateString('en-US', { timeZone: TZ, weekday: 'short' });
+const dateLabel = (d) => d.toLocaleDateString('en-US', { timeZone: TZ, month: 'short', day: 'numeric' });
+
+// ── views ──
+function home() {
+  const days = [...Array(7)].map((_, i) => SLOTS.map((h) => ({ at: slotDate(i + 1, h), h })));
+  const flat = days.flat(), taken = new Set();
+  const when = (v) => v.scheduled_for || v.slot;
+  for (const s of flat) { const v = S.videos.find((v) => when(v) && Math.abs(new Date(when(v)) - s.at) < 60e3); if (v) { s.video = v; taken.add(v.id); } }
+  const unplaced = S.videos.filter((v) => v.status === 'ready' && !taken.has(v.id));
+  const coming = S.queue.filter((q) => q.status === 'queued' || q.status === 'producing').sort((a, b) => a.priority - b.priority || a.added.localeCompare(b.added));
+  for (const s of flat) { if (s.video) continue; if (unplaced.length) { s.video = unplaced.shift(); s.suggested = true; } else if (coming.length) s.topic = coming.shift(); }
+  const slotHtml = (s) => {
+    const t = `<span class="time">${s.h === 9 ? '9:00' : '18:00'}</span>`;
+    if (s.video) return `<button class="slot filled" style="${sw(s.video.style)}" data-video="${esc(s.video.id)}" aria-label="${esc(s.video.title)}, ${s.suggested ? 'suggested slot' : esc(s.video.status)}">${t}${s.video.file ? `<img src="${esc(cover(s.video))}" alt="">` : ''}<span class="cap">${esc(s.video.title)}</span></button>`;
+    if (s.topic) return `<div class="slot ghost" style="${sw(s.topic.style)}">${t}<span class="cap">${esc(s.topic.topic)}<br><small>${s.topic.status === 'producing' ? 'Being made now' : 'Not made yet'}</small></span></div>`;
+    return `<div class="slot empty">${t}<span class="cap">Open</span></div>`;
+  };
+  const ready = S.videos.filter((v) => v.status === 'ready');
+  return `<div class="head"><div><h1>This week</h1><p class="lede">Two videos a day, 9:00 and 18:00. Filled slots are finished videos; tinted ones are topics the producer hasn't made yet.</p></div>
+    <div class="row"><button class="btn yellow" data-ask="schedule-week">Schedule next week</button><button class="btn line" data-ask="status">Ask Claude how it's going</button></div></div>
+    <div class="lineup">${days.map((d) => `<div class="day"><h3>${dayLabel(d[0].at)} <span>${dateLabel(d[0].at)}</span></h3>${d.map(slotHtml).join('')}</div>`).join('')}</div>
+    <div class="legend">${S.styles.map(styleTag).join('')}</div>
+    <h2>Ready to post (${ready.length})</h2>${videoList(ready, 'Nothing waiting. New videos land here as the producer finishes them.')}
+    <h2>Agents</h2>${agentsHtml(true)}`;
+}
+function videoList(vs, emptyMsg) {
+  if (!vs.length) return `<div class="list"><p class="empty-note">${esc(emptyMsg)}</p></div>`;
+  return `<div class="list">${vs.map((v) => `<div class="item">${v.file ? `<img src="${esc(cover(v))}" alt="">` : '<div class="noimg"></div>'}
+    <div><b>${esc(v.title)}</b><p>${styleTag(v.style)} &nbsp; ${stateTag(v.status)} &nbsp; ${esc(v.created || '')}${v.duration_s ? ` &nbsp; ${Math.round(v.duration_s)} s` : ''}${v.error ? ` &nbsp; ${esc(v.error)}` : ''}</p></div>
+    <div class="row"><button class="btn small" data-video="${esc(v.id)}">Open</button>${v.caption ? `<button class="btn small line" data-copy="${esc(v.id)}">Copy caption</button>` : ''}</div></div>`).join('')}</div>`;
+}
+function videos() {
+  const order = { ready: 0, scheduled: 1, posted: 2, failed: 3 };
+  const vs = [...S.videos].sort((a, b) => (order[a.status] ?? 9) - (order[b.status] ?? 9) || (b.created || '').localeCompare(a.created || ''));
+  return `<h1>Videos</h1><p class="lede">Everything the factory has made. Open one to watch it, copy its caption, or mark it posted and paste its TikTok link so the strategist can track it.</p>${videoList(vs, 'No videos yet.')}`;
+}
+function topics() {
+  const q = [...S.queue].sort((a, b) => ({ producing: 0, queued: 1, done: 2, skipped: 3 }[a.status] ?? 9) - ({ producing: 0, queued: 1, done: 2, skipped: 3 }[b.status] ?? 9) || a.priority - b.priority);
+  return `<h1>Topics</h1><p class="lede">What the producer makes next, top first. Priority 1 goes before 2. The strategist adds topics every morning; add your own here any time.</p>
+    <form class="qform" id="qform"><label class="f">Topic<input name="topic" required minlength="6" placeholder="Why do cats purr?"></label>
+      <label class="f">Style<select name="style">${S.styles.map((s) => `<option value="${s}">${STYLE_NAME[s]}</option>`).join('')}</select></label>
+      <label class="f">Priority<select name="priority"><option>1</option><option selected>2</option><option>3</option></select></label>
+      <label class="f">The surprising part (optional)<textarea name="angle" placeholder="The fact or twist the video builds to."></textarea></label>
+      <div><button class="btn yellow">Add topic</button></div></form>
+    <h2>Queue</h2><div class="list">${q.length ? q.map((i) => `<div class="item"><div class="noimg" style="${sw(i.style)};background:var(--sw);height:64px"></div>
+      <div><b>${esc(i.topic)}</b><p>${styleTag(i.style)} &nbsp; ${stateTag(i.status)} &nbsp; added by ${esc(i.by)} ${esc(i.added)}</p>${i.angle ? `<p>${esc(i.angle)}</p>` : ''}</div>
+      <div class="row">${i.status === 'queued' ? `<span class="prio" aria-label="Priority ${i.priority}"><button data-prio="${esc(i.id)}" data-d="-1" aria-label="Make earlier">▲</button><b>${i.priority}</b><button data-prio="${esc(i.id)}" data-d="1" aria-label="Make later">▼</button></span><button class="btn small line" data-skip="${esc(i.id)}">Skip</button>` : i.status === 'skipped' ? `<button class="btn small line" data-unskip="${esc(i.id)}">Bring back</button>` : ''}</div></div>`).join('') : '<p class="empty-note">The queue is empty. Add a topic above.</p>'}</div>`;
+}
+function numbers() {
+  const snaps = (S.stats.snapshots || []).filter((s) => !s.error), last = snaps[snaps.length - 1], errs = (S.stats.snapshots || []).filter((s) => s.error);
+  if (!last) return `<h1>Numbers</h1><p class="lede">No views yet. Once videos are posted and their TikTok links are saved, the strategist reads your public profile every morning at 7:00 and the numbers show up here.</p>${errs.length ? `<p class="lede">Last attempt: ${esc(errs[errs.length - 1].error)}</p>` : ''}`;
+  const byId = Object.fromEntries(S.videos.map((v) => [v.id, v])), rows = (last.videos || []).map((x) => ({ ...x, v: byId[x.id] })).filter((x) => x.v);
+  const total = rows.reduce((a, x) => a + (x.views || 0), 0);
+  const med = (a) => { const s = [...a].sort((x, y) => x - y); return s.length ? s[Math.floor((s.length - 1) / 2)] : 0; };
+  const per = S.styles.map((s) => ({ s, n: rows.filter((x) => x.v.style === s).length, m: med(rows.filter((x) => x.v.style === s).map((x) => x.views || 0)) })).filter((x) => x.n);
+  const max = Math.max(1, ...per.map((x) => x.m));
+  const top = [...rows].sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 8);
+  return `<h1>Numbers</h1><p class="lede">From the strategist's last read of your TikTok, ${esc(last.date)}.</p>
+    <div class="kpis"><div class="kpi"><b>${fmt(last.followers)}</b><span>followers</span></div><div class="kpi"><b>${fmt(total)}</b><span>views across ${rows.length} videos</span></div><div class="kpi"><b>${fmt(med(rows.map((x) => x.views || 0)))}</b><span>views on a typical video</span></div></div>
+    <h2>Typical views by style</h2><div class="bars">${per.map((x) => `<div class="bar" style="${sw(x.s)}"><span>${STYLE_NAME[x.s]} <small>(${x.n})</small></span><div class="track"><div class="fill" style="width:${(x.m / max * 100).toFixed(1)}%"></div></div><span class="v">${fmt(x.m)}</span></div>`).join('')}</div>
+    <h2>Top videos</h2>${videoList(top.map((x) => ({ ...x.v, title: `${x.v.title}: ${fmt(x.views)} views` })), '')}
+    <h2>What's working</h2><div class="prose">${md(S.insights.split(/\n(?=## )/).slice(0, 2).join('\n'))}</div>`;
+}
+let reportSel = null;
+function reports() {
+  if (!S.reports.length) return `<h1>Reports</h1><p class="lede">The reporter writes one every morning at 8:00 and emails it to you. They'll collect here.</p>`;
+  reportSel ||= S.reports[0];
+  setTimeout(async () => { const r = await fetch('/reports/' + reportSel); $('#rep').innerHTML = md(await r.text()); });
+  return `<h1>Reports</h1><div class="reports"><nav aria-label="Report dates">${S.reports.map((f) => `<button data-rep="${esc(f)}" aria-pressed="${f === reportSel}">${esc(f.replace('.md', ''))}</button>`).join('')}</nav><div class="prose" id="rep">Loading…</div></div>`;
+}
+function agentsHtml(compact) {
+  const ord = ['producer', 'strategist', 'reporter'];
+  return `<div class="agents">${ord.map((k) => { const a = S.agents[k] || {}, last = S.lastRuns[k];
+    return `<div class="agent"><h3><span class="dot ${a.active ? '' : 'off'}"></span>${esc(a.name || k)}</h3><p>${esc(a.does || '')}</p>
+      <dl><dt>Runs</dt><dd>${esc(a.when || '')}${a.active ? '' : ' (paused)'}</dd><dt>Last saved work</dt><dd>${last ? `${ago(last.at)}` : 'nothing yet'}</dd></dl>
+      ${a.note && !a.active ? `<p>${esc(a.note)}</p>` : ''}${compact ? '' : `<p>${last ? esc(last.subject) : ''}</p><p><a href="${esc(a.url)}" target="_blank" rel="noopener">Open in Claude</a></p>`}</div>`; }).join('')}</div>`;
+}
+function agents() {
+  return `<h1>Agents</h1><p class="lede">They run in the cloud on their own, so your computer can be off. None of them can post: you approve each week's lineup with "Schedule next week".</p>${agentsHtml(false)}
+    <h2>Ask Claude</h2><div class="row"><button class="btn yellow" data-ask="schedule-week">Schedule next week</button><button class="btn line" data-ask="post-today">Post today's videos</button><button class="btn line" data-ask="status">How is it going?</button></div>
+    <p class="lede" style="margin-top:10px">Each button opens Claude in Terminal, in this project, with that request typed in.</p>`;
+}
+
+// ── video dialog ──
+function openVideo(id) {
+  const v = S.videos.find((x) => x.id === id); if (!v) return;
+  const d = $('#dlg'), cap = [v.caption, (v.hashtags || []).map((h) => '#' + h).join(' ')].filter(Boolean).join('\n\n');
+  d.innerHTML = `<button class="close" aria-label="Close" data-close>×</button><div class="vd">${v.file ? `<video src="/${esc(v.file)}" controls playsinline poster="${esc(cover(v))}"></video>` : '<div></div>'}
+    <div class="info"><h2>${esc(v.title)}</h2><div class="row">${styleTag(v.style)} ${stateTag(v.status)}</div>
+      <label class="f">Caption and hashtags<textarea rows="5" readonly id="capbox">${esc(cap)}</textarea></label>
+      <div class="row"><button class="btn small" data-copy="${esc(v.id)}">Copy caption</button>${v.file ? `<a class="btn small line" href="/${esc(v.file)}" download>Download video</a>` : ''}</div>
+      <label class="f">TikTok link (after it's live)<input id="tt" value="${esc(v.tiktok_url || '')}" placeholder="https://www.tiktok.com/@thewhyshow.tv/video/…"></label>
+      <label class="f">Instagram link<input id="ig" value="${esc(v.instagram_url || '')}" placeholder="https://www.instagram.com/reel/…"></label>
+      <div class="row">${v.status !== 'scheduled' ? `<button class="btn small line" data-mark="scheduled">Mark scheduled</button>` : ''}${v.status !== 'posted' ? `<button class="btn small yellow" data-mark="posted">Mark posted</button>` : ''}<button class="btn small" data-mark="links">Save links</button></div>
+      ${v.sources?.length ? `<p class="lede" style="margin:0">Sources: ${v.sources.map(esc).join('; ')}</p>` : ''}</div></div>`;
+  d.dataset.id = id; d.showModal();
+}
+
+// ── markdown (headings, lists, bold, links, paragraphs) ──
+function md(src) {
+  const inl = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>').replace(/\[(.+?)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  let out = '', inList = false;
+  for (const line of String(src).split('\n')) {
+    const h = /^(#{1,3})\s+(.*)/.exec(line), li = /^\s*[-*]\s+(.*)/.exec(line);
+    if (li) { if (!inList) { out += '<ul>'; inList = true; } out += `<li>${inl(li[1])}</li>`; continue; }
+    if (inList) { out += '</ul>'; inList = false; }
+    if (h) out += `<h${h[1].length + 1}>${inl(h[2])}</h${h[1].length + 1}>`; else if (line.trim()) out += `<p>${inl(line)}</p>`;
+  }
+  return out + (inList ? '</ul>' : '');
+}
+
+// ── routing + events ──
+const VIEWS = { home, videos, topics, numbers, reports, agents };
+function render() {
+  document.querySelectorAll('.side a').forEach((a) => (a.dataset.view === view ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  $('#main').innerHTML = (VIEWS[view] || home)();
+}
+function go() { view = (location.hash.slice(1) || 'home'); if (S) render(); }
+window.addEventListener('hashchange', () => { go(); $('#main').focus(); });
+
+document.addEventListener('click', async (e) => {
+  const t = e.target.closest('button, a'); if (!t) return;
+  try {
+    if (t.dataset.video) return openVideo(t.dataset.video);
+    if (t.dataset.close != null) return $('#dlg').close();
+    if (t.dataset.copy) { const v = S.videos.find((x) => x.id === t.dataset.copy); await navigator.clipboard.writeText([v.caption, (v.hashtags || []).map((h) => '#' + h).join(' ')].filter(Boolean).join('\n\n')); return toast('Caption copied'); }
+    if (t.dataset.ask) { t.disabled = true; const r = await post('ask-claude', { preset: t.dataset.ask }); t.disabled = false; return toast(r.ok ? 'Opened Claude in Terminal' : 'Could not open Terminal. Run: ' + r.command); }
+    if (t.dataset.rep) { reportSel = t.dataset.rep; return render(); }
+    if (t.dataset.prio) { const it = S.queue.find((i) => i.id === t.dataset.prio); await post('queue-update', { id: it.id, priority: it.priority + +t.dataset.d }); await load(); return toast('Priority saved'); }
+    if (t.dataset.skip) { await post('queue-update', { id: t.dataset.skip, status: 'skipped' }); await load(); return toast('Topic skipped'); }
+    if (t.dataset.unskip) { await post('queue-update', { id: t.dataset.unskip, status: 'queued' }); await load(); return toast('Topic is back in the queue'); }
+    if (t.dataset.mark) { const id = $('#dlg').dataset.id, body = { id, tiktok_url: $('#tt').value, instagram_url: $('#ig').value }; if (t.dataset.mark !== 'links') body.status = t.dataset.mark; await post('video-update', body); await load(); $('#dlg').close(); return toast(t.dataset.mark === 'links' ? 'Links saved' : t.dataset.mark === 'posted' ? 'Marked posted' : 'Marked scheduled'); }
+    if (t.id === 'sync') { t.disabled = true; await post('sync'); await load(); t.disabled = false; return toast('Synced with GitHub'); }
+  } catch (err) { toast(err.message); t.disabled = false; }
+});
+document.addEventListener('submit', async (e) => {
+  if (e.target.id !== 'qform') return; e.preventDefault();
+  const f = new FormData(e.target), b = e.target.querySelector('button'); b.disabled = true;
+  try { await post('queue-add', Object.fromEntries(f)); await load(); toast('Topic added'); } catch (err) { toast(err.message); b.disabled = false; }
+});
+$('#dlg').addEventListener('click', (e) => { if (e.target === $('#dlg')) $('#dlg').close(); });
+
+go(); load(); setInterval(() => { if (!$('#dlg').open && !document.activeElement?.closest('form')) load(); }, 120000);

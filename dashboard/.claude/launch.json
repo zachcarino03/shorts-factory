@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "why-show-studio",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["/Users/zachcarino/Desktop/AI Video Editor/factory/dashboard/server.mjs"],
+      "port": 4747
+    }
+  ]
+}

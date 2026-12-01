@@ -3,3 +3,4 @@ videos/*/review/
 videos/*/data/*.wav
 .DS_Store
 node_modules/
+dashboard/server.log
