@@ -13,7 +13,7 @@ Unattended cloud run. Read `CLAUDE.md` first. Pull latest `main`.
    - **Up next**: the next 4 queued topics with their style.
    - Keep it under ~250 words. Friendly, no jargon.
    - **On Sundays only**, add a **Next week's lineup** section at the top: every `ready` video not yet scheduled, in
-     posting order, each with a suggested slot (two a day: 9:00 and 18:00 Asia/Saigon, Monday first; alternate styles
+     posting order, each with a suggested slot (Metricool Free plan: 5 a week, 18:00 Asia/Saigon Mon-Fri, max 20 a calendar month; alternate styles
      so two of the same style aren't back to back), title, style, caption + hashtags, and the GitHub link to its cover
      image and mp4 (`https://github.com/zachcarino03/shorts-factory/blob/main/out/<id>.mp4`). End with: "Reply in Claude:
      schedule next week". Write the same slots into each video's `"slot"` field in `content/videos.json`.

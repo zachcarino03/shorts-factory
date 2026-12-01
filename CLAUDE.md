@@ -8,7 +8,7 @@ Three scheduled agents share this repo. Each run starts from a fresh clone: read
 
 | agent | prompt | runs | writes |
 |---|---|---|---|
-| Producer | `prompts/producer.md` | 2x a day | one new video per run (`videos/<id>/`, `out/<id>.mp4`), `content/videos.json`, `content/queue.json` |
+| Producer | `prompts/producer.md` | daily (9:00) | one new video per run (`videos/<id>/`, `out/<id>.mp4`), `content/videos.json`, `content/queue.json` |
 | Strategist | `prompts/strategist.md` | daily | `content/stats.json` (scraped views), `content/insights.md`, refills `content/queue.json` |
 | Reporter | `prompts/reporter.md` | daily | one summary email to the owner, `content/reports/<date>.md` |
 
