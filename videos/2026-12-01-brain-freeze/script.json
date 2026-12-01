@@ -1,0 +1,29 @@
+{
+  "title": "Why Does Ice Cream Give You Brain Freeze?",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.26,
+  "music": "bed",
+  "sources": [
+    "Cleveland Clinic, 'Brain Freeze' (sphenopalatine ganglioneuralgia; sudden cold in the mouth or throat makes blood vessels in the head expand to bring warm blood; not serious, passes in seconds to minutes; press your tongue or thumb to the roof of your mouth, or drink something warm)",
+    "Harvard Health Publishing, 'What causes brain freeze?' (cold on the roof of the mouth makes vessels there narrow rapidly, which triggers brain arteries to dilate; the expansion likely activates the trigeminal nerve; push your tongue to the roof of your mouth to warm it)",
+    "American Physiological Society / ScienceDaily, 'Changes in brain's blood flow could cause brain freeze' (Serrador et al., Experimental Biology 2012: the anterior cerebral artery dilated rapidly as pain began and constricted as it faded; the skull is a closed space so the influx of blood may raise pressure and cause pain)",
+    "Scientific American, 'Blood-Flow Changes Cause Brain Freeze' (2012, same study: blood-flow changes preceded the pain; the influx of blood is thought to protect the brain from cold)"
+  ],
+  "lines": [
+    { "text": "Why does ice cream make your head hurt?", "caps": "Why does *ice cream | make your *head | *hurt?" },
+    { "text": "That stabbing pain is called brain freeze,", "caps": "That *stabbing pain | is called | *brain freeze" },
+    { "text": "and here's the weird part: your brain isn't actually cold.", "caps": "Here's the *weird part | your *brain | isn't actually *cold" },
+    { "text": "When something icy hits the roof of your mouth,", "caps": "When something *icy | hits the *roof | of your *mouth" },
+    { "text": "the blood vessels up there clamp down from the cold.", "caps": "The blood *vessels | *clamp down | from the *cold" },
+    { "text": "Then a big artery behind your forehead suddenly widens,", "caps": "Then a big *artery | behind your *forehead | suddenly *widens" },
+    { "text": "rushing in warm blood to protect your brain.", "caps": "*Rushing in | *warm blood | to *protect | your *brain" },
+    { "text": "But your skull is a closed box, so the pressure builds,", "caps": "But your *skull | is a closed *box | so the *pressure | *builds" },
+    { "text": "and a nerve in your face reports it as pain in your forehead.", "caps": "And a *nerve | in your *face | *reports it | as *pain | in your *forehead" },
+    { "text": "The fix? Press your tongue flat against the roof of your mouth.", "caps": "The *fix? | Press your *tongue | *flat against | the *roof | of your *mouth" },
+    { "text": "It warms everything back up, and the freeze is gone in seconds.", "caps": "It *warms | everything back *up | and the *freeze | is *gone | in *seconds" },
+    { "text": "Well, until your next bite of ice cream.", "caps": "Well, *until | your *next bite | of ice *cream", "gap": 0.2 }
+  ]
+}

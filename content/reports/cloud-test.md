@@ -33,3 +33,10 @@
 [setup] wrote ~/.factory-env
 ```
 Notes: apt is blocked/slow here, but ffmpeg 6.1.1 and google-chrome were already installed on the image, so nothing needed apt. Downloads of uv, Python packages, Kokoro and Whisper models all worked through the proxy.
+
+## Producer run: 2026-12-01-brain-freeze (deep-dive)
+- Voice (Kokoro) + word timing (Whisper small.en, CPU): 35 s total. Narration 40.94 s, 117/117 words aligned.
+- `capture.mjs check`: 80 s (first Chrome boot). QA sheet (41 frames @ 1 s): 24 s. 3 issues fixed in 1 round (eyelids, pain glow, pill overlap).
+- **Final render**: 983 frames at 24 fps, 1080x1920, SOFTWARE_GL=1, QS `&res=0.6&aa=0&shadow=1024`: **448 s (7.5 min) ≈ 2.2 frames/s (0.46 s/frame)**, about 4x faster than the ~2 s/frame budget in CLAUDE.md.
+- Share copy: out/2026-12-01-brain-freeze.mp4, 11.4 MB, 40.94 s, video + aac audio (ffprobe ok). Cover: out/2026-12-01-brain-freeze.jpg.
+- Whole producer run (setup to push): ~25 min.

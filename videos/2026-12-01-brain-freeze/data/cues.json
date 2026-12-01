@@ -1,0 +1,174 @@
+{
+ "duration": 40.938,
+ "cues": [
+  {
+   "t": 1,
+   "type": "pop",
+   "gain": 0.4
+  },
+  {
+   "t": 2.03,
+   "type": "thud",
+   "gain": 0.6
+  },
+  {
+   "t": 2.643,
+   "type": "whoosh"
+  },
+  {
+   "t": 2.88,
+   "type": "slam",
+   "gain": 0.4
+  },
+  {
+   "t": 4.17,
+   "type": "sparkle",
+   "dur": 0.8,
+   "gain": 0.5
+  },
+  {
+   "t": 5.503,
+   "type": "whoosh"
+  },
+  {
+   "t": 7.58,
+   "type": "pop",
+   "gain": 0.5
+  },
+  {
+   "t": 8.84,
+   "type": "pop",
+   "gain": 0.6
+  },
+  {
+   "t": 9.632,
+   "type": "whoosh"
+  },
+  {
+   "t": 10,
+   "type": "slide",
+   "dur": 1.3199999999999996,
+   "gain": 0.45
+  },
+  {
+   "t": 11.32,
+   "type": "sparkle",
+   "dur": 0.9,
+   "gain": 0.6
+  },
+  {
+   "t": 12.632,
+   "type": "whoosh"
+  },
+  {
+   "t": 14.08,
+   "type": "thud",
+   "gain": 0.55
+  },
+  {
+   "t": 15.806,
+   "type": "whoosh"
+  },
+  {
+   "t": 16.4,
+   "type": "pop",
+   "gain": 0.5
+  },
+  {
+   "t": 18.37,
+   "type": "boing",
+   "gain": 0.45
+  },
+  {
+   "t": 19.496,
+   "type": "whoosh"
+  },
+  {
+   "t": 19.546,
+   "type": "slide",
+   "dur": 2.6620000000000013,
+   "gain": 0.5
+  },
+  {
+   "t": 20.16,
+   "type": "pop",
+   "gain": 0.5
+  },
+  {
+   "t": 21.2,
+   "type": "pop",
+   "gain": 0.5
+  },
+  {
+   "t": 22.308,
+   "type": "whoosh"
+  },
+  {
+   "t": 23.76,
+   "type": "thud",
+   "gain": 0.5
+  },
+  {
+   "t": 25.02,
+   "type": "heartbeat",
+   "gain": 0.5
+  },
+  {
+   "t": 25.728,
+   "type": "whoosh"
+  },
+  {
+   "t": 25.82,
+   "type": "heartbeat",
+   "gain": 0.5
+  },
+  {
+   "t": 26.54,
+   "type": "zip",
+   "gain": 0.4
+  },
+  {
+   "t": 28.34,
+   "type": "slam",
+   "gain": 0.5
+  },
+  {
+   "t": 29.819,
+   "type": "whoosh"
+  },
+  {
+   "t": 30.02,
+   "type": "pop",
+   "gain": 0.6
+  },
+  {
+   "t": 31.4,
+   "type": "plop",
+   "gain": 0.5
+  },
+  {
+   "t": 33.347,
+   "type": "whoosh"
+  },
+  {
+   "t": 33.56,
+   "type": "sparkle",
+   "dur": 1,
+   "gain": 0.5
+  },
+  {
+   "t": 36.24,
+   "type": "pop",
+   "gain": 0.6
+  },
+  {
+   "t": 37.491,
+   "type": "whoosh"
+  },
+  {
+   "t": 38.58,
+   "type": "boing",
+   "gain": 0.4
+  }
+ ]
+}

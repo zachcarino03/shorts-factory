@@ -38,6 +38,39 @@
         "thewhyshow"
       ],
       "hook_score": 37.8
+    },
+    {
+      "id": "2026-12-01-brain-freeze",
+      "title": "Why Does Ice Cream Give You Brain Freeze?",
+      "style": "deep-dive",
+      "topic": "What happens when you get brain freeze?",
+      "created": "2026-12-01",
+      "duration_s": 40.9,
+      "file": "out/2026-12-01-brain-freeze.mp4",
+      "caption": "Your brain isn't actually cold... so why does it hurt so much? 🧊🧠 Here's what really happens (and the 5-second fix). Follow for more.",
+      "hashtags": [
+        "thewhyshow",
+        "explained",
+        "didyouknow",
+        "learnontiktok",
+        "brainfreeze",
+        "science",
+        "humanbody",
+        "icecream"
+      ],
+      "status": "ready",
+      "slot": null,
+      "scheduled_for": null,
+      "posted": null,
+      "tiktok_url": null,
+      "instagram_url": null,
+      "sources": [
+        "Cleveland Clinic",
+        "Harvard Health Publishing",
+        "American Physiological Society / ScienceDaily (Serrador 2012)",
+        "Scientific American"
+      ],
+      "notes": "first cloud render (CPU, SOFTWARE_GL, res 0.6, 24 fps): 983 frames in 448 s; QA: fixed broken eyelids on wince, pain glow moved to 2D, pill off the cone"
     }
   ]
 }
