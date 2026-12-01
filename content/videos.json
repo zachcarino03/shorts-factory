@@ -19,7 +19,7 @@
         "learnontiktok",
         "explained"
       ],
-      "status": "ready",
+      "status": "scheduled",
       "posted": null,
       "tiktok_url": null,
       "instagram_url": null,
@@ -39,7 +39,13 @@
       ],
       "hook_score": 37.8,
       "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-01-swallow-gum.mp4",
-      "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-01-swallow-gum.jpg"
+      "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-01-swallow-gum.jpg",
+      "scheduled_for": "2026-12-02T09:00:00+07:00",
+      "metricool_urls": [
+        "https://app.metricool.com/planner/calendar?blogId=8488448&openWithPostUuid=-4121551043630185585",
+        "https://app.metricool.com/planner/calendar?blogId=8488448&openWithPostUuid=-5384333139943863171"
+      ],
+      "slot": "2026-12-02T09:00:00+07:00"
     },
     {
       "id": "2026-12-01-brain-freeze",
@@ -60,9 +66,9 @@
         "humanbody",
         "icecream"
       ],
-      "status": "ready",
-      "slot": null,
-      "scheduled_for": null,
+      "status": "scheduled",
+      "slot": "2026-12-02T18:00:00+07:00",
+      "scheduled_for": "2026-12-02T18:00:00+07:00",
       "posted": null,
       "tiktok_url": null,
       "instagram_url": null,
@@ -81,6 +87,10 @@
         "sciencefacts",
         "icecream",
         "thewhyshow"
+      ],
+      "metricool_urls": [
+        "https://app.metricool.com/planner/calendar?blogId=8488448&openWithPostUuid=1855524067432415568",
+        "https://app.metricool.com/planner/calendar?blogId=8488448&openWithPostUuid=-808201869732854413"
       ]
     }
   ]
