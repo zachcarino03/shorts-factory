@@ -49,7 +49,7 @@
       "created": "2026-12-01",
       "duration_s": 40.9,
       "file": "out/2026-12-01-brain-freeze.mp4",
-      "caption": "Your brain isn't actually cold... so why does it hurt so much? 🧊🧠 Here's what really happens (and the 5-second fix). Follow for more.",
+      "caption": "Your brain isn't actually cold... so why does it hurt so much? 🧠 Here's what really happens (and the 5-second fix). Follow for more.",
       "hashtags": [
         "thewhyshow",
         "explained",
@@ -74,7 +74,14 @@
       ],
       "notes": "first cloud render (CPU, SOFTWARE_GL, res 0.6, 24 fps): 983 frames in 448 s; QA: fixed broken eyelids on wince, pain glow moved to 2D, pill off the cone",
       "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-01-brain-freeze.mp4",
-      "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-01-brain-freeze.jpg"
+      "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-01-brain-freeze.jpg",
+      "hashtags_ig": [
+        "brainfreeze",
+        "humanbody",
+        "sciencefacts",
+        "icecream",
+        "thewhyshow"
+      ]
     }
   ]
 }
