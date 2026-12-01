@@ -2,6 +2,12 @@
 
 You run unattended in the cloud. Nobody will answer questions: decide sensibly and keep going. Read `CLAUDE.md` first.
 
+**Be economical (it's a daily run).** Don't read files you don't need: skip `pipeline/README.md`, the other styles,
+`node_modules`/`vendor`, and long logs (use `tail -20`). Read `STYLE.md` + the example `shots.js` of your style once; read
+`src/core/*.js` only for the functions you call. Look at images at the smallest size that answers the question
+(contact sheet at 1 s steps, full frames only where something looks off). No exploratory re-renders: fix, then check once.
+For research, 2 good sources per fact is enough. Quality bar stays the same: never skip QA or fact-checking to save effort.
+
 1. **Setup.** `bash bin/setup-cloud.sh` and check its log says ffmpeg ok, chrome ok, and the skill printed "All set".
    If any is MISSING, record a failed entry (see CLAUDE.md), push, stop.
 2. **Pick the topic.** In `content/queue.json` take the `queued` item with the lowest `priority`, oldest `added` first.
@@ -28,7 +34,7 @@ You run unattended in the cloud. Nobody will answer questions: decide sensibly a
    `../../pipeline/scripts/py tools/mix.py .`
 9. **QA.** `node tools/capture.mjs sheet review/all.jpg 1 10` and look at the whole sheet (Read the jpg), then key frames
    (`node tools/capture.mjs frames review/f "t1,t2"`). Check everything in CLAUDE.md's QA list. Fix and re-check, at most
-   3 rounds. Don't render a sheet that has an obvious problem.
+   2 rounds (3 only if a frame is still broken). Don't render a sheet that has an obvious problem.
 10. **Render** in the background (3D on CPU is slow): `nohup node tools/capture.mjs video renders/<id>.mp4 > renders/log.txt 2>&1 &`
    and wait for it (check the log every few minutes). Then a share copy that fits in git:
    `ffmpeg -y -i renders/<id>.mp4 -c:v libx264 -crf 23 -preset slow -c:a aac -b:a 160k -movflags +faststart ../../out/<id>.mp4`

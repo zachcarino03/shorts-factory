@@ -8,7 +8,8 @@
     ],
     "active": true,
     "note": "",
-    "url": "https://claude.ai/code/routines/trig_01EgWDYidJjsuxcLRTRm2Nop"
+    "url": "https://claude.ai/code/routines/trig_01EgWDYidJjsuxcLRTRm2Nop",
+    "model": "Opus"
   },
   "strategist": {
     "name": "Strategist",
@@ -18,7 +19,8 @@
       "0 0 * * *"
     ],
     "active": true,
-    "url": "https://claude.ai/code/routines/trig_01GxGm4TinjEkFoEQTUT1fzK"
+    "url": "https://claude.ai/code/routines/trig_01GxGm4TinjEkFoEQTUT1fzK",
+    "model": "Sonnet"
   },
   "reporter": {
     "name": "Reporter",
@@ -28,6 +30,7 @@
       "0 1 * * *"
     ],
     "active": true,
-    "url": "https://claude.ai/code/routines/trig_01NCXQUWPmb3iryQjbk7BjMN"
+    "url": "https://claude.ai/code/routines/trig_01NCXQUWPmb3iryQjbk7BjMN",
+    "model": "Haiku"
   }
 }

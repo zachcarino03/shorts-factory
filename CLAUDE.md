@@ -12,6 +12,10 @@ Three scheduled agents share this repo. Each run starts from a fresh clone: read
 | Strategist | `prompts/strategist.md` | daily | `content/stats.json` (scraped views), `content/insights.md`, refills `content/queue.json` |
 | Reporter | `prompts/reporter.md` | daily | one summary email to the owner, `content/reports/<date>.md` |
 
+## Usage budget
+These runs are paid for by the owner's Claude plan. Do the job well, but don't waste effort: read only what you need,
+prefer `tail`/`grep` over dumping files, view images small first, and stop when the task is done.
+
 ## Ground rules (all agents)
 - **Never post, upload or publish anything publicly.** Once a week the owner approves next week's list in a local
   session ("schedule next week", see `prompts/poster.md`) and the videos are scheduled through Buffer (TikTok + Instagram)
