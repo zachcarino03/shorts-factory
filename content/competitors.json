@@ -1,10 +1,48 @@
 {
-  "note": "Instagram accounts tracked in Metricool's Competitors tab (Free plan: max 5, cannot be removed). Slot 5 is held until our own data shows which niche wins.",
+  "note": "Benchmarks tracked by the strategist with the Instagram toolkit (ig-viral + Firecrawl on public pages). Not added in Metricool (owner's choice).",
   "accounts": [
-    { "handle": "zackdfilms", "network": "instagram", "url": "https://www.instagram.com/zackdfilms/", "followers_at_add": 11593842, "why": "The benchmark for 'what happens if' 3D body shorts; the look Deep Dive is built on", "styles": ["deep-dive", "inside-out"], "in_metricool": false },
-    { "handle": "kurzgesagt", "network": "instagram", "url": "https://www.instagram.com/kurzgesagt/", "followers_at_add": 1610975, "why": "Animated science with top-tier hooks and scripts: the quality bar", "styles": ["inside-out", "deep-dive"], "in_metricool": false },
-    { "handle": "seaofspectral", "network": "instagram", "url": "https://www.instagram.com/seaofspectral/", "followers_at_add": 645552, "why": "Faceless dark ocean mysteries, haunted ships, lost legends", "styles": ["night-file"], "in_metricool": false },
-    { "handle": "glamour_physics", "network": "instagram", "url": "https://www.instagram.com/glamour_physics/", "followers_at_add": 839539, "why": "High-frequency science curiosity reels for a broad audience", "styles": ["inside-out", "deep-dive"], "in_metricool": false }
-  ],
-  "slot5": { "status": "held", "candidates_for": ["paper-atlas", "tall-tale", "stick-story"] }
+    {
+      "handle": "zackdfilms",
+      "network": "instagram",
+      "url": "https://www.instagram.com/zackdfilms/",
+      "followers_at_add": 11593842,
+      "why": "The benchmark for 'what happens if' 3D body shorts; the look Deep Dive is built on",
+      "styles": [
+        "deep-dive",
+        "inside-out"
+      ]
+    },
+    {
+      "handle": "kurzgesagt",
+      "network": "instagram",
+      "url": "https://www.instagram.com/kurzgesagt/",
+      "followers_at_add": 1610975,
+      "why": "Animated science with top-tier hooks and scripts: the quality bar",
+      "styles": [
+        "inside-out",
+        "deep-dive"
+      ]
+    },
+    {
+      "handle": "seaofspectral",
+      "network": "instagram",
+      "url": "https://www.instagram.com/seaofspectral/",
+      "followers_at_add": 645552,
+      "why": "Faceless dark ocean mysteries, haunted ships, lost legends",
+      "styles": [
+        "night-file"
+      ]
+    },
+    {
+      "handle": "glamour_physics",
+      "network": "instagram",
+      "url": "https://www.instagram.com/glamour_physics/",
+      "followers_at_add": 839539,
+      "why": "High-frequency science curiosity reels for a broad audience",
+      "styles": [
+        "inside-out",
+        "deep-dive"
+      ]
+    }
+  ]
 }
