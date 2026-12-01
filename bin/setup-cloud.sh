@@ -8,7 +8,8 @@ t() { local n=$1; shift; if [ -n "$TO" ]; then timeout "$n" "$@"; else "$@"; fi;
 log() { printf '[setup] %s\n' "$*"; }
 SUDO=""; [ "$(id -u)" != 0 ] && sudo -n true 2>/dev/null && SUDO="sudo -n"
 APT=0; command -v apt-get >/dev/null && { [ "$(id -u)" = 0 ] || [ -n "$SUDO" ]; } && APT=1
-[ $APT = 1 ] && { t 150 $SUDO apt-get update -qq >/dev/null 2>&1 || { log "apt-get update failed or timed out: skipping apt"; APT=0; }; }
+NEED=0; { command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null; } || NEED=1; [ -z "${CHROME:-}" ] && ! command -v google-chrome >/dev/null && ! command -v chromium >/dev/null && NEED=1
+[ $APT = 1 ] && [ $NEED = 1 ] && { t 150 $SUDO apt-get update -qq >/dev/null 2>&1 || { log "apt-get update failed or timed out: skipping apt"; APT=0; }; }
 
 # ffmpeg
 if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then

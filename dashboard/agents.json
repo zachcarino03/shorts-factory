@@ -1,5 +1,34 @@
 {
-  "producer": { "name": "Producer", "does": "Makes a new video: research, script, voice, animation, QA, render.", "when": "9:00 and 15:00", "cron_utc": ["0 2 * * *", "0 8 * * *"], "active": false, "note": "Starts after the cloud test passes.", "url": "https://claude.ai/code/routines/trig_01BC7PkhQBP9is1jZv8SP16G" },
-  "strategist": { "name": "Strategist", "does": "Reads your TikTok views, works out what's working, plans the next topics.", "when": "7:00 daily", "cron_utc": ["0 0 * * *"], "active": true, "url": "https://claude.ai/code/routines/trig_01GxGm4TinjEkFoEQTUT1fzK" },
-  "reporter": { "name": "Reporter", "does": "Emails you what's ready, the numbers and what's next. Sundays: next week's lineup.", "when": "8:00 daily", "cron_utc": ["0 1 * * *"], "active": true, "url": "https://claude.ai/code/routines/trig_01NCXQUWPmb3iryQjbk7BjMN" }
+  "producer": {
+    "name": "Producer",
+    "does": "Makes a new video: research, script, voice, animation, QA, render.",
+    "when": "9:00 and 15:00",
+    "cron_utc": [
+      "0 2 * * *",
+      "0 8 * * *"
+    ],
+    "active": true,
+    "note": "",
+    "url": "https://claude.ai/code/routines/trig_01BC7PkhQBP9is1jZv8SP16G"
+  },
+  "strategist": {
+    "name": "Strategist",
+    "does": "Reads your TikTok views, works out what's working, plans the next topics.",
+    "when": "7:00 daily",
+    "cron_utc": [
+      "0 0 * * *"
+    ],
+    "active": true,
+    "url": "https://claude.ai/code/routines/trig_01GxGm4TinjEkFoEQTUT1fzK"
+  },
+  "reporter": {
+    "name": "Reporter",
+    "does": "Emails you what's ready, the numbers and what's next. Sundays: next week's lineup.",
+    "when": "8:00 daily",
+    "cron_utc": [
+      "0 1 * * *"
+    ],
+    "active": true,
+    "url": "https://claude.ai/code/routines/trig_01NCXQUWPmb3iryQjbk7BjMN"
+  }
 }

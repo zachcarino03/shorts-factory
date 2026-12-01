@@ -42,7 +42,7 @@ voice + Whisper models. It writes `~/.factory-env`; **every later shell command 
   rewrite `src/shots.js` → in the project: `node tools/capture.mjs check` (must print CHECK OK) → `node tools/capture.mjs cues`
   → `../../pipeline/scripts/py tools/mix.py .` → QA contact sheet → `node tools/capture.mjs video renders/<id>.mp4`.
 - 3D styles render ~2 s/frame on a CPU-only cloud box (the env file sets `SOFTWARE_GL=1`, `QS=&res=0.6&aa=0&shadow=1024`,
-  `FPS=24`): budget ~30-40 min for a 40 s video. Run the final render in the background and wait for it.
+  `FPS=24`): measured: ~7.5 min for a 41 s video (~2.2 frames/s); a whole producer run ~25 min. Run the final render in the background and wait for it.
 
 ## QA (never ship a frame nobody looked at)
 `node tools/capture.mjs sheet review/all.jpg 1 10` and read every frame: does the picture match the narration at that
