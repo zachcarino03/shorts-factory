@@ -1,16 +1,124 @@
 {
   "items": [
-    { "id": "brain-freeze", "topic": "What happens when you get brain freeze?", "style": "deep-dive", "angle": "cold hits the roof of the mouth, blood vessels widen fast, the pain is referred to your forehead; fix: tongue on the roof of your mouth", "priority": 1, "status": "queued", "added": "2026-12-01", "by": "seed" },
-    { "id": "eiffel-tower-sold", "topic": "The man who sold the Eiffel Tower (twice)", "style": "tall-tale", "angle": "Victor Lustig, 1925: fake government letterhead, a 'secret' scrap auction, a scrap dealer too embarrassed to report it, so he came back and tried again", "priority": 1, "status": "queued", "added": "2026-12-01", "by": "seed" },
-    { "id": "mary-celeste", "topic": "The Mary Celeste: a ship found sailing with no one aboard", "style": "night-file", "angle": "December 1872, found off the Azores, cargo intact, lifeboat gone, the last log entry; the leading theories", "priority": 1, "status": "queued", "added": "2026-12-01", "by": "seed" },
-    { "id": "rip-current", "topic": "What to do if a rip current pulls you out", "style": "stick-story", "angle": "don't fight it, swim parallel to shore, or float and signal; how to spot one from the beach", "priority": 1, "status": "queued", "added": "2026-12-01", "by": "seed" },
-    { "id": "emu-war", "topic": "The time Australia lost a war to emus", "style": "paper-atlas", "angle": "1932, Western Australia, soldiers with machine guns vs ~20,000 emus; the emus won", "priority": 1, "status": "queued", "added": "2026-12-01", "by": "seed" },
-    { "id": "stomach-growl", "topic": "Why does your stomach growl?", "style": "inside-out", "angle": "it's mostly your intestines; the 'housekeeping' wave sweeps through when empty; it happens when you're full too, just quieter", "priority": 1, "status": "queued", "added": "2026-12-01", "by": "seed" },
-    { "id": "no-sleep", "topic": "What happens if you stop sleeping?", "style": "deep-dive", "angle": "24h feels like being tipsy, microsleeps, the brain's cleanup system stalls; the record-holder story", "priority": 2, "status": "queued", "added": "2026-12-01", "by": "seed" },
-    { "id": "pepsi-jet", "topic": "The guy who tried to buy a fighter jet with Pepsi points", "style": "tall-tale", "angle": "1996 ad joked a Harrier jet for 7 million points; John Leonard raised the money and sued; the judge's ruling", "priority": 2, "status": "queued", "added": "2026-12-01", "by": "seed" },
-    { "id": "shortest-war", "topic": "The shortest war in history lasted 38 minutes", "style": "paper-atlas", "angle": "Anglo-Zanzibar War, 27 August 1896; an ultimatum, a deadline, and it was over before most people finished breakfast", "priority": 2, "status": "queued", "added": "2026-12-01", "by": "seed" },
-    { "id": "lost-in-woods", "topic": "What to do if you get lost in the woods", "style": "stick-story", "angle": "S.T.O.P. (stop, think, observe, plan), stay put, make yourself big and visible, three of anything = distress", "priority": 2, "status": "queued", "added": "2026-12-01", "by": "seed" },
-    { "id": "goosebumps", "topic": "Why do you get goosebumps?", "style": "inside-out", "angle": "tiny muscles pull each hair up; leftover from furry ancestors puffing up for warmth or to look bigger; why music does it", "priority": 2, "status": "queued", "added": "2026-12-01", "by": "seed" },
-    { "id": "somerton-man", "topic": "The man on the beach with a secret code in his pocket", "style": "night-file", "angle": "Somerton Man, Adelaide 1948: a torn scrap reading 'Tamam Shud', an unbreakable code, identified by DNA 74 years later", "priority": 2, "status": "queued", "added": "2026-12-01", "by": "seed" }
+    {
+      "id": "brain-freeze",
+      "topic": "What happens when you get brain freeze?",
+      "style": "deep-dive",
+      "angle": "cold hits the roof of the mouth, blood vessels widen fast, the pain is referred to your forehead; fix: tongue on the roof of your mouth",
+      "priority": 1,
+      "status": "producing",
+      "added": "2026-12-01",
+      "by": "seed"
+    },
+    {
+      "id": "eiffel-tower-sold",
+      "topic": "The man who sold the Eiffel Tower (twice)",
+      "style": "tall-tale",
+      "angle": "Victor Lustig, 1925: fake government letterhead, a 'secret' scrap auction, a scrap dealer too embarrassed to report it, so he came back and tried again",
+      "priority": 1,
+      "status": "queued",
+      "added": "2026-12-01",
+      "by": "seed"
+    },
+    {
+      "id": "mary-celeste",
+      "topic": "The Mary Celeste: a ship found sailing with no one aboard",
+      "style": "night-file",
+      "angle": "December 1872, found off the Azores, cargo intact, lifeboat gone, the last log entry; the leading theories",
+      "priority": 1,
+      "status": "queued",
+      "added": "2026-12-01",
+      "by": "seed"
+    },
+    {
+      "id": "rip-current",
+      "topic": "What to do if a rip current pulls you out",
+      "style": "stick-story",
+      "angle": "don't fight it, swim parallel to shore, or float and signal; how to spot one from the beach",
+      "priority": 1,
+      "status": "queued",
+      "added": "2026-12-01",
+      "by": "seed"
+    },
+    {
+      "id": "emu-war",
+      "topic": "The time Australia lost a war to emus",
+      "style": "paper-atlas",
+      "angle": "1932, Western Australia, soldiers with machine guns vs ~20,000 emus; the emus won",
+      "priority": 1,
+      "status": "queued",
+      "added": "2026-12-01",
+      "by": "seed"
+    },
+    {
+      "id": "stomach-growl",
+      "topic": "Why does your stomach growl?",
+      "style": "inside-out",
+      "angle": "it's mostly your intestines; the 'housekeeping' wave sweeps through when empty; it happens when you're full too, just quieter",
+      "priority": 1,
+      "status": "queued",
+      "added": "2026-12-01",
+      "by": "seed"
+    },
+    {
+      "id": "no-sleep",
+      "topic": "What happens if you stop sleeping?",
+      "style": "deep-dive",
+      "angle": "24h feels like being tipsy, microsleeps, the brain's cleanup system stalls; the record-holder story",
+      "priority": 2,
+      "status": "queued",
+      "added": "2026-12-01",
+      "by": "seed"
+    },
+    {
+      "id": "pepsi-jet",
+      "topic": "The guy who tried to buy a fighter jet with Pepsi points",
+      "style": "tall-tale",
+      "angle": "1996 ad joked a Harrier jet for 7 million points; John Leonard raised the money and sued; the judge's ruling",
+      "priority": 2,
+      "status": "queued",
+      "added": "2026-12-01",
+      "by": "seed"
+    },
+    {
+      "id": "shortest-war",
+      "topic": "The shortest war in history lasted 38 minutes",
+      "style": "paper-atlas",
+      "angle": "Anglo-Zanzibar War, 27 August 1896; an ultimatum, a deadline, and it was over before most people finished breakfast",
+      "priority": 2,
+      "status": "queued",
+      "added": "2026-12-01",
+      "by": "seed"
+    },
+    {
+      "id": "lost-in-woods",
+      "topic": "What to do if you get lost in the woods",
+      "style": "stick-story",
+      "angle": "S.T.O.P. (stop, think, observe, plan), stay put, make yourself big and visible, three of anything = distress",
+      "priority": 2,
+      "status": "queued",
+      "added": "2026-12-01",
+      "by": "seed"
+    },
+    {
+      "id": "goosebumps",
+      "topic": "Why do you get goosebumps?",
+      "style": "inside-out",
+      "angle": "tiny muscles pull each hair up; leftover from furry ancestors puffing up for warmth or to look bigger; why music does it",
+      "priority": 2,
+      "status": "queued",
+      "added": "2026-12-01",
+      "by": "seed"
+    },
+    {
+      "id": "somerton-man",
+      "topic": "The man on the beach with a secret code in his pocket",
+      "style": "night-file",
+      "angle": "Somerton Man, Adelaide 1948: a torn scrap reading 'Tamam Shud', an unbreakable code, identified by DNA 74 years later",
+      "priority": 2,
+      "status": "queued",
+      "added": "2026-12-01",
+      "by": "seed"
+    }
   ]
 }
