@@ -137,3 +137,11 @@ dialog::backdrop { background: rgba(14,22,38,.6); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } .slot.filled:hover { transform: none; } }
 .slot.ghost .cap, .slot.empty .cap { padding-top: 34px; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; }
 .slot.ghost .cap small { color: var(--ink-2); font-weight: 500; }
+.item.comp, .item.out { grid-template-columns: 64px 1fr auto; }
+.avatar { width: 56px; height: 56px; border-radius: 50%; background: var(--ink); color: var(--yellow); display: grid; place-items: center; font: 800 24px var(--display); }
+.cstats { display: grid; gap: 3px; justify-items: end; font-size: 13.5px; color: var(--ink-2); text-align: right; }
+.cstats b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.mult { font: 800 22px/1 var(--display); color: var(--ink); background: var(--yellow); border-radius: 10px; padding: 10px 6px; text-align: center; }
+.bars .ex { margin: -4px 0 8px 120px; font-size: 13px; }
+details.prose summary { cursor: pointer; font-weight: 700; padding: 12px 0; }
+@media (max-width: 720px) { .cstats { justify-items: start; text-align: left; } .bars .ex { margin-left: 0; } }

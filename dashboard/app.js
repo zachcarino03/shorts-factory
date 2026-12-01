@@ -91,6 +91,38 @@ function numbers() {
     <h2>Top videos</h2>${videoList(top.map((x) => ({ ...x.v, title: `${x.v.title}: ${fmt(x.views)} views` })), '')}
     <h2>What's working</h2><div class="prose">${md(S.insights.split(/\n(?=## )/).slice(0, 2).join('\n'))}</div>`;
 }
+
+function research() {
+  const R = S.research || {}, C = (S.competitors && S.competitors.accounts) || [], byH = Object.fromEntries((R.competitors || []).map((c) => [c.handle, c]));
+  const snaps = (S.stats.snapshots || []).filter((x) => !x.error), last = snaps[snaps.length - 1];
+  const views = {}; (last?.videos || []).forEach((x) => { views[x.id] = (views[x.id] || 0) + (x.views || 0); });
+  const ours = S.videos.filter((v) => v.hook_score != null || views[v.id] != null).map((v) => ({ v, score: v.hook_score, views: views[v.id] }));
+  const tracked = C.filter((c) => c.in_metricool).length;
+  const maxF = Math.max(1, ...(R.hook_formulas || []).map((f) => f.count || 0));
+  const fmtX = (m) => (m == null ? '' : `${(+m).toFixed(1)}x`);
+  return `<h1>Research</h1><p class="lede">What's working for channels like yours, and how your own hooks compare. The strategist updates this every morning from Metricool, plus a wider niche scan on Mondays.${R.updated ? ` Last update: ${esc(R.updated)}.` : ''}</p>
+    <h2>Competitors</h2>
+    ${tracked < C.length ? `<p class="lede">${tracked === 0 ? `None of these ${C.length} are tracked yet` : `${C.length - tracked} of ${C.length} still need adding`}. Add them in Metricool → Competitors → Instagram (free plan: 5 slots, they can't be removed). Slot 5 is on hold until we know which niche wins.</p>` : ''}
+    <div class="list">${C.map((c) => { const d = byH[c.handle] || {}; return `<div class="item comp"><div class="avatar" aria-hidden="true">${esc(c.handle[0].toUpperCase())}</div>
+      <div><b><a href="${esc(c.url)}" target="_blank" rel="noopener">@${esc(c.handle)}</a></b><p>${esc(c.why)}</p><p>${(c.styles || []).map(styleTag).join(' &nbsp; ')}</p></div>
+      <div class="cstats"><span><b>${fmt(d.followers ?? c.followers_at_add)}</b> followers${d.followers_change_7d != null ? ` <small>(${d.followers_change_7d >= 0 ? '+' : ''}${fmt(d.followers_change_7d)} this week)</small>` : ''}</span>
+      <span><b>${fmt(d.median_views)}</b> typical views</span><span><b>${d.posts_per_week ?? '–'}</b> posts/week</span>
+      <span class="state ${c.in_metricool ? 'posted' : ''}">${c.in_metricool ? 'Tracking' : 'Not added in Metricool yet'}</span></div></div>`; }).join('')}</div>
+    <h2>Breakout videos</h2>
+    ${(R.outliers || []).length ? `<div class="list">${R.outliers.map((o) => `<div class="item out"><div class="mult">${esc(fmtX(o.multiple))}</div>
+      <div><b>“${esc(o.hook || '')}”</b><p>@${esc(o.account)} &nbsp; ${fmt(o.views)} views &nbsp; <span class="state">${esc(o.formula || 'formula?')}</span></p>${o.why_it_worked ? `<p>${esc(o.why_it_worked)}</p>` : ''}</div>
+      <div>${o.url ? `<a class="btn small line" href="${esc(o.url)}" target="_blank" rel="noopener">Watch</a>` : ''}</div></div>`).join('')}</div>`
+      : `<div class="list"><p class="empty-note">Videos that beat their own account's usual views by 3x or more show up here, with the hook that opened them. The first ones arrive the morning after the competitors are added in Metricool.</p></div>`}
+    <h2>Hook formulas that are winning</h2>
+    ${(R.hook_formulas || []).length ? `<div class="bars">${R.hook_formulas.map((f) => `<div class="bar" style="--sw: var(--yellow)"><span>${esc(f.formula)}</span><div class="track"><div class="fill" style="width:${((f.count || 0) / maxF * 100).toFixed(1)}%"></div></div><span class="v">${f.count || 0}</span></div>${f.example ? `<p class="lede ex">“${esc(f.example)}”</p>` : ''}`).join('')}</div>`
+      : `<div class="list"><p class="empty-note">Counts of the opening-line formulas behind the breakout videos, so the producer knows which hook shapes to use more.</p></div>`}
+    <h2>Your hooks</h2>
+    <div class="list">${ours.length ? ours.map(({ v, score, views: vw }) => `<div class="item"><img src="${esc(cover(v))}" alt="">
+      <div><b>${esc(v.title)}</b><p>${styleTag(v.style)} &nbsp; ${stateTag(v.status)}</p></div>
+      <div class="cstats"><span><b>${score != null ? Math.round(score) : '–'}</b> hook score <small>(50+ target)</small></span><span><b>${fmt(vw)}</b> views</span></div></div>`).join('') : '<p class="empty-note">Once videos are posted, each one shows its hook score next to its real views, so you can see whether higher-scoring hooks actually travel further.</p>'}</div>
+    ${(R.takeaways || []).length ? `<h2>What to copy (the format, never the words)</h2><div class="prose"><ul>${R.takeaways.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}
+    ${S.swipe ? `<h2>Swipe file</h2><details class="prose"><summary>Open the full swipe file from the last niche scan</summary>${md(S.swipe)}</details>` : ''}`;
+}
 let reportSel = null;
 function reports() {
   if (!S.reports.length) return `<h1>Reports</h1><p class="lede">The reporter writes one every morning at 8:00 and emails it to you. They'll collect here.</p>`;
@@ -140,7 +172,7 @@ function md(src) {
 }
 
 // ── routing + events ──
-const VIEWS = { home, videos, topics, numbers, reports, agents };
+const VIEWS = { home, videos, topics, numbers, research, reports, agents };
 function render() {
   document.querySelectorAll('.side a').forEach((a) => (a.dataset.view === view ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   $('#main').innerHTML = (VIEWS[view] || home)();

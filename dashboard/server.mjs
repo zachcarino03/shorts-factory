@@ -47,7 +47,7 @@ async function state() {
   return {
     channel: readJSON('channel.json', {}), videos: readJSON('content/videos.json', { videos: [] }).videos,
     queue: readJSON('content/queue.json', { items: [] }).items, stats: readJSON('content/stats.json', { snapshots: [] }),
-    insights: readText('content/insights.md'), reports, agents: readJSON('dashboard/agents.json', {}), lastRuns: await agentRuns(),
+    insights: readText('content/insights.md'), reports, research: readJSON('content/research.json', {}), competitors: readJSON('content/competitors.json', { accounts: [] }), swipe: readText('instagram/swipe.md'), agents: readJSON('dashboard/agents.json', {}), lastRuns: await agentRuns(),
     styles: STYLES, sync: syncNote,
   };
 }
@@ -109,7 +109,10 @@ http.createServer(async (req, res) => {
       let body = ''; for await (const c of req) { body += c; if (body.length > 20000) throw new Error('Too much data.'); }
       return json(200, await action(p.slice(5), body ? JSON.parse(body) : {}));
     }
-    if (p.startsWith('/out/')) { const f = inside(path.join(ROOT, 'out'), p.slice(5)); return f ? sendFile(req, res, f) : json(404, {}); }
+    if (p.startsWith('/out/')) { // the TikTok Studio / Meta upload pages fetch the file from here during a scheduling session
+      if (/^https:\/\/([a-z0-9-]+\.)*(tiktok\.com|facebook\.com|instagram\.com)$/.test(req.headers.origin || '')) { res.setHeader('Access-Control-Allow-Origin', req.headers.origin); res.setHeader('Access-Control-Allow-Private-Network', 'true'); }
+      if (req.method === 'OPTIONS') { res.setHeader('Access-Control-Allow-Methods', 'GET'); res.setHeader('Access-Control-Allow-Headers', 'Range'); res.writeHead(204); return res.end(); }
+      const f = inside(path.join(ROOT, 'out'), p.slice(5)); return f ? sendFile(req, res, f) : json(404, {}); }
     if (p.startsWith('/reports/')) { const f = inside(path.join(ROOT, 'content/reports'), p.slice(9)); return f ? sendFile(req, res, f) : json(404, {}); }
     const f = inside(HERE, p === '/' ? 'index.html' : p.slice(1)); if (f && !f.endsWith('.mjs')) return sendFile(req, res, f);
     json(404, { error: 'not found' });
