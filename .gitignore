@@ -1,0 +1,5 @@
+videos/*/renders/
+videos/*/review/
+videos/*/data/*.wav
+.DS_Store
+node_modules/

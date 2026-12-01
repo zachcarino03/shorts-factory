@@ -1,0 +1,21 @@
+{
+  "videos": [
+    {
+      "id": "2026-12-01-swallow-gum",
+      "title": "What Happens If You Swallow Gum?",
+      "style": "deep-dive",
+      "topic": "What happens if you swallow gum?",
+      "created": "2026-12-01",
+      "duration_s": 38.0,
+      "file": "out/2026-12-01-swallow-gum.mp4",
+      "caption": "You've heard it stays in your stomach for 7 years... here's what actually happens 👀 Follow for more 'what happens if' videos.",
+      "hashtags": ["whathappensif", "science", "humanbody", "mythbusting", "didyouknow", "learnontiktok", "facts", "explained"],
+      "status": "ready",
+      "posted": null,
+      "tiktok_url": null,
+      "instagram_url": null,
+      "sources": ["Mayo Clinic", "Duke Health", "McGill OSS", "Acibadem"],
+      "notes": "made locally (GPU), the template for deep-dive quality"
+    }
+  ]
+}

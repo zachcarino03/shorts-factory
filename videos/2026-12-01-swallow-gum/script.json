@@ -1,0 +1,27 @@
+{
+  "title": "What Happens If You Swallow Gum?",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.26,
+  "music": "bed",
+  "sources": [
+    "Mayo Clinic, 'Swallowing gum: Is it harmful?' (gum moves relatively intact through the digestive system and passes in stool; swallowing a large amount at once, especially in children, can cause a blockage)",
+    "Duke Health, 'Myth or Fact: It Takes Seven Years to Digest Chewing Gum' (gum base is insoluble, no enzymes break it down, it does not stick to the stomach or intestines, it is excreted like food)",
+    "McGill Office for Science and Society, 'Gum and the 7 Year Myth' (sweeteners/flavor are absorbed; gum passes within about 24-48 hours)",
+    "Acibadem, 'What Happens If You Swallow Gum? Seven-Year Myth, Settled' (gum base = synthetic elastomers/polymers; about 25 feet of small bowel and colon; exits within one to three days)"
+  ],
+  "lines": [
+    { "text": "What happens if you swallow your gum?", "caps": "What *happens | if you *swallow | your *gum?" },
+    { "text": "You've probably heard it sits in your stomach for seven years,", "caps": "You've *probably heard | it *sits | in your *stomach | for *seven years" },
+    { "text": "but that's actually a myth.", "caps": "But that's | actually a *myth" },
+    { "text": "Your stomach acid gets to the sugar and the flavor pretty quickly,", "caps": "Your stomach *acid | gets to the *sugar | and the *flavor | pretty *quickly" },
+    { "text": "but the rubbery gum base is made of polymers your body simply can't break down.", "caps": "But the *rubbery | gum *base | made of *polymers | your body *can't | break *down" },
+    { "text": "So instead of sticking around, it just slides along with everything else,", "caps": "So instead of | *sticking around | it just *slides | with *everything else" },
+    { "text": "through about twenty-five feet of intestines,", "caps": "Through about | *25 feet | of *intestines" },
+    { "text": "and it's gone in a day or two.", "caps": "And it's *gone | in a *day or two" },
+    { "text": "The real problem is swallowing a lot at once, which can clump into a blockage, mostly in kids.", "caps": "The real *problem | swallowing a *lot | at *once | which can *clump | into a *blockage | mostly in *kids" },
+    { "text": "So one piece? Totally fine. Seven years? Not even close.", "caps": "So one *piece? | Totally *fine | Seven *years? | Not even *close", "gap": 0.2 }
+  ]
+}

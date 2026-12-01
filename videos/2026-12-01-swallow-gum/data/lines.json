@@ -1,0 +1,67 @@
+{
+ "duration": 38.027,
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lines": [
+  {
+   "i": 0,
+   "text": "What happens if you swallow your gum?",
+   "start": 0.35,
+   "end": 2.172
+  },
+  {
+   "i": 1,
+   "text": "You've probably heard it sits in your stomach for seven years,",
+   "start": 2.432,
+   "end": 5.532
+  },
+  {
+   "i": 2,
+   "text": "but that's actually a myth.",
+   "start": 5.962,
+   "end": 7.401
+  },
+  {
+   "i": 3,
+   "text": "Your stomach acid gets to the sugar and the flavor pretty quickly,",
+   "start": 7.661,
+   "end": 11.461
+  },
+  {
+   "i": 4,
+   "text": "but the rubbery gum base is made of polymers your body simply can't break down.",
+   "start": 12.111,
+   "end": 17.08
+  },
+  {
+   "i": 5,
+   "text": "So instead of sticking around, it just slides along with everything else,",
+   "start": 17.34,
+   "end": 21.99
+  },
+  {
+   "i": 6,
+   "text": "through about twenty-five feet of intestines,",
+   "start": 21.99,
+   "end": 24.32
+  },
+  {
+   "i": 7,
+   "text": "and it's gone in a day or two.",
+   "start": 24.71,
+   "end": 26.372
+  },
+  {
+   "i": 8,
+   "text": "The real problem is swallowing a lot at once, which can clump into a blockage, mostly in kids.",
+   "start": 26.632,
+   "end": 32.941
+  },
+  {
+   "i": 9,
+   "text": "So one piece? Totally fine. Seven years? Not even close.",
+   "start": 33.201,
+   "end": 36.827
+  }
+ ]
+}

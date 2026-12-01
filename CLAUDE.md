@@ -1,0 +1,57 @@
+# Faceless Shorts Factory: operating manual for the agents
+
+This repo makes faceless vertical explainer shorts (TikTok / Instagram Reels) on a schedule, in the cloud, and learns
+from what performs. Everything visual is **code** (three.js / canvas in headless Chrome), the voice is local Kokoro,
+word timing is local Whisper. **No AI image/video generators, no paid APIs, no credits.**
+
+Three scheduled agents share this repo. Each run starts from a fresh clone: read this file, then your prompt file.
+
+| agent | prompt | runs | writes |
+|---|---|---|---|
+| Producer | `prompts/producer.md` | 2x a day | one new video per run (`videos/<id>/`, `out/<id>.mp4`), `content/videos.json`, `content/queue.json` |
+| Strategist | `prompts/strategist.md` | daily | `content/stats.json` (scraped views), `content/insights.md`, refills `content/queue.json` |
+| Reporter | `prompts/reporter.md` | daily | one summary email to the owner, `content/reports/<date>.md` |
+
+## Ground rules (all agents)
+- **Never post, upload or publish anything publicly.** Posting is done by the owner, one tap per video, from a local
+  session ("post today's videos", see `prompts/poster.md`). The cloud only prepares videos and captions.
+- Never spend money or credits. Never use AI image/video generation. Never copy another creator's script or shots.
+- Every fact is checked against a reliable source and listed in the video's `script.json` "sources". Health topics:
+  accurate, no gore, no scary misinformation. True crime / mysteries: no graphic detail, respectful to real people.
+- Commit and push to `main` at the end of every run with a clear message (`producer: <id>`, `strategist: <date>`, ...).
+  If the push is rejected because main moved, `git pull --rebase` and push again. Never force-push.
+- Content files are JSON; keep them valid and pretty-printed (2 spaces). Read before you write.
+- If something breaks (a render fails twice, setup fails), record it in `content/videos.json` with `"status": "failed"`
+  and a short `"error"`, push, and stop. The reporter will surface it. Don't loop forever.
+
+## Channel identity (keep consistent across every style)
+`channel.json` holds the handle, voice, sign-off line and hashtag base. Same voice and same caption look in every
+video, whatever the style, so a mixed-style account still feels like one show.
+
+## Setup on a fresh cloud machine
+`bash bin/setup-cloud.sh` (idempotent, ~5-10 min the first time): ffmpeg, a headless Chrome, uv + Python env, Kokoro
+voice + Whisper models. It writes `~/.factory-env`; **every later shell command must start with `source ~/.factory-env &&`**
+(sets PATH, CHROME, SOFTWARE_GL, QS, FPS).
+
+## The pipeline (summary; the full manual is `pipeline/SKILL.md` + `pipeline/styles/<style>/STYLE.md`)
+- Styles: `deep-dive` (3D body/science), `night-file` (3D mysteries), `tall-tale` (3D funny true stories),
+  `inside-out` (2D what-happens-if), `stick-story` (survival steps), `paper-atlas` (history).
+- New project: `bash bin/new-video.sh <style> <id>` → `videos/<id>/` (copied from the style's example).
+- Then: write `script.json` → `pipeline/scripts/py pipeline/scripts/voice.py videos/<id>` → `... words.py videos/<id>` →
+  rewrite `src/shots.js` → in the project: `node tools/capture.mjs check` (must print CHECK OK) → `node tools/capture.mjs cues`
+  → `../../pipeline/scripts/py tools/mix.py .` → QA contact sheet → `node tools/capture.mjs video renders/<id>.mp4`.
+- 3D styles render ~2 s/frame on a CPU-only cloud box (the env file sets `SOFTWARE_GL=1`, `QS=&res=0.6&aa=0&shadow=1024`,
+  `FPS=24`): budget ~30-40 min for a 40 s video. Run the final render in the background and wait for it.
+
+## QA (never ship a frame nobody looked at)
+`node tools/capture.mjs sheet review/all.jpg 1 10` and read every frame: does the picture match the narration at that
+moment, is anything colliding with labels or the caption zone (y 1250-1550), captions 1-3 words with exactly one yellow
+word, nothing black/blank/washed out. Known fixed bug: black boxes in x-ray shots came from a NaN in the x-ray shader;
+the fix is already in `pipeline/styles/deep-dive` and `night-file`. If a frame shows a big black rectangle, it's a NaN
+again: guard the normals / shader math, don't ship it.
+
+## Files
+- `content/queue.json`: `{ "items": [ { "id", "topic", "style", "angle", "priority", "status": "queued|producing|done|skipped", "added", "by" } ] }`
+- `content/videos.json`: `{ "videos": [ { "id", "title", "style", "topic", "created", "duration_s", "file", "caption", "hashtags": [], "status": "ready|posted|failed", "posted": null, "tiktok_url": null, "instagram_url": null, "sources": [], "notes" } ] }`
+- `content/stats.json`: `{ "profile": {...}, "snapshots": [ { "date", "followers", "videos": [ { "id", "tiktok_url", "views", "likes", "comments" } ] } ] }`
+- `content/insights.md`: the strategist's current read on what works (styles, hooks, lengths), newest first.
