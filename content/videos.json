@@ -8,14 +8,36 @@
       "created": "2026-12-01",
       "duration_s": 38.0,
       "file": "out/2026-12-01-swallow-gum.mp4",
-      "caption": "You've heard it stays in your stomach for 7 years... here's what actually happens 👀 Follow for more 'what happens if' videos.",
-      "hashtags": ["whathappensif", "science", "humanbody", "mythbusting", "didyouknow", "learnontiktok", "facts", "explained"],
+      "caption": "What really happens if you swallow gum? Everyone says it sits in your stomach for 7 years. It doesn't. The real trip takes a day or two, and honestly it's a weirder story than the myth.\n\nSend this to the friend who still believes it 😅\n\nChewing gum myths, busted.",
+      "hashtags": [
+        "thewhyshow",
+        "whathappensif",
+        "humanbody",
+        "mythbusting",
+        "science",
+        "didyouknow",
+        "learnontiktok",
+        "explained"
+      ],
       "status": "ready",
       "posted": null,
       "tiktok_url": null,
       "instagram_url": null,
-      "sources": ["Mayo Clinic", "Duke Health", "McGill OSS", "Acibadem"],
-      "notes": "made locally (GPU), the template for deep-dive quality"
+      "sources": [
+        "Mayo Clinic",
+        "Duke Health",
+        "McGill OSS",
+        "Acibadem"
+      ],
+      "notes": "made locally (GPU), the template for deep-dive quality",
+      "hashtags_ig": [
+        "whathappensif",
+        "humanbody",
+        "mythbusting",
+        "sciencefacts",
+        "thewhyshow"
+      ],
+      "hook_score": 37.8
     }
   ]
 }

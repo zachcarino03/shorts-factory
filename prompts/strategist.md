@@ -15,4 +15,12 @@ Unattended cloud run. Read `CLAUDE.md` first. No setup script needed (no renderi
    styles evenly; once there's data, ~70% top-two styles, ~30% others, at least one wildcard a week. Topics must be
    fact-checkable, evergreen or timely-but-safe, not something already in `videos.json`/the queue. Each item gets a
    specific `angle` (the surprising fact or twist). `"by": "strategist"`. Re-prioritise existing items if insights say so.
-5. Commit `strategist: <date>` and push.
+5. **Mondays: niche research** (`.claude/skills/ig-viral/SKILL.md`). Find 10-20 recent public short-form explainer posts
+   in our niches (body science, weird history, mysteries, funny true stories, survival tips) on TikTok / Instagram /
+   YouTube Shorts using Firecrawl search + scrape of public pages only (never log in, never use anyone's credentials).
+   Capture views and each account's typical views, run `python3 .claude/skills/ig-viral/swipe.py captured.tsv --out
+   instagram/swipe.md`, and use the outliers (posts that beat their own account's median by the most) to pick next
+   week's topics and hook formulas. Never copy anyone's script: take the format, not the words.
+6. **Weekly audit** (also Mondays, once there are 5+ posted videos): follow `.claude/skills/ig-audit/SKILL.md` on our own
+   numbers and add its findings to insights.
+7. Commit `strategist: <date>` and push.

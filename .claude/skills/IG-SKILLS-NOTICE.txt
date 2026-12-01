@@ -1,0 +1,3 @@
+Instagram agent skills (13 skills + 5 local Python tools) by Jake Schincariol, MIT License (see IG-SKILLS-LICENSE.txt).
+Source: https://github.com/Jakeschincariol/instagram-agent-skill
+Local change: state files live in the repo at instagram/ (voice.md, swipe.md, log.md, plan.md) instead of ~/.claude/instagram/, so cloud agents can read them.

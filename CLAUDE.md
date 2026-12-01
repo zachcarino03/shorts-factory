@@ -51,8 +51,14 @@ word, nothing black/blank/washed out. Known fixed bug: black boxes in x-ray shot
 the fix is already in `pipeline/styles/deep-dive` and `night-file`. If a frame shows a big black rectangle, it's a NaN
 again: guard the normals / shader math, don't ship it.
 
+## Instagram toolkit
+`.claude/skills/ig-*` (MIT, see IG-SKILLS-NOTICE.txt): hook scoring (`ig-reel/hookscore.py`), caption lint
+(`ig-caption/caption.py`), humanizer (`ig-human/detect.py`, `humanize.py`), niche research (`ig-viral/swipe.py`), audits.
+Their state lives in `instagram/` (voice.md = how the channel talks, swipe.md = what's working in the niche, log.md).
+The scores are filters for bad hooks and captions, not view predictions: never ship a false line to raise a score.
+
 ## Files
 - `content/queue.json`: `{ "items": [ { "id", "topic", "style", "angle", "priority", "status": "queued|producing|done|skipped", "added", "by" } ] }`
-- `content/videos.json`: `{ "videos": [ { "id", "title", "style", "topic", "created", "duration_s", "file", "caption", "hashtags": [], "status": "ready|scheduled|posted|failed", "slot", "scheduled_for", "posted": null, "tiktok_url": null, "instagram_url": null, "sources": [], "notes" } ] }`
+- `content/videos.json`: `{ "videos": [ { "id", "title", "style", "topic", "created", "duration_s", "file", "caption", "hashtags": [] (TikTok), "hashtags_ig": [] (max 5), "hook_score", "status": "ready|scheduled|posted|failed", "slot", "scheduled_for", "posted": null, "tiktok_url": null, "instagram_url": null, "sources": [], "notes" } ] }`
 - `content/stats.json`: `{ "profile": {...}, "snapshots": [ { "date", "followers", "videos": [ { "id", "tiktok_url", "views", "likes", "comments" } ] } ] }`
 - `content/insights.md`: the strategist's current read on what works (styles, hooks, lengths), newest first.

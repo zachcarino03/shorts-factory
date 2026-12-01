@@ -117,8 +117,8 @@ function openVideo(id) {
   const d = $('#dlg'), cap = [v.caption, (v.hashtags || []).map((h) => '#' + h).join(' ')].filter(Boolean).join('\n\n');
   d.innerHTML = `<button class="close" aria-label="Close" data-close>×</button><div class="vd">${v.file ? `<video src="/${esc(v.file)}" controls playsinline poster="${esc(cover(v))}"></video>` : '<div></div>'}
     <div class="info"><h2>${esc(v.title)}</h2><div class="row">${styleTag(v.style)} ${stateTag(v.status)}</div>
-      <label class="f">Caption and hashtags<textarea rows="5" readonly id="capbox">${esc(cap)}</textarea></label>
-      <div class="row"><button class="btn small" data-copy="${esc(v.id)}">Copy caption</button>${v.file ? `<a class="btn small line" href="/${esc(v.file)}" download>Download video</a>` : ''}</div>
+      <label class="f">Caption and TikTok hashtags<textarea rows="6" readonly id="capbox">${esc(cap)}</textarea></label>${v.hook_score != null ? `<p class="lede" style="margin:0">Hook score ${esc(v.hook_score)} / 100 (50+ is the target)</p>` : ''}
+      <div class="row"><button class="btn small" data-copy="${esc(v.id)}">Copy for TikTok</button><button class="btn small line" data-copy="${esc(v.id)}" data-ig="1">Copy for Instagram</button>${v.file ? `<a class="btn small line" href="/${esc(v.file)}" download>Download video</a>` : ''}</div>
       <label class="f">TikTok link (after it's live)<input id="tt" value="${esc(v.tiktok_url || '')}" placeholder="https://www.tiktok.com/@thewhyshow.tv/video/…"></label>
       <label class="f">Instagram link<input id="ig" value="${esc(v.instagram_url || '')}" placeholder="https://www.instagram.com/reel/…"></label>
       <div class="row">${v.status !== 'scheduled' ? `<button class="btn small line" data-mark="scheduled">Mark scheduled</button>` : ''}${v.status !== 'posted' ? `<button class="btn small yellow" data-mark="posted">Mark posted</button>` : ''}<button class="btn small" data-mark="links">Save links</button></div>
@@ -153,7 +153,7 @@ document.addEventListener('click', async (e) => {
   try {
     if (t.dataset.video) return openVideo(t.dataset.video);
     if (t.dataset.close != null) return $('#dlg').close();
-    if (t.dataset.copy) { const v = S.videos.find((x) => x.id === t.dataset.copy); await navigator.clipboard.writeText([v.caption, (v.hashtags || []).map((h) => '#' + h).join(' ')].filter(Boolean).join('\n\n')); return toast('Caption copied'); }
+    if (t.dataset.copy) { const v = S.videos.find((x) => x.id === t.dataset.copy), ig = !!t.dataset.ig, tags = ig ? (v.hashtags_ig || (v.hashtags || []).slice(0, 5)) : (v.hashtags || []); await navigator.clipboard.writeText([v.caption, tags.map((h) => '#' + h).join(' ')].filter(Boolean).join('\n\n')); return toast(ig ? 'Instagram caption copied (5 hashtags)' : 'TikTok caption copied'); }
     if (t.dataset.ask) { t.disabled = true; const r = await post('ask-claude', { preset: t.dataset.ask }); t.disabled = false; return toast(r.ok ? 'Opened Claude in Terminal' : 'Could not open Terminal. Run: ' + r.command); }
     if (t.dataset.rep) { reportSel = t.dataset.rep; return render(); }
     if (t.dataset.prio) { const it = S.queue.find((i) => i.id === t.dataset.prio); await post('queue-update', { id: it.id, priority: it.priority + +t.dataset.d }); await load(); return toast('Priority saved'); }
