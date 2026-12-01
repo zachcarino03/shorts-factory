@@ -12,6 +12,11 @@ Unattended cloud run. Read `CLAUDE.md` first. Pull latest `main`.
    - **What's working**: the top 3 bullets from the newest insights section.
    - **Up next**: the next 4 queued topics with their style.
    - Keep it under ~250 words. Friendly, no jargon.
+   - **On Sundays only**, add a **Next week's lineup** section at the top: every `ready` video not yet scheduled, in
+     posting order, each with a suggested slot (two a day: 9:00 and 18:00 Asia/Saigon, Monday first; alternate styles
+     so two of the same style aren't back to back), title, style, caption + hashtags, and the GitHub link to its cover
+     image and mp4 (`https://github.com/zachcarino03/shorts-factory/blob/main/out/<id>.mp4`). End with: "Reply in Claude:
+     schedule next week". Write the same slots into each video's `"slot"` field in `content/videos.json`.
 3. Send it as an email with the Gmail connector to the owner's address given in your routine instructions, subject
-   `Shorts factory: <N> ready to post · <date>`. Plain text body (the same content). Send exactly one email per run.
+   `The Why Show: <N> ready to post · <date>  (Sundays: The Why Show: next week's lineup · <date>)`. Plain text body (the same content). Send exactly one email per run.
 4. Commit `reporter: <date>` and push.

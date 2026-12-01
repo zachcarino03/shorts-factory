@@ -13,8 +13,9 @@ Three scheduled agents share this repo. Each run starts from a fresh clone: read
 | Reporter | `prompts/reporter.md` | daily | one summary email to the owner, `content/reports/<date>.md` |
 
 ## Ground rules (all agents)
-- **Never post, upload or publish anything publicly.** Posting is done by the owner, one tap per video, from a local
-  session ("post today's videos", see `prompts/poster.md`). The cloud only prepares videos and captions.
+- **Never post, upload or publish anything publicly.** Once a week the owner approves next week's list in a local
+  session ("schedule next week", see `prompts/poster.md`) and the videos are scheduled in TikTok Studio / Meta Business
+  Suite to go out twice a day. The cloud only prepares videos, captions and the lineup.
 - Never spend money or credits. Never use AI image/video generation. Never copy another creator's script or shots.
 - Every fact is checked against a reliable source and listed in the video's `script.json` "sources". Health topics:
   accurate, no gore, no scary misinformation. True crime / mysteries: no graphic detail, respectful to real people.
@@ -52,6 +53,6 @@ again: guard the normals / shader math, don't ship it.
 
 ## Files
 - `content/queue.json`: `{ "items": [ { "id", "topic", "style", "angle", "priority", "status": "queued|producing|done|skipped", "added", "by" } ] }`
-- `content/videos.json`: `{ "videos": [ { "id", "title", "style", "topic", "created", "duration_s", "file", "caption", "hashtags": [], "status": "ready|posted|failed", "posted": null, "tiktok_url": null, "instagram_url": null, "sources": [], "notes" } ] }`
+- `content/videos.json`: `{ "videos": [ { "id", "title", "style", "topic", "created", "duration_s", "file", "caption", "hashtags": [], "status": "ready|scheduled|posted|failed", "slot", "scheduled_for", "posted": null, "tiktok_url": null, "instagram_url": null, "sources": [], "notes" } ] }`
 - `content/stats.json`: `{ "profile": {...}, "snapshots": [ { "date", "followers", "videos": [ { "id", "tiktok_url", "views", "likes", "comments" } ] } ] }`
 - `content/insights.md`: the strategist's current read on what works (styles, hooks, lengths), newest first.

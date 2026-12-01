@@ -7,5 +7,5 @@ You only do one thing: post the finished videos (one tap each).
 - **Strategist** (daily): reads your public TikTok views, figures out what works, plans the next topics → `content/insights.md`.
 - **Reporter** (daily): emails you what's ready to post (with captions), the numbers, and what's next.
 
-To post: open Claude Code in this folder and say **"post today's videos"**.
+Weekly: the Sunday email lists next week's videos. Open Claude Code in this folder, say **"schedule next week"**, reply yes, and they get scheduled to go out twice a day.
 Change the plan anytime: edit `content/queue.json`, or just tell Claude ("more mystery videos", "skip the emu one").
