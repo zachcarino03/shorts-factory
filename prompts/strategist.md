@@ -2,11 +2,15 @@
 
 Unattended cloud run. Read `CLAUDE.md` first. No setup script needed (no rendering).
 
-1. **Scrape views.** If `channel.json` has `tiktok_profile_url`, fetch the public profile (Firecrawl scrape, or web fetch)
-   and read each video's view count (and likes/comments if visible). Match videos to `content/videos.json` by `tiktok_url`
-   (the owner fills it in when posting) or, failing that, by caption/title text. Append a snapshot to `content/stats.json`
-   with today's date and follower count. If the site blocks you or shows nothing, write
-   `{"date": ..., "error": "<what happened>"}` as the snapshot and carry on: never invent numbers.
+1. **Read the numbers from Metricool** (read-only analytics tools; brand "thewhyshow.tv", brandId 8488448, timezone
+   Asia/Saigon). `getAnalyticsAvailableMetrics` for network `tiktok` (connector `posts`) and `instagram` (connectors
+   `reels`, `evolution`) to find the metric ids, then `getAnalyticsDataByMetrics` for the last 30 days: per-video views,
+   likes, comments, shares, saves, average watch time / completion if available, and followers. Match posts to
+   `content/videos.json` by caption text or post date/time (`scheduled_for`) and fill in `tiktok_url` / `instagram_url`
+   when Metricool gives a link. Append a snapshot to `content/stats.json` (date, followers per network, per-video numbers
+   with a `network` field). Only if Metricool fails, fall back to a Firecrawl scrape of the public TikTok profile; if
+   both fail, write `{"date": ..., "error": "<what happened>"}`. Never invent numbers. You have NO scheduling or posting
+   tools and must never try to post.
 2. **Analyse** (only when there's real data): per style, median views and the views after ~48 h; best and worst hooks;
    length vs views; posting time if known. Note anything surprising. Small samples: say so, don't over-fit.
 3. **Write `content/insights.md`**: a new dated section at the top, 5-10 bullets, plain language, ending with
