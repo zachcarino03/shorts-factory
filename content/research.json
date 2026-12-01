@@ -1,0 +1,13 @@
+{
+  "updated": "2026-12-01",
+  "source": "seed: Instagram profile index lookup on 2026-12-01; the strategist refreshes this daily from Metricool competitor analytics and every Monday from niche research",
+  "competitors": [
+    { "handle": "zackdfilms", "followers": 11593842, "followers_change_7d": null, "posts_per_week": null, "median_views": null, "top_posts": [] },
+    { "handle": "kurzgesagt", "followers": 1610975, "followers_change_7d": null, "posts_per_week": null, "median_views": null, "top_posts": [] },
+    { "handle": "seaofspectral", "followers": 645552, "followers_change_7d": null, "posts_per_week": null, "median_views": null, "top_posts": [] },
+    { "handle": "glamour_physics", "followers": 839539, "followers_change_7d": null, "posts_per_week": null, "median_views": null, "top_posts": [] }
+  ],
+  "outliers": [],
+  "hook_formulas": [],
+  "takeaways": []
+}
