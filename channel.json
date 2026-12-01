@@ -1,13 +1,22 @@
 {
-  "name": "TBD",
-  "tiktok_handle": "TBD",
-  "instagram_handle": "TBD",
-  "tiktok_profile_url": null,
+  "name": "The Why Show",
+  "tiktok_handle": "@thewhyshow.tv",
+  "instagram_handle": "@thewhyshow.tv",
+  "tiktok_profile_url": "https://www.tiktok.com/@thewhyshow.tv",
   "voice": "am_michael",
   "speed": 1.0,
   "music": "bed for light topics, tension for body-danger and mysteries",
   "signoff": null,
-  "length_s": [30, 45],
-  "hashtag_base": ["explained", "didyouknow", "learnontiktok"],
-  "posting_note": "Owner posts each video from a local session (one tap). Mixed styles on one account: keep voice and captions identical."
+  "length_s": [
+    30,
+    45
+  ],
+  "hashtag_base": [
+    "thewhyshow",
+    "explained",
+    "didyouknow",
+    "learnontiktok"
+  ],
+  "posting_note": "Owner posts each video from a local session (one tap). Mixed styles on one account: keep voice and captions identical.",
+  "instagram_profile_url": "https://www.instagram.com/thewhyshow.tv/"
 }
