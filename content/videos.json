@@ -19,10 +19,10 @@
         "learnontiktok",
         "explained"
       ],
-      "status": "scheduled",
-      "posted": null,
-      "tiktok_url": null,
-      "instagram_url": null,
+      "status": "posted",
+      "posted": "2026-12-01T21:14:00+07:00",
+      "tiktok_url": "https://www.tiktok.com/@thewhyshow.tv/video/7714338798099811605",
+      "instagram_url": "https://www.instagram.com/reel/DgaK2SJu8ZT/",
       "sources": [
         "Mayo Clinic",
         "Duke Health",
@@ -40,12 +40,19 @@
       "hook_score": 37.8,
       "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-01-swallow-gum.mp4",
       "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-01-swallow-gum.jpg",
-      "scheduled_for": "2026-12-02T09:00:00+07:00",
+      "scheduled_for": "2026-12-01T21:14:00+07:00",
       "metricool_urls": [
         "https://app.metricool.com/planner/calendar?blogId=8488448&openWithPostUuid=-4121551043630185585",
         "https://app.metricool.com/planner/calendar?blogId=8488448&openWithPostUuid=-5384333139943863171"
       ],
-      "slot": "2026-12-02T09:00:00+07:00"
+      "slot": "2026-12-01T21:14:00+07:00",
+      "hashtags_used": [
+        "whathappensif",
+        "humanbody",
+        "mythbusting",
+        "sciencefacts",
+        "thewhyshow"
+      ]
     },
     {
       "id": "2026-12-01-brain-freeze",
