@@ -3,17 +3,19 @@
 #   ffmpeg (apt or static build) · headless Chrome (system or Chrome for Testing) · uv · Python env + Kokoro + Whisper
 set -u
 F="$(cd "$(dirname "$0")/.." && pwd)"; B="$HOME/.local/bin"; mkdir -p "$B"; export PATH="$B:$PATH"
+TO=""; command -v timeout >/dev/null && TO="timeout"
+t() { local n=$1; shift; if [ -n "$TO" ]; then timeout "$n" "$@"; else "$@"; fi; }
 log() { printf '[setup] %s\n' "$*"; }
 SUDO=""; [ "$(id -u)" != 0 ] && sudo -n true 2>/dev/null && SUDO="sudo -n"
 APT=0; command -v apt-get >/dev/null && { [ "$(id -u)" = 0 ] || [ -n "$SUDO" ]; } && APT=1
-[ $APT = 1 ] && { $SUDO apt-get update -qq >/dev/null 2>&1 || true; }
+[ $APT = 1 ] && { t 150 $SUDO apt-get update -qq >/dev/null 2>&1 || { log "apt-get update failed or timed out: skipping apt"; APT=0; }; }
 
 # ffmpeg
 if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
-  if [ $APT = 1 ] && $SUDO apt-get install -y -qq ffmpeg >/dev/null 2>&1; then log "ffmpeg via apt"
+  if [ $APT = 1 ] && t 300 $SUDO apt-get install -y -qq ffmpeg >/dev/null 2>&1; then log "ffmpeg via apt"
   else
     A=amd64; [ "$(uname -m)" = aarch64 ] && A=arm64
-    T=$(mktemp -d); curl -fsSL "https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-$A-static.tar.xz" | tar -xJ -C "$T" && cp "$T"/ffmpeg-*-static/ffmpeg "$T"/ffmpeg-*-static/ffprobe "$B/" && log "ffmpeg static build"
+    T=$(mktemp -d); curl -fsSL --max-time 300 "https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-$A-static.tar.xz" | tar -xJ -C "$T" && cp "$T"/ffmpeg-*-static/ffmpeg "$T"/ffmpeg-*-static/ffprobe "$B/" && log "ffmpeg static build"
   fi
 fi
 command -v ffmpeg >/dev/null && log "ffmpeg ok: $(ffmpeg -version | head -1 | cut -c1-40)" || log "ffmpeg MISSING"
@@ -22,8 +24,8 @@ command -v ffmpeg >/dev/null && log "ffmpeg ok: $(ffmpeg -version | head -1 | cu
 CH="${CHROME:-}"
 for p in /usr/bin/google-chrome /usr/bin/google-chrome-stable /usr/bin/chromium /usr/bin/chromium-browser "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"; do [ -z "$CH" ] && [ -x "$p" ] && CH="$p"; done
 if [ -z "$CH" ]; then
-  if [ $APT = 1 ]; then for pk in libnss3 libatk-bridge2.0-0 libatk1.0-0 libgbm1 libxkbcommon0 libxcomposite1 libxdamage1 libxrandr2 libxfixes3 libpango-1.0-0 libcairo2 libcups2 libdrm2 libxshmfence1 fonts-liberation libasound2t64 libasound2; do $SUDO apt-get install -y -qq $pk >/dev/null 2>&1 || true; done; fi
-  OUT=$(cd "$HOME" && npx -y @puppeteer/browsers install chrome@stable --path "$HOME/.cache/cft" 2>/dev/null | tail -1)
+  if [ $APT = 1 ]; then for pk in libnss3 libatk-bridge2.0-0 libatk1.0-0 libgbm1 libxkbcommon0 libxcomposite1 libxdamage1 libxrandr2 libxfixes3 libpango-1.0-0 libcairo2 libcups2 libdrm2 libxshmfence1 fonts-liberation libasound2t64 libasound2; do t 120 $SUDO apt-get install -y -qq $pk >/dev/null 2>&1 || true; done; fi
+  OUT=$(cd "$HOME" && t 600 npx -y @puppeteer/browsers install chrome@stable --path "$HOME/.cache/cft" 2>/dev/null | tail -1)
   CH=$(echo "$OUT" | awk '{print $NF}')
   [ -x "$CH" ] || CH=$(find "$HOME/.cache/cft" -type f \( -name chrome -o -name 'Google Chrome for Testing' \) 2>/dev/null | head -1)
 fi
