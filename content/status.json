@@ -1,13 +1,13 @@
 {
   "producer": {
-    "state": "idle",
-    "step": 12,
+    "state": "working",
+    "step": 1,
     "steps": 12,
-    "label": "Made a video: The Man Who Sold The Eiffel Tower",
-    "detail": "tall-tale, 43.7 s, ready",
-    "video_id": "2026-12-02-eiffel-tower-sold",
-    "started": "2026-12-02T02:05:25Z",
-    "updated": "2026-12-02T02:25:30Z"
+    "label": "Setting up the machine",
+    "detail": "The Mary Celeste (night-file)",
+    "video_id": "2026-12-02-mary-celeste",
+    "started": "2026-12-02T08:09:30Z",
+    "updated": "2026-12-02T08:09:30Z"
   },
   "strategist": {
     "state": "idle",
