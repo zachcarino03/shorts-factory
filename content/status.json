@@ -1,13 +1,13 @@
 {
   "producer": {
     "state": "working",
-    "step": 1,
+    "step": 10,
     "steps": 12,
-    "label": "Setting up the machine",
-    "detail": "The Mary Celeste (night-file)",
+    "label": "Rendering the video",
+    "detail": "43.8 s, 15 shots",
     "video_id": "2026-12-02-mary-celeste",
     "started": "2026-12-02T08:09:30Z",
-    "updated": "2026-12-02T08:09:30Z"
+    "updated": "2026-12-02T08:19:29Z"
   },
   "strategist": {
     "state": "idle",
