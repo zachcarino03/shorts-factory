@@ -101,6 +101,7 @@ function research() {
     const maxF = Math.max(1, ...(R.hook_formulas || []).map((f) => f.count || 0));
   const fmtX = (m) => (m == null ? '' : `${(+m).toFixed(1)}x`);
   return `<h1>Research</h1><p class="lede">What's working for channels like yours, and how your own hooks compare. The strategist updates this every morning from public pages, plus a wider niche scan on Mondays.${R.updated ? ` Last update: ${esc(R.updated)}.` : ''}</p>
+    ${S.playbook ? (() => { const sec = S.playbook.split(/\n(?=## )/).find((x) => x.startsWith("## This week's upgrades")); return sec ? `<h2>Getting better this week</h2><div class="prose">${md(sec.split('\n').slice(1).join('\n'))}<p class="muted">Set every Monday by the strategist from your numbers and competitor research. The producer applies it to every video.</p></div>` : ''; })() : ''}
     <h2>Competitors</h2>
     <p class="lede">Benchmarks the strategist studies from their public pages (daily light check, full scan on Mondays).</p>
     <div class="list">${C.map((c) => { const d = byH[c.handle] || {}; return `<div class="item comp"><div class="avatar" aria-hidden="true">${esc(c.handle[0].toUpperCase())}</div>

@@ -56,7 +56,7 @@ async function state() {
   return {
     channel: readJSON('channel.json', {}), videos: readJSON('content/videos.json', { videos: [] }).videos,
     queue: readJSON('content/queue.json', { items: [] }).items, stats: readJSON('content/stats.json', { snapshots: [] }),
-    insights: readText('content/insights.md'), reports, research: readJSON('content/research.json', {}), competitors: readJSON('content/competitors.json', { accounts: [] }), swipe: readText('instagram/swipe.md'), agents: readJSON('dashboard/agents.json', {}), lastRuns: await agentRuns(),
+    insights: readText('content/insights.md'), reports, research: readJSON('content/research.json', {}), competitors: readJSON('content/competitors.json', { accounts: [] }), swipe: readText('instagram/swipe.md'), playbook: readText('content/playbook.md'), agents: readJSON('dashboard/agents.json', {}), lastRuns: await agentRuns(),
     styles: STYLES, sync: syncNote, status: readJSON('content/status.json', {}), activity: await activity(), now: new Date().toISOString(),
   };
 }
