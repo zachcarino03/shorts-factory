@@ -11,6 +11,7 @@ For research, 2 good sources per fact is enough. Quality bar stays the same: nev
 1. **Setup.** `bash bin/setup-cloud.sh` and check its log says ffmpeg ok, chrome ok, and the skill printed "All set".
    If any is MISSING, record a failed entry (see CLAUDE.md), push, stop.
 2. **Pick the topic.** In `content/queue.json` take the `queued` item with the lowest `priority`, oldest `added` first.
+   If it has a `hook_idea` or a `replanned` note, build the video around that (it's the strategist's latest trend read).
    Set it to `producing`, commit `producer: start <id>` and push right away (so a parallel run can't take it).
    The video id is `<YYYY-MM-DD>-<queue id>`.
 3. **Learn the style.** Read `pipeline/SKILL.md` (sections 2-4) and `pipeline/styles/<style>/STYLE.md` in full, and the

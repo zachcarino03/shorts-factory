@@ -74,7 +74,7 @@ function topics() {
       <label class="f">The surprising part (optional)<textarea name="angle" placeholder="The fact or twist the video builds to."></textarea></label>
       <div><button class="btn yellow">Add topic</button></div></form>
     <h2>Queue</h2><div class="list">${q.length ? q.map((i) => `<div class="item"><div class="noimg" style="${sw(i.style)};background:var(--sw);height:64px"></div>
-      <div><b>${esc(i.topic)}</b><p>${styleTag(i.style)} &nbsp; ${stateTag(i.status)} &nbsp; added by ${esc(i.by)} ${esc(i.added)}</p>${i.angle ? `<p>${esc(i.angle)}</p>` : ''}</div>
+      <div><b>${esc(i.topic)}</b><p>${styleTag(i.style)} &nbsp; ${stateTag(i.status)} &nbsp; added by ${esc(i.by)} ${esc(i.added)}</p>${i.angle ? `<p>${esc(i.angle)}</p>` : ''}${i.replanned ? `<p class="muted">↻ Re-planned ${esc(i.replanned)}</p>` : ''}</div>
       <div class="row">${i.status === 'queued' ? `<span class="prio" aria-label="Priority ${i.priority}"><button data-prio="${esc(i.id)}" data-d="-1" aria-label="Make earlier">▲</button><b>${i.priority}</b><button data-prio="${esc(i.id)}" data-d="1" aria-label="Make later">▼</button></span><button class="btn small line" data-skip="${esc(i.id)}">Skip</button>` : i.status === 'skipped' ? `<button class="btn small line" data-unskip="${esc(i.id)}">Bring back</button>` : ''}</div></div>`).join('') : '<p class="empty-note">The queue is empty. Add a topic above.</p>'}</div>`;
 }
 function numbers() {

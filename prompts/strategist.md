@@ -24,6 +24,18 @@ Unattended cloud run. Read `CLAUDE.md` first. No setup script needed (no renderi
    `outliers[]` {account, url, views, multiple, hook, formula, why_it_worked}, `hook_formulas[]` {formula, count, example,
    our_use}, `takeaways[]` (3-6 plain lines on what to copy in FORMAT: hook shapes, topics, lengths, cadence; never anyone's
    script or visuals). Feed the takeaways into the queue (step 4) and insights.
+1c. **Trend check → re-plan the upcoming videos (daily, keep it quick: 2-4 searches).** Look at what's catching on
+   RIGHT NOW in our niches with Firecrawl on public pages: trending explainer topics and formats on TikTok/Instagram/
+   YouTube Shorts, news hooks that make an evergreen topic timely (an anniversary, a discovery, a viral moment, a
+   holiday, the weather/season), and hook or format shapes that are breaking out (from research.json too). Then edit the
+   queue items that are still `queued` (never one that is `producing`):
+   - **re-prioritize**: move a topic up if it's suddenly timely, down if it's gone stale;
+   - **sharpen**: rewrite an item's `angle` (and add a `hook_idea`) to ride the current trend or a proven format;
+   - **swap**: replace a weak topic with a timely one in the same style (mark the old one `skipped`, reason in `note`).
+   Record every change on the item: `"replanned": "<date>: <what changed and why, one line>"`, and list them in today's
+   insights section under "Re-planned". Rules: stay factual and on-brand (no rumors, no tragedies-as-entertainment, no
+   politics), don't ride a trend that doesn't fit the channel, never copy another creator's script or visuals, and
+   change at most 4 items per day so the plan stays stable.
 2. **Analyse** (only when there's real data): per style, median views and the views after ~48 h; best and worst hooks;
    length vs views; posting time if known. Note anything surprising. Small samples: say so, don't over-fit.
 3. **Write `content/insights.md`**: a new dated section at the top, 5-10 bullets, plain language, ending with
