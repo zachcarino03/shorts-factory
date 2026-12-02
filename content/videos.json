@@ -175,9 +175,9 @@
       "hook_score": 58.2,
       "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-02-mary-celeste.mp4",
       "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-02-mary-celeste.jpg",
-      "status": "ready",
-      "slot": null,
-      "scheduled_for": null,
+      "status": "scheduled",
+      "slot": "2026-12-03T09:00:00+07:00",
+      "scheduled_for": "2026-12-03T09:00:00+07:00",
       "posted": null,
       "tiktok_url": null,
       "instagram_url": null,
@@ -186,7 +186,11 @@
         "Wikipedia, 'Mary Celeste': discovered adrift and deserted off the Azores on December 4, 1872 by the Dei Gratia, seaworthy, under partial sail, lifeboat missing; last log entry 8am November 25, nine days earlier, off Santa Maria Island, nearly 400 nautical miles from where it was found; amply provisioned; none of those aboard were ever seen or heard from again",
         "History.com, 'The Mary Celeste, a ship whose crew mysteriously disappeared, is spotted at sea': sighted December 4 by the Dei Gratia; boarded and found abandoned, lifeboat and navigational instruments missing; Captain Briggs, his family and the crew were never found; reason for abandonment never determined"
       ],
-      "notes": "hook 'Ten people vanished from this ship, and it kept sailing without them.' scored 58.2 (hookscore). New night-file kit pieces in the project's sets3d.js: seaNight() (moonlit animated sea + brigantine with sails, stern name, stowed yawl, lantern), rowBoat(), shipHold() (barrels in water, lantern, pump in pieces). Captions switched to the channel look (Inter, one yellow word) instead of night-file's red typewriter, for channel consistency. QA: 3 rounds (fixed sea glare washing out frames, camera inside the cabin/sail, labels hidden by crew figures, pump framing, lifeboat off-frame/in shadow). The pump explanation is presented as one theory (Smithsonian, MacGregor/Richardson). Cloud CPU render: 1051 frames in 322 s. Caption humanizer 79.1, caption lint READY."
+      "notes": "hook 'Ten people vanished from this ship, and it kept sailing without them.' scored 58.2 (hookscore). New night-file kit pieces in the project's sets3d.js: seaNight() (moonlit animated sea + brigantine with sails, stern name, stowed yawl, lantern), rowBoat(), shipHold() (barrels in water, lantern, pump in pieces). Captions switched to the channel look (Inter, one yellow word) instead of night-file's red typewriter, for channel consistency. QA: 3 rounds (fixed sea glare washing out frames, camera inside the cabin/sail, labels hidden by crew figures, pump framing, lifeboat off-frame/in shadow). The pump explanation is presented as one theory (Smithsonian, MacGregor/Richardson). Cloud CPU render: 1051 frames in 322 s. Caption humanizer 79.1, caption lint READY.",
+      "buffer_post_ids": {
+        "tiktok": "6b0fe0126a53afa0e2e30db2",
+        "instagram": "6b0fe013e026c1e1e2a3fdc7"
+      }
     }
   ]
 }
