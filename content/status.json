@@ -1,13 +1,13 @@
 {
   "producer": {
-    "state": "working",
-    "step": 10,
+    "state": "idle",
+    "step": 12,
     "steps": 12,
-    "label": "Rendering the video",
-    "detail": "43.7 s, ~1050 frames",
+    "label": "Made a video: The Man Who Sold The Eiffel Tower",
+    "detail": "tall-tale, 43.7 s, ready",
     "video_id": "2026-12-02-eiffel-tower-sold",
     "started": "2026-12-02T02:05:25Z",
-    "updated": "2026-12-02T02:17:32Z"
+    "updated": "2026-12-02T02:25:30Z"
   },
   "strategist": {
     "state": "idle",

@@ -1,0 +1,89 @@
+{
+  "title": "The Man Who Sold The Eiffel Tower",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 1.2,
+  "gap": 0.18,
+  "music": "bounce",
+  "sources": [
+    "Wikipedia, 'Victor Lustig' (1925: after reading a newspaper article about the cost of upkeep of the Eiffel Tower, he posed as Deputy Director-General of the Ministere de Postes et Telegraphes, had a forger make fake government stationery, met a small group of scrap metal dealers at an expensive hotel, said the sale must stay secret because of public outcry; Andre Poisson paid, plus a bribe; Lustig fled to Austria; Poisson was too ashamed to tell police; later in 1925 he tried again, the police were informed and he fled to the U.S.)",
+    "Smithsonian Magazine, Gilbert King, 'The Smoothest Con Man That Ever Lived' (2012) (Hotel de Crillon meeting with scrap dealers; Deputy Director of the Ministere de Postes et Telegraphes; absolute discretion; 7,000 tons of iron; Andre Poisson paid and added a bribe; Lustig went to Austria; Poisson chose not to report it out of embarrassment; Lustig returned to Paris, tried with new dealers, suspected one told the police and fled to the United States)",
+    "Official Eiffel Tower site, toureiffel.paris, 'Who sold the Eiffel Tower?' (mid-1920s con man posing as a senior civil servant said the tower was too costly to maintain and would be sold for scrap, 7,300 tons of iron; buyer Andre Poisson was so embarrassed he didn't press charges; Lustig fled to Austria; a later second attempt failed and he had to leave France again)"
+  ],
+  "lines": [
+    {
+      "text": "In 1925, a man sold the Eiffel Tower,",
+      "caps": "In *1925, | a man | *sold | the *Eiffel Tower,"
+    },
+    {
+      "text": "and he didn't own a single piece of it.",
+      "caps": "and he | *didn't own | a *single | *piece of it."
+    },
+    {
+      "text": "His name was Victor Lustig, a con man.",
+      "caps": "His *name | was *Victor | *Lustig, | a *con man."
+    },
+    {
+      "text": "He read that the tower cost a fortune to repair,",
+      "caps": "He *read | that the *tower | cost a *fortune | to *repair,"
+    },
+    {
+      "text": "so he had fake government letterhead made,",
+      "caps": "so he had | *fake | *government | *letterhead made,"
+    },
+    {
+      "text": "invited scrap dealers to a fancy hotel,",
+      "caps": "*invited | *scrap dealers | to a *fancy | *hotel,"
+    },
+    {
+      "text": "and told them, in secret,",
+      "caps": "and *told them, | in *secret,"
+    },
+    {
+      "text": "that Paris was selling the tower for scrap.",
+      "caps": "that *Paris | was *selling | the *tower | for *scrap."
+    },
+    {
+      "text": "One dealer even paid a bribe to win.",
+      "caps": "One *dealer | *even paid | a *bribe | to *win."
+    },
+    {
+      "text": "Lustig grabbed the money and fled to Austria.",
+      "caps": "*Lustig | *grabbed | the *money | and *fled | to *Austria."
+    },
+    {
+      "text": "But the dealer was so embarrassed,",
+      "caps": "But the *dealer | was so | *embarrassed,"
+    },
+    {
+      "text": "he never told the police.",
+      "caps": "he *never | told the | *police."
+    },
+    {
+      "text": "So Lustig came back",
+      "caps": "So *Lustig | came *back"
+    },
+    {
+      "text": "and tried to sell it again!",
+      "caps": "and *tried | to *sell it | *again!"
+    },
+    {
+      "text": "This time, the police heard,",
+      "caps": "This *time, | the *police | *heard,"
+    },
+    {
+      "text": "and he had to run for it.",
+      "caps": "and he | had to | *run | for *it."
+    },
+    {
+      "text": "And the tower? Still standing.",
+      "caps": "And the *tower? | *Still | *standing."
+    },
+    {
+      "text": "The dealer's money? Not so much.",
+      "caps": "The *dealer's | *money? | *Not so | *much.",
+      "gap": 0.3
+    }
+  ]
+}

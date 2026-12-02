@@ -8,7 +8,7 @@
       "created": "2026-12-01",
       "duration_s": 38.0,
       "file": "out/2026-12-01-swallow-gum.mp4",
-      "caption": "What really happens if you swallow gum? Everyone says it sits in your stomach for 7 years. It doesn't. The real trip takes a day or two, and honestly it's a weirder story than the myth.\n\nSend this to the friend who still believes it \ud83d\ude05\n\nChewing gum myths, busted.",
+      "caption": "What really happens if you swallow gum? Everyone says it sits in your stomach for 7 years. It doesn't. The real trip takes a day or two, and honestly it's a weirder story than the myth.\n\nSend this to the friend who still believes it 😅\n\nChewing gum myths, busted.",
       "hashtags": [
         "thewhyshow",
         "whathappensif",
@@ -62,7 +62,7 @@
       "created": "2026-12-01",
       "duration_s": 40.9,
       "file": "out/2026-12-01-brain-freeze.mp4",
-      "caption": "Your brain isn't actually cold... so why does brain freeze hurt so much? \ud83e\udde0 Here's what really happens (and the 5-second fix). Follow for more.",
+      "caption": "Your brain isn't actually cold... so why does brain freeze hurt so much? 🧠 Here's what really happens (and the 5-second fix). Follow for more.",
       "hashtags": [
         "thewhyshow",
         "explained",
@@ -99,6 +99,48 @@
         "https://app.metricool.com/planner/calendar?blogId=8488448&openWithPostUuid=1855524067432415568",
         "https://app.metricool.com/planner/calendar?blogId=8488448&openWithPostUuid=-808201869732854413"
       ]
+    },
+    {
+      "id": "2026-12-02-eiffel-tower-sold",
+      "title": "The Man Who Sold The Eiffel Tower",
+      "style": "tall-tale",
+      "topic": "The man who sold the Eiffel Tower (twice)",
+      "created": "2026-12-02",
+      "duration_s": 43.7,
+      "file": "out/2026-12-02-eiffel-tower-sold.mp4",
+      "caption": "In 1925 a con man sold the Eiffel Tower for scrap. He didn't even own it. Then he came back and tried again. Follow for more.\n\nVictor Lustig got fake government letterhead made, met scrap dealers at a fancy Paris hotel and told them, in secret, that the city was scrapping the tower.\n\nOne dealer paid up, plus a bribe. Then he was too embarrassed to tell the police, so Lustig figured he'd try the same con again.\n\nYou'd think the Eiffel Tower would be the one thing nobody could sell. It's still standing, by the way.",
+      "hashtags": [
+        "thewhyshow",
+        "explained",
+        "didyouknow",
+        "learnontiktok",
+        "history",
+        "eiffeltower",
+        "victorlustig",
+        "conman"
+      ],
+      "hashtags_ig": [
+        "victorlustig",
+        "eiffeltower",
+        "historyfacts",
+        "paris",
+        "thewhyshow"
+      ],
+      "hook_score": 53.8,
+      "status": "ready",
+      "slot": null,
+      "scheduled_for": null,
+      "posted": null,
+      "tiktok_url": null,
+      "instagram_url": null,
+      "sources": [
+        "Wikipedia, 'Victor Lustig' (1925: after reading a newspaper article about the cost of upkeep of the Eiffel Tower, he posed as Deputy Director-General of the Ministere de Postes et Telegraphes, had a forger make fake government stationery, met a small group of scrap metal dealers at an expensive hotel, said the sale must stay secret because of public outcry; Andre Poisson paid, plus a bribe; Lustig fled to Austria; Poisson was too ashamed to tell police; later in 1925 he tried again, the police were informed and he fled to the U.S.)",
+        "Smithsonian Magazine, Gilbert King, 'The Smoothest Con Man That Ever Lived' (2012) (Hotel de Crillon meeting with scrap dealers; Deputy Director of the Ministere de Postes et Telegraphes; absolute discretion; 7,000 tons of iron; Andre Poisson paid and added a bribe; Lustig went to Austria; Poisson chose not to report it out of embarrassment; Lustig returned to Paris, tried with new dealers, suspected one told the police and fled to the United States)",
+        "Official Eiffel Tower site, toureiffel.paris, 'Who sold the Eiffel Tower?' (mid-1920s con man posing as a senior civil servant said the tower was too costly to maintain and would be sold for scrap, 7,300 tons of iron; buyer Andre Poisson was so embarrassed he didn't press charges; Lustig fled to Austria; a later second attempt failed and he had to leave France again)"
+      ],
+      "notes": "hook 'In 1925, a man sold the Eiffel Tower, and he didn't own a single piece of it.' scored 53.8 (hookscore). Cloud CPU render: 1049 frames in 404 s. New kit piece: PR.eiffel() lattice tower; tall-tale captions now draw the *starred word yellow to match the channel look. QA: 2 rounds (fixed SOLD sign framing, print shop/salon framing, train off-frame, last shot framing). Second sale told as an attempt ('tried to sell it again'), as the sources give it. Caption humanizer 69.4 (only flags the required hashtags + follow ask).",
+      "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-02-eiffel-tower-sold.mp4",
+      "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-02-eiffel-tower-sold.jpg"
     }
   ]
 }
