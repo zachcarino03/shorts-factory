@@ -73,12 +73,12 @@
         "humanbody",
         "icecream"
       ],
-      "status": "scheduled",
+      "status": "posted",
       "slot": "2026-12-02T18:00:00+07:00",
       "scheduled_for": "2026-12-02T18:00:00+07:00",
-      "posted": null,
-      "tiktok_url": null,
-      "instagram_url": null,
+      "posted": "2026-12-02T18:00:00+07:00",
+      "tiktok_url": "https://www.tiktok.com/@thewhyshow.tv/video/7714661046006336788",
+      "instagram_url": "https://www.instagram.com/reel/DgcZ-IaRITd/",
       "sources": [
         "Cleveland Clinic",
         "Harvard Health Publishing",
@@ -127,10 +127,10 @@
         "thewhyshow"
       ],
       "hook_score": 53.8,
-      "status": "scheduled",
+      "status": "posted",
       "slot": "2026-12-02T12:00:00+07:00",
       "scheduled_for": "2026-12-02T12:00:00+07:00",
-      "posted": null,
+      "posted": "2026-12-02T12:00:00+07:00",
       "tiktok_url": null,
       "instagram_url": null,
       "sources": [

@@ -11,6 +11,10 @@ Unattended cloud run. Read `CLAUDE.md` first. No setup script needed (no renderi
    with a `network` field). Only if Metricool fails, fall back to a Firecrawl scrape of the public TikTok profile; if
    both fail, write `{"date": ..., "error": "<what happened>"}`. Never invent numbers. You have NO scheduling or posting
    tools and must never try to post.
+1a. **Reconcile posts.** Every video in `content/videos.json` with `status: "scheduled"` whose `scheduled_for` has passed:
+   confirm it went live (Metricool post data, or the public profile) and set `status: "posted"`, `posted`, and its
+   `tiktok_url` / `instagram_url`. If a slot passed but the post can't be found after 6 h, set `status: "failed"` with
+   `error: "didn't publish"` so the reporter flags it.
 1b. **Competitors** (`content/competitors.json`), tracked with the Instagram toolkit, NOT Metricool (owner's choice).
    Follow `.claude/skills/ig-viral/SKILL.md`: with Firecrawl (search + scrape of PUBLIC pages only, never log in) read each
    tracked account's recent reels/videos (Instagram, plus the same creator's TikTok/YouTube Shorts if public numbers are

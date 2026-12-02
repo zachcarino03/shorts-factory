@@ -23,6 +23,7 @@ const ago = (iso) => { const s = (Date.now() - new Date(iso)) / 1000; if (s < 90
 const fmt = (n) => n == null ? '–' : n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1).replace('.0', '') + 'K' : String(n);
 const cover = (v) => v.file ? '/' + v.file.replace(/\.mp4$/, '.jpg') : '';
 const styleTag = (s) => `<span class="tag" style="${sw(s)}"><i></i>${esc(STYLE_NAME[s] || s)}</span>`;
+const effStatus = (v) => (v.status === 'scheduled' && v.scheduled_for && new Date(v.scheduled_for) < Date.now() ? 'posted' : v.status);
 const stateTag = (s) => `<span class="state ${esc(s)}">${esc({ ready: 'Ready to post', scheduled: 'Scheduled', posted: 'Posted', failed: 'Failed', queued: 'Queued', producing: 'Being made', done: 'Made', skipped: 'Skipped' }[s] || s)}</span>`;
 
 // ── local time helpers (Asia/Saigon is UTC+7, no DST) ──
@@ -57,12 +58,12 @@ function home() {
 function videoList(vs, emptyMsg) {
   if (!vs.length) return `<div class="list"><p class="empty-note">${esc(emptyMsg)}</p></div>`;
   return `<div class="list">${vs.map((v) => `<div class="item">${v.file ? `<img src="${esc(cover(v))}" alt="">` : '<div class="noimg"></div>'}
-    <div><b>${esc(v.title)}</b><p>${styleTag(v.style)} &nbsp; ${stateTag(v.status)} &nbsp; ${esc(v.created || '')}${v.duration_s ? ` &nbsp; ${Math.round(v.duration_s)} s` : ''}${v.error ? ` &nbsp; ${esc(v.error)}` : ''}</p></div>
+    <div><b>${esc(v.title)}</b><p>${styleTag(v.style)} &nbsp; ${stateTag(effStatus(v))} &nbsp; ${esc((v.created || '').slice(0, 10))}${v.duration_s ? ` &nbsp; ${Math.round(v.duration_s)} s` : ''}${v.error ? ` &nbsp; ${esc(v.error)}` : ''}</p></div>
     <div class="row"><button class="btn small" data-video="${esc(v.id)}">Open</button>${v.caption ? `<button class="btn small line" data-copy="${esc(v.id)}">Copy caption</button>` : ''}</div></div>`).join('')}</div>`;
 }
 function videos() {
   const order = { ready: 0, scheduled: 1, posted: 2, failed: 3 };
-  const vs = [...S.videos].sort((a, b) => (order[a.status] ?? 9) - (order[b.status] ?? 9) || (b.created || '').localeCompare(a.created || ''));
+  const vs = [...S.videos].sort((a, b) => (order[effStatus(a)] ?? 9) - (order[effStatus(b)] ?? 9) || (b.created || '').localeCompare(a.created || ''));
   return `<h1>Videos</h1><p class="lede">Everything the factory has made. Open one to watch it, copy its caption, or mark it posted and paste its TikTok link so the strategist can track it.</p>${videoList(vs, 'No videos yet.')}`;
 }
 function topics() {
@@ -288,7 +289,7 @@ function openVideo(id) {
   const v = S.videos.find((x) => x.id === id); if (!v) return;
   const d = $('#dlg'), cap = [v.caption, (v.hashtags || []).map((h) => '#' + h).join(' ')].filter(Boolean).join('\n\n');
   d.innerHTML = `<button class="close" aria-label="Close" data-close>×</button><div class="vd">${v.file ? `<video src="/${esc(v.file)}" controls playsinline poster="${esc(cover(v))}"></video>` : '<div></div>'}
-    <div class="info"><h2>${esc(v.title)}</h2><div class="row">${styleTag(v.style)} ${stateTag(v.status)}</div>
+    <div class="info"><h2>${esc(v.title)}</h2><div class="row">${styleTag(v.style)} ${stateTag(effStatus(v))}</div>
       <label class="f">Caption and TikTok hashtags<textarea rows="6" readonly id="capbox">${esc(cap)}</textarea></label>${v.hook_score != null ? `<p class="lede" style="margin:0">Hook score ${esc(v.hook_score)} / 100 (50+ is the target)</p>` : ''}
       <div class="row"><button class="btn small" data-copy="${esc(v.id)}">Copy for TikTok</button><button class="btn small line" data-copy="${esc(v.id)}" data-ig="1">Copy for Instagram</button>${v.file ? `<a class="btn small line" href="/${esc(v.file)}" download>Download video</a>` : ''}</div>
       <label class="f">TikTok link (after it's live)<input id="tt" value="${esc(v.tiktok_url || '')}" placeholder="https://www.tiktok.com/@thewhyshow.tv/video/…"></label>
