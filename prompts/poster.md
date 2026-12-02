@@ -4,7 +4,8 @@ Never run this from the cloud. Nothing is scheduled until the owner says yes to 
 
 ## Tools
 - **Buffer** (posting). Organization "My organization" id `6b0ed6c6ffedeb842761cdef`, timezone Asia/Ho_Chi_Minh.
-  Channels: TikTok `6b0ed74e8541f09ecb09b3f8`, Instagram (business) `6b0ed70e8541f09ecb09b0c6`.
+  Channels: TikTok `6b0ed74e8541f09ecb09b3f8`, Instagram (business) `6b0ed70e8541f09ecb09b0c6`, and YouTube (Shorts) once
+  connected: find its id with `list_channels` (service youtube) and record it here.
   Free plan: 3 channels, **10 scheduled posts waiting** (the API reports it at organization level; Buffer's site says per
   channel). Each video = 2 posts (one per channel). Count what is already waiting (`list_posts` status scheduled) and
   never try to exceed 10 per channel; if a create fails on the limit, stop and schedule the rest at the next session
@@ -23,11 +24,14 @@ The owner can also say "schedule next week" anytime to approve a bigger batch.
 ## Steps
 1. `git pull`. Build the lineup: `ready` videos (oldest first, styles alternating) into the next open 9:00/18:00 slots. Show title,
    style, slot and the caption's first line. Ask for one yes (owner may drop or swap items). Nothing public before it.
-2. For each video to schedule now, two `create_post` calls, `mode: customScheduled`, `schedulingType: automatic`,
+2. For each video to schedule now, one `create_post` call per connected channel (TikTok, Instagram, YouTube), `mode: customScheduled`, `schedulingType: automatic`,
    `dueAt: <slot with +07:00>`, assets `[{video: {url: media_url, metadata: {thumbnailOffset: <ms of the cover frame or 0>}}}]`:
    - TikTok channel: text = caption + `hashtags` (TikTok set), metadata `{tiktok: {title: <title>, isAiGenerated: true}}`
    - Instagram channel: text = caption + `hashtags_ig` (max 5), metadata
      `{instagram: {type: "reel", shouldShareToFeed: true, isAiGenerated: true}}`
+   - YouTube channel (if connected): text = caption + ` #shorts` + up to 2 topic hashtags, metadata
+     `{youtube: {type: "short", title: <title, max 100 chars, the hook as a question works best>, categoryId: "27",
+     madeForKids: false, privacy: "public", isAiGenerated: true}}` (27 = Education).
    Stop at 10 waiting per channel; if a create fails on the limit, leave the rest `approved` for the next pass.
 3. Confirm with `list_posts` (status scheduled), then set scheduled videos `"status": "scheduled"`, `"scheduled_for"`,
    `buffer_post_ids`. Commit `scheduler: <date>`; push. Tell the owner what's scheduled.
