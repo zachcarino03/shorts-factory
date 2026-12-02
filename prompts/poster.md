@@ -13,18 +13,15 @@ Never run this from the cloud. Nothing is scheduled until the owner says yes to 
   schedule new posts in Metricool.
 - Videos come from public links `https://zachcarino03.github.io/thewhyshow-media/<id>.mp4` (check 200 + video/mp4).
 
-## Rhythm
-Two videos a day: **9:00 and 18:00 Asia/Ho_Chi_Minh**, styles alternating, strongest hooks early in the week.
-Buffer Free holds 10 scheduled posts per channel (confirmed on buffer.com/pricing), so a week (14 per channel) goes in
-two passes:
-- **Sunday pass:** the owner approves the WHOLE week (Mon-Sun, 14 videos) with one yes. Schedule Mon-Wed slots (as many
-  as fit under 10 per channel, counting what is already waiting); mark the rest `"status": "approved"` with their `slot`.
-- **Wednesday pass ("top up"):** schedule the `approved` videos for Thu-Sun. They were approved on Sunday; show the
-  list and get a quick yes anyway before scheduling.
-A reminder task (Sunday + Wednesday 19:00, see `prompts/reminder.md`) starts these sessions, emails the owner and asks.
+## Rhythm (daily approval)
+Two videos a day, made at 9:00 and 15:00, posted at **18:00 the same day and 9:00 the next day** (Asia/Ho_Chi_Minh).
+A reminder task runs **daily at 16:00** (`prompts/reminder.md`): it shows the owner the day's new `ready` videos,
+emails them, and on the owner's yes schedules them into the next open slots (18:00 today, 9:00 tomorrow, then later
+slots if there's a backlog). Buffer Free holds 10 scheduled posts per channel; the daily flow keeps 1-3 waiting.
+The owner can also say "schedule next week" anytime to approve a bigger batch.
 
 ## Steps
-1. `git pull`. Build the lineup (Sunday: next Mon-Sun, 2 a day; Wednesday: remaining `approved` items). Show title,
+1. `git pull`. Build the lineup: `ready` videos (oldest first, styles alternating) into the next open 9:00/18:00 slots. Show title,
    style, slot and the caption's first line. Ask for one yes (owner may drop or swap items). Nothing public before it.
 2. For each video to schedule now, two `create_post` calls, `mode: customScheduled`, `schedulingType: automatic`,
    `dueAt: <slot with +07:00>`, assets `[{video: {url: media_url, metadata: {thumbnailOffset: <ms of the cover frame or 0>}}}]`:
@@ -33,7 +30,6 @@ A reminder task (Sunday + Wednesday 19:00, see `prompts/reminder.md`) starts the
      `{instagram: {type: "reel", shouldShareToFeed: true, isAiGenerated: true}}`
    Stop at 10 waiting per channel; if a create fails on the limit, leave the rest `approved` for the next pass.
 3. Confirm with `list_posts` (status scheduled), then set scheduled videos `"status": "scheduled"`, `"scheduled_for"`,
-   `buffer_post_ids`. Commit `scheduler: <date>`; push. Tell the owner what's scheduled and what waits for Wednesday.
+   `buffer_post_ids`. Commit `scheduler: <date>`; push. Tell the owner what's scheduled.
 4. Never change account or channel settings, never post outside the approved list, never use shareNow unless the
-   owner asks for an immediate post. If fewer than 14 videos are ready, schedule what exists and say how many slots are
-   open (the producer makes 2 a day, so it catches up).
+   owner asks for an immediate post. If no video is ready for a slot, leave it open and say so.
