@@ -157,6 +157,97 @@ function agentCards(compact) {
       ${compact ? '' : `<p><a href="${esc(a.url)}" target="_blank" rel="noopener">Run history in Claude</a></p>`}</div>`; }).join('')}</div>`;
 }
 const agentsHtml = agentCards;
+
+// ── command deck: original sprite drones that fly to their stations while working ──
+const DECK = {
+  producer: { station: [165, 215], work: [262, 205], dock: [372, 300], label: 'RENDER BAY', sub: 'video production', col: '#FFB547' },
+  strategist: { station: [838, 118], work: [742, 112], dock: [632, 102], label: 'INTEL LAB', sub: 'stats + research', col: '#4FD1E8' },
+  reporter: { station: [838, 318], work: [742, 312], dock: [632, 330], label: 'COMMS', sub: 'daily report', col: '#F07BA0' },
+};
+const C0 = [500, 215];
+function botSVG(k) {
+  const c = DECK[k].col;
+  const tag = `<g transform="translate(0,46)"><rect class="tagbg" x="-62" y="-11" width="124" height="20" rx="4"/><text class="tag" text-anchor="middle" y="3" data-tag>STANDBY</text></g>`;
+  const zz = `<text class="zz" x="20" y="-26">z</text>`;
+  if (k === 'producer') return `<g class="body">
+      <polygon class="beam" points="-24,-4 -92,-34 -92,26" fill="url(#beamY)"/>
+      <circle class="spark" cx="-96" cy="-4" r="2" fill="#FFE08A"/>
+      <rect x="-9" y="-36" width="18" height="5" rx="2" fill="${c}" opacity=".7"/><line x1="0" y1="-31" x2="0" y2="-24" stroke="${c}" stroke-width="2"/>
+      <rect x="-24" y="-24" width="48" height="40" rx="12" fill="#0E2236" stroke="${c}" stroke-width="2.5"/>
+      <circle cx="0" cy="-4" r="12" fill="#06121E" stroke="${c}" stroke-width="2"/><g class="eye"><circle cx="0" cy="-4" r="6" fill="#4FD1E8"/><circle cx="2" cy="-6" r="2" fill="#fff"/></g>
+      <rect x="-30" y="-6" width="6" height="14" rx="3" fill="${c}"/><rect x="24" y="-6" width="6" height="14" rx="3" fill="${c}"/>
+      <ellipse cx="0" cy="26" rx="14" ry="3" fill="${c}" opacity=".35"/>${zz}</g>${tag}`;
+  if (k === 'strategist') return `<g class="body">
+      <g transform="translate(0,-30)"><path d="M-12 0 A12 12 0 0 1 12 0 Z" fill="#0E2236" stroke="${c}" stroke-width="2"/><g class="radar"><line x1="0" y1="0" x2="0" y2="-16" stroke="${c}" stroke-width="2"/><circle cx="0" cy="-16" r="2.5" fill="${c}"/></g></g>
+      <circle cx="0" cy="0" r="22" fill="#0E2236" stroke="${c}" stroke-width="2.5"/>
+      <g class="eye"><rect x="-12" y="-5" width="24" height="9" rx="4.5" fill="#06121E"/><circle cx="-5" cy="-0.5" r="3" fill="${c}"/><circle cx="5" cy="-0.5" r="3" fill="${c}"/></g>
+      <path class="beam" d="M22 -2 L92 -30 L92 24 Z" fill="url(#beamC)"/>
+      <ellipse cx="0" cy="28" rx="13" ry="3" fill="${c}" opacity=".35"/>${zz}</g>${tag}`;
+  return `<g class="body">
+      <line x1="10" y1="-22" x2="18" y2="-40" stroke="${c}" stroke-width="2"/><circle cx="18" cy="-41" r="3.5" fill="${c}"/>
+      <polygon points="-22,-10 -12,-24 12,-24 22,-10 22,12 12,20 -12,20 -22,12" fill="#0E2236" stroke="${c}" stroke-width="2.5"/>
+      <g class="eye"><circle cx="-7" cy="-4" r="4" fill="${c}"/><circle cx="7" cy="-4" r="4" fill="${c}"/></g><rect x="-8" y="7" width="16" height="3" rx="1.5" fill="${c}" opacity=".7"/>
+      <g class="env"><rect x="20" y="-14" width="18" height="12" rx="2" fill="#E6F3FF"/><path d="M20 -14 L29 -7 L38 -14" fill="none" stroke="#F07BA0" stroke-width="1.5"/></g>
+      <ellipse cx="0" cy="28" rx="13" ry="3" fill="${c}" opacity=".35"/>${zz}</g>${tag}`;
+}
+function deckSVG() {
+  const st = (k) => { const d = DECK[k], [x, y] = d.station, R = 50, L = 2 * Math.PI * R;
+    const icon = k === 'producer' ? `<rect x="-16" y="-12" width="32" height="24" rx="3" fill="none" stroke="${d.col}" stroke-width="2"/><path d="M-5 -6 L7 0 L-5 6 Z" fill="${d.col}"/>`
+      : k === 'strategist' ? `<circle r="15" fill="none" stroke="${d.col}" stroke-width="2"/><ellipse rx="7" ry="15" fill="none" stroke="${d.col}" stroke-width="1.5"/><line x1="-15" x2="15" stroke="${d.col}" stroke-width="1.5"/>`
+      : `<path d="M-14 6 A16 16 0 0 1 14 -10" fill="none" stroke="${d.col}" stroke-width="2"/><path d="M-8 6 A9 9 0 0 1 8 -4" fill="none" stroke="${d.col}" stroke-width="2"/><circle cx="-12" cy="8" r="3" fill="${d.col}"/>`;
+    return `<g class="station" data-st="${k}" transform="translate(${x},${y})"><circle class="pad" r="40" stroke-width="1.5"/>
+      <circle class="arc" r="${R}" stroke-dasharray="${L}" stroke-dashoffset="${L}" transform="rotate(-90)" data-arc data-len="${L}"/>${icon}
+      <text class="stlabel" text-anchor="middle" y="${k === 'producer' ? 72 : -62}">${d.label}</text><text class="stsub" text-anchor="middle" y="${k === 'producer' ? 88 : -48}">${d.sub}</text></g>`; };
+  const stream = (k) => { const [x, y] = DECK[k].station, mx = (x + C0[0]) / 2, my = (y + C0[1]) / 2 + (k === 'producer' ? 40 : k === 'strategist' ? -30 : 30);
+    return `<path class="stream" data-stream="${k}" d="M${x} ${y} Q${mx} ${my} ${C0[0]} ${C0[1]}"/>`; };
+  return `<svg viewBox="0 0 1000 430" role="img" aria-label="Agent command deck: where each agent is and what it is doing">
+    <defs><linearGradient id="beamY" x1="1" x2="0"><stop offset="0" stop-color="#FFB547" stop-opacity=".9"/><stop offset="1" stop-color="#FFB547" stop-opacity="0"/></linearGradient>
+      <linearGradient id="beamC" x1="0" x2="1"><stop offset="0" stop-color="#4FD1E8" stop-opacity=".9"/><stop offset="1" stop-color="#4FD1E8" stop-opacity="0"/></linearGradient>
+      <radialGradient id="coreG"><stop offset="0" stop-color="#4FD1E8" stop-opacity=".55"/><stop offset=".6" stop-color="#0FA3C4" stop-opacity=".12"/><stop offset="1" stop-color="#0FA3C4" stop-opacity="0"/></radialGradient></defs>
+    <text class="hudtxt" x="22" y="28">THE WHY SHOW // AGENT COMMAND DECK</text><text class="hudtxt" x="978" y="28" text-anchor="end" data-clock>--:--:--</text>
+    <text class="hudtxt" x="22" y="412" data-sys>SYSTEMS NOMINAL</text><text class="hudtxt" x="978" y="412" text-anchor="end">POSTS 09:00 + 18:00 ICT</text>
+    ${['producer', 'strategist', 'reporter'].map(stream).join('')}
+    <g transform="translate(${C0[0]},${C0[1]})">
+      <circle class="corehalo" r="118" fill="url(#coreG)"/>
+      <circle class="ring r3" r="112" fill="none" stroke="#4FD1E8" stroke-opacity=".25" stroke-dasharray="2 6"/>
+      <circle class="ring r2" r="92" fill="none" stroke="#4FD1E8" stroke-opacity=".55" stroke-width="2" stroke-dasharray="60 14 6 14"/>
+      <circle class="ring r1" r="72" fill="none" stroke="#FFB547" stroke-opacity=".6" stroke-width="1.5" stroke-dasharray="120 30"/>
+      <circle r="54" fill="rgba(3,10,20,.9)" stroke="#4FD1E8" stroke-opacity=".7"/>
+      <text class="hudbig" text-anchor="middle" y="-4" style="fill:#FFD43B">?</text>
+      <text class="hudtxt" text-anchor="middle" y="16" data-core>ALL IDLE</text></g>
+    ${['producer', 'strategist', 'reporter'].map(st).join('')}
+    ${['producer', 'strategist', 'reporter'].map((k) => `<g class="bot" data-bot="${k}" style="transform: translate(${DECK[k].dock[0]}px, ${DECK[k].dock[1]}px)">${botSVG(k)}</g>`).join('')}
+  </svg>`;
+}
+let deckEl = null, deckClock = null;
+function agentState(k) {
+  const st = (S.status || {})[k] || {}, fresh = st.updated && Date.now() - new Date(st.updated) < 3 * 3600e3;
+  return { st, state: st.state === 'working' && fresh ? 'working' : st.state === 'failed' ? 'failed' : 'idle', pct: st.steps ? Math.round((st.step || 0) / st.steps * 100) : 0 };
+}
+function mountDeck() {
+  const ph = document.getElementById('deck-ph'); if (!ph) return;
+  if (!deckEl) { deckEl = document.createElement('div'); deckEl.className = 'deck'; deckEl.innerHTML = deckSVG(); }
+  ph.replaceWith(deckEl);
+  requestAnimationFrame(updateDeck);
+  if (!deckClock) deckClock = setInterval(() => { const c = deckEl && deckEl.querySelector('[data-clock]'); if (c) c.textContent = new Date().toLocaleTimeString('en-GB', { timeZone: TZ }) + ' ICT'; }, 1000);
+}
+function updateDeck() {
+  if (!deckEl) return; let working = 0, failed = 0;
+  for (const k of Object.keys(DECK)) {
+    const { st, state, pct } = agentState(k), a = S.agents[k] || {}, bot = deckEl.querySelector(`[data-bot="${k}"]`), sta = deckEl.querySelector(`[data-st="${k}"]`);
+    const pos = state === 'working' ? DECK[k].work : DECK[k].dock;
+    bot.setAttribute('class', `bot ${state}`); bot.style.transform = `translate(${pos[0]}px, ${pos[1]}px)`;
+    const nx = nextRun(a.cron_utc), verb = { producer: 'RENDERING', strategist: 'ANALYZING', reporter: 'SENDING' }[k];
+    const word = ((st.label || verb).match(/[A-Za-z]+/) || [verb])[0].toUpperCase().slice(0, 12);
+    bot.querySelector('[data-tag]').textContent = state === 'working' ? `${word} ${pct}%` : state === 'failed' ? 'NEEDS A LOOK' : `STANDBY · ${nx ? clock(nx) : '--'}`;
+    sta.setAttribute('class', `station ${state === 'working' ? 'on' : state === 'failed' ? 'fail' : ''}`);
+    const arc = sta.querySelector('[data-arc]'), L = +arc.dataset.len; arc.style.strokeDashoffset = state === 'working' ? L * (1 - pct / 100) : L;
+    deckEl.querySelector(`[data-stream="${k}"]`).setAttribute('class', `stream ${state === 'working' ? 'live' : ''}`);
+    if (state === 'working') working++; if (state === 'failed') failed++;
+  }
+  deckEl.querySelector('[data-core]').textContent = failed ? 'CHECK' : working ? `${working} ACTIVE` : 'IDLE';
+  deckEl.querySelector('[data-sys]').textContent = failed ? 'ATTENTION REQUIRED' : 'SYSTEMS NOMINAL';
+}
 let feedFilter = 'all';
 function feedItems() {
   const V = Object.fromEntries(S.videos.map((v) => [v.id, v])), Q = Object.fromEntries(S.queue.map((q) => [q.id, q])), items = [];
@@ -183,8 +274,9 @@ function feedItems() {
 function agents() {
   const all = feedItems(), F = { all: 'Everything', videos: 'Videos', planning: 'Planning', reports: 'Reports', setup: 'Setup' };
   const items = all.filter((x) => (feedFilter === 'all' ? x.tag !== 'setup' : x.tag === feedFilter)).slice(0, 60);
-  return `<div class="head"><div><h1>Live</h1><p class="lede">Your agents work in the cloud on their own. This page refreshes itself every 30 seconds.</p></div>
+  return `<div class="head"><div><h1>Command deck</h1><p class="lede">Your agents work in the cloud on their own. Working drones fly to their station; idle ones wait by the core. Refreshes every 30 seconds.</p></div>
     <div class="row"><button class="btn yellow" data-ask="status">Ask Claude how it's going</button></div></div>
+    <div id="deck-ph"></div>
     ${agentCards(false)}
     <h2>Activity</h2><div class="row filters" role="group" aria-label="Filter activity">${Object.entries(F).map(([k, l]) => `<button class="chip" data-filter="${k}" aria-pressed="${feedFilter === k}">${l}</button>`).join('')}</div>
     <div class="feed">${items.length ? items.map((x) => `<article class="post">${av(x.who)}<div class="pbody"><p class="phead"><b>${esc((PERSONA[x.who] || PERSONA.setup).name)}</b> <span class="muted">· ${ago(x.at)}</span></p><p>${x.text}</p>${x.media}</div></article>`).join('') : '<p class="empty-note">Nothing here yet.</p>'}</div>`;
@@ -223,6 +315,7 @@ const VIEWS = { home, videos, topics, numbers, research, reports, agents };
 function render() {
   document.querySelectorAll('.side a').forEach((a) => (a.dataset.view === view ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   $('#main').innerHTML = (VIEWS[view] || home)();
+  mountDeck();
 }
 function go() { view = (location.hash.slice(1) || 'home'); if (S) render(); }
 window.addEventListener('hashchange', () => { go(); $('#main').focus(); });
