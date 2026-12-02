@@ -55,7 +55,13 @@
       ],
       "youtube_buffer_id": "6b101b22eeac6c88db860a38",
       "youtube_scheduled_for": "2026-12-02T20:45:00+07:00",
-      "youtube_url": null
+      "youtube_url": null,
+      "youtube_title": "What Happens If You Swallow Gum?",
+      "hashtags_yt": [
+        "shorts",
+        "humanbody",
+        "mythbusting"
+      ]
     },
     {
       "id": "2026-12-01-brain-freeze",
@@ -104,7 +110,13 @@
       ],
       "youtube_buffer_id": "6b101b2568fa7a42c5200f80",
       "youtube_scheduled_for": "2026-12-02T21:15:00+07:00",
-      "youtube_url": null
+      "youtube_url": null,
+      "youtube_title": "Why Does Ice Cream Give You Brain Freeze?",
+      "hashtags_yt": [
+        "shorts",
+        "brainfreeze",
+        "humanbody"
+      ]
     },
     {
       "id": "2026-12-02-eiffel-tower-sold",
@@ -153,7 +165,13 @@
       ],
       "youtube_buffer_id": "6b101b2735fdc3d8feca0871",
       "youtube_scheduled_for": "2026-12-02T21:45:00+07:00",
-      "youtube_url": null
+      "youtube_url": null,
+      "youtube_title": "How Did a Con Man Sell the Eiffel Tower?",
+      "hashtags_yt": [
+        "shorts",
+        "history",
+        "eiffeltower"
+      ]
     },
     {
       "id": "2026-12-02-mary-celeste",
@@ -202,7 +220,13 @@
       },
       "youtube_buffer_id": "6b101b0b35fdc3d8fec9f71c",
       "youtube_scheduled_for": "2026-12-03T09:00:00+07:00",
-      "youtube_url": null
+      "youtube_url": null,
+      "youtube_title": "Where Did Everyone on the Mary Celeste Go?",
+      "hashtags_yt": [
+        "shorts",
+        "maryceleste",
+        "unsolvedmysteries"
+      ]
     }
   ]
 }

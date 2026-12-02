@@ -48,7 +48,7 @@ function home() {
     return `<div class="slot empty">${t}<span class="cap">Open</span></div>`;
   };
   const ready = S.videos.filter((v) => v.status === 'ready');
-  return `<div class="head"><div><h1>This week</h1><p class="lede">Two videos a day, 9:00 and 18:00, posted to TikTok and Instagram through Buffer. Filled slots are finished videos; tinted ones are topics the producer hasn't made yet.</p></div>
+  return `<div class="head"><div><h1>This week</h1><p class="lede">Two videos a day, 9:00 and 18:00, posted to TikTok, Instagram and YouTube Shorts through Buffer. Filled slots are finished videos; tinted ones are topics the producer hasn't made yet.</p></div>
     <div class="row"><button class="btn yellow" data-ask="schedule-week">Schedule next week</button><button class="btn line" data-ask="status">Ask Claude how it's going</button></div></div>
     <div class="lineup">${days.map((d) => `<div class="day"><h3>${dayLabel(d[0].at)} <span>${dateLabel(d[0].at)}</span></h3>${d.map(slotHtml).join('')}</div>`).join('')}</div>
     <div class="legend">${S.styles.map(styleTag).join('')}</div>
@@ -83,12 +83,15 @@ function numbers() {
   if (!last) return `<h1>Numbers</h1><p class="lede">No views yet. Once videos are posted and their TikTok links are saved, the strategist reads your public profile every morning at 7:00 and the numbers show up here.</p>${errs.length ? `<p class="lede">Last attempt: ${esc(errs[errs.length - 1].error)}</p>` : ''}`;
   const byId = Object.fromEntries(S.videos.map((v) => [v.id, v])), rows = (last.videos || []).map((x) => ({ ...x, v: byId[x.id] })).filter((x) => x.v);
   const total = rows.reduce((a, x) => a + (x.views || 0), 0);
+  const net = (n) => (last.videos || []).filter((x) => (x.network || '') === n).reduce((a, x) => a + (x.views || 0), 0);
+  const fol = (n) => (last.followers && typeof last.followers === 'object') ? last.followers[n] : null;
   const med = (a) => { const s = [...a].sort((x, y) => x - y); return s.length ? s[Math.floor((s.length - 1) / 2)] : 0; };
   const per = S.styles.map((s) => ({ s, n: rows.filter((x) => x.v.style === s).length, m: med(rows.filter((x) => x.v.style === s).map((x) => x.views || 0)) })).filter((x) => x.n);
   const max = Math.max(1, ...per.map((x) => x.m));
   const top = [...rows].sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 8);
   return `<h1>Numbers</h1><p class="lede">From the strategist's last read of your TikTok, ${esc(last.date)}.</p>
-    <div class="kpis"><div class="kpi"><b>${fmt(last.followers)}</b><span>followers</span></div><div class="kpi"><b>${fmt(total)}</b><span>views across ${rows.length} videos</span></div><div class="kpi"><b>${fmt(med(rows.map((x) => x.views || 0)))}</b><span>views on a typical video</span></div></div>
+    <div class="kpis"><div class="kpi"><b>${fmt(last.followers && typeof last.followers === 'object' ? Object.values(last.followers).reduce((a, x) => a + (x || 0), 0) : last.followers)}</b><span>followers on all platforms</span></div><div class="kpi"><b>${fmt(total)}</b><span>views across ${rows.length} videos</span></div><div class="kpi"><b>${fmt(med(rows.map((x) => x.views || 0)))}</b><span>views on a typical video</span></div></div>
+    <h2>By platform</h2><div class="kpis">${[['tiktok', 'TikTok'], ['instagram', 'Instagram'], ['youtube', 'YouTube Shorts']].map(([k, l]) => `<div class="kpi"><b>${fmt(net(k))}</b><span>${l} views${fol(k) != null ? ` · ${fmt(fol(k))} followers` : ''}</span></div>`).join('')}</div>
     <h2>Typical views by style</h2><div class="bars">${per.map((x) => `<div class="bar" style="${sw(x.s)}"><span>${STYLE_NAME[x.s]} <small>(${x.n})</small></span><div class="track"><div class="fill" style="width:${(x.m / max * 100).toFixed(1)}%"></div></div><span class="v">${fmt(x.m)}</span></div>`).join('')}</div>
     <h2>Top videos</h2>${videoList(top.map((x) => ({ ...x.v, title: `${x.v.title}: ${fmt(x.views)} views` })), '')}
     <h2>What's working</h2><div class="prose">${md(S.insights.split(/\n(?=## )/).slice(0, 2).join('\n'))}</div>`;
@@ -207,7 +210,7 @@ function deckSVG() {
       <linearGradient id="beamC" x1="0" x2="1"><stop offset="0" stop-color="#4FD1E8" stop-opacity=".9"/><stop offset="1" stop-color="#4FD1E8" stop-opacity="0"/></linearGradient>
       <radialGradient id="coreG"><stop offset="0" stop-color="#4FD1E8" stop-opacity=".55"/><stop offset=".6" stop-color="#0FA3C4" stop-opacity=".12"/><stop offset="1" stop-color="#0FA3C4" stop-opacity="0"/></radialGradient></defs>
     <text class="hudtxt" x="22" y="28">THE WHY SHOW // AGENT COMMAND DECK</text><text class="hudtxt" x="978" y="28" text-anchor="end" data-clock>--:--:--</text>
-    <text class="hudtxt" x="22" y="412" data-sys>SYSTEMS NOMINAL</text><text class="hudtxt" x="978" y="412" text-anchor="end">POSTS 09:00 + 18:00 ICT</text>
+    <text class="hudtxt" x="22" y="412" data-sys>SYSTEMS NOMINAL</text><text class="hudtxt" x="978" y="412" text-anchor="end">TIKTOK · INSTAGRAM · YOUTUBE · 09:00 + 18:00 ICT</text>
     ${['producer', 'strategist', 'reporter'].map(stream).join('')}
     <g transform="translate(${C0[0]},${C0[1]})">
       <circle class="corehalo" r="118" fill="url(#coreG)"/>
@@ -266,7 +269,7 @@ function feedItems() {
     } else if (kind === 'strategist') { who = 'strategist'; tag = 'planning'; text = `Checked the numbers and planned what's next.`; const sec = (S.insights || '').split(/\n(?=## )/).find((x) => x.includes(rest.trim())); if (sec) media = `<div class="fquote">${md(sec.split('\n').slice(1, 5).join('\n'))}</div>`; }
     else if (kind === 'reporter') { who = 'reporter'; tag = 'reports'; text = `Sent your daily report by email.`; media = `<button class="btn small line" data-rep="${esc(rest.trim())}.md" data-goto="reports">Read it</button>`; }
     else if (kind === 'scheduler') { who = 'scheduler'; tag = 'videos'; text = `Scheduled posts: ${esc(rest)}`; }
-    else if (kind === 'posted') { who = 'posted'; tag = 'videos'; text = `Went live: ${esc(rest)}`; const v = S.videos.find((x) => rest.includes(x.id.replace(/^\d{4}-\d\d-\d\d-/, '')) || rest.includes(x.id)); if (v) media = `<div class="row">${v.tiktok_url ? `<a class="btn small" href="${esc(v.tiktok_url)}" target="_blank" rel="noopener">Open on TikTok</a>` : ''}${v.instagram_url ? `<a class="btn small line" href="${esc(v.instagram_url)}" target="_blank" rel="noopener">Open on Instagram</a>` : ''}</div>`; }
+    else if (kind === 'posted') { who = 'posted'; tag = 'videos'; text = `Went live: ${esc(rest)}`; const v = S.videos.find((x) => rest.includes(x.id.replace(/^\d{4}-\d\d-\d\d-/, '')) || rest.includes(x.id)); if (v) media = `<div class="row">${v.tiktok_url ? `<a class="btn small" href="${esc(v.tiktok_url)}" target="_blank" rel="noopener">Open on TikTok</a>` : ''}${v.instagram_url ? `<a class="btn small line" href="${esc(v.instagram_url)}" target="_blank" rel="noopener">Open on Instagram</a>` : ''}${v.youtube_url ? `<a class="btn small line" href="${esc(v.youtube_url)}" target="_blank" rel="noopener">Open on YouTube</a>` : ''}</div>`; }
     else if (kind === 'dashboard' && /^(add topic|update topic|update video)/.test(rest)) { who = 'owner'; tag = 'planning'; text = `You ${esc(rest.replace(/^update/, 'updated').replace(/^add/, 'added'))}`; }
     else { tag = 'setup'; }
     items.push({ who, tag, at: c.at, text, media, h: c.h });
@@ -291,9 +294,10 @@ function openVideo(id) {
   d.innerHTML = `<button class="close" aria-label="Close" data-close>×</button><div class="vd">${v.file ? `<video src="/${esc(v.file)}" controls playsinline poster="${esc(cover(v))}"></video>` : '<div></div>'}
     <div class="info"><h2>${esc(v.title)}</h2><div class="row">${styleTag(v.style)} ${stateTag(effStatus(v))}</div>
       <label class="f">Caption and TikTok hashtags<textarea rows="6" readonly id="capbox">${esc(cap)}</textarea></label>${v.hook_score != null ? `<p class="lede" style="margin:0">Hook score ${esc(v.hook_score)} / 100 (50+ is the target)</p>` : ''}
-      <div class="row"><button class="btn small" data-copy="${esc(v.id)}">Copy for TikTok</button><button class="btn small line" data-copy="${esc(v.id)}" data-ig="1">Copy for Instagram</button>${v.file ? `<a class="btn small line" href="/${esc(v.file)}" download>Download video</a>` : ''}</div>
+      <div class="row"><button class="btn small" data-copy="${esc(v.id)}">Copy for TikTok</button><button class="btn small line" data-copy="${esc(v.id)}" data-ig="1">Copy for Instagram</button><button class="btn small line" data-copy="${esc(v.id)}" data-yt="1">Copy for YouTube</button>${v.file ? `<a class="btn small line" href="/${esc(v.file)}" download>Download video</a>` : ''}</div>
       <label class="f">TikTok link (after it's live)<input id="tt" value="${esc(v.tiktok_url || '')}" placeholder="https://www.tiktok.com/@thewhyshow.tv/video/…"></label>
       <label class="f">Instagram link<input id="ig" value="${esc(v.instagram_url || '')}" placeholder="https://www.instagram.com/reel/…"></label>
+      <label class="f">YouTube link<input id="yt" value="${esc(v.youtube_url || '')}" placeholder="https://www.youtube.com/shorts/…"></label>
       <div class="row">${v.status !== 'scheduled' ? `<button class="btn small line" data-mark="scheduled">Mark scheduled</button>` : ''}${v.status !== 'posted' ? `<button class="btn small yellow" data-mark="posted">Mark posted</button>` : ''}<button class="btn small" data-mark="links">Save links</button></div>
       ${v.sources?.length ? `<p class="lede" style="margin:0">Sources: ${v.sources.map(esc).join('; ')}</p>` : ''}</div></div>`;
   d.dataset.id = id; d.showModal();
@@ -327,14 +331,14 @@ document.addEventListener('click', async (e) => {
   try {
     if (t.dataset.video) return openVideo(t.dataset.video);
     if (t.dataset.close != null) return $('#dlg').close();
-    if (t.dataset.copy) { const v = S.videos.find((x) => x.id === t.dataset.copy), ig = !!t.dataset.ig, tags = ig ? (v.hashtags_ig || (v.hashtags || []).slice(0, 5)) : (v.hashtags || []); await navigator.clipboard.writeText([v.caption, tags.map((h) => '#' + h).join(' ')].filter(Boolean).join('\n\n')); return toast(ig ? 'Instagram caption copied (5 hashtags)' : 'TikTok caption copied'); }
+    if (t.dataset.copy) { const v = S.videos.find((x) => x.id === t.dataset.copy), ig = !!t.dataset.ig, yt = !!t.dataset.yt; const tags = yt ? (v.hashtags_yt || ['shorts']) : ig ? (v.hashtags_ig || (v.hashtags || []).slice(0, 5)) : (v.hashtags || []); await navigator.clipboard.writeText([yt && v.youtube_title ? v.youtube_title : null, v.caption, tags.map((h) => '#' + h).join(' ')].filter(Boolean).join('\n\n')); return toast(yt ? 'YouTube title + description copied' : ig ? 'Instagram caption copied (5 hashtags)' : 'TikTok caption copied'); }
     if (t.dataset.ask) { t.disabled = true; const r = await post('ask-claude', { preset: t.dataset.ask }); t.disabled = false; return toast(r.ok ? 'Opened Claude in Terminal' : 'Could not open Terminal. Run: ' + r.command); }
     if (t.dataset.filter) { feedFilter = t.dataset.filter; return render(); }
     if (t.dataset.rep) { reportSel = t.dataset.rep; if (t.dataset.goto) { location.hash = t.dataset.goto; return; } return render(); }
     if (t.dataset.prio) { const it = S.queue.find((i) => i.id === t.dataset.prio); await post('queue-update', { id: it.id, priority: it.priority + +t.dataset.d }); await load(); return toast('Priority saved'); }
     if (t.dataset.skip) { await post('queue-update', { id: t.dataset.skip, status: 'skipped' }); await load(); return toast('Topic skipped'); }
     if (t.dataset.unskip) { await post('queue-update', { id: t.dataset.unskip, status: 'queued' }); await load(); return toast('Topic is back in the queue'); }
-    if (t.dataset.mark) { const id = $('#dlg').dataset.id, body = { id, tiktok_url: $('#tt').value, instagram_url: $('#ig').value }; if (t.dataset.mark !== 'links') body.status = t.dataset.mark; await post('video-update', body); await load(); $('#dlg').close(); return toast(t.dataset.mark === 'links' ? 'Links saved' : t.dataset.mark === 'posted' ? 'Marked posted' : 'Marked scheduled'); }
+    if (t.dataset.mark) { const id = $('#dlg').dataset.id, body = { id, tiktok_url: $('#tt').value, instagram_url: $('#ig').value, youtube_url: $('#yt').value }; if (t.dataset.mark !== 'links') body.status = t.dataset.mark; await post('video-update', body); await load(); $('#dlg').close(); return toast(t.dataset.mark === 'links' ? 'Links saved' : t.dataset.mark === 'posted' ? 'Marked posted' : 'Marked scheduled'); }
     if (t.id === 'sync') { t.disabled = true; await post('sync'); await load(); t.disabled = false; return toast('Synced with GitHub'); }
   } catch (err) { toast(err.message); t.disabled = false; }
 });

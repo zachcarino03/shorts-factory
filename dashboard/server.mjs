@@ -84,7 +84,7 @@ async function action(name, b) {
   if (name === 'video-update') {
     return serial(async () => { await pull(true); const v = readJSON('content/videos.json', { videos: [] }); const it = v.videos.find((x) => x.id === b.id); if (!it) throw new Error('Video not found.');
       if (b.status && ['ready', 'scheduled', 'posted'].includes(b.status)) { it.status = b.status; if (b.status === 'posted' && !it.posted) it.posted = new Date().toISOString(); }
-      for (const k of ['tiktok_url', 'instagram_url']) if (b[k] != null) { const u = clean(b[k], 300); if (u && !/^https:\/\/(www\.)?(tiktok\.com|instagram\.com)\//.test(u)) throw new Error('Paste the full TikTok or Instagram link.'); it[k] = u || null; }
+      for (const k of ['tiktok_url', 'instagram_url', 'youtube_url']) if (b[k] != null) { const u = clean(b[k], 300); if (u && !/^https:\/\/((www|m)\.)?(tiktok\.com|instagram\.com|youtube\.com|youtu\.be)\//.test(u)) throw new Error('Paste the full TikTok, Instagram or YouTube link.'); it[k] = u || null; }
       writeJSON('content/videos.json', v); return commit(['content/videos.json'], `update video ${it.id}`); });
   }
   if (name === 'ask-claude') {

@@ -29,11 +29,11 @@ The owner can also say "schedule next week" anytime to approve a bigger batch.
    - TikTok channel: text = caption + `hashtags` (TikTok set), metadata `{tiktok: {title: <title>, isAiGenerated: true}}`
    - Instagram channel: text = caption + `hashtags_ig` (max 5), metadata
      `{instagram: {type: "reel", shouldShareToFeed: true, isAiGenerated: true}}`
-   - YouTube channel (if connected): text = caption + ` #shorts` + up to 2 topic hashtags, metadata
-     `{youtube: {type: "short", title: <title, max 100 chars, the hook as a question works best>, categoryId: "27",
+   - YouTube channel (if connected): text = caption + `hashtags_yt` (fallback: ` #shorts` + 2 topic tags), metadata
+     `{youtube: {type: "short", title: <`youtube_title`, or the hook as a question, max 100 chars>, categoryId: "27",
      madeForKids: false, privacy: "public", isAiGenerated: true}}` (27 = Education).
    Stop at 10 waiting per channel; if a create fails on the limit, leave the rest `approved` for the next pass.
 3. Confirm with `list_posts` (status scheduled), then set scheduled videos `"status": "scheduled"`, `"scheduled_for"`,
-   `buffer_post_ids`. Commit `scheduler: <date>`; push. Tell the owner what's scheduled.
+   `buffer_post_ids` (and `youtube_buffer_id`). Commit `scheduler: <date>`; push. Tell the owner what's scheduled.
 4. Never change account or channel settings, never post outside the approved list, never use shareNow unless the
    owner asks for an immediate post. If no video is ready for a slot, leave it open and say so.

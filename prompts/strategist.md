@@ -3,22 +3,23 @@
 Unattended cloud run. Read `CLAUDE.md` first. No setup script needed (no rendering).
 
 1. **Read the numbers from Metricool** (read-only analytics tools; brand "thewhyshow.tv", brandId 8488448, timezone
-   Asia/Saigon). `getAnalyticsAvailableMetrics` for network `tiktok` (connector `posts`) and `instagram` (connectors
-   `reels`, `evolution`) to find the metric ids, then `getAnalyticsDataByMetrics` for the last 30 days: per-video views,
+   Asia/Saigon). `getAnalyticsAvailableMetrics` for network `tiktok` (connector `posts`), `instagram` (connectors
+   `reels`, `evolution`) and `youtube` (connectors `videos published in range` / `community`; call it without a connector
+   to list them) to find the metric ids, then `getAnalyticsDataByMetrics` for the last 30 days: per-video views,
    likes, comments, shares, saves, average watch time / completion if available, and followers. Match posts to
    `content/videos.json` by caption text or post date/time (`scheduled_for`) and fill in `tiktok_url` / `instagram_url`
-   when Metricool gives a link. Append a snapshot to `content/stats.json` (date, followers per network, per-video numbers
-   with a `network` field). Only if Metricool fails, fall back to a Firecrawl scrape of the public TikTok profile; if
+   when Metricool gives a link. Append a snapshot to `content/stats.json` (date, followers/subscribers per network incl. YouTube, per-video numbers
+   with a `network` field: tiktok | instagram | youtube). Only if Metricool fails, fall back to a Firecrawl scrape of the public TikTok profile; if
    both fail, write `{"date": ..., "error": "<what happened>"}`. Never invent numbers. You have NO scheduling or posting
    tools and must never try to post.
 1a. **Reconcile posts.** Every video in `content/videos.json` with `status: "scheduled"` whose `scheduled_for` has passed:
    confirm it went live (Metricool post data, or the public profile) and set `status: "posted"`, `posted`, and its
-   `tiktok_url` / `instagram_url`. If a slot passed but the post can't be found after 6 h, set `status: "failed"` with
+   `tiktok_url` / `instagram_url` / `youtube_url` (YouTube can lag 2-3 days in Metricool: fill it when it appears). If a slot passed but the post can't be found after 6 h, set `status: "failed"` with
    `error: "didn't publish"` so the reporter flags it.
 1b. **Competitors** (`content/competitors.json`), tracked with the Instagram toolkit, NOT Metricool (owner's choice).
    Follow `.claude/skills/ig-viral/SKILL.md`: with Firecrawl (search + scrape of PUBLIC pages only, never log in) read each
-   tracked account's recent reels/videos (Instagram, plus the same creator's TikTok/YouTube Shorts if public numbers are
-   easier to get there): views, likes, caption, date. Put them in a TSV and run
+   tracked account's recent reels/videos on Instagram AND YouTube Shorts (YouTube's public view counts are the most
+   reliable to read; check their TikTok too when visible): views, likes, caption, date. Put them in a TSV and run
    `python3 .claude/skills/ig-viral/swipe.py captured.tsv --out instagram/swipe.md`, which ranks posts by how far each beat
    its own account's median and names the hook formula. Daily runs: a light pass (followers + newest posts). Mondays: the
    full scan, plus 10-20 outlier posts from other faceless explainer accounts in our niches. If a page is blocked or
@@ -29,8 +30,8 @@ Unattended cloud run. Read `CLAUDE.md` first. No setup script needed (no renderi
    our_use}, `takeaways[]` (3-6 plain lines on what to copy in FORMAT: hook shapes, topics, lengths, cadence; never anyone's
    script or visuals). Feed the takeaways into the queue (step 4) and insights.
 1c. **Trend check → re-plan the upcoming videos (daily, keep it quick: 2-4 searches).** Look at what's catching on
-   RIGHT NOW in our niches with Firecrawl on public pages: trending explainer topics and formats on TikTok/Instagram/
-   YouTube Shorts, news hooks that make an evergreen topic timely (an anniversary, a discovery, a viral moment, a
+   RIGHT NOW in our niches with Firecrawl on public pages: trending explainer topics and formats on TikTok, Instagram and
+   YouTube Shorts (YouTube's Shorts search + trending is readable without logging in), news hooks that make an evergreen topic timely (an anniversary, a discovery, a viral moment, a
    holiday, the weather/season), and hook or format shapes that are breaking out (from research.json too). Then edit the
    queue items that are still `queued` (never one that is `producing`):
    - **re-prioritize**: move a topic up if it's suddenly timely, down if it's gone stale;
@@ -56,7 +57,7 @@ Unattended cloud run. Read `CLAUDE.md` first. No setup script needed (no renderi
    week's topics and hook formulas. Never copy anyone's script: take the format, not the words.
 6. **Weekly audit** (also Mondays, once there are 5+ posted videos): follow `.claude/skills/ig-audit/SKILL.md` on our own
    numbers and add its findings to insights.
-7. **Mondays: quality review → `content/playbook.md`.** Compare our last 7 days of videos (views, average watch time,
+7. **Mondays: quality review → `content/playbook.md`.** Compare our last 7 days of videos per platform (TikTok, Instagram, YouTube: views, average watch time / YouTube average view duration,
    completion/retention if Metricool has it, likes/shares/saves per view) with each other and with the competitor
    outliers from research.json. Watch-time is the main signal. Diagnose the 1-3 biggest gaps across hook, script,
    pacing, visuals, voice, captions, sound, length and topic choice, using evidence (numbers, the videos' `quality`

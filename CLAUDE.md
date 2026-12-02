@@ -1,6 +1,6 @@
 # Faceless Shorts Factory: operating manual for the agents
 
-This repo makes faceless vertical explainer shorts (TikTok / Instagram Reels) on a schedule, in the cloud, and learns
+This repo makes faceless vertical explainer shorts (TikTok, Instagram Reels, YouTube Shorts) on a schedule, in the cloud, and learns
 from what performs. Everything visual is **code** (three.js / canvas in headless Chrome), the voice is local Kokoro,
 word timing is local Whisper. **No AI image/video generators, no paid APIs, no credits.**
 
@@ -26,7 +26,7 @@ and push (pull --rebase first). Keep these tiny: no other files in status commit
 
 ## Ground rules (all agents)
 - **Never post, upload or publish anything publicly.** Once a week the owner approves next week's list in a local
-  session ("schedule next week", see `prompts/poster.md`) and the videos are scheduled through Buffer (TikTok + Instagram)
+  session ("schedule next week", see `prompts/poster.md`) and the videos are scheduled through Buffer (TikTok + Instagram + YouTube Shorts)
   to go out twice a day (18:00 + next 9:00); the owner approves each day's videos at a 16:00 reminder. Metricool is analytics only. Finished videos are also copied to the PUBLIC repo zachcarino03/thewhyshow-media so Buffer
   can fetch them: put nothing there that isn't a finished, QA-passed video. The cloud only prepares videos, captions and the lineup.
 - Never spend money or credits. Never use AI image/video generation. Never copy another creator's script or shots.
@@ -77,6 +77,6 @@ The scores are filters for bad hooks and captions, not view predictions: never s
 
 ## Files
 - `content/queue.json`: `{ "items": [ { "id", "topic", "style", "angle", "priority", "status": "queued|producing|done|skipped", "added", "by" } ] }`
-- `content/videos.json`: `{ "videos": [ { "id", "title", "style", "topic", "created", "duration_s", "file", "caption", "hashtags": [] (TikTok), "hashtags_ig": [] (max 5), "hook_score", "status": "ready|scheduled|posted|failed", "slot", "scheduled_for", "posted": null, "tiktok_url": null, "instagram_url": null, "sources": [], "notes" } ] }`
+- `content/videos.json`: `{ "videos": [ { "id", "title", "style", "topic", "created", "duration_s", "file", "caption", "hashtags": [] (TikTok), "hashtags_ig": [] (max 5), "youtube_title", "hashtags_yt": [], "youtube_url", "hook_score", "status": "ready|scheduled|posted|failed", "slot", "scheduled_for", "posted": null, "tiktok_url": null, "instagram_url": null, "sources": [], "notes" } ] }`
 - `content/stats.json`: `{ "profile": {...}, "snapshots": [ { "date", "followers", "videos": [ { "id", "tiktok_url", "views", "likes", "comments" } ] } ] }`
 - `content/insights.md`: the strategist's current read on what works (styles, hooks, lengths), newest first.
