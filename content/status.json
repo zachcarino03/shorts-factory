@@ -1,13 +1,13 @@
 {
   "producer": {
     "state": "working",
-    "step": 2,
+    "step": 4,
     "steps": 12,
-    "label": "Picked the topic",
+    "label": "Researching and fact-checking",
     "detail": "The man who sold the Eiffel Tower (twice)",
     "video_id": "2026-12-02-eiffel-tower-sold",
     "started": "2026-12-02T02:05:25Z",
-    "updated": "2026-12-02T02:05:25Z"
+    "updated": "2026-12-02T02:05:44Z"
   },
   "strategist": {
     "state": "idle",
