@@ -119,6 +119,26 @@
       "status": "queued",
       "added": "2026-12-01",
       "by": "seed"
+    },
+    {
+      "id": "hiccups",
+      "topic": "What causes hiccups?",
+      "style": "deep-dive",
+      "angle": "Hiccups are a reflex arc: the diaphragm spasms and the glottis snaps shut, making the 'hic'. Nobody is sure why we evolved it.",
+      "priority": 5,
+      "status": "queued",
+      "added": "2026-12-02",
+      "by": "strategist"
+    },
+    {
+      "id": "blood-color",
+      "topic": "Why is blood red, and why do veins look blue?",
+      "style": "deep-dive",
+      "angle": "Veins are not blue; blood is always red. Skin filters light, which tricks the eye.",
+      "priority": 6,
+      "status": "queued",
+      "added": "2026-12-02",
+      "by": "strategist"
     }
   ]
 }

@@ -3,5 +3,40 @@
     "tiktok_handle": "@thewhyshow.tv",
     "tiktok_profile_url": "https://www.tiktok.com/@thewhyshow.tv"
   },
-  "snapshots": []
+  "snapshots": [
+    {
+      "date": "2026-12-02",
+      "source": "Metricool (brandId 8488448), last 30 days",
+      "followers": {
+        "instagram": null,
+        "tiktok": null
+      },
+      "note": "Follower counts returned null/0.0 (account brand new); not recorded.",
+      "videos": [
+        {
+          "id": "2026-12-01-swallow-gum",
+          "network": "tiktok",
+          "tiktok_url": "https://www.tiktok.com/@thewhyshow.tv/video/7714338798099811605",
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "shares": 0,
+          "duration_s": 38,
+          "note": "posted ~17h earlier; Metricool TikTok views may lag"
+        },
+        {
+          "id": "2026-12-01-swallow-gum",
+          "network": "instagram",
+          "instagram_url": "https://www.instagram.com/reel/DgaK2SJu8ZT/",
+          "views": 133,
+          "reach": 115,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "avg_watch_raw": 41.359
+        }
+      ]
+    }
+  ]
 }
