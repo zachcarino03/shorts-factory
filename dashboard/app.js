@@ -3,7 +3,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const STYLE_NAME = { 'deep-dive': 'Deep Dive', 'night-file': 'Night File', 'tall-tale': 'Tall Tale', 'inside-out': 'Inside Out', 'stick-story': 'Stick Story', 'paper-atlas': 'Paper Atlas' };
 const sw = (style) => `--sw: var(--${style}, #B4BFCC)`;
-const TZ = 'Asia/Saigon', SLOTS = [18];
+const TZ = 'Asia/Saigon', SLOTS = [9, 18];
 let S = null, view = 'home';
 
 async function load() {
@@ -46,7 +46,7 @@ function home() {
     return `<div class="slot empty">${t}<span class="cap">Open</span></div>`;
   };
   const ready = S.videos.filter((v) => v.status === 'ready');
-  return `<div class="head"><div><h1>This week</h1><p class="lede">One video a day at 18:00, posted to TikTok and Instagram through Buffer. Filled slots are finished videos; tinted ones are topics the producer hasn't made yet.</p></div>
+  return `<div class="head"><div><h1>This week</h1><p class="lede">Two videos a day, 9:00 and 18:00, posted to TikTok and Instagram through Buffer. Filled slots are finished videos; tinted ones are topics the producer hasn't made yet.</p></div>
     <div class="row"><button class="btn yellow" data-ask="schedule-week">Schedule next week</button><button class="btn line" data-ask="status">Ask Claude how it's going</button></div></div>
     <div class="lineup">${days.map((d) => `<div class="day"><h3>${dayLabel(d[0].at)} <span>${dateLabel(d[0].at)}</span></h3>${d.map(slotHtml).join('')}</div>`).join('')}</div>
     <div class="legend">${S.styles.map(styleTag).join('')}</div>

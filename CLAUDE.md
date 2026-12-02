@@ -8,7 +8,7 @@ Three scheduled agents share this repo. Each run starts from a fresh clone: read
 
 | agent | prompt | runs | writes |
 |---|---|---|---|
-| Producer | `prompts/producer.md` | daily (9:00) | one new video per run (`videos/<id>/`, `out/<id>.mp4`), `content/videos.json`, `content/queue.json` |
+| Producer | `prompts/producer.md` | 2x a day (9:00, 15:00) | one new video per run (`videos/<id>/`, `out/<id>.mp4`), `content/videos.json`, `content/queue.json` |
 | Strategist | `prompts/strategist.md` | daily | `content/stats.json` (scraped views), `content/insights.md`, refills `content/queue.json` |
 | Reporter | `prompts/reporter.md` | daily | one summary email to the owner, `content/reports/<date>.md` |
 
@@ -19,7 +19,7 @@ prefer `tail`/`grep` over dumping files, view images small first, and stop when 
 ## Ground rules (all agents)
 - **Never post, upload or publish anything publicly.** Once a week the owner approves next week's list in a local
   session ("schedule next week", see `prompts/poster.md`) and the videos are scheduled through Buffer (TikTok + Instagram)
-  to go out once a day at 18:00. Metricool is analytics only. Finished videos are also copied to the PUBLIC repo zachcarino03/thewhyshow-media so Buffer
+  to go out twice a day (9:00, 18:00); approval Sunday, top-up Wednesday. Metricool is analytics only. Finished videos are also copied to the PUBLIC repo zachcarino03/thewhyshow-media so Buffer
   can fetch them: put nothing there that isn't a finished, QA-passed video. The cloud only prepares videos, captions and the lineup.
 - Never spend money or credits. Never use AI image/video generation. Never copy another creator's script or shots.
 - Every fact is checked against a reliable source and listed in the video's `script.json` "sources". Health topics:
