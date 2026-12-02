@@ -16,6 +16,14 @@ Three scheduled agents share this repo. Each run starts from a fresh clone: read
 These runs are paid for by the owner's Claude plan. Do the job well, but don't waste effort: read only what you need,
 prefer `tail`/`grep` over dumping files, view images small first, and stop when the task is done.
 
+## Live status (all agents; it feeds the owner's studio "Live" page)
+Keep `content/status.json` current: `{ "<agent>": { "state": "working|idle|failed", "step": n, "steps": total,
+"label": "<short, plain words, e.g. Rendering the video>", "detail": "<one line, e.g. video title or 41 s, 983 frames>",
+"video_id": "<id or null>", "started": "<ISO>", "updated": "<ISO>" } }`. Read-modify-write only your own key.
+Write it when you start (state working, step 1), at each numbered step of your playbook, and when you finish (state idle,
+label = what you produced) or fail (state failed, detail = the reason). Commit each update as `status: <agent> <step>`
+and push (pull --rebase first). Keep these tiny: no other files in status commits.
+
 ## Ground rules (all agents)
 - **Never post, upload or publish anything publicly.** Once a week the owner approves next week's list in a local
   session ("schedule next week", see `prompts/poster.md`) and the videos are scheduled through Buffer (TikTok + Instagram)

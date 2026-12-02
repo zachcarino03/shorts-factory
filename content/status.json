@@ -1,0 +1,5 @@
+{
+  "producer": { "state": "idle", "step": 0, "steps": 12, "label": "Waiting for the next run", "detail": null, "video_id": null, "started": null, "updated": "2026-12-02T01:50:00Z" },
+  "strategist": { "state": "idle", "step": 0, "steps": 7, "label": "Read stats, topped up the queue to 13", "detail": "Instagram 133 views on the gum video", "video_id": null, "started": "2026-12-02T00:02:55Z", "updated": "2026-12-02T00:03:33Z" },
+  "reporter": { "state": "idle", "step": 0, "steps": 4, "label": "Waiting for the next run", "detail": null, "video_id": null, "started": null, "updated": null }
+}
