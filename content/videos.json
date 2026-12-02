@@ -145,6 +145,48 @@
         "6b0f8234a547c92df8338d55",
         "6b0f8235c64318af525dd218"
       ]
+    },
+    {
+      "id": "2026-12-02-mary-celeste",
+      "title": "The Ship That Sailed On Without Its Crew",
+      "style": "night-file",
+      "topic": "The Mary Celeste: a ship found sailing with no one aboard",
+      "created": "2026-12-02T08:27:22Z",
+      "duration_s": 43.8,
+      "file": "out/2026-12-02-mary-celeste.mp4",
+      "caption": "The Mary Celeste is the ghost ship found in 1872 with all ten people gone and its only lifeboat missing. Follow for more.\n\nHere's what gets me. She still had six months of food and water on board, and almost all of her 1,701 barrels of alcohol. Captain Benjamin Briggs, his wife Sarah, their two-year-old daughter and seven crew were never seen again.\n\nThe last log entry put her near Santa Maria in the Azores, about 400 miles from where she was found nine days later.\n\nThe best theory I've read is a clogged pump: they couldn't tell if she was sinking, so they got in the lifeboat. But it's still an unsolved mystery. What do you think happened?",
+      "hashtags": [
+        "thewhyshow",
+        "explained",
+        "didyouknow",
+        "learnontiktok",
+        "maryceleste",
+        "ghostship",
+        "unsolvedmysteries",
+        "history"
+      ],
+      "hashtags_ig": [
+        "maryceleste",
+        "ghostship",
+        "unsolvedmysteries",
+        "historymystery",
+        "thewhyshow"
+      ],
+      "hook_score": 58.2,
+      "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-02-mary-celeste.mp4",
+      "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-02-mary-celeste.jpg",
+      "status": "ready",
+      "slot": null,
+      "scheduled_for": null,
+      "posted": null,
+      "tiktok_url": null,
+      "instagram_url": null,
+      "sources": [
+        "Smithsonian Magazine, 'Abandoned Ship: The Mary Celeste' (2007): left New York Nov 7, 1872 with Capt. Benjamin Briggs, his wife Sarah, their 2-year-old daughter Sophia and seven crewmen (ten people); found by Capt. David Morehouse's Dei Gratia; only lifeboat missing; one of two pumps disassembled; 1,701 barrels of industrial alcohol largely intact; six-month supply of food and water aboard; log slate put the ship six miles from Santa Maria (Azores) on Nov 25, found some 400 miles east; drift study says it 'basically just sailed itself'; MacGregor/Richardson theory: fouled pump meant Briggs couldn't tell whether the ship would sink, so he may have ordered it abandoned",
+        "Wikipedia, 'Mary Celeste': discovered adrift and deserted off the Azores on December 4, 1872 by the Dei Gratia, seaworthy, under partial sail, lifeboat missing; last log entry 8am November 25, nine days earlier, off Santa Maria Island, nearly 400 nautical miles from where it was found; amply provisioned; none of those aboard were ever seen or heard from again",
+        "History.com, 'The Mary Celeste, a ship whose crew mysteriously disappeared, is spotted at sea': sighted December 4 by the Dei Gratia; boarded and found abandoned, lifeboat and navigational instruments missing; Captain Briggs, his family and the crew were never found; reason for abandonment never determined"
+      ],
+      "notes": "hook 'Ten people vanished from this ship, and it kept sailing without them.' scored 58.2 (hookscore). New night-file kit pieces in the project's sets3d.js: seaNight() (moonlit animated sea + brigantine with sails, stern name, stowed yawl, lantern), rowBoat(), shipHold() (barrels in water, lantern, pump in pieces). Captions switched to the channel look (Inter, one yellow word) instead of night-file's red typewriter, for channel consistency. QA: 3 rounds (fixed sea glare washing out frames, camera inside the cabin/sail, labels hidden by crew figures, pump framing, lifeboat off-frame/in shadow). The pump explanation is presented as one theory (Smithsonian, MacGregor/Richardson). Cloud CPU render: 1051 frames in 322 s. Caption humanizer 79.1, caption lint READY."
     }
   ]
 }

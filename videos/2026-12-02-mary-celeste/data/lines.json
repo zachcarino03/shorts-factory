@@ -1,0 +1,97 @@
+{
+ "duration": 43.811,
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Ten people vanished from this ship,",
+   "start": 0.5,
+   "end": 2.15
+  },
+  {
+   "i": 1,
+   "text": "and it kept sailing without them.",
+   "start": 2.61,
+   "end": 4.264
+  },
+  {
+   "i": 2,
+   "text": "December fourth, eighteen seventy-two.",
+   "start": 4.584,
+   "end": 6.884
+  },
+  {
+   "i": 3,
+   "text": "A passing ship finds the Mary Celeste, drifting.",
+   "start": 7.204,
+   "end": 10.015
+  },
+  {
+   "i": 4,
+   "text": "They climb aboard. Nobody's there.",
+   "start": 10.335,
+   "end": 12.51
+  },
+  {
+   "i": 5,
+   "text": "Seventeen hundred barrels of alcohol, still there.",
+   "start": 12.83,
+   "end": 15.904
+  },
+  {
+   "i": 6,
+   "text": "Six months of food and water, still on board.",
+   "start": 16.224,
+   "end": 19.064
+  },
+  {
+   "i": 7,
+   "text": "But the only lifeboat is gone.",
+   "start": 19.384,
+   "end": 21.182
+  },
+  {
+   "i": 8,
+   "text": "The captain, his wife, their two-year-old daughter,",
+   "start": 21.502,
+   "end": 24.392
+  },
+  {
+   "i": 9,
+   "text": "and seven crew were never seen again.",
+   "start": 24.752,
+   "end": 26.736
+  },
+  {
+   "i": 10,
+   "text": "The last log entry was nine days earlier,",
+   "start": 27.056,
+   "end": 29.496
+  },
+  {
+   "i": 11,
+   "text": "four hundred miles away.",
+   "start": 29.886,
+   "end": 31.441
+  },
+  {
+   "i": 12,
+   "text": "One theory: a clogged pump meant they couldn't tell if they were sinking.",
+   "start": 31.761,
+   "end": 35.688
+  },
+  {
+   "i": 13,
+   "text": "So they took the lifeboat, and the ship sailed on alone.",
+   "start": 36.008,
+   "end": 39.078
+  },
+  {
+   "i": 14,
+   "text": "The ship was found. The ten people never were.",
+   "start": 39.398,
+   "end": 42.111
+  }
+ ]
+}

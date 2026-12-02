@@ -1,0 +1,77 @@
+{
+  "title": "The Ship That Sailed On Without Its Crew",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.5,
+  "outro": 1.4,
+  "gap": 0.32,
+  "music": "tension",
+  "sources": [
+    "Smithsonian Magazine, 'Abandoned Ship: The Mary Celeste' (2007): left New York Nov 7, 1872 with Capt. Benjamin Briggs, his wife Sarah, their 2-year-old daughter Sophia and seven crewmen (ten people); found by Capt. David Morehouse's Dei Gratia; only lifeboat missing; one of two pumps disassembled; 1,701 barrels of industrial alcohol largely intact; six-month supply of food and water aboard; log slate put the ship six miles from Santa Maria (Azores) on Nov 25, found some 400 miles east; drift study says it 'basically just sailed itself'; MacGregor/Richardson theory: fouled pump meant Briggs couldn't tell whether the ship would sink, so he may have ordered it abandoned",
+    "Wikipedia, 'Mary Celeste': discovered adrift and deserted off the Azores on December 4, 1872 by the Dei Gratia, seaworthy, under partial sail, lifeboat missing; last log entry 8am November 25, nine days earlier, off Santa Maria Island, nearly 400 nautical miles from where it was found; amply provisioned; none of those aboard were ever seen or heard from again",
+    "History.com, 'The Mary Celeste, a ship whose crew mysteriously disappeared, is spotted at sea': sighted December 4 by the Dei Gratia; boarded and found abandoned, lifeboat and navigational instruments missing; Captain Briggs, his family and the crew were never found; reason for abandonment never determined"
+  ],
+  "lines": [
+    {
+      "text": "Ten people vanished from this ship,",
+      "caps": "*Ten people | *vanished | from this *ship,"
+    },
+    {
+      "text": "and it kept sailing without them.",
+      "caps": "and it kept *sailing | without *them."
+    },
+    {
+      "text": "December fourth, eighteen seventy-two.",
+      "caps": "*December 4, | *1872."
+    },
+    {
+      "text": "A passing ship finds the Mary Celeste, drifting.",
+      "caps": "A passing *ship | finds the Mary *Celeste, | *drifting."
+    },
+    {
+      "text": "They climb aboard. Nobody's there.",
+      "caps": "They climb *aboard. | *Nobody's there."
+    },
+    {
+      "text": "Seventeen hundred barrels of alcohol, still there.",
+      "caps": "*1,700 barrels | of *alcohol, | still *there."
+    },
+    {
+      "text": "Six months of food and water, still on board.",
+      "caps": "Six months of *food | and *water, | still on *board."
+    },
+    {
+      "text": "But the only lifeboat is gone.",
+      "caps": "But the only *lifeboat | is *gone."
+    },
+    {
+      "text": "The captain, his wife, their two-year-old daughter,",
+      "caps": "The *captain, | his *wife, | their two-year-old *daughter,"
+    },
+    {
+      "text": "and seven crew were never seen again.",
+      "caps": "and seven *crew | were *never | seen *again."
+    },
+    {
+      "text": "The last log entry was nine days earlier,",
+      "caps": "The last *log | *entry was | nine days *earlier,"
+    },
+    {
+      "text": "four hundred miles away.",
+      "caps": "four hundred *miles | *away."
+    },
+    {
+      "text": "One theory: a clogged pump meant they couldn't tell if they were sinking.",
+      "caps": "One *theory: | a clogged *pump | *meant they | couldn't *tell | if they were *sinking."
+    },
+    {
+      "text": "So they took the lifeboat, and the ship sailed on alone.",
+      "caps": "So they *took | the *lifeboat, | and the *ship | sailed on *alone."
+    },
+    {
+      "text": "The ship was found. The ten people never were.",
+      "caps": "The ship was *found. | The ten *people | never *were.",
+      "gap": 0.3
+    }
+  ]
+}

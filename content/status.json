@@ -1,13 +1,13 @@
 {
   "producer": {
-    "state": "working",
-    "step": 10,
+    "state": "idle",
+    "step": 12,
     "steps": 12,
-    "label": "Rendering the video",
-    "detail": "43.8 s, 15 shots",
+    "label": "Made a video: The Ship That Sailed On Without Its Crew",
+    "detail": "night-file, 43.8 s, ready",
     "video_id": "2026-12-02-mary-celeste",
     "started": "2026-12-02T08:09:30Z",
-    "updated": "2026-12-02T08:19:29Z"
+    "updated": "2026-12-02T08:27:22Z"
   },
   "strategist": {
     "state": "idle",
