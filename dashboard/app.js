@@ -10,6 +10,7 @@ async function load() {
   const r = await fetch('/api/state'); S = await r.json();
   $('#handle').textContent = S.channel.tiktok_handle || '';
   const ready = S.videos.filter((v) => v.status === 'ready').length; $('#n-ready').textContent = ready || '';
+  const working = Object.values(S.status || {}).some((x) => x.state === 'working' && x.updated && Date.now() - new Date(x.updated) < 3 * 3600e3); $('#livedot').hidden = !working;
   $('#sync-note').textContent = S.sync?.at ? `${S.sync.msg}, ${ago(S.sync.at)}` : S.sync?.msg || '';
   render();
 }
@@ -129,17 +130,64 @@ function reports() {
   setTimeout(async () => { const r = await fetch('/reports/' + reportSel); $('#rep').innerHTML = md(await r.text()); });
   return `<h1>Reports</h1><div class="reports"><nav aria-label="Report dates">${S.reports.map((f) => `<button data-rep="${esc(f)}" aria-pressed="${f === reportSel}">${esc(f.replace('.md', ''))}</button>`).join('')}</nav><div class="prose" id="rep">Loading…</div></div>`;
 }
-function agentsHtml(compact) {
-  const ord = ['producer', 'strategist', 'reporter'];
-  return `<div class="agents">${ord.map((k) => { const a = S.agents[k] || {}, last = S.lastRuns[k];
-    return `<div class="agent"><h3><span class="dot ${a.active ? '' : 'off'}"></span>${esc(a.name || k)}</h3><p>${esc(a.does || '')}</p>
-      <dl><dt>Runs</dt><dd>${esc(a.when || '')}${a.active ? '' : ' (paused)'}</dd><dt>Last saved work</dt><dd>${last ? `${ago(last.at)}` : 'nothing yet'}</dd></dl>
-      ${a.note && !a.active ? `<p>${esc(a.note)}</p>` : ''}${compact ? '' : `<p>${last ? esc(last.subject) : ''}</p><p><a href="${esc(a.url)}" target="_blank" rel="noopener">Open in Claude</a></p>`}</div>`; }).join('')}</div>`;
+const PERSONA = {
+  producer: { name: 'Producer', icon: '🎬', bg: '#FFD43B' }, strategist: { name: 'Strategist', icon: '📈', bg: '#4FD1E8' },
+  reporter: { name: 'Reporter', icon: '📬', bg: '#F07BA0' }, scheduler: { name: 'Scheduler', icon: '📅', bg: '#6DBE45' },
+  posted: { name: 'The Why Show', icon: '?', bg: '#16233A', fg: '#FFD43B' }, owner: { name: 'You', icon: '★', bg: '#CDB58A' }, setup: { name: 'Claude', icon: '✳', bg: '#E4E9EF' },
+};
+const av = (k) => { const p = PERSONA[k] || PERSONA.setup; return `<span class="ava" style="background:${p.bg};color:${p.fg || '#16233A'}" aria-hidden="true">${p.icon}</span>`; };
+function nextRun(crons) {
+  const now = Date.now(); let best = null;
+  for (const c of crons || []) { const [m, h] = c.split(' ').map(Number); for (let d = 0; d < 2; d++) { const t = new Date(); t.setUTCHours(h, m, 0, 0); t.setUTCDate(t.getUTCDate() + d); if (t > now && (!best || t < best)) best = t; } }
+  return best;
+}
+const until = (d) => { if (!d) return ''; const m = Math.round((d - Date.now()) / 60000); return m < 60 ? `in ${m} min` : `in ${Math.floor(m / 60)} h ${m % 60} min`; };
+const clock = (d) => d ? d.toLocaleTimeString('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' }) : '';
+function agentCards(compact) {
+  return `<div class="agents">${['producer', 'strategist', 'reporter'].map((k) => {
+    const a = S.agents[k] || {}, st = (S.status || {})[k] || {}, last = S.lastRuns[k], nx = nextRun(a.cron_utc);
+    const fresh = st.updated && Date.now() - new Date(st.updated) < 3 * 3600e3;
+    const state = st.state === 'working' && fresh ? 'working' : st.state === 'failed' ? 'failed' : 'idle';
+    const pct = st.steps ? Math.round((st.step || 0) / st.steps * 100) : 0;
+    return `<div class="agent ${state}"><div class="ahead">${av(k)}<div><h3>${esc(a.name || k)}</h3><span class="pill ${state}">${state === 'working' ? '<i></i>Working now' : state === 'failed' ? 'Needs a look' : 'Idle'}</span></div></div>
+      ${state === 'working' ? `<p class="now"><b>${esc(st.label || 'Working')}</b>${st.detail ? `<br>${esc(st.detail)}` : ''}</p><div class="prog" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><div style="width:${pct}%"></div></div><p class="muted">Step ${st.step || 0} of ${st.steps || '?'} · started ${st.started ? ago(st.started) : 'just now'}</p>`
+        : state === 'failed' ? `<p class="now"><b>${esc(st.label || 'Run failed')}</b><br>${esc(st.detail || '')}</p>`
+        : `<p class="now">${esc(st.label || a.does || '')}${st.detail ? `<br><span class="muted">${esc(st.detail)}</span>` : ''}</p>`}
+      <dl><dt>Next run</dt><dd>${a.active === false ? 'paused' : nx ? `${clock(nx)} (${until(nx)})` : '–'}</dd><dt>Last work</dt><dd>${last ? ago(last.at) : 'nothing yet'}</dd>${compact ? '' : `<dt>Model</dt><dd>${esc(a.model || '')}</dd>`}</dl>
+      ${compact ? '' : `<p><a href="${esc(a.url)}" target="_blank" rel="noopener">Run history in Claude</a></p>`}</div>`; }).join('')}</div>`;
+}
+const agentsHtml = agentCards;
+let feedFilter = 'all';
+function feedItems() {
+  const V = Object.fromEntries(S.videos.map((v) => [v.id, v])), Q = Object.fromEntries(S.queue.map((q) => [q.id, q])), items = [];
+  for (const c of S.activity || []) {
+    const m = /^(\w+):\s*(.*)$/.exec(c.s) || [], kind = (m[1] || '').toLowerCase(), rest = m[2] || c.s;
+    if (kind === 'status') continue;
+    let who = 'setup', text = esc(c.s.split('\n')[0]), media = '', tag = 'other';
+    if (kind === 'producer') {
+      who = 'producer'; tag = 'videos';
+      const st = /^start (\S+)/.exec(rest), id = st ? st[1] : rest.trim(), v = V[id], q = Q[id.replace(/^\d{4}-\d\d-\d\d-/, '')];
+      if (st) text = `Started a new video: <b>${esc(q?.topic || id)}</b> ${q ? styleTag(q.style) : ''}`;
+      else if (/test|setup|notes/.test(rest)) text = esc(rest);
+      else if (v) { text = v.status === 'failed' ? `Couldn't finish <b>${esc(v.title)}</b>: ${esc(v.error || '')}` : `Finished a new video: <b>${esc(v.title)}</b> ${styleTag(v.style)}`; if (v.file && v.status !== 'failed') media = `<button class="fmedia" data-video="${esc(v.id)}"><img src="${esc(cover(v))}" alt=""><span>${esc(v.caption ? v.caption.split('\n')[0] : '')}${v.hook_score != null ? `<br><small>Hook score ${Math.round(v.hook_score)}</small>` : ''}</span></button>`; }
+    } else if (kind === 'strategist') { who = 'strategist'; tag = 'planning'; text = `Checked the numbers and planned what's next.`; const sec = (S.insights || '').split(/\n(?=## )/).find((x) => x.includes(rest.trim())); if (sec) media = `<div class="fquote">${md(sec.split('\n').slice(1, 5).join('\n'))}</div>`; }
+    else if (kind === 'reporter') { who = 'reporter'; tag = 'reports'; text = `Sent your daily report by email.`; media = `<button class="btn small line" data-rep="${esc(rest.trim())}.md" data-goto="reports">Read it</button>`; }
+    else if (kind === 'scheduler') { who = 'scheduler'; tag = 'videos'; text = `Scheduled posts: ${esc(rest)}`; }
+    else if (kind === 'posted') { who = 'posted'; tag = 'videos'; text = `Went live: ${esc(rest)}`; const v = S.videos.find((x) => rest.includes(x.id.replace(/^\d{4}-\d\d-\d\d-/, '')) || rest.includes(x.id)); if (v) media = `<div class="row">${v.tiktok_url ? `<a class="btn small" href="${esc(v.tiktok_url)}" target="_blank" rel="noopener">Open on TikTok</a>` : ''}${v.instagram_url ? `<a class="btn small line" href="${esc(v.instagram_url)}" target="_blank" rel="noopener">Open on Instagram</a>` : ''}</div>`; }
+    else if (kind === 'dashboard' && /^(add topic|update topic|update video)/.test(rest)) { who = 'owner'; tag = 'planning'; text = `You ${esc(rest.replace(/^update/, 'updated').replace(/^add/, 'added'))}`; }
+    else { tag = 'setup'; }
+    items.push({ who, tag, at: c.at, text, media, h: c.h });
+  }
+  return items;
 }
 function agents() {
-  return `<h1>Agents</h1><p class="lede">They run in the cloud on their own, so your computer can be off. None of them can post: you approve each week's lineup with "Schedule next week".</p>${agentsHtml(false)}
-    <h2>Ask Claude</h2><div class="row"><button class="btn yellow" data-ask="schedule-week">Schedule next week</button><button class="btn line" data-ask="post-today">Post today's videos</button><button class="btn line" data-ask="status">How is it going?</button></div>
-    <p class="lede" style="margin-top:10px">Each button opens Claude in Terminal, in this project, with that request typed in.</p>`;
+  const all = feedItems(), F = { all: 'Everything', videos: 'Videos', planning: 'Planning', reports: 'Reports', setup: 'Setup' };
+  const items = all.filter((x) => (feedFilter === 'all' ? x.tag !== 'setup' : x.tag === feedFilter)).slice(0, 60);
+  return `<div class="head"><div><h1>Live</h1><p class="lede">Your agents work in the cloud on their own. This page refreshes itself every 30 seconds.</p></div>
+    <div class="row"><button class="btn yellow" data-ask="status">Ask Claude how it's going</button></div></div>
+    ${agentCards(false)}
+    <h2>Activity</h2><div class="row filters" role="group" aria-label="Filter activity">${Object.entries(F).map(([k, l]) => `<button class="chip" data-filter="${k}" aria-pressed="${feedFilter === k}">${l}</button>`).join('')}</div>
+    <div class="feed">${items.length ? items.map((x) => `<article class="post">${av(x.who)}<div class="pbody"><p class="phead"><b>${esc((PERSONA[x.who] || PERSONA.setup).name)}</b> <span class="muted">· ${ago(x.at)}</span></p><p>${x.text}</p>${x.media}</div></article>`).join('') : '<p class="empty-note">Nothing here yet.</p>'}</div>`;
 }
 
 // ── video dialog ──
@@ -186,7 +234,8 @@ document.addEventListener('click', async (e) => {
     if (t.dataset.close != null) return $('#dlg').close();
     if (t.dataset.copy) { const v = S.videos.find((x) => x.id === t.dataset.copy), ig = !!t.dataset.ig, tags = ig ? (v.hashtags_ig || (v.hashtags || []).slice(0, 5)) : (v.hashtags || []); await navigator.clipboard.writeText([v.caption, tags.map((h) => '#' + h).join(' ')].filter(Boolean).join('\n\n')); return toast(ig ? 'Instagram caption copied (5 hashtags)' : 'TikTok caption copied'); }
     if (t.dataset.ask) { t.disabled = true; const r = await post('ask-claude', { preset: t.dataset.ask }); t.disabled = false; return toast(r.ok ? 'Opened Claude in Terminal' : 'Could not open Terminal. Run: ' + r.command); }
-    if (t.dataset.rep) { reportSel = t.dataset.rep; return render(); }
+    if (t.dataset.filter) { feedFilter = t.dataset.filter; return render(); }
+    if (t.dataset.rep) { reportSel = t.dataset.rep; if (t.dataset.goto) { location.hash = t.dataset.goto; return; } return render(); }
     if (t.dataset.prio) { const it = S.queue.find((i) => i.id === t.dataset.prio); await post('queue-update', { id: it.id, priority: it.priority + +t.dataset.d }); await load(); return toast('Priority saved'); }
     if (t.dataset.skip) { await post('queue-update', { id: t.dataset.skip, status: 'skipped' }); await load(); return toast('Topic skipped'); }
     if (t.dataset.unskip) { await post('queue-update', { id: t.dataset.unskip, status: 'queued' }); await load(); return toast('Topic is back in the queue'); }
@@ -202,3 +251,4 @@ document.addEventListener('submit', async (e) => {
 $('#dlg').addEventListener('click', (e) => { if (e.target === $('#dlg')) $('#dlg').close(); });
 
 go(); load(); setInterval(() => { if (!$('#dlg').open && !document.activeElement?.closest('form')) load(); }, 120000);
+setInterval(() => { if (view === 'agents' && !$('#dlg').open) load(); }, 30000);

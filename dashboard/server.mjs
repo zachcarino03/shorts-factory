@@ -41,6 +41,15 @@ async function agentRuns() {
   for (const line of r.out.split('\n')) { const [at, s] = line.split('\t'); const m = /^(producer|strategist|reporter|scheduler|dashboard)\b/i.exec(s || ''); if (m && !last[m[1].toLowerCase()]) last[m[1].toLowerCase()] = { at, subject: s }; }
   return last;
 }
+async function activity() {
+  const r = await git('log', '-120', '--format=@@%H%x09%cI%x09%an%x09%s', '--name-only', 'origin/main');
+  const out = []; let cur = null;
+  for (const line of r.out.split('\n')) {
+    if (line.startsWith('@@')) { const [h, at, by, ...subj] = line.slice(2).split('\t'); cur = { h: h.slice(0, 7), at, by, s: subj.join('\t'), files: [] }; out.push(cur); }
+    else if (line.trim() && cur) cur.files.push(line.trim());
+  }
+  return out;
+}
 async function state() {
   await serial(() => pull());
   const reports = fs.existsSync(path.join(ROOT, 'content/reports')) ? fs.readdirSync(path.join(ROOT, 'content/reports')).filter((f) => f.endsWith('.md')).sort().reverse() : [];
@@ -48,7 +57,7 @@ async function state() {
     channel: readJSON('channel.json', {}), videos: readJSON('content/videos.json', { videos: [] }).videos,
     queue: readJSON('content/queue.json', { items: [] }).items, stats: readJSON('content/stats.json', { snapshots: [] }),
     insights: readText('content/insights.md'), reports, research: readJSON('content/research.json', {}), competitors: readJSON('content/competitors.json', { accounts: [] }), swipe: readText('instagram/swipe.md'), agents: readJSON('dashboard/agents.json', {}), lastRuns: await agentRuns(),
-    styles: STYLES, sync: syncNote,
+    styles: STYLES, sync: syncNote, status: readJSON('content/status.json', {}), activity: await activity(), now: new Date().toISOString(),
   };
 }
 

@@ -145,3 +145,32 @@ dialog::backdrop { background: rgba(14,22,38,.6); }
 .bars .ex { margin: -4px 0 8px 120px; font-size: 13px; }
 details.prose summary { cursor: pointer; font-weight: 700; padding: 12px 0; }
 @media (max-width: 720px) { .cstats { justify-items: start; text-align: left; } .bars .ex { margin-left: 0; } }
+/* Live page */
+.ava { width: 44px; height: 44px; flex: none; border-radius: 50%; display: grid; place-items: center; font: 800 20px/1 var(--display); }
+.ahead { display: flex; gap: 12px; align-items: center; margin-bottom: 8px; }
+.ahead h3 { margin: 0; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 99px; background: var(--chalk); color: var(--ink-2); }
+.pill.working { background: #DDF3E5; color: #1D6B3F; }
+.pill.failed { background: #FBE0E2; color: #8B1E26; }
+.pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .25; transform: scale(.7); } }
+.agent.working { box-shadow: 0 0 0 2px var(--ok); }
+.agent.failed { box-shadow: 0 0 0 2px var(--bad); }
+.agent .now { color: var(--ink); }
+.muted { color: var(--ink-2); font-size: 13px; }
+.prog { height: 8px; border-radius: 99px; background: var(--chalk); overflow: hidden; margin: 8px 0 4px; }
+.prog div { height: 100%; background: var(--ok); border-radius: 99px; transition: width .6s; }
+.filters { margin-bottom: 12px; }
+.chip { border: 1.5px solid var(--line); background: var(--paper); border-radius: 99px; padding: 6px 14px; font-weight: 600; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.feed { display: grid; gap: 10px; max-width: 680px; }
+.post { display: flex; gap: 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+.pbody { min-width: 0; flex: 1; }
+.pbody p { margin: 0 0 8px; }
+.phead { font-size: 14px; }
+.fmedia { display: grid; grid-template-columns: 110px 1fr; gap: 12px; align-items: start; text-align: left; border: 1px solid var(--line); background: var(--chalk); border-radius: 12px; padding: 8px; cursor: pointer; width: 100%; }
+.fmedia img { width: 110px; aspect-ratio: 9/16; object-fit: cover; border-radius: 8px; }
+.fquote { border-left: 3px solid var(--line); padding-left: 12px; color: var(--ink-2); font-size: 14px; }
+.fquote h2, .fquote h3 { display: none; }
+.livedot { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); animation: pulse 1.4s infinite; align-self: center; }
+@media (prefers-reduced-motion: reduce) { .pill i, .livedot { animation: none; } }
