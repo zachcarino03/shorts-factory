@@ -4,8 +4,8 @@ Never run this from the cloud. Nothing is scheduled until the owner says yes to 
 
 ## Tools
 - **Buffer** (posting). Organization "My organization" id `6b0ed6c6ffedeb842761cdef`, timezone Asia/Ho_Chi_Minh.
-  Channels: TikTok `6b0ed74e8541f09ecb09b3f8`, Instagram (business) `6b0ed70e8541f09ecb09b0c6`, and YouTube (Shorts) once
-  connected: find its id with `list_channels` (service youtube) and record it here.
+  Channels: TikTok `6b0ed74e8541f09ecb09b3f8`, Instagram (business) `6b0ed70e8541f09ecb09b0c6`, YouTube (Shorts, @thewhyshow_tv)
+  `6b101ae18541f09ecb1c5e6e`.
   Free plan: 3 channels, **10 scheduled posts waiting** (the API reports it at organization level; Buffer's site says per
   channel). Each video = 2 posts (one per channel). Count what is already waiting (`list_posts` status scheduled) and
   never try to exceed 10 per channel; if a create fails on the limit, stop and schedule the rest at the next session

@@ -52,7 +52,10 @@
         "mythbusting",
         "sciencefacts",
         "thewhyshow"
-      ]
+      ],
+      "youtube_buffer_id": "6b101b22eeac6c88db860a38",
+      "youtube_scheduled_for": "2026-12-02T20:45:00+07:00",
+      "youtube_url": null
     },
     {
       "id": "2026-12-01-brain-freeze",
@@ -98,7 +101,10 @@
       "metricool_urls": [
         "https://app.metricool.com/planner/calendar?blogId=8488448&openWithPostUuid=1855524067432415568",
         "https://app.metricool.com/planner/calendar?blogId=8488448&openWithPostUuid=-808201869732854413"
-      ]
+      ],
+      "youtube_buffer_id": "6b101b2568fa7a42c5200f80",
+      "youtube_scheduled_for": "2026-12-02T21:15:00+07:00",
+      "youtube_url": null
     },
     {
       "id": "2026-12-02-eiffel-tower-sold",
@@ -144,7 +150,10 @@
       "buffer_post_ids": [
         "6b0f8234a547c92df8338d55",
         "6b0f8235c64318af525dd218"
-      ]
+      ],
+      "youtube_buffer_id": "6b101b2735fdc3d8feca0871",
+      "youtube_scheduled_for": "2026-12-02T21:45:00+07:00",
+      "youtube_url": null
     },
     {
       "id": "2026-12-02-mary-celeste",
@@ -190,7 +199,10 @@
       "buffer_post_ids": {
         "tiktok": "6b0fe0126a53afa0e2e30db2",
         "instagram": "6b0fe013e026c1e1e2a3fdc7"
-      }
+      },
+      "youtube_buffer_id": "6b101b0b35fdc3d8fec9f71c",
+      "youtube_scheduled_for": "2026-12-03T09:00:00+07:00",
+      "youtube_url": null
     }
   ]
 }
