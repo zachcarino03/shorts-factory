@@ -127,9 +127,9 @@
         "thewhyshow"
       ],
       "hook_score": 53.8,
-      "status": "ready",
-      "slot": null,
-      "scheduled_for": null,
+      "status": "scheduled",
+      "slot": "2026-12-02T12:00:00+07:00",
+      "scheduled_for": "2026-12-02T12:00:00+07:00",
       "posted": null,
       "tiktok_url": null,
       "instagram_url": null,
@@ -140,7 +140,11 @@
       ],
       "notes": "hook 'In 1925, a man sold the Eiffel Tower, and he didn't own a single piece of it.' scored 53.8 (hookscore). Cloud CPU render: 1049 frames in 404 s. New kit piece: PR.eiffel() lattice tower; tall-tale captions now draw the *starred word yellow to match the channel look. QA: 2 rounds (fixed SOLD sign framing, print shop/salon framing, train off-frame, last shot framing). Second sale told as an attempt ('tried to sell it again'), as the sources give it. Caption humanizer 69.4 (only flags the required hashtags + follow ask).",
       "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-02-eiffel-tower-sold.mp4",
-      "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-02-eiffel-tower-sold.jpg"
+      "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-02-eiffel-tower-sold.jpg",
+      "buffer_post_ids": [
+        "6b0f8234a547c92df8338d55",
+        "6b0f8235c64318af525dd218"
+      ]
     }
   ]
 }
