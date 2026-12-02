@@ -16,6 +16,8 @@ For research, 2 good sources per fact is enough. Quality bar stays the same: nev
 3. **Learn the style.** Read `pipeline/SKILL.md` (sections 2-4) and `pipeline/styles/<style>/STYLE.md` in full, and the
    style example's `script.json` + `src/shots.js`. Read `channel.json` and `content/insights.md` (follow what's working).
 4. **Research.** Check every fact you'll say against 2+ reliable sources (web search). Original writing only.
+4b. **Read `content/playbook.md`** and apply "This week's upgrades" and the Standards to this video. If the queue
+   item has an `experiment`, apply exactly that one change and nothing else experimental.
 5. **Hook first.** Read `instagram/voice.md` (how the channel talks) and `instagram/swipe.md` if it exists (hook formulas
    working in the niche right now). Write 5 candidate opening lines for the video using different formulas from
    `.claude/skills/ig-reel/hooks.json`, score them: `python3 .claude/skills/ig-reel/hookscore.py hooks.txt` and use the top
@@ -32,8 +34,12 @@ For research, 2 good sources per fact is enough. Quality bar stays the same: nev
    moving, reveals on their words, labels/pills off faces and out of the caption zone. Reuse the kit; add components in
    the style's look. Then in `videos/<id>`: `node tools/capture.mjs check` until CHECK OK, `node tools/capture.mjs cues`,
    `../../pipeline/scripts/py tools/mix.py .`
+8b. **Improve the kit.** If you build a scene, character pose, prop or effect that's better than what the style kit
+   had, also save it into `pipeline/styles/<style>/example/src/core/` (as a reusable function) and mention it in the
+   video's `notes` ("kit: added <what>"), so later videos start from a better base. Don't break the example: after
+   changing a core file, run `node tools/capture.mjs check` in the style's example folder.
 9. **QA.** `node tools/capture.mjs sheet review/all.jpg 1 10` and look at the whole sheet (Read the jpg), then key frames
-   (`node tools/capture.mjs frames review/f "t1,t2"`). Check everything in CLAUDE.md's QA list. Fix and re-check, at most
+   (`node tools/capture.mjs frames review/f "t1,t2"`). Check everything in CLAUDE.md's QA list, then score the playbook's quality checklist (1-5 each) and fix anything under 3. Fix and re-check, at most
    2 rounds (3 only if a frame is still broken). Don't render a sheet that has an obvious problem.
 10. **Render** in the background (3D on CPU is slow): `nohup node tools/capture.mjs video renders/<id>.mp4 > renders/log.txt 2>&1 &`
    and wait for it (check the log every few minutes). Then a share copy that fits in git:
@@ -51,7 +57,7 @@ For research, 2 good sources per fact is enough. Quality bar stays the same: nev
     (ignore the hashtag check for the TikTok set), then `python3 .claude/skills/ig-human/detect.py caption.txt` and
     rewrite anything it flags as machine-sounding (no em dashes, no slop words). Append to `content/videos.json`: title,
     style, topic, created, duration_s, file, `caption`, `hashtags` (TikTok: 5-8, incl. `channel.json` hashtag_base),
-    `hashtags_ig` (Instagram: max 5, most specific first), `hook_score`, `media_url`, `cover_url`, sources, `"status": "ready"`. Queue item →
+    `hashtags_ig` (Instagram: max 5, most specific first), `hook_score`, `quality` (the checklist scores), `experiment` (or null), `media_url`, `cover_url`, sources, `"status": "ready"`. Queue item →
     `done`. Commit `producer: <id>` (the project folder, out/<id>.mp4, out/<id>.jpg, content/) and push.
 
 Budget: if you're past ~2.5 hours, ship what you have only if QA passed; otherwise mark failed with the reason.

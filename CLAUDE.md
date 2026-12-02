@@ -57,6 +57,11 @@ voice + Whisper models. It writes `~/.factory-env`; **every later shell command 
 - 3D styles render ~2 s/frame on a CPU-only cloud box (the env file sets `SOFTWARE_GL=1`, `QS=&res=0.6&aa=0&shadow=1024`,
   `FPS=24`): measured: ~7.5 min for a 41 s video (~2.2 frames/s); a whole producer run ~25 min. Run the final render in the background and wait for it.
 
+## Getting better every week
+`content/playbook.md` is the living quality standard: the producer applies it on every video and logs a quality
+self-score; the strategist rewrites its weekly upgrades every Monday from real numbers and competitor research. Every
+week should be measurably better than the last (watch time first, then views and shares).
+
 ## QA (never ship a frame nobody looked at)
 `node tools/capture.mjs sheet review/all.jpg 1 10` and read every frame: does the picture match the narration at that
 moment, is anything colliding with labels or the caption zone (y 1250-1550), captions 1-3 words with exactly one yellow

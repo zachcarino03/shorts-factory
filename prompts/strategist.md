@@ -40,4 +40,12 @@ Unattended cloud run. Read `CLAUDE.md` first. No setup script needed (no renderi
    week's topics and hook formulas. Never copy anyone's script: take the format, not the words.
 6. **Weekly audit** (also Mondays, once there are 5+ posted videos): follow `.claude/skills/ig-audit/SKILL.md` on our own
    numbers and add its findings to insights.
-7. Commit `strategist: <date>` and push.
+7. **Mondays: quality review → `content/playbook.md`.** Compare our last 7 days of videos (views, average watch time,
+   completion/retention if Metricool has it, likes/shares/saves per view) with each other and with the competitor
+   outliers from research.json. Watch-time is the main signal. Diagnose the 1-3 biggest gaps across hook, script,
+   pacing, visuals, voice, captions, sound, length and topic choice, using evidence (numbers, the videos' `quality`
+   scores, the known-issues log, what breakout competitor videos do in FORMAT). Rewrite "This week's upgrades" with
+   concrete, checkable instructions; move upgrades that clearly worked into "Standards"; review last week's experiment
+   (keep or drop, with the numbers) and assign at most one new `experiment` to a queued item. Never copy any
+   creator's script, visuals or exact hooks.
+8. Commit `strategist: <date>` and push.

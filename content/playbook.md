@@ -1,0 +1,35 @@
+# Quality playbook (living document)
+
+The producer reads this before every video and applies it. The strategist rewrites the "This week's upgrades" section
+every Monday from our numbers + competitor research, and moves proven rules into "Standards". Goal: every week a little
+better than the last, measured by views, average watch time and completion, not by opinion.
+
+## This week's upgrades (2026-12-02, seed)
+1. **Hook lands in the first second, on screen AND in the voice.** Open on the most surprising image of the story, with
+   the first caption already up at t=0. Target hook score 55+ (gum 38, Eiffel 54).
+2. **Nothing blocks the subject.** Keep poles, props and set pieces out of the line between camera and character (Eiffel
+   0:09 had a pole across the con man). Check the contact sheet for this specifically.
+3. **No placeholder-looking set pieces.** Every building, prop and background must read as a finished object with
+   detail (Eiffel's flat green building at the street's end looked unfinished).
+
+## Standards (proven or near-universal for short-form explainers)
+- **Visual change every 1.5-2.5 s** (cut, camera move, reveal or new label). A static shot over 3 s is a retention leak.
+- **One idea, one payoff.** Setup → escalation → twist → a last line that makes viewers want to rewatch or share.
+- **Payoff in the last 3 s, then end fast.** No outro, no "follow for more" in the voice (it's in the caption).
+- **Captions:** 1-3 words, one yellow word, never covering the subject's face or the key prop.
+- **Sound:** every cut and reveal has a soft effect; music ducked under the voice; no harsh peaks.
+- **Length 30-45 s.** Longer only if the story needs it and holds tension.
+- **Facts:** two reliable sources per claim; mysteries say "nobody knows" when nobody knows.
+
+## Quality checklist (producer scores 1-5 each before rendering; log `quality` in videos.json)
+hook_first_second · visual_change_rate · subject_clear (nothing blocking, no placeholders) · story_payoff ·
+caption_readability · sound_design · style_polish (lighting, materials, motion feel finished) · fact_confidence
+Anything under 3: fix before rendering (counts toward the QA rounds).
+
+## Experiments (max 1 in every ~7 videos, one variable at a time; log `experiment` in videos.json)
+Ideas queue: voice bm_george vs am_michael on a history topic · 30 s vs 45 s cut of a similar story · question hook vs
+shocking-statement hook · cold open on the payoff image. The strategist reads results after 72 h and promotes winners.
+
+## Known issues log (newest first)
+- 2026-12-02 eiffel-tower-sold: pole occluding subject ~0:09; flat placeholder-like building at street end 0:00-0:05.
+- 2026-12-01 swallow-gum: hook score 38 (too generic: "What happens if you swallow your gum?").
