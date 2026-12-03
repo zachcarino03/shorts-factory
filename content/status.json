@@ -1,13 +1,13 @@
 {
   "producer": {
     "state": "working",
-    "step": 6,
+    "step": 8,
     "steps": 12,
-    "label": "Writing the script",
-    "detail": "How did 20,000 emus beat the Australian army? (hook 62.6)",
+    "label": "Building the shots",
+    "detail": "13 shots, 46 s",
     "video_id": "2026-12-03-emu-war",
     "started": "2026-12-03T08:09:11Z",
-    "updated": "2026-12-03T08:11:00Z"
+    "updated": "2026-12-03T08:16:04Z"
   },
   "strategist": {
     "state": "idle",
