@@ -1,13 +1,13 @@
 {
   "producer": {
     "state": "working",
-    "step": 8,
+    "step": 10,
     "steps": 12,
-    "label": "Building the shots",
-    "detail": "13 shots, 46 s",
+    "label": "Rendering the video",
+    "detail": "46 s, 13 shots, QA passed",
     "video_id": "2026-12-03-emu-war",
     "started": "2026-12-03T08:09:11Z",
-    "updated": "2026-12-03T08:16:04Z"
+    "updated": "2026-12-03T08:16:43Z"
   },
   "strategist": {
     "state": "idle",
