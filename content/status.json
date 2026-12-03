@@ -1,13 +1,13 @@
 {
   "producer": {
-    "state": "idle",
-    "step": 12,
+    "state": "working",
+    "step": 2,
     "steps": 12,
-    "label": "Made a video: The Ship That Sailed On Without Its Crew",
-    "detail": "night-file, 43.8 s, ready",
-    "video_id": "2026-12-02-mary-celeste",
-    "started": "2026-12-02T08:09:30Z",
-    "updated": "2026-12-02T08:27:22Z"
+    "label": "Picked the topic",
+    "detail": "What to do if a rip current pulls you out",
+    "video_id": "2026-12-03-rip-current",
+    "started": "2026-12-03T02:08:00Z",
+    "updated": "2026-12-03T02:09:00Z"
   },
   "strategist": {
     "state": "idle",
