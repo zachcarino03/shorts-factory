@@ -1,0 +1,73 @@
+{
+ "duration": 45.974,
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lines": [
+  {
+   "i": 0,
+   "text": "How did twenty thousand emus beat the Australian army?",
+   "start": 0.4,
+   "end": 3.968
+  },
+  {
+   "i": 1,
+   "text": "In nineteen thirty-two, a huge flock invaded the wheat farms of Western Australia,",
+   "start": 4.218,
+   "end": 9.678
+  },
+  {
+   "i": 2,
+   "text": "eating crops and smashing fences.",
+   "start": 10.178,
+   "end": 12.44
+  },
+  {
+   "i": 3,
+   "text": "The farmers were ex-soldiers, so they asked for machine guns.",
+   "start": 12.69,
+   "end": 16.493
+  },
+  {
+   "i": 4,
+   "text": "And the army sent them: three soldiers, two guns, and ten thousand bullets.",
+   "start": 16.743,
+   "end": 21.359
+  },
+  {
+   "i": 5,
+   "text": "But emus run at nearly fifty kilometers an hour,",
+   "start": 21.609,
+   "end": 24.809
+  },
+  {
+   "i": 6,
+   "text": "and the second the shooting started, they split into tiny groups.",
+   "start": 25.339,
+   "end": 29.135
+  },
+  {
+   "i": 7,
+   "text": "A thousand emus walked right into one ambush, and the gun jammed.",
+   "start": 29.385,
+   "end": 33.74
+  },
+  {
+   "i": 8,
+   "text": "They put a gun on a truck, but the ride was too bumpy to aim.",
+   "start": 33.99,
+   "end": 37.692
+  },
+  {
+   "i": 9,
+   "text": "The army's own report? About ten bullets for every emu.",
+   "start": 37.942,
+   "end": 41.741
+  },
+  {
+   "i": 10,
+   "text": "So the soldiers went home, and the emus won.",
+   "start": 41.991,
+   "end": 44.674
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+  "title": "How 20,000 Emus Beat the Australian Army",
+  "title_card": "HOW DID EMUS | BEAT THE *ARMY?",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.4,
+  "outro": 1.1,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "Encyclopaedia Britannica, 'Emu War' (1932, Western Australia; three Royal Australian Artillery soldiers sent with machine guns to cull roughly 20,000 emus; fewer than 1,000 reported killed; national ridicule; later bounties)",
+    "National Geographic, 'The bizarre story of when Australia went to war with emus, and lost' (2024): nearly 20,000 emus driven onto farms in 1932, breaking fences; three soldiers with two Lewis guns arrived 2 November 1932; emus scattered; a gun jammed during an ambush at a watering hole; the operation was called off",
+    "Wikipedia, 'Emu War' (citing Jenkins 1988, Robin 2009 and Trove newspapers): farmers were WWI soldier settlers who asked Defence Minister Sir George Pearce for machine guns; Major Meredith, two soldiers, two Lewis guns, 10,000 rounds; ambush of 1,000+ emus near a dam where the gun jammed; a gun mounted on a truck could not fire because the ride was too rough; Meredith's report claimed 986 kills for 9,860 rounds (10 rounds per bird)",
+    "Wikipedia, 'Emu' and Australian Museum: emus can run at about 48 km/h"
+  ],
+  "lines": [
+    {
+      "text": "How did twenty thousand emus beat the Australian army?",
+      "caps": "*20,000 EMUS | beat the *ARMY?"
+    },
+    {
+      "text": "In nineteen thirty-two, a huge flock invaded the wheat farms of Western Australia,",
+      "caps": "In *1932, | a huge *FLOCK | *INVADED the farms"
+    },
+    {
+      "text": "eating crops and smashing fences.",
+      "caps": "eating *CROPS, | smashing *FENCES."
+    },
+    {
+      "text": "The farmers were ex-soldiers, so they asked for machine guns.",
+      "caps": "The *FARMERS were | *EX-SOLDIERS, | so they *ASKED | for *MACHINE guns."
+    },
+    {
+      "text": "And the army sent them: three soldiers, two guns, and ten thousand bullets.",
+      "caps": "the army *SENT them: | *THREE soldiers, | two *GUNS, | *10,000 bullets."
+    },
+    {
+      "text": "But emus run at nearly fifty kilometers an hour,",
+      "caps": "But emus *RUN | at nearly *FIFTY | kilometers an *HOUR,"
+    },
+    {
+      "text": "and the second the shooting started, they split into tiny groups.",
+      "caps": "the shooting *STARTED, | they *SPLIT | into tiny *GROUPS."
+    },
+    {
+      "text": "A thousand emus walked right into one ambush, and the gun jammed.",
+      "caps": "A *THOUSAND emus | *WALKED right | into one *AMBUSH, | the gun *JAMMED."
+    },
+    {
+      "text": "They put a gun on a truck, but the ride was too bumpy to aim.",
+      "caps": "a gun on a *TRUCK, | too *BUMPY | to *AIM."
+    },
+    {
+      "text": "The army's own report? About ten bullets for every emu.",
+      "caps": "The army's own *REPORT? | *TEN bullets | for every *EMU."
+    },
+    {
+      "text": "So the soldiers went home, and the emus won.",
+      "caps": "the soldiers went *HOME, | and the emus *WON.",
+      "gap": 0.2
+    }
+  ]
+}

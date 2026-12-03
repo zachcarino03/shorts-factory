@@ -287,6 +287,67 @@
         "United States Lifesaving Association, usla.org/page/ripcurrents: average speeds 1-2 ft/s, measured as fast as 8 ft/s, faster than an Olympic swimmer; rip currents don't pull you under; escape by swimming along the shoreline then angling toward the beach, or float/tread water; yell and wave for help; signs: narrow gap of darker, seemingly calmer water between breaking waves, foam or debris moving seaward"
       ],
       "notes": "First stick-story video. Hook 'Stop fighting a rip current. Swim sideways instead.' scored 85.8 (hookscore; 3 rounds of candidates, earlier best 56). kit: added the beach set (pipeline/styles/stick-story/example/src/core/beach.js): top-down beachMap with breakers + rip channel and seaward foam, seaSide/seaFront in-water view, beachView from the sand, swimTop, swimmerSide (front crawl), treader, pathArrow, energyBar, speech bubble, warning ring. Fixed a kit bug: main.js now preloads the 800-weight font (first captions rendered in a serif fallback). Captions use the channel look (outlined Inter Black, one yellow word) instead of stick-story's dark bar, for channel consistency. Voice am_michael, music tension. QA: 2 rounds (fixed a sliding pill clipped at the edge, swimmer and walker cut at frame edges, WAVES label over the hero's head, two 4-word captions shrinking, tight caption word spacing). Caption lint READY, humanizer 78.8. Render: 948 frames in ~26 s (2D)."
+    },
+    {
+      "id": "2026-12-03-emu-war",
+      "title": "How 20,000 Emus Beat the Australian Army",
+      "style": "paper-atlas",
+      "topic": "The time Australia lost a war to emus",
+      "created": "2026-12-03T08:18:07Z",
+      "duration_s": 46.0,
+      "file": "out/2026-12-03-emu-war.mp4",
+      "caption": "The Emu War of 1932: Australia sent soldiers with machine guns after 20,000 emus. The emus won.\n\nI still can't believe this bit of Australian history is real. Farmers in Western Australia asked for help when a huge flock wrecked their wheat, so the army sent three soldiers, two Lewis guns and 10,000 bullets. The birds just split up and ran. One gun jammed at the worst moment, and the major's own report says it took about ten bullets per bird. You'd think the army would've won that one.\n\nFollow for more weird history.",
+      "hashtags": [
+        "thewhyshow",
+        "explained",
+        "didyouknow",
+        "learnontiktok",
+        "emuwar",
+        "australianhistory",
+        "history"
+      ],
+      "hashtags_ig": [
+        "emuwar",
+        "australianhistory",
+        "weirdhistory",
+        "history",
+        "didyouknow"
+      ],
+      "youtube_title": "How Did 20,000 Emus Beat the Australian Army?",
+      "hashtags_yt": [
+        "shorts",
+        "emuwar",
+        "history"
+      ],
+      "youtube_url": null,
+      "hook_score": 62.6,
+      "quality": {
+        "hook_first_second": 4,
+        "title_card": 4,
+        "visual_change_rate": 4,
+        "subject_clear": 4,
+        "story_payoff": 4,
+        "caption_readability": 5,
+        "sound_design": 4,
+        "style_polish": 4,
+        "fact_confidence": 5
+      },
+      "experiment": null,
+      "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-03-emu-war.mp4",
+      "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-03-emu-war.jpg",
+      "status": "ready",
+      "slot": null,
+      "scheduled_for": null,
+      "posted": null,
+      "tiktok_url": null,
+      "instagram_url": null,
+      "sources": [
+        "Encyclopaedia Britannica, 'Emu War' (1932, Western Australia; three Royal Australian Artillery soldiers sent with machine guns to cull roughly 20,000 emus; fewer than 1,000 reported killed; national ridicule; later bounties)",
+        "National Geographic, 'The bizarre story of when Australia went to war with emus, and lost' (2024): nearly 20,000 emus driven onto farms in 1932, breaking fences; three soldiers with two Lewis guns arrived 2 November 1932; emus scattered; a gun jammed during an ambush at a watering hole; the operation was called off",
+        "Wikipedia, 'Emu War' (citing Jenkins 1988, Robin 2009 and Trove newspapers): farmers were WWI soldier settlers who asked Defence Minister Sir George Pearce for machine guns; Major Meredith, two soldiers, two Lewis guns, 10,000 rounds; ambush of 1,000+ emus near a dam where the gun jammed; a gun mounted on a truck could not fire because the ride was too rough; Meredith's report claimed 986 kills for 9,860 rounds (10 rounds per bird)",
+        "Wikipedia, 'Emu' and Australian Museum: emus can run at about 48 km/h"
+      ],
+      "notes": "Hook score 62.6 ('How did twenty thousand emus beat the Australian army?'). Voice am_michael (channel voice, not the style's bm_george). 46 s (slightly over 45). QA: 2 rounds (map zoom cropped ribbon; no emus at 'a thousand emus'; title card overlapped emu head). Kit: added emu(), lewisGun(), truck(), wheat(), soldier role to paper-atlas kit; paper-atlas captions switched to channel look + reusable title card (script.json title_card) in captions.js/main.js."
     }
   ]
 }

@@ -23,6 +23,10 @@ Example: `example/` = **HOW ONE BAKERY BURNED DOWN LONDON** (1666; 41 s, 10 shot
 - Places: `hall()`, `harbor(t, shipX)`, `ship(x, y, s, rot)`.
 - Graphics: `ribbon`, `seal(x, y, s, letter)`, `timeline(labels, x, y, w, p, active)`, `slip(text, x, y, s, rot, size)`,
   `captionStrip`.
+- Animals + machines (2026-12-03): `emu(x, y, h, { dir, walk, run, peck, crown })`, `lewisGun(x, y, s, rot)`,
+  `truck(x, y, s, t, bounce, load)`, `wheat(y0, y1, t, seed, flat)`, figure role `'soldier'` (slouch hat).
+- Captions now use the channel look (Inter Black, white, one yellow word, y 1420) and a title card: set
+  `"title_card": "HOW DID EMUS | BEAT THE *ARMY?"` in script.json (shown 0-0.6 s, no fade-in, frame 0 = cover).
 - The example adds `house`, `flame`, `smoke`, `wind`, `stPauls`, `oven` in `shots.js`.
 
 ## 3. QA pitfalls we've hit

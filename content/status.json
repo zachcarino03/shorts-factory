@@ -1,13 +1,13 @@
 {
   "producer": {
-    "state": "working",
-    "step": 10,
+    "state": "idle",
+    "step": 12,
     "steps": 12,
-    "label": "Rendering the video",
-    "detail": "46 s, 13 shots, QA passed",
+    "label": "Made a video: How 20,000 Emus Beat the Australian Army",
+    "detail": "paper-atlas, 46 s, ready",
     "video_id": "2026-12-03-emu-war",
     "started": "2026-12-03T08:09:11Z",
-    "updated": "2026-12-03T08:16:43Z"
+    "updated": "2026-12-03T08:18:07Z"
   },
   "strategist": {
     "state": "idle",

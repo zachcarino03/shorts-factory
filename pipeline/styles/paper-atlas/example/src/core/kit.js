@@ -65,7 +65,7 @@ export function label(text, x, y, size = 36, color = P.ink) { ctx.font = `700 ${
 /** a paper figure standing on (x, y). o = { h (default 640), dir, role: 'king'|'queen'|'sailor'|'scholar'|'guard'|'merchant'|'worker', walk, arm (deg raise of front arm) } */
 export function figure(o) {
   const h = o.h || 640, d = o.dir || 1, s = h / 640, wk = o.walk != null ? Math.sin(o.walk) : 0;
-  const R = { king: [P.wine, P.gold], queen: [P.royal, P.gold], sailor: [P.royal, P.ink], scholar: [P.green, P.ink], guard: [P.sepia, P.stoneDark], merchant: [P.wine, P.ink], worker: [P.sepia, P.ink] }[o.role || 'merchant'];
+  const R = { king: [P.wine, P.gold], queen: [P.royal, P.gold], sailor: [P.royal, P.ink], scholar: [P.green, P.ink], guard: [P.sepia, P.stoneDark], soldier: ['#7C7448', '#4E4A2E'], merchant: [P.wine, P.ink], worker: [P.sepia, P.ink] }[o.role || 'merchant'];
   ctx.save(); ctx.translate(o.x, o.y); ctx.scale(s * d, s);
   const robe = o.role === 'king' || o.role === 'queen' || o.role === 'scholar';
   // legs
@@ -90,6 +90,7 @@ function hat(role) {
   if (role === 'guard') cut(() => { ctx.beginPath(); ctx.arc(0, -560, 76, Math.PI, TAU); ctx.lineTo(90, -555); ctx.lineTo(-90, -555); ctx.closePath(); }, P.stoneDark, { shadow: 0.5, edge: 4 });
   if (role === 'merchant') { cut(P_rr(-48, -680, 96, 90, 8), P.ink, { shadow: 0.5, edge: 4 }); cut(P_rr(-82, -598, 164, 18, 9), P.ink, { shadow: 0, edge: 4 }); }
   if (role === 'scholar') cut(P_rr(-70, -625, 140, 40, 12), P.ink, { shadow: 0.5, edge: 4 });
+  if (role === 'soldier') { cut(() => { ctx.beginPath(); ctx.ellipse(0, -590, 120, 26, 0, 0, TAU); }, '#8A7650', { shadow: 0.5, edge: 4 }); cut(() => { ctx.beginPath(); ctx.arc(0, -592, 60, Math.PI, TAU); ctx.closePath(); }, '#8A7650', { shadow: 0.3, edge: 4 }); cut(P_poly([[-120, -600], [-70, -660], [-40, -600]]), '#8A7650', { shadow: 0.3, edge: 3 }); rr(-62, -606, 124, 14, 4); ctx.fillStyle = P.ink; ctx.fill(); }
   if (role === 'worker') cut(() => { ctx.beginPath(); ctx.arc(0, -575, 70, Math.PI, TAU); ctx.closePath(); }, P.sepia, { shadow: 0.5, edge: 4 });
 }
 
@@ -149,4 +150,77 @@ export function captionStrip(words, x, y, sc = 1, look = CAPLOOK) {
   cut(() => { ctx.beginPath(); ctx.moveTo(-hw, -70); for (let x = -hw; x <= hw; x += 24) ctx.lineTo(x, -70 + (rnd(x) - 0.5) * 12); for (let x = hw; x >= -hw; x -= 24) ctx.lineTo(x, 70 + (rnd(x + 7) - 0.5) * 12); ctx.closePath(); }, '#F3E9D2', { shadow: 0.8, edge: 0 });
   let cx = -tw / 2; words.forEach((w, i) => { ctx.fillStyle = w.hi ? look.hi : look.fg; ctx.fillText(w.txt, cx, 6); cx += ws[i] + sp; });
   ctx.restore();
+}
+
+
+// ═════════════════════════ ANIMALS + MACHINES (added 2026-12-03, emu-war) ═════════════════════════
+/** a paper emu standing on (x, y) (feet), h = height (default 420), o = { dir, walk (phase), run (0..1 lean), peck (0..1), crown } */
+export function emu(x, y, h = 420, o = {}) {
+  const s = h / 420, d = o.dir || 1, wk = o.walk || 0, run = o.run || 0, pk = o.peck || 0;
+  const body = '#4A3A2C', dark = '#33271D', neck = '#7D8FA0', leg = '#6E6250';
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * d, s);
+  const bob = Math.abs(Math.sin(wk)) * (8 + 18 * run);
+  // legs (backward knees): thigh hidden in plumage, shin forward, foot
+  for (const k of [0, 1]) {
+    const a = Math.sin(wk + k * Math.PI) * (0.35 + 0.5 * run);
+    const hip = [-10 + k * 16, -230 + bob], knee = [hip[0] + Math.sin(a) * 60 - 18, -120 + bob * 0.5], foot = [knee[0] + Math.sin(a) * 70 + 12, -Math.max(0, Math.cos(wk + k * Math.PI)) * 30 * run];
+    ctx.strokeStyle = k ? dark : leg; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(...hip); ctx.lineTo(...knee); ctx.lineTo(...foot); ctx.stroke();
+    ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(foot[0] - 14, foot[1]); ctx.lineTo(foot[0] + 34, foot[1]); ctx.moveTo(foot[0], foot[1]); ctx.lineTo(foot[0] + 26, foot[1] - 14); ctx.stroke();
+  }
+  // shaggy body: an egg with a fringe of feather points
+  const lean = -0.12 - 0.25 * run;
+  ctx.save(); ctx.translate(0, -270 + bob); ctx.rotate(lean);
+  cut(() => { ctx.beginPath(); for (let i = 0; i <= 36; i++) { const a = i / 36 * TAU, r = (i % 2 ? 1 : 1.1); const ex = Math.cos(a) * 125 * r, ey = Math.sin(a) * 82 * r + (Math.sin(a) > 0 ? 18 : 0); ctx.lineTo(ex - (Math.cos(a) < -0.6 ? 25 : 0), ey); } ctx.closePath(); }, body, { shadow: 0.7, edge: 4 });
+  ctx.strokeStyle = 'rgba(20,14,8,0.45)'; ctx.lineWidth = 4; for (let i = 0; i < 9; i++) { const fx = -90 + i * 22; ctx.beginPath(); ctx.moveTo(fx, -30 + (i % 3) * 14); ctx.quadraticCurveTo(fx - 14, 10, fx - 30, 50 + (i % 2) * 10); ctx.stroke(); }
+  // neck + head
+  const nb = [90, -40], ang = lerp(-1.35, 0.45, pk) - run * 0.35, nl = 190;
+  const hx = nb[0] + Math.cos(ang) * nl, hy = nb[1] + Math.sin(ang) * nl;
+  ctx.strokeStyle = '#5D4A38'; ctx.lineWidth = 46; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(...nb); ctx.quadraticCurveTo(nb[0] + 40, nb[1] - 60 * (1 - pk), hx, hy); ctx.stroke();
+  ctx.strokeStyle = neck; ctx.lineWidth = 30; ctx.beginPath(); ctx.moveTo(nb[0] + 10, nb[1] - 20); ctx.quadraticCurveTo(nb[0] + 40, nb[1] - 60 * (1 - pk), hx, hy); ctx.stroke();
+  ctx.save(); ctx.translate(hx, hy); ctx.rotate(ang + Math.PI / 2 * 0.9);
+  cut(() => { ctx.beginPath(); ctx.ellipse(0, 0, 40, 32, 0, 0, TAU); }, '#5D4A38', { shadow: 0.4, edge: 3 });
+  cut(P_poly([[28, -12], [78, 2], [28, 14]]), '#2E241A', { shadow: 0.2, edge: 2 });
+  circle(10, -8, 9, '#F2E6C8'); circle(12, -8, 5, '#1A120B');
+  if (o.crown) { ctx.rotate(-(ang + Math.PI / 2 * 0.9)); cut(P_poly([[-34, -26], [-40, -80], [-16, -54], [0, -92], [16, -54], [40, -80], [34, -26]]), P.gold, { shadow: 0.5, edge: 3 }); }
+  ctx.restore();
+  ctx.restore(); ctx.restore();
+}
+/** a 1930s Lewis gun on its bipod, muzzle pointing right; x, y = the bipod feet */
+export function lewisGun(x, y, s = 1, rot = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(rot);
+  ctx.strokeStyle = P.ink; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(90, -110); ctx.lineTo(50, 0); ctx.moveTo(90, -110); ctx.lineTo(130, 0); ctx.stroke();
+  cut(P_rr(-40, -150, 300, 56, 18), '#4B4F3C', { shadow: 0.7, edge: 4 });           // cooling shroud
+  for (let i = 0; i < 9; i++) { rr(-20 + i * 30, -146, 8, 48, 3); ctx.fillStyle = 'rgba(20,20,12,0.35)'; ctx.fill(); }
+  cut(P_rr(250, -136, 70, 28, 8), '#3A3D2E', { shadow: 0.4, edge: 3 });             // muzzle
+  cut(P_rr(-200, -150, 170, 48, 10), '#3A3D2E', { shadow: 0.6, edge: 4 });         // receiver
+  cut(P_poly([[-200, -130], [-330, -110], [-340, -60], [-300, -60], [-200, -102]]), '#7A5434', { shadow: 0.6, edge: 4 }); // wooden stock
+  cut(P_poly([[-120, -104], [-90, -104], [-104, -40], [-130, -44]]), '#7A5434', { shadow: 0.5, edge: 3 });           // grip
+  cut(() => { ctx.beginPath(); ctx.ellipse(-110, -172, 105, 26, 0, 0, TAU); }, '#55593F', { shadow: 0.6, edge: 4 });  // pan magazine
+  ctx.restore();
+}
+/** a 1930s flat-bed army truck, facing right; x, y = ground under the middle; bounce in px; load(x0, ytop) draws cargo */
+export function truck(x, y, s = 1, t = 0, bounce = 0, load = null) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  const b = Math.sin(t * 22) * bounce, tilt = Math.sin(t * 17) * bounce * 0.004;
+  for (const wx of [-190, 170]) { cut(P_circ(wx, -62, 62), '#2B231B', { shadow: 0.6, edge: 4 }); circle(wx, -62, 26, P.stoneDark); for (let i = 0; i < 5; i++) { const a = t * 14 + i * TAU / 5; circle(wx + Math.cos(a) * 16, -62 + Math.sin(a) * 16, 5, P.ink); } }
+  ctx.save(); ctx.translate(0, b); ctx.rotate(tilt);
+  cut(P_rr(-320, -170, 440, 40, 6), '#5F6440', { shadow: 0.6, edge: 4 });          // flat bed
+  for (const fx of [-310, -230, -150, -70, 10, 90]) { rr(fx, -230, 10, 60, 3); ctx.fillStyle = '#5F6440'; ctx.fill(); }
+  rr(-320, -236, 440, 12, 4); ctx.fillStyle = '#4A4F32'; ctx.fill();
+  if (load) load(-100, -170);
+  cut(P_rr(120, -330, 150, 200, 14), '#6D7249', { shadow: 0.7, edge: 4 });         // cab
+  cut(P_rr(150, -305, 90, 70, 8), '#C9D6D0', { shadow: 0, edge: 3 });
+  cut(P_poly([[270, -230], [370, -220], [380, -130], [270, -130]]), '#6D7249', { shadow: 0.6, edge: 4 }); // bonnet
+  for (const wx of [-190, 170]) cut(() => { ctx.beginPath(); ctx.arc(wx, -112, 82, Math.PI, TAU); ctx.closePath(); }, '#4A4F32', { shadow: 0.4, edge: 3 });
+  circle(372, -190, 14, '#F2D488');
+  ctx.restore(); ctx.restore();
+}
+/** wheat: rows of gold stalks swaying (from y0 down to y1) */
+export function wheat(y0, y1, t = 0, seed = 0, flat = null) {
+  for (let r = 0; r < 4; r++) { const y = lerp(y0, y1, r / 3), hh = 70 + r * 30;
+    ctx.strokeStyle = r % 2 ? '#C8952F' : '#D9AE4E'; ctx.lineWidth = 6 + r * 2; ctx.lineCap = 'round';
+    for (let i = 0; i < 26; i++) { const x = -60 + i * 46 + rnd(i + r * 30 + seed) * 30; if (flat && flat(x, y)) continue; const sw = Math.sin(t * 2 + i * 0.6 + r) * 10;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + sw * 0.5, y - hh * 0.6, x + sw, y - hh); ctx.stroke();
+      ell(x + sw, y - hh - 10, 7 + r * 2, 20 + r * 4, r % 2 ? '#B9862A' : '#E3BC5C', sw * 0.01); } }
 }
