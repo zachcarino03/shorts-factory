@@ -37,3 +37,8 @@ The owner can also say "schedule next week" anytime to approve a bigger batch.
    `buffer_post_ids` (and `youtube_buffer_id`). Commit `scheduler: <date>`; push. Tell the owner what's scheduled.
 4. Never change account or channel settings, never post outside the approved list, never use shareNow unless the
    owner asks for an immediate post. If no video is ready for a slot, leave it open and say so.
+
+**YouTube daily limit (learned 2026-12-03):** Buffer refuses YouTube posts once the channel hits its daily cap
+("daily posting limit for this channel has been reached"). Never schedule more than 2 YouTube Shorts within
+24 hours. If a YouTube post errors with that message, reschedule only the YouTube copy to a time 24 h after the
+earlier posts (the approval still covers it) and note it in videos.json.
