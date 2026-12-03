@@ -42,3 +42,6 @@ The owner can also say "schedule next week" anytime to approve a bigger batch.
 ("daily posting limit for this channel has been reached"). Never schedule more than 2 YouTube Shorts within
 24 hours. If a YouTube post errors with that message, reschedule only the YouTube copy to a time 24 h after the
 earlier posts (the approval still covers it) and note it in videos.json.
+**One-off, 2026-12-03 only:** the YouTube copy of today's 18:00 video goes at 22:30 (not 18:00), because the three
+back-catalog Shorts from 2026-12-02 20:45-21:45 still count toward YouTube's limit until ~21:45. TikTok and
+Instagram stay at 18:00. Mary Celeste's YouTube copy is already at 22:00. From 2026-12-04 the normal 9:00 + 18:00 resumes on all three.
