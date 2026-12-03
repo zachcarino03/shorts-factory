@@ -16,13 +16,19 @@ better than the last, measured by views, average watch time and completion, not 
 - **Visual change every 1.5-2.5 s** (cut, camera move, reveal or new label). A static shot over 3 s is a retention leak.
 - **One idea, one payoff.** Setup → escalation → twist → a last line that makes viewers want to rewatch or share.
 - **Payoff in the last 3 s, then end fast.** No outro, no "follow for more" in the voice (it's in the caption).
+- **Title-card cover (added 2026-12-03, owner request).** The first ~0.6 s (frames 0-14 at 24 fps) is the most
+  striking image of the story with the hook question written big on it: 2-6 words, channel caption font, white with
+  one yellow word, dark outline, centred in the top half (y 300-900, clear of the caption zone and the subject's face).
+  E.g. "SWALLOWED *GUM?*", "WHO SOLD THE *EIFFEL TOWER?*". It is also the cover jpg (`out/<id>.jpg` = frame 0), so
+  whatever frame YouTube, TikTok or Instagram picks early looks like a real cover. Then the title fades out fast and the
+  normal captions start. Why: YouTube auto-picked a blank face (gum) and a mid-sentence "much." (Eiffel) as covers.
 - **Captions:** 1-3 words, one yellow word, never covering the subject's face or the key prop.
 - **Sound:** every cut and reveal has a soft effect; music ducked under the voice; no harsh peaks.
 - **Length 30-45 s.** Longer only if the story needs it and holds tension.
 - **Facts:** two reliable sources per claim; mysteries say "nobody knows" when nobody knows.
 
 ## Quality checklist (producer scores 1-5 each before rendering; log `quality` in videos.json)
-hook_first_second · visual_change_rate · subject_clear (nothing blocking, no placeholders) · story_payoff ·
+hook_first_second · title_card (frame 0 reads as a cover) · visual_change_rate · subject_clear (nothing blocking, no placeholders) · story_payoff ·
 caption_readability · sound_design · style_polish (lighting, materials, motion feel finished) · fact_confidence
 Anything under 3: fix before rendering (counts toward the QA rounds).
 
@@ -31,5 +37,6 @@ Ideas queue: voice bm_george vs am_michael on a history topic · 30 s vs 45 s cu
 shocking-statement hook · cold open on the payoff image. The strategist reads results after 72 h and promotes winners.
 
 ## Known issues log (newest first)
+- 2026-12-03 all YouTube Shorts: auto-picked covers were weak (blank face; mid-sentence "much."). Fixed going forward by the title-card standard.
 - 2026-12-02 eiffel-tower-sold: pole occluding subject ~0:09; flat placeholder-like building at street end 0:00-0:05.
 - 2026-12-01 swallow-gum: hook score 38 (too generic: "What happens if you swallow your gum?").

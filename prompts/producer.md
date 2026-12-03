@@ -32,7 +32,9 @@ For research, 2 good sources per fact is enough. Quality bar stays the same: nev
 7. **Voice + timing.** `source ~/.factory-env && pipeline/scripts/py pipeline/scripts/voice.py videos/<id> && pipeline/scripts/py pipeline/scripts/words.py videos/<id>`.
    Read `data/words.txt` to place shots on words.
 8. **Shots.** Rewrite `videos/<id>/src/shots.js`: one shot per line (or two for long lines), the camera/animation always
-   moving, reveals on their words, labels/pills off faces and out of the caption zone. Reuse the kit; add components in
+   moving, reveals on their words, labels/pills off faces and out of the caption zone. **Shot 1 opens on a title card**
+   (playbook "Title-card cover"): the hook question big over the most striking image for ~0.6 s, then fade to the normal
+   captions. If the kit has no title-card overlay yet, build one in the caption look and save it to the kit (8b). Reuse the kit; add components in
    the style's look. Then in `videos/<id>`: `node tools/capture.mjs check` until CHECK OK, `node tools/capture.mjs cues`,
    `../../pipeline/scripts/py tools/mix.py .`
 8b. **Improve the kit.** If you build a scene, character pose, prop or effect that's better than what the style kit
@@ -45,7 +47,7 @@ For research, 2 good sources per fact is enough. Quality bar stays the same: nev
 10. **Render** in the background (3D on CPU is slow): `nohup node tools/capture.mjs video renders/<id>.mp4 > renders/log.txt 2>&1 &`
    and wait for it (check the log every few minutes). Then a share copy that fits in git:
    `ffmpeg -y -i renders/<id>.mp4 -c:v libx264 -crf 23 -preset slow -c:a aac -b:a 160k -movflags +faststart ../../out/<id>.mp4`
-   (must be < 45 MB; raise crf if not) and a cover frame: `node tools/capture.mjs frames ../../out/cover-<id> "<t of the most striking frame>"`
+   (must be < 45 MB; raise crf if not) and a cover frame: `node tools/capture.mjs frames ../../out/cover-<id> "0.2"` (the title card)
    then move that jpg to `out/<id>.jpg`. Verify the mp4 with ffprobe (duration ≈ script, has an audio stream).
 11. **Publish the file for scheduling.** The public media repo `zachcarino03/thewhyshow-media` is cloned next to this
     one (find it with `ls ..` or `ls /home/user`). Copy `out/<id>.mp4` and `out/<id>.jpg` into its root, commit
