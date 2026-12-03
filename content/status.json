@@ -1,13 +1,13 @@
 {
   "producer": {
     "state": "working",
-    "step": 2,
+    "step": 6,
     "steps": 12,
-    "label": "Picking the topic",
-    "detail": "The time Australia lost a war to emus",
+    "label": "Writing the script",
+    "detail": "How did 20,000 emus beat the Australian army? (hook 62.6)",
     "video_id": "2026-12-03-emu-war",
     "started": "2026-12-03T08:09:11Z",
-    "updated": "2026-12-03T08:09:11Z"
+    "updated": "2026-12-03T08:11:00Z"
   },
   "strategist": {
     "state": "idle",
