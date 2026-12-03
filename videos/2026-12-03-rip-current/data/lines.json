@@ -1,0 +1,91 @@
+{
+ "duration": 39.497,
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Stop fighting a rip current.",
+   "start": 0.2,
+   "end": 1.83
+  },
+  {
+   "i": 1,
+   "text": "Swim sideways instead.",
+   "start": 2.11,
+   "end": 3.614
+  },
+  {
+   "i": 2,
+   "text": "You're swimming at the beach,",
+   "start": 3.894,
+   "end": 5.064
+  },
+  {
+   "i": 3,
+   "text": "and suddenly, the shore is drifting away.",
+   "start": 5.374,
+   "end": 7.646
+  },
+  {
+   "i": 4,
+   "text": "That's a rip current, a narrow river rushing out to sea,",
+   "start": 7.926,
+   "end": 11.416
+  },
+  {
+   "i": 5,
+   "text": "and it can move faster than an Olympic swimmer.",
+   "start": 11.816,
+   "end": 14.3
+  },
+  {
+   "i": 6,
+   "text": "Swim straight back, and you'll just wear yourself out.",
+   "start": 14.58,
+   "end": 17.565
+  },
+  {
+   "i": 7,
+   "text": "Step one: relax. It pulls you out, not under.",
+   "start": 17.845,
+   "end": 20.819
+  },
+  {
+   "i": 8,
+   "text": "Step two: swim parallel to the shore,",
+   "start": 21.099,
+   "end": 23.339
+  },
+  {
+   "i": 9,
+   "text": "then angle back to the beach.",
+   "start": 23.709,
+   "end": 25.279
+  },
+  {
+   "i": 10,
+   "text": "Step three: if you're stuck, float, and wave and yell for help.",
+   "start": 25.559,
+   "end": 29.037
+  },
+  {
+   "i": 11,
+   "text": "Here's the trick: before you go in,",
+   "start": 29.317,
+   "end": 31.377
+  },
+  {
+   "i": 12,
+   "text": "look for a calm, dark gap between the breaking waves.",
+   "start": 31.517,
+   "end": 34.664
+  },
+  {
+   "i": 13,
+   "text": "That calm-looking spot? That's the one to stay out of.",
+   "start": 34.944,
+   "end": 38.017
+  }
+ ]
+}

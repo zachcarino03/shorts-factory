@@ -1,0 +1,30 @@
+{
+  "title": "Stop Fighting a Rip Current",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.2,
+  "outro": 1.2,
+  "gap": 0.28,
+  "music": "tension",
+  "sources": [
+    "NOAA National Weather Service, Rip Currents brochure and weather.gov/safety/ripcurrent: rip currents are channelized currents of water flowing away from shore at surf beaches; they do not pull people under, they pull people away from shore; don't swim against the current; swim out of the current along the shoreline, then at an angle toward the beach; if you can't escape, float or tread water and yell and wave for help; clues: a narrow gap of darker, seemingly calmer water between areas of breaking waves, a line of foam or debris moving seaward",
+    "NOAA National Weather Service, 'Rip Currents & Beach Hazards' (weather.gov/wrn/spring-rip-currents-sm): rip currents can move at up to eight feet per second, faster than an Olympic swimmer",
+    "United States Lifesaving Association, usla.org/page/ripcurrents: average speeds 1-2 ft/s, measured as fast as 8 ft/s, faster than an Olympic swimmer; rip currents don't pull you under; escape by swimming along the shoreline then angling toward the beach, or float/tread water; yell and wave for help; signs: narrow gap of darker, seemingly calmer water between breaking waves, foam or debris moving seaward"
+  ],
+  "lines": [
+    { "text": "Stop fighting a rip current.", "caps": "Stop *fighting | a rip *current." },
+    { "text": "Swim sideways instead.", "caps": "Swim *sideways instead." },
+    { "text": "You're swimming at the beach,", "caps": "You're *swimming | at the *beach," },
+    { "text": "and suddenly, the shore is drifting away.", "caps": "and *suddenly, | the *shore | is drifting *away." },
+    { "text": "That's a rip current, a narrow river rushing out to sea,", "caps": "That's a *rip current, | a narrow *river | rushing out to *sea," },
+    { "text": "and it can move faster than an Olympic swimmer.", "caps": "it can move *faster | an *Olympic swimmer." },
+    { "text": "Swim straight back, and you'll just wear yourself out.", "caps": "Swim straight *back, | you'll just *wear | yourself *out." },
+    { "text": "Step one: relax. It pulls you out, not under.", "caps": "Step *one: | *relax. | It pulls you *out, | not *under." },
+    { "text": "Step two: swim parallel to the shore,", "caps": "Step *two: | swim *parallel | to the *shore," },
+    { "text": "then angle back to the beach.", "caps": "then *angle back | to the *beach." },
+    { "text": "Step three: if you're stuck, float, and wave and yell for help.", "caps": "Step *three: | if you're *stuck, | *float, | wave and *yell | for *help." },
+    { "text": "Here's the trick: before you go in,", "caps": "Here's the *trick: | before you *go in," },
+    { "text": "look for a calm, dark gap between the breaking waves.", "caps": "look for a *calm, | *dark gap | *breaking waves." },
+    { "text": "That calm-looking spot? That's the one to stay out of.", "caps": "That *calm-looking spot? | That's the *one | to stay *out of." }
+  ]
+}

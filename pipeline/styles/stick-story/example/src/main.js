@@ -32,7 +32,7 @@ function draw(t) {
 
 (async () => {
   try {
-    await document.fonts.load('900 100px Inter');
+    await Promise.all([document.fonts.load('900 100px Inter'), document.fonts.load('800 92px Inter')]);
     const script = await (await fetch('script.json', { cache: 'no-store' })).json();
     await loadTiming();
     buildCaptions(script);

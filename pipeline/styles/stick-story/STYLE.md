@@ -24,9 +24,11 @@ Example: `example/` = **WHAT IF THE POWER WENT OUT FOR 3 DAYS?** (34 s, 12 shots
 - Props: `phone(x, y, s, msg)`, `bottle`, `can`, `flashlight(x, y, s, on, angle)`, `backpack`.
 - Graphics: `stepCard`, `check`, `cross`, `counterPill(text, x, y, s)`, `thought(x, y, s, inner, tailX, tailY)`,
   `cinemaBars(a)` (only on the scary beat), `captionBar`.
+- Beach set (`src/core/beach.js`, `import * as Bc`): `beachMap` (top-down, breakers + rip channel), `seaSide` + `seaFront` (in the water), `beachView` (from the sand), `swimTop`, `swimmerSide`, `treader`, `pathArrow`, `energyBar`, `speech`, `ring`, `umbrellaSide`.
 - New set pieces go in `shots.js` (see `tv`, `plug`, `candle`, `bolt` in the example) or the kit if reusable.
 
 ## 3. QA pitfalls we've hit
 - Black figures vanish on night walls → `glow: true` in every night shot.
 - Figures too small in the room → h ≈ 840 for full-body shots.
 - Long captions running off screen → keep chunks short; the bar auto-shrinks but small text is hard to read.
+- First captions rendered in a serif fallback: main.js must preload the 800 weight too (fixed 2026-12-03).

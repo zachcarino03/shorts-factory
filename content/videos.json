@@ -227,6 +227,66 @@
         "maryceleste",
         "unsolvedmysteries"
       ]
+    },
+    {
+      "id": "2026-12-03-rip-current",
+      "title": "Stop Fighting a Rip Current",
+      "style": "stick-story",
+      "topic": "What to do if a rip current pulls you out",
+      "created": "2026-12-03",
+      "duration_s": 39.5,
+      "file": "out/2026-12-03-rip-current.mp4",
+      "caption": "Caught in a rip current? Don't swim straight back to the beach. Swim sideways, parallel to the shore. Follow for more.\n\nA rip current is a narrow channel of water flowing away from the beach, and the strong ones can move up to eight feet per second. That's faster than an Olympic swimmer, so fighting it just wears you out.\n\nHow to escape a rip current: it pulls you out, not under, so stay calm, swim along the shoreline until you're out of it, then angle back in. If you can't, float or tread water and wave and yell for help.\n\nBeach safety tip for before you get in: look for a calm, darker gap between the breaking waves, or foam drifting out to sea.\n\nSource: NOAA National Weather Service and the US Lifesaving Association.",
+      "hashtags": [
+        "thewhyshow",
+        "explained",
+        "didyouknow",
+        "learnontiktok",
+        "ripcurrent",
+        "beachsafety",
+        "survivaltips",
+        "oceansafety"
+      ],
+      "hashtags_ig": [
+        "ripcurrent",
+        "beachsafety",
+        "oceansafety",
+        "survivaltips",
+        "thewhyshow"
+      ],
+      "youtube_title": "What Do You Do If a Rip Current Pulls You Out?",
+      "hashtags_yt": [
+        "shorts",
+        "ripcurrent",
+        "beachsafety"
+      ],
+      "youtube_url": null,
+      "hook_score": 85.8,
+      "quality": {
+        "hook_first_second": 4,
+        "visual_change_rate": 4,
+        "subject_clear": 4,
+        "story_payoff": 4,
+        "caption_readability": 4,
+        "sound_design": 4,
+        "style_polish": 4,
+        "fact_confidence": 5
+      },
+      "experiment": null,
+      "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-03-rip-current.mp4",
+      "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-03-rip-current.jpg",
+      "status": "ready",
+      "slot": null,
+      "scheduled_for": null,
+      "posted": null,
+      "tiktok_url": null,
+      "instagram_url": null,
+      "sources": [
+        "NOAA National Weather Service, Rip Currents brochure and weather.gov/safety/ripcurrent: rip currents are channelized currents of water flowing away from shore at surf beaches; they do not pull people under, they pull people away from shore; don't swim against the current; swim out of the current along the shoreline, then at an angle toward the beach; if you can't escape, float or tread water and yell and wave for help; clues: a narrow gap of darker, seemingly calmer water between areas of breaking waves, a line of foam or debris moving seaward",
+        "NOAA National Weather Service, 'Rip Currents & Beach Hazards' (weather.gov/wrn/spring-rip-currents-sm): rip currents can move at up to eight feet per second, faster than an Olympic swimmer",
+        "United States Lifesaving Association, usla.org/page/ripcurrents: average speeds 1-2 ft/s, measured as fast as 8 ft/s, faster than an Olympic swimmer; rip currents don't pull you under; escape by swimming along the shoreline then angling toward the beach, or float/tread water; yell and wave for help; signs: narrow gap of darker, seemingly calmer water between breaking waves, foam or debris moving seaward"
+      ],
+      "notes": "First stick-story video. Hook 'Stop fighting a rip current. Swim sideways instead.' scored 85.8 (hookscore; 3 rounds of candidates, earlier best 56). kit: added the beach set (pipeline/styles/stick-story/example/src/core/beach.js): top-down beachMap with breakers + rip channel and seaward foam, seaSide/seaFront in-water view, beachView from the sand, swimTop, swimmerSide (front crawl), treader, pathArrow, energyBar, speech bubble, warning ring. Fixed a kit bug: main.js now preloads the 800-weight font (first captions rendered in a serif fallback). Captions use the channel look (outlined Inter Black, one yellow word) instead of stick-story's dark bar, for channel consistency. Voice am_michael, music tension. QA: 2 rounds (fixed a sliding pill clipped at the edge, swimmer and walker cut at frame edges, WAVES label over the hero's head, two 4-word captions shrinking, tight caption word spacing). Caption lint READY, humanizer 78.8. Render: 948 frames in ~26 s (2D)."
     }
   ]
 }

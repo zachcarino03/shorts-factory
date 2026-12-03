@@ -1,13 +1,13 @@
 {
   "producer": {
-    "state": "working",
-    "step": 10,
+    "state": "idle",
+    "step": 12,
     "steps": 12,
-    "label": "Rendering the video",
-    "detail": "Stop Fighting a Rip Current, 39.5 s",
+    "label": "Made a video: Stop Fighting a Rip Current",
+    "detail": "stick-story, 39.5 s, ready",
     "video_id": "2026-12-03-rip-current",
     "started": "2026-12-03T02:08:00Z",
-    "updated": "2026-12-03T02:16:35Z"
+    "updated": "2026-12-03T02:18:36Z"
   },
   "strategist": {
     "state": "idle",
