@@ -20,13 +20,13 @@
     "updated": "2026-12-03T00:20:00Z"
   },
   "reporter": {
-    "state": "idle",
-    "step": 0,
+    "state": "working",
+    "step": 1,
     "steps": 4,
-    "label": "Waiting for the next run",
-    "detail": null,
+    "label": "Reading the numbers",
+    "detail": "daily report, 2026-12-03",
     "video_id": null,
-    "started": null,
-    "updated": null
+    "started": "2026-12-03T01:13:51Z",
+    "updated": "2026-12-03T01:13:51Z"
   }
 }
