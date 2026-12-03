@@ -1,13 +1,13 @@
 {
   "producer": {
     "state": "working",
-    "step": 2,
+    "step": 4,
     "steps": 12,
-    "label": "Picked the topic",
-    "detail": "What to do if a rip current pulls you out",
+    "label": "Researching and fact-checking",
+    "detail": "Rip currents: what to do",
     "video_id": "2026-12-03-rip-current",
     "started": "2026-12-03T02:08:00Z",
-    "updated": "2026-12-03T02:09:00Z"
+    "updated": "2026-12-03T02:08:59Z"
   },
   "strategist": {
     "state": "idle",
