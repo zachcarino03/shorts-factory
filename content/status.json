@@ -1,13 +1,13 @@
 {
   "producer": {
     "state": "working",
-    "step": 4,
+    "step": 10,
     "steps": 12,
-    "label": "Researching and fact-checking",
-    "detail": "Rip currents: what to do",
+    "label": "Rendering the video",
+    "detail": "Stop Fighting a Rip Current, 39.5 s",
     "video_id": "2026-12-03-rip-current",
     "started": "2026-12-03T02:08:00Z",
-    "updated": "2026-12-03T02:08:59Z"
+    "updated": "2026-12-03T02:16:35Z"
   },
   "strategist": {
     "state": "idle",
