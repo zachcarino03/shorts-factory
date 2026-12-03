@@ -37,6 +37,79 @@
           "avg_watch_raw": 41.359
         }
       ]
+    },
+    {
+      "date": "2026-12-03",
+      "source": "Metricool (brandId 8488448), last 30 days",
+      "followers": {
+        "youtube": 2,
+        "instagram": null,
+        "tiktok": null
+      },
+      "note": "TikTok shows 0 views for gum at ~27h and no row for brain-freeze or Eiffel (Metricool TikTok lag or API limits). YouTube per-video stats returned null. IG Eiffel reel 0 views at ~19h. IG avg_watch_raw units unclear (seconds?).",
+      "videos": [
+        {
+          "id": "2026-12-01-swallow-gum",
+          "network": "tiktok",
+          "tiktok_url": "https://www.tiktok.com/@thewhyshow.tv/video/7714338798099811605",
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "shares": 0
+        },
+        {
+          "id": "2026-12-01-swallow-gum",
+          "network": "instagram",
+          "instagram_url": "https://www.instagram.com/reel/DgaK2SJu8ZT/",
+          "views": 133,
+          "reach": 116,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "avg_watch_raw": 40.794,
+          "retention_pct": 61.9
+        },
+        {
+          "id": "2026-12-02-brain-freeze",
+          "network": "instagram",
+          "instagram_url": "https://www.instagram.com/reel/DgcZ-IaRITd/",
+          "views": 141,
+          "reach": 126,
+          "likes": 0,
+          "comments": 0,
+          "saves": 0,
+          "shares": 0,
+          "avg_watch_raw": 8.76,
+          "retention_pct": 61.1
+        },
+        {
+          "id": "2026-12-02-eiffel-tower-sold",
+          "network": "instagram",
+          "instagram_url": "https://www.instagram.com/reel/DgbwOQPRBYC/",
+          "views": 0,
+          "reach": 0,
+          "avg_watch_raw": 10.037
+        },
+        {
+          "id": "2026-12-01-swallow-gum",
+          "network": "youtube",
+          "youtube_url": "https://www.youtube.com/watch?v=3mCz-Vkg2V0",
+          "views": null
+        },
+        {
+          "id": "2026-12-02-brain-freeze",
+          "network": "youtube",
+          "youtube_url": "https://www.youtube.com/watch?v=L0ZKhPFRwAQ",
+          "views": null
+        },
+        {
+          "id": "2026-12-02-eiffel-tower-sold",
+          "network": "youtube",
+          "youtube_url": "https://www.youtube.com/watch?v=gy1_OQzKxHY",
+          "views": null
+        }
+      ]
     }
   ]
 }

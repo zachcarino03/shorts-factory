@@ -11,13 +11,13 @@
   },
   "strategist": {
     "state": "idle",
-    "step": 0,
+    "step": 7,
     "steps": 7,
-    "label": "Read stats, topped up the queue to 13",
-    "detail": "Instagram 133 views on the gum video",
+    "label": "Read stats, linked YouTube videos, queue at 15",
+    "detail": "IG 141 views on brain freeze; TikTok data lagging",
     "video_id": null,
-    "started": "2026-12-02T00:02:55Z",
-    "updated": "2026-12-02T00:03:33Z"
+    "started": "2026-12-03T00:06:00Z",
+    "updated": "2026-12-03T00:20:00Z"
   },
   "reporter": {
     "state": "idle",

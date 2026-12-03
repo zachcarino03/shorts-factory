@@ -1,5 +1,15 @@
 # Insights (newest first)
 
+## 2026-12-03
+- Still tiny numbers (3 videos live). Instagram: gum 133 views, brain freeze 141 views (126 reach), both 0 likes/comments/saves/shares; Eiffel tower reel 0 views at ~19 h. No style conclusions yet.
+- Retention reads ~61-62% on both IG reels that have data, a decent baseline. Average watch raw units are unclear (gum 40.8, brain freeze 8.8), so don't compare them yet.
+- TikTok: gum still 0 views in Metricool at ~27 h, and no rows for the other two. Probably an API lag or limit; recheck tomorrow before calling it a TikTok problem.
+- YouTube Shorts: all three are live (links recorded) but Metricool returns no view data yet. Subscribers: 2.
+- Zero likes/shares on all posts: the ask lines may not be landing; keep testing different asks.
+- Re-planned: blood-color to top (blood types in the news), no-sleep up (sleep science trending). Added static-shock (winter) and great-dying (news: Great Dying recovery coverage).
+- Competitor pass skipped today to keep the run short (light pass only); full scan due Monday 12-07.
+- Next week: keep rotating all six styles evenly, queue now 15 items; the next two deep-dives are blood-color and no-sleep.
+
 ## 2026-12-02
 - First data: only one video live (swallow-gum, deep-dive, posted 12-01 ~21:14 +07). Sample of one: no style conclusions.
 - Instagram: 133 views, 115 reach, 0 likes/comments/saves/shares after ~17 h. Metricool avg watch time reads 41.4 (units unclear, video is 38 s).
