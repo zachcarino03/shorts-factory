@@ -1,13 +1,13 @@
 {
   "producer": {
-    "state": "idle",
-    "step": 12,
+    "state": "working",
+    "step": 2,
     "steps": 12,
-    "label": "Made a video: Stop Fighting a Rip Current",
-    "detail": "stick-story, 39.5 s, ready",
-    "video_id": "2026-12-03-rip-current",
-    "started": "2026-12-03T02:08:00Z",
-    "updated": "2026-12-03T02:18:36Z"
+    "label": "Picking the topic",
+    "detail": "The time Australia lost a war to emus",
+    "video_id": "2026-12-03-emu-war",
+    "started": "2026-12-03T08:09:11Z",
+    "updated": "2026-12-03T08:09:11Z"
   },
   "strategist": {
     "state": "idle",
