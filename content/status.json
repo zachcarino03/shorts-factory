@@ -1,13 +1,13 @@
 {
   "producer": {
     "state": "working",
-    "step": 1,
+    "step": 10,
     "steps": 12,
-    "label": "Setting up the machine",
-    "detail": "What if your shadow quit its job?",
+    "label": "Rendering the video",
+    "detail": "39.9 s, ~960 frames",
     "video_id": "2026-12-04-fantasy-shadow-quit",
     "started": "2026-12-04T08:07:54Z",
-    "updated": "2026-12-04T08:07:54Z"
+    "updated": "2026-12-04T08:30:37Z"
   },
   "strategist": {
     "state": "idle",
