@@ -21,12 +21,12 @@
   },
   "reporter": {
     "state": "idle",
-    "step": 4,
-    "steps": 4,
-    "label": "Sent the daily report: 0 ready to post",
-    "detail": null,
+    "step": 3,
+    "steps": 3,
+    "label": "Sent the daily report",
+    "detail": "2 ready to post",
     "video_id": null,
-    "started": "2026-12-03T01:13:51Z",
-    "updated": "2026-12-03T01:14:00Z"
+    "started": "2026-12-04T01:13:12Z",
+    "updated": "2026-12-04T01:13:12Z"
   }
 }
