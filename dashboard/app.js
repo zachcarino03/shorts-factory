@@ -167,8 +167,8 @@ const agentsHtml = agentCards;
 
 // ── command deck: original sprite drones that fly to their stations while working ──
 const DECK = {
-  producer: { station: [165, 150], work: [262, 150], dock: [372, 285], label: 'RENDER BAY', sub: 'video production', col: '#FFB547' },
-  approver: { station: [165, 340], work: [262, 340], dock: [372, 128], label: 'POST GATE', sub: 'your approvals', col: '#6DBE45' },
+  producer: { station: [165, 125], work: [262, 125], dock: [372, 128], label: 'RENDER BAY', sub: 'video production', col: '#FFB547' },
+  approver: { station: [165, 340], work: [262, 340], dock: [372, 300], label: 'POST GATE', sub: 'your approvals', col: '#6DBE45' },
   strategist: { station: [838, 118], work: [742, 112], dock: [632, 102], label: 'INTEL LAB', sub: 'stats + research', col: '#4FD1E8' },
   reporter: { station: [838, 318], work: [742, 312], dock: [632, 330], label: 'COMMS', sub: 'daily report', col: '#F07BA0' },
 };
