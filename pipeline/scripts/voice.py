@@ -11,8 +11,14 @@ in your stomach," / "where acid gets to work on it."). Lines are grouped into wh
 spoken in ONE pass, so the intonation flows naturally; then every cut inside a sentence is found in the audio (snapped
 to the nearest pause, else placed by length). "gap" (on a sentence's last line) = the pause after that sentence.
 Write numbers the way they're SAID. Then run words.py for the word timings.
+
+Expressive engine (2026-12-04): "engine": "chatterbox" in script.json re-voices every sentence with Chatterbox, cloning
+the Kokoro "voice" as the channel's timbre. Energy per sentence: "energy_high" (default 0.9) for the first and last
+sentence (hook + payoff) and any line marked "energy": "high"; "energy_low" (default 0.5) for the rest or lines marked
+"energy": "calm" (a number also works). Needs $CBX_PY (or ~/.faceless-shorts/cbx/bin/python) with chatterbox-tts; if it
+is missing or fails, it falls back to Kokoro and says so in lines.json ("engine": "kokoro-fallback").
 """
-import argparse, json, os, re, sys, urllib.request
+import argparse, json, os, re, subprocess, sys, tempfile, urllib.request
 from pathlib import Path
 import numpy as np
 from scipy.io import wavfile
@@ -83,9 +89,39 @@ def main():
     for i, ln in enumerate(S['lines']):
         cur.append(i)
         if re.search(r'[.?!]["\')]*$', ln['text'].strip()) or ln.get('break') or i == len(S['lines']) - 1: groups.append(cur); cur = []
+    engine = S.get('engine', 'kokoro'); hi, lo = float(S.get('energy_high', 0.9)), float(S.get('energy_low', 0.5))
+    def energy(gi, g):
+        marks = [S['lines'][i].get('energy') for i in g if S['lines'][i].get('energy') is not None]
+        val = lambda e: hi if e == 'high' else lo if e in ('calm', 'low') else float(e)
+        if marks: return max(val(e) for e in marks)
+        return hi if gi in (0, len(groups) - 1) else lo
+    takes = {}
+    if engine == 'chatterbox':
+        py = os.environ.get('CBX_PY') or str(HOME / 'cbx/bin/python')
+        ref = KDIR / f'ref_{voice}.wav'
+        if not ref.exists():                               # a neutral 8-10 s sample of the base voice = the timbre to clone
+            r = trim(np.asarray(k.create('Every day, millions of people walk past things they never really think about. '
+                                         "But once you know how they work, you can't stop noticing them.", voice=voice, speed=1.0, lang=lang)[0], dtype=np.float64))
+            wavfile.write(ref, SR, (r / (np.abs(r).max() + 1e-9) * 0.9 * 32767).astype(np.int16))
+        with tempfile.TemporaryDirectory() as td:
+            items = []
+            for gi, g in enumerate(groups):
+                e = energy(gi, g); items.append({'text': ' '.join(S['lines'][i]['text'] for i in g), 'exaggeration': e, 'cfg': 0.35 if e >= 0.8 else 0.5})
+            Path(td, 'job.json').write_text(json.dumps({'ref': str(ref), 'items': items}))
+            try:
+                if not Path(py).exists(): raise FileNotFoundError(py)
+                subprocess.run([py, str(Path(__file__).with_name('cbx_batch.py')), str(Path(td, 'job.json')), td], check=True, timeout=int(os.environ.get('CBX_TIMEOUT', 1800)))
+                for gi in range(len(groups)):
+                    sr, w = wavfile.read(Path(td, f'{gi}.wav'))
+                    w = w.astype(np.float64) / (32768.0 if w.dtype.kind == 'i' else 1.0)
+                    if w.ndim > 1: w = w.mean(axis=1)
+                    takes[gi] = trim(w)
+                print(f'chatterbox: {len(groups)} sentences, energy {hi}/{lo}', flush=True)
+            except Exception as ex:
+                print(f'WARNING chatterbox failed ({ex}); falling back to Kokoro', flush=True); engine = 'kokoro-fallback'; takes = {}
     out = [np.zeros(int(S.get('lead', 0.4) * SR))]; t = len(out[0]) / SR; lines = [None] * len(S['lines'])
-    for g in groups:
-        x = say(' '.join(S['lines'][i]['text'] for i in g))
+    for gi, g in enumerate(groups):
+        x = takes[gi] if gi in takes else say(' '.join(S['lines'][i]['text'] for i in g))
         cuts = [0.0]
         if len(g) > 1:                                    # find each cut inside the sentence
             lens = np.array([len(say(S['lines'][i]['text'])) for i in g], dtype=float)
@@ -106,7 +142,7 @@ def main():
     (P / 'data').mkdir(exist_ok=True)
     wavfile.write(P / 'data/narration.wav', SR, (y * 32767).astype(np.int16))
     dur = len(y) / SR
-    (P / 'data/lines.json').write_text(json.dumps({'duration': round(dur, 3), 'voice': voice, 'speed': speed, 'lines': lines}, indent=1))
+    (P / 'data/lines.json').write_text(json.dumps({'duration': round(dur, 3), 'voice': voice, 'speed': speed, 'engine': engine, 'lines': lines}, indent=1))
     print(f'data/narration.wav ({dur:.2f} s, {voice} x{speed}) + data/lines.json. Next: words.py')
 
 

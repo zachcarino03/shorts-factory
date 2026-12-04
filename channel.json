@@ -21,5 +21,9 @@
   "instagram_profile_url": "https://www.instagram.com/thewhyshow.tv/",
   "youtube_handle": "@thewhyshow_tv",
   "youtube_category": "Education (27)",
-  "youtube_url": "https://www.youtube.com/@thewhyshow_tv"
+  "youtube_url": "https://www.youtube.com/@thewhyshow_tv",
+  "voice_engine": "chatterbox",
+  "energy_high": 0.9,
+  "energy_low": 0.5,
+  "voice_note": "Owner 2026-12-04: liked 0.9 (hype) and 0.5 (calm). Hook, twist/reveal and payoff lines high, explaining lines calm. Base timbre = 'voice' (Kokoro), cloned by Chatterbox."
 }

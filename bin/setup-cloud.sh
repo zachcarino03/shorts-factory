@@ -37,10 +37,22 @@ command -v uv >/dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh >/de
 command -v uv >/dev/null && log "uv ok" || log "uv MISSING"
 CHROME="$CH" bash "$F/pipeline/scripts/setup.sh" 2>&1 | sed 's/^/[skill] /'
 
+# Expressive voice (Chatterbox, MIT; added 2026-12-04). Optional: if any step fails, voice.py falls back to Kokoro.
+CBX="$HOME/.faceless-shorts/cbx"; CBX_OK=0
+if [ -x "$CBX/bin/python" ] && "$CBX/bin/python" -c "import chatterbox, perth; assert perth.PerthImplicitWatermarker" 2>/dev/null; then CBX_OK=1
+elif command -v uv >/dev/null; then
+  t 120 uv venv -q -p 3.11 "$CBX" >/dev/null 2>&1
+  if [ "$(uname)" = Linux ]; then t 600 uv pip install -q -p "$CBX" torch torchaudio --index-url https://download.pytorch.org/whl/cpu >/dev/null 2>&1; fi
+  t 600 uv pip install -q -p "$CBX" chatterbox-tts "setuptools<81" >/dev/null 2>&1
+  t 900 "$CBX/bin/python" -c "from chatterbox.tts import ChatterboxTTS; ChatterboxTTS.from_pretrained(device='cpu')" >/dev/null 2>&1 && CBX_OK=1
+fi
+[ $CBX_OK = 1 ] && log "chatterbox ok ($CBX)" || log "chatterbox MISSING: videos will use the Kokoro voice"
+
 GPU=0; [ "$(uname)" = Darwin ] && GPU=1
 {
   echo "export PATH=\"$B:\$PATH\""
   echo "export CHROME=\"$CH\""
+  [ $CBX_OK = 1 ] && echo "export CBX_PY=\"$CBX/bin/python\""
   if [ $GPU = 0 ]; then echo 'export SOFTWARE_GL=1'; echo "export QS='&res=0.6&aa=0&shadow=1024'"; echo 'export FPS=24'; fi
 } > "$HOME/.factory-env"
 log "wrote ~/.factory-env"

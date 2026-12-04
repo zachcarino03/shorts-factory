@@ -27,8 +27,10 @@ For research, 2 good sources per fact is enough. Quality bar stays the same: nev
    Note the winning score in the video's `notes`.
 6. **Script.** `bash bin/new-video.sh <style> <id>`, then write `videos/<id>/script.json` by the SKILL's script rules:
    conversational, ~90-110 words (30-40 s), a hook question, a surprise/myth, a twist, a punchy last line that loops;
-   one line per cut with `caps` chunks (1-3 words, one `*`yellow word, words that are actually spoken). Voice and
-   speed from `channel.json`. Add `sources`.
+   one line per cut with `caps` chunks (1-3 words, one `*`yellow word, words that are actually spoken). Voice, speed and
+   the expressive settings from `channel.json`: put `"engine": "chatterbox"`, `energy_high`, `energy_low` in script.json, and
+   mark the hook, the twist/reveal and the payoff lines `"energy": "high"` (the rest stay calm). After voice.py, check
+   `data/lines.json` `engine`: if it says kokoro-fallback, note it in the video's `notes`. Add `sources`.
 7. **Voice + timing.** `source ~/.factory-env && pipeline/scripts/py pipeline/scripts/voice.py videos/<id> && pipeline/scripts/py pipeline/scripts/words.py videos/<id>`.
    Read `data/words.txt` to place shots on words.
 8. **Shots.** Rewrite `videos/<id>/src/shots.js`: one shot per line (or two for long lines), the camera/animation always
