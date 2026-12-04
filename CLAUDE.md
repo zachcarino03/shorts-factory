@@ -11,7 +11,7 @@ Three scheduled agents share this repo. Each run starts from a fresh clone: read
 | Producer | `prompts/producer.md` | 2x a day (9:00, 15:00) | one new video per run (`videos/<id>/`, `out/<id>.mp4`), `content/videos.json`, `content/queue.json` |
 | Strategist | `prompts/strategist.md` | daily | `content/stats.json` (scraped views), `content/insights.md`, refills `content/queue.json` |
 | Reporter | `prompts/reporter.md` | daily | one summary email to the owner, `content/reports/<date>.md` |
-| Approver | `prompts/approver.md` | 8:35, 8:50, 17:35, 17:50 | approval email with one-tap links; schedules ONLY owner-approved videos in Buffer |
+| Approver | `prompts/approver.md` | 8:35, 12:35, 17:35 | approval email with one-tap links; schedules ONLY owner-approved videos in Buffer |
 
 ## Usage budget
 These runs are paid for by the owner's Claude plan. Do the job well, but don't waste effort: read only what you need,

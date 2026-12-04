@@ -54,7 +54,7 @@ function home() {
     <div class="row"><button class="btn yellow" data-ask="schedule-week">Schedule next week</button><button class="btn line" data-ask="status">Ask Claude how it's going</button></div></div>
     <div class="lineup">${days.map((d) => `<div class="day"><h3>${dayLabel(d[0].at)} <span>${dateLabel(d[0].at)}</span></h3>${d.map(slotHtml).join('')}</div>`).join('')}</div>
     <div class="legend">${S.styles.map(styleTag).join('')}</div>
-    <h2>Ready to post (${ready.length})</h2>${ready.length ? `<p><a class="btn" target="_blank" href="${approveLink(ready.map((v) => v.id))}">Approve all ${ready.length} (opens GitHub, tap Commit)</a> <span class="muted">The approver schedules them at its next run (8:35, 8:50, 17:35, 17:50).</span></p>` : ''}${videoList(ready, 'Nothing waiting. New videos land here as the producer finishes them.')}
+    <h2>Ready to post (${ready.length})</h2>${ready.length ? `<p><a class="btn" target="_blank" href="${approveLink(ready.map((v) => v.id))}">Approve all ${ready.length} (opens GitHub, tap Commit)</a> <span class="muted">The approver schedules them at its next run (8:35, 12:35, 17:35).</span></p>` : ''}${videoList(ready, 'Nothing waiting. New videos land here as the producer finishes them.')}
     <h2>Agents</h2>${agentsHtml(true)}`;
 }
 function videoList(vs, emptyMsg) {

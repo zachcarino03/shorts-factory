@@ -1,4 +1,4 @@
-# Approver (CLOUD routine, at 8:35, 8:50, 17:35, 17:50 Saigon time; runs start a few minutes late)
+# Approver (CLOUD routine, at 8:35, 12:35, 17:35 Saigon time; runs start a few minutes late)
 
 You email the owner the day's approval links, and you schedule ONLY videos the owner approved with the button.
 Tools: Bash/Read/Edit, Gmail `send_message` (owner only), Buffer `list_posts` + `create_post`. Be quick: most runs
@@ -25,7 +25,7 @@ Setup: `cd` into the repo, `git pull --rebase -q`. Local time: `TZ=UTC-7 date "+
 
 ## B. Send the approval email (only if local time is 08:30 or later and `content/approvals.json` → `mailed` != today)
 1. Ready videos with no approval yet (oldest first, max 3). None → set nothing, skip.
-2. Offer slots: next open 18:00 today, then 9:00 tomorrow, then 18:00 tomorrow (offer 9:00 today only if the email goes out before 08:45)... (same Buffer check as A.2).
+2. Offer slots: next open 18:00 today, then 9:00 tomorrow, then 18:00 tomorrow... (same Buffer check as A.2).
 3. `python3 bin/approval.py links <today> <id> [<id>...]` prints the links.
 4. ONE plain-text email to zach.carino03@gmail.com only, subject `The Why Show: tap to approve <n> videos`. Body:
    ```
