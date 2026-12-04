@@ -1,13 +1,13 @@
 {
   "producer": {
     "state": "working",
-    "step": 2,
+    "step": 4,
     "steps": 12,
-    "label": "Picking the topic",
-    "detail": "Why do doorknobs shock you in winter?",
+    "label": "Researching the facts",
+    "detail": "static shock: volts, humidity, the key trick",
     "video_id": "2026-12-04-static-shock",
     "started": "2026-12-03T08:09:11Z",
-    "updated": "2026-12-04T02:07:46Z"
+    "updated": "2026-12-04T02:08:17Z"
   },
   "strategist": {
     "state": "idle",
