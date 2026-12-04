@@ -1,0 +1,97 @@
+{
+ "duration": 44.896,
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Stop touching doorknobs with your finger in winter.",
+   "start": 0.4,
+   "end": 3.265
+  },
+  {
+   "i": 1,
+   "text": "Use your key instead, and here's why.",
+   "start": 3.545,
+   "end": 5.604
+  },
+  {
+   "i": 2,
+   "text": "Every step on the carpet trades tiny electrons with your shoes,",
+   "start": 5.884,
+   "end": 9.534
+  },
+  {
+   "i": 3,
+   "text": "and your body keeps storing the extra charge.",
+   "start": 9.964,
+   "end": 12.626
+  },
+  {
+   "i": 4,
+   "text": "In summer, damp air carries it away.",
+   "start": 12.906,
+   "end": 14.878
+  },
+  {
+   "i": 5,
+   "text": "But winter air is bone dry, especially with the heating on,",
+   "start": 15.158,
+   "end": 19.078
+  },
+  {
+   "i": 6,
+   "text": "so the charge can build past ten thousand volts.",
+   "start": 19.518,
+   "end": 22.545
+  },
+  {
+   "i": 7,
+   "text": "Then your finger gets near the metal,",
+   "start": 22.825,
+   "end": 25.145
+  },
+  {
+   "i": 8,
+   "text": "and it all jumps across in one tiny spark.",
+   "start": 25.245,
+   "end": 27.987
+  },
+  {
+   "i": 9,
+   "text": "Sounds deadly, right?",
+   "start": 28.267,
+   "end": 29.518
+  },
+  {
+   "i": 10,
+   "text": "But it's so little charge, over so fast, that it just stings.",
+   "start": 29.798,
+   "end": 33.514
+  },
+  {
+   "i": 11,
+   "text": "The weird part?",
+   "start": 33.794,
+   "end": 34.761
+  },
+  {
+   "i": 12,
+   "text": "Scientists still can't fully explain how rubbing moves charge.",
+   "start": 35.041,
+   "end": 38.651
+  },
+  {
+   "i": 13,
+   "text": "So for now, tap the metal with your key,",
+   "start": 38.931,
+   "end": 41.101
+  },
+  {
+   "i": 14,
+   "text": "and let the key take the zap, not you.",
+   "start": 41.561,
+   "end": 43.716
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+  "title": "Why Do Doorknobs Zap You in Winter?",
+  "title_card": "WHY DO DOORKNOBS | *ZAP YOU?",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.4,
+  "outro": 0.9,
+  "gap": 0.28,
+  "music": "bed",
+  "sources": [
+    "Northeastern Global News, 'Are you tired of being zapped? These 10 tips can help you combat static electricity' (Prof. Ivana Dimitrova, 2025): rubbing materials trade electrons; water molecules in humid air carry the extra charge away; dry winter air lets it build up; static is generally harmless; touch metal with a key or coin first. https://news.northeastern.edu/2025/01/24/get-rid-of-static-tips/",
+    "Discovery, 'Here's Why Static Shock Is Worse in Winter': dry air, and indoor heating makes winter air even drier. https://www.discovery.com/science/Heres-Why-Static-Shock-Is-Worse-Winter",
+    "ESD Association typical electrostatic voltages (as cited by Smartfog and Keyence): walking across carpet at 10-20% relative humidity can reach 35,000 V (1,500 V at 65-90% RH); walking on vinyl at low humidity over 10,000 V; the danger depends on current and duration, not voltage. https://www.smartfog.com/insights/how-many-volts-is-static-electricity-why-it-matters-for-electronics/ , https://www.keyence.com/products/static/resources/static-control-resources/how-humidity-affects-static-electricity-and-what-you-can-do-about-it.jsp",
+    "Science News, 'Squishy materials reveal new physics of static electricity': scientists still don't understand how the charge transfer works. https://www.sciencenews.org/article/static-electricity-charge-triboelectric",
+    "Sobarzo et al., Nature 2025, 'Spontaneous ordering of identical materials into a triboelectric series' (ERC news: 'Scientists uncover missing link in static electricity mystery'). https://erc.europa.eu/news-events/news/scientists-uncover-missing-link-static-electricity-mystery"
+  ],
+  "lines": [
+    { "text": "Stop touching doorknobs with your finger in winter.", "caps": "STOP *TOUCHING | *DOORKNOBS | IN *WINTER" },
+    { "text": "Use your key instead, and here's why.", "caps": "USE YOUR *KEY | AND HERE'S *WHY" },
+    { "text": "Every step on the carpet trades tiny electrons with your shoes,", "caps": "EVERY *STEP | ON THE *CARPET | TRADES *ELECTRONS | WITH YOUR *SHOES" },
+    { "text": "and your body keeps storing the extra charge.", "caps": "AND YOUR *BODY | KEEPS *STORING | THE EXTRA *CHARGE" },
+    { "text": "In summer, damp air carries it away.", "caps": "IN *SUMMER | DAMP *AIR | CARRIES IT *AWAY" },
+    { "text": "But winter air is bone dry, especially with the heating on,", "caps": "BUT *WINTER | IS BONE *DRY | *HEATING ON" },
+    { "text": "so the charge can build past ten thousand volts.", "caps": "SO THE *CHARGE | CAN *BUILD | PAST 10,000 *VOLTS" },
+    { "text": "Then your finger gets near the metal,", "caps": "YOUR *FINGER | NEAR THE *METAL" },
+    { "text": "and it all jumps across in one tiny spark.", "caps": "IT ALL *JUMPS | ONE TINY *SPARK" },
+    { "text": "Sounds deadly, right?", "caps": "SOUNDS *DEADLY?" },
+    { "text": "But it's so little charge, over so fast, that it just stings.", "caps": "SO LITTLE *CHARGE | OVER SO *FAST | IT JUST *STINGS" },
+    { "text": "The weird part?", "caps": "THE *WEIRD PART?" },
+    { "text": "Scientists still can't fully explain how rubbing moves charge.", "caps": "*SCIENTISTS | STILL CAN'T *EXPLAIN | HOW *RUBBING | MOVES *CHARGE" },
+    { "text": "So for now, tap the metal with your key,", "caps": "SO FOR *NOW | TAP THE *METAL | WITH YOUR *KEY" },
+    { "text": "and let the key take the zap, not you.", "caps": "LET THE *KEY | TAKE THE *ZAP | NOT *YOU" }
+  ]
+}

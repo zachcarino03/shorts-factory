@@ -66,6 +66,14 @@ intestine · `K.gutTube(y, t)` straight gut close-up.
 **Graphics** `K.pill(text, x, y, size, bg, fg, scale)` · `K.tag(text, x, y, targetX, targetY, size, scale)` · `K.redX(x, y, s, alpha)`
 · `K.arrow(x, y, len, angle, alpha)` · `K.warning(x, y, s)` · `K.chomper(x, y, r, open, flip)` (enzymes) · `K.burst(x, y, s, a)`
 · `K.speedLines(x, y, a)` · `K.shockLines(x, y, r, a)` · `bigText(text, x, y, size, fill, rot, scale)` (e.g. "GULP!").
+**Static electricity set (2026-12-04)** `K.C2` extra flat tones (metal, door, water, winter sky, carpet) · `K.electron(x, y, r, a)`
+· `K.spark(x1, y1, x2, y2, seed, a, w)` (flicker: seed = floor(t*24)) · `K.hand(x, y, s, rot, 'point'|'key'|'fist')` side-view hand,
+sleeve off-screen left, returns the fingertip / key tip · `K.key(x, y, s, rot)` · `K.doorClose(kx, ky, r)` + `K.knob()` · `K.carpet(y)`
+· `K.shoe(x, y, s, lift)` · `K.windowView(x, y, w, h, 'summer'|'winter', t)` · `K.drop(x, y, s, a)` · `K.radiator(x, y, w, t, heat)`
+· `K.gauge(x, y, s, v, label)` · `K.board(x, y, w, h)` chalkboard. Hero: `zap: 0..1` (+ `zapT: t`) makes the hair stand up;
+new arm poses `K.ARM.head` (scratch), `reach`, `hold` (show a prop to camera).
+**Title card** `script.json` `"title_card": "WHY DO DOORKNOBS | *ZAP YOU?"` draws the hook big at y 420 for the first 0.6 s
+(frame 0 = the cover; captions start after it). Compose shot 1 so the subject sits below y 650.
 **Backgrounds** `K.room()` (A, real world) · `K.xray(t)` (B, x-ray film + scan line) · `K.insideStomach(t, acid)` (C, macro).
 New topic = new components: add them to kit.js in the same look (flat fills, one darker shade, one light highlight, ink
 outlines only on graphics), document them here, and check them full size.

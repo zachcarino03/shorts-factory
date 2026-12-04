@@ -360,6 +360,68 @@
         "youtube": "6b121fa65d26d3b54cf52b37"
       },
       "approved": "2026-12-04 by owner in Claude session"
+    },
+    {
+      "id": "2026-12-04-static-shock",
+      "title": "Why Do Doorknobs Zap You in Winter?",
+      "style": "inside-out",
+      "topic": "Why do you get shocked touching a doorknob in winter?",
+      "created": "2026-12-04",
+      "duration_s": 44.9,
+      "file": "out/2026-12-04-static-shock.mp4",
+      "caption": "Why do doorknobs shock you in winter? Your body is carrying a static charge that can top 10,000 volts. Here's the fix.\n\nThat doorknob shock is static electricity. Walk across a carpet and your shoes swap electrons with the fibers, and your body keeps the extra. In July, damp air bleeds it off. In December the air is dry, and a radiator or furnace dries it out even more, so the charge keeps piling up until your finger gets near metal and it jumps in one spark.\n\nA static shock stings but it's harmless. Huge voltage, tiny charge, and it's over in a split second. A Northeastern physicist suggests tapping the knob with your key or a coin first, so the spark lands on the key instead of your fingertip. And the weird part: scientists still can't fully explain how rubbing two things together moves charge in the first place.\n\nFollow for more everyday science.",
+      "hashtags": [
+        "thewhyshow",
+        "explained",
+        "didyouknow",
+        "learnontiktok",
+        "staticelectricity",
+        "staticshock",
+        "science"
+      ],
+      "hashtags_ig": [
+        "staticelectricity",
+        "staticshock",
+        "everydayscience",
+        "science",
+        "didyouknow"
+      ],
+      "youtube_title": "Why Do Doorknobs Zap You in Winter?",
+      "hashtags_yt": [
+        "shorts",
+        "staticelectricity",
+        "science"
+      ],
+      "youtube_url": null,
+      "hook_score": 85.6,
+      "quality": {
+        "hook_first_second": 4,
+        "title_card": 4,
+        "visual_change_rate": 4,
+        "subject_clear": 4,
+        "story_payoff": 4,
+        "caption_readability": 5,
+        "sound_design": 4,
+        "style_polish": 4,
+        "fact_confidence": 5
+      },
+      "experiment": null,
+      "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-04-static-shock.mp4",
+      "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-04-static-shock.jpg",
+      "status": "ready",
+      "slot": null,
+      "scheduled_for": null,
+      "posted": null,
+      "tiktok_url": null,
+      "instagram_url": null,
+      "sources": [
+        "Northeastern Global News, 'Are you tired of being zapped? These 10 tips can help you combat static electricity' (Prof. Ivana Dimitrova, 2025): rubbing materials trade electrons; water molecules in humid air carry the extra charge away; dry winter air lets it build up; static is generally harmless; touch metal with a key or coin first. https://news.northeastern.edu/2025/01/24/get-rid-of-static-tips/",
+        "Discovery, 'Here's Why Static Shock Is Worse in Winter': dry air, and indoor heating makes winter air even drier. https://www.discovery.com/science/Heres-Why-Static-Shock-Is-Worse-Winter",
+        "ESD Association typical electrostatic voltages (as cited by Smartfog and Keyence): walking across carpet at 10-20% relative humidity can reach 35,000 V (1,500 V at 65-90% RH); walking on vinyl at low humidity over 10,000 V; the danger depends on current and duration, not voltage. https://www.smartfog.com/insights/how-many-volts-is-static-electricity-why-it-matters-for-electronics/ , https://www.keyence.com/products/static/resources/static-control-resources/how-humidity-affects-static-electricity-and-what-you-can-do-about-it.jsp",
+        "Science News, 'Squishy materials reveal new physics of static electricity': scientists still don't understand how the charge transfer works. https://www.sciencenews.org/article/static-electricity-charge-triboelectric",
+        "Sobarzo et al., Nature 2025, 'Spontaneous ordering of identical materials into a triboelectric series' (ERC news: 'Scientists uncover missing link in static electricity mystery'). https://erc.europa.eu/news-events/news/scientists-uncover-missing-link-static-electricity-mystery"
+      ],
+      "notes": "First inside-out video. Hook 'Stop touching doorknobs with your finger in winter. Use your key instead.' scored 85.6 (hookscore, round 1 of 5 candidates). 18 shots, 2D canvas render 1078 frames in 25 s. QA: 2 rounds (warning sign collided with raised hand and vanished under the red X; drops overlapped the humidity gauge; stray dot before the 10,000 V pill popped; closing spark ran off-screen). kit: added inside-out title card (captions.js TITLE + main.js), static-electricity set in kit.js (electron, spark, side-view hand point/key, key, doorClose/knob, carpet, shoe, windowView summer/winter, drop, radiator, gauge, chalkboard), hero static hair (zap) and arm poses head/reach/hold; documented in STYLE.md. Caption lint READY, humanizer 61.7 REVIEW (no machine fingerprints)."
     }
   ]
 }

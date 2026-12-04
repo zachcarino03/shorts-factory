@@ -222,6 +222,9 @@ export const ARM = {
   point: { e: [240, -90], h: [205, -300] },    // index finger up (pass finger: angle)
   wave: { e: [250, -120], h: [300, -330] },
   hip: { e: [250, 20], h: [150, 110] },
+  head: { e: [262, -190], h: [118, -440] },    // hand on top of the head (scratching, confused)
+  reach: { e: [300, -130], h: [440, -110] },   // arm out to the side (reaching a doorknob)
+  hold: { e: [230, -20], h: [250, -230] },     // hand up in front, showing a prop to camera
 };
 export const armPose = (a, b, t) => ({ e: [lerp(a.e[0], b.e[0], t), lerp(a.e[1], b.e[1], t)], h: [lerp(a.h[0], b.h[0], t), lerp(a.h[1], b.h[1], t)] });
 /** mouth position in the man's local coords (for things going in / out of the mouth) */
@@ -270,6 +273,15 @@ function skeletonTorso(pulse) {
 }
 function head(o) {
   ctx.save(); ctx.translate(0, -350);
+  // static hair: o.zap 0..1 makes spikes stand up from the scalp (charged-up hair)
+  if (o.zap > 0) {
+    ctx.fillStyle = C.hair;
+    for (let i = 0; i < 13; i++) {
+      const a = -Math.PI + 0.22 + i * (Math.PI - 0.44) / 12, len = (38 + rnd(i) * 36) * o.zap + Math.sin((o.zapT || 0) * 30 + i * 2) * 5 * o.zap;
+      const bx = Math.cos(a) * 108, by = -34 + Math.sin(a) * 86, w = 0.13;
+      ctx.beginPath(); ctx.moveTo(Math.cos(a - w) * 100, -34 + Math.sin(a - w) * 80); ctx.lineTo(bx + Math.cos(a) * len, by + Math.sin(a) * len); ctx.lineTo(Math.cos(a + w) * 100, -34 + Math.sin(a + w) * 80); ctx.closePath(); ctx.fill();
+    }
+  }
   ell(0, -34, 116, 94, C.hair);
   for (const sd of [-1, 1]) { ell(sd * 104, 14, 22, 28, C.skin); ell(sd * 106, 14, 10, 15, C.skinShade); }
   ell(0, 12, 102, 112, C.skin);
@@ -343,3 +355,116 @@ export function foodAt(u) {
   const P = FOOD_PATH, n = P.length - 1, k = clamp(u) * n, i = Math.min(n - 1, Math.floor(k)), f = k - i;
   return [lerp(P[i][0], P[i + 1][0], f), lerp(P[i][1], P[i + 1][1], f)];
 }
+
+// ═════════════════════════ STATIC ELECTRICITY (added 2026-12-04, static-shock) ═════════════════════════
+// Extra flat tones for these props (metal, wood door, water, winter sky). Same flat rules: one darker shade, one highlight.
+export const C2 = { metal: '#B9C2CC', metalShade: '#8E99A6', metalHi: '#E6EBF0', door: '#C8734A', doorShade: '#AE5F3B', doorHi: '#D88A60',
+  water: '#6CB8E6', waterShade: '#4F9FD0', winterSky: '#A9B8C8', carpet: '#C9566E', carpetHi: '#D4637C', wall: '#EDE6D8' };
+/** one electron: yellow dot with an ink outline and a minus sign */
+export function electron(x, y, r = 22, a = 1) {
+  if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a;
+  ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fillStyle = C.yellow; ctx.fill(); ctx.lineWidth = Math.max(3, r * 0.18); ctx.strokeStyle = C.ink; ctx.stroke();
+  ctx.fillStyle = C.ink; ctx.fillRect(x - r * 0.5, y - r * 0.13, r, r * 0.26); ctx.restore();
+}
+/** a spark between two points: yellow zig-zag with a white core (seed changes the zig-zag, flicker it per frame) */
+export function spark(x1, y1, x2, y2, seed = 0, a = 1, w = 16) {
+  if (a <= 0) return; const n = 7, dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, pts = [[x1, y1]];
+  for (let i = 1; i < n; i++) { const k = i / n, o = (rnd(seed * 13 + i) - 0.5) * Math.min(90, L * 0.35); pts.push([x1 + dx * k + nx * o, y1 + dy * k + ny * o]); }
+  pts.push([x2, y2]);
+  ctx.save(); ctx.globalAlpha *= a; line(pts, C.ink, w + 10); line(pts, C.yellow, w); line(pts, C.white, w * 0.35); ctx.restore();
+}
+/** a flat hand seen from the side, pointing right (origin = wrist). mode 'point' (index out) | 'key' (pinching a key) | 'fist'.
+ *  Sleeve runs off to the left. Returns the tip [x, y] in world coords (fingertip or key tip). */
+export function hand(x, y, s = 1, rot = 0, mode = 'point') {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  rr(-700, -78, 690, 156, 30); ctx.fillStyle = C.shirt; ctx.fill(); rr(-700, 28, 690, 50, [0, 0, 30, 30]); ctx.fillStyle = C.shirtShade; ctx.fill();
+  rr(-40, -50, 70, 100, 20); ctx.fillStyle = C.skin; ctx.fill();
+  let tip = [0, 0];
+  if (mode === 'key') { key(150, -26, 0.95, 0); tip = [150 + 0.95 * 250, -26]; }
+  ell(60, 0, 82, 64, C.skin);
+  for (let i = 0; i < (mode === 'point' ? 3 : 4); i++) { const fy = (mode === 'point' ? 2 : -30) + i * 24; rr(78, fy, 78, 30, 15); ctx.fillStyle = C.skin; ctx.fill(); ctx.strokeStyle = C.skinShade; ctx.lineWidth = 4; ctx.stroke(); }
+  if (mode === 'point') { rr(90, -46, 150, 38, 19); ctx.fillStyle = C.skin; ctx.fill(); ell(222, -36, 12, 8, C.white); ctx.globalAlpha = 0.5; ell(222, -36, 12, 8, C.skin); ctx.globalAlpha = 1; tip = [242, -27]; }
+  ctx.save(); ctx.translate(80, -50); ctx.rotate(-0.35); rr(-10, -24, 92, 40, 20); ctx.fillStyle = C.skin; ctx.fill(); ctx.strokeStyle = C.skinShade; ctx.lineWidth = 4; ctx.stroke(); ctx.restore();
+  ctx.restore();
+  const c = Math.cos(rot), sn = Math.sin(rot);
+  return [x + (tip[0] * c - tip[1] * sn) * s, y + (tip[0] * sn + tip[1] * c) * s];
+}
+/** a flat metal key: round bow at (x, y), shaft and teeth to the right (length ~250*s) */
+export function key(x, y, s = 1, rot = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  rr(40, -13, 210, 26, 8); ctx.fillStyle = C2.metal; ctx.fill(); ctx.fillStyle = C2.metalShade; ctx.fillRect(40, 4, 210, 9);
+  ctx.beginPath(); ctx.moveTo(150, 12); for (const [px, py] of [[160, 40], [178, 30], [190, 46], [206, 32], [222, 44], [236, 12]]) ctx.lineTo(px, py); ctx.closePath(); ctx.fillStyle = C2.metal; ctx.fill();
+  ctx.beginPath(); ctx.arc(0, 0, 52, 0, TAU); ctx.fillStyle = C2.metal; ctx.fill(); ctx.beginPath(); ctx.arc(-14, -8, 16, 0, TAU); ctx.fillStyle = C.bg; ctx.fill();
+  ctx.beginPath(); ctx.arc(8, 6, 40, 0.1, 1.6); ctx.strokeStyle = C2.metalShade; ctx.lineWidth = 8; ctx.stroke();
+  ctx.restore();
+}
+/** close-up of a wooden door with a round metal knob at (kx, ky); wall to the left. r = knob radius */
+export function doorClose(kx = 660, ky = 880, r = 100) {
+  fillAll(C2.wall);
+  ctx.fillStyle = C2.door; ctx.fillRect(kx - 250, -300, 1400, H + 600);
+  ctx.fillStyle = C2.doorShade; ctx.fillRect(kx - 250, -300, 26, H + 600);
+  rr(kx + 40, 120, 520, 560, 18); ctx.lineWidth = 16; ctx.strokeStyle = C2.doorShade; ctx.stroke();
+  rr(kx + 40, 1120, 520, 700, 18); ctx.stroke();
+  ctx.strokeStyle = C2.doorHi; ctx.lineWidth = 6; rr(kx + 52, 132, 496, 536, 12); ctx.stroke();
+  knob(kx, ky, r);
+}
+export function knob(x, y, r = 100) {
+  ell(x + 10, y + 8, r * 0.78, r * 0.78, C2.doorShade);
+  circle(x, y, r * 0.72, C2.metalShade); circle(x, y, r, C2.metal);
+  ctx.beginPath(); ctx.arc(x, y, r, 0.3, 1.9); ctx.lineWidth = r * 0.2; ctx.strokeStyle = C2.metalShade; ctx.stroke();
+  ell(x - r * 0.35, y - r * 0.38, r * 0.32, r * 0.2, C2.metalHi, -0.6);
+}
+/** carpet floor from y down, with fibre ticks that drift with offset (scroll) */
+export function carpet(y, off = 0) {
+  ctx.fillStyle = C2.carpet; ctx.fillRect(-300, y, W + 600, H + 300 - y);
+  ctx.strokeStyle = C2.carpetHi; ctx.lineWidth = 6; ctx.lineCap = 'round';
+  for (let i = 0; i < 160; i++) { const fx = ((rnd(i) * 1700 + off) % 1700) - 300, fy = y + 20 + rnd(i + 50) * 700; ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(fx + (rnd(i + 9) - 0.5) * 14, fy - 24); ctx.stroke(); }
+}
+/** side-view sneaker with the pant leg above it; (x, y) = sole bottom centre */
+export function shoe(x, y, s = 1, lift = 0) {
+  ctx.save(); ctx.translate(x, y - lift); ctx.scale(s, s);
+  rr(-120, -760, 200, 640, 50); ctx.fillStyle = C.pants; ctx.fill(); rr(20, -760, 60, 640, [0, 50, 50, 0]); ctx.fillStyle = C.pantsShade; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-130, -40); ctx.lineTo(-130, -170); ctx.quadraticCurveTo(-60, -190, 20, -160); ctx.quadraticCurveTo(80, -110, 190, -90); ctx.quadraticCurveTo(250, -75, 250, -40); ctx.closePath();
+  ctx.fillStyle = C.shirt; ctx.fill(); ctx.strokeStyle = C.shirtShade; ctx.lineWidth = 10; ctx.beginPath(); for (const k of [0, 1, 2]) { ctx.moveTo(-10 + k * 40, -150 + k * 18); ctx.lineTo(30 + k * 40, -140 + k * 18); } ctx.stroke();
+  rr(-140, -46, 400, 46, 20); ctx.fillStyle = C.white; ctx.fill(); ctx.fillStyle = C.gumEdge; ctx.fillRect(-130, -12, 380, 8);
+  ctx.restore();
+}
+/** a window at (x, y) size w x h: mode 'summer' (sun, blue sky) | 'winter' (grey sky, falling snow, snow on the sill) */
+export function windowView(x, y, w, h, mode, t) {
+  rr(x - 24, y - 24, w + 48, h + 48, 22); ctx.fillStyle = C.white; ctx.fill();
+  ctx.save(); rr(x, y, w, h, 10); ctx.clip();
+  ctx.fillStyle = mode === 'winter' ? C2.winterSky : C.sky; ctx.fillRect(x, y, w, h);
+  if (mode === 'summer') { circle(x + w * 0.7, y + h * 0.3, 70, C.yellow); ell(x + w * 0.3, y + h * 0.55, 80, 34, C.white); ell(x + w * 0.38, y + h * 0.5, 56, 38, C.white); ctx.fillStyle = C.leaf; ctx.fillRect(x, y + h * 0.85, w, h); }
+  else { ctx.fillStyle = C.white; ctx.fillRect(x, y + h * 0.84, w, h); for (let i = 0; i < 40; i++) { const sx = x + rnd(i) * w + Math.sin(t * 1.5 + i) * 14, sy = y + ((rnd(i + 30) * h + t * (60 + rnd(i + 3) * 60)) % h); circle(sx, sy, 5 + rnd(i + 7) * 6, C.white); } }
+  ctx.restore();
+  ctx.fillStyle = C.white; ctx.fillRect(x + w / 2 - 8, y, 16, h); ctx.fillRect(x, y + h / 2 - 8, w, 16);
+  if (mode === 'winter') ell(x + w / 2, y + h + 22, w / 2 + 20, 16, C.white);
+}
+/** a water droplet (for humid air) */
+export function drop(x, y, s = 1, a = 1) {
+  if (a <= 0 || s <= 0) return; ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.scale(s, s);
+  ctx.beginPath(); ctx.moveTo(0, -34); ctx.quadraticCurveTo(26, -4, 24, 10); ctx.arc(0, 10, 24, 0, Math.PI); ctx.quadraticCurveTo(-26, -4, 0, -34); ctx.fillStyle = C2.water; ctx.fill();
+  ell(-8, 8, 6, 10, C2.metalHi, 0.3); ctx.restore();
+}
+/** a radiator (top at y) with rising heat waves (heat 0..1) */
+export function radiator(x, y, w, t, heat = 1) {
+  const n = Math.round(w / 56);
+  for (let i = 0; i < n; i++) { rr(x + i * 56, y, 46, 300, 18); ctx.fillStyle = C.white; ctx.fill(); rr(x + i * 56 + 30, y, 16, 300, [0, 18, 18, 0]); ctx.fillStyle = C.gumEdge; ctx.fill(); }
+  rr(x - 10, y + 250, n * 56 + 10, 26, 10); ctx.fillStyle = C.gumEdge; ctx.fill();
+  if (heat > 0) { ctx.save(); ctx.globalAlpha = heat * 0.85; ctx.strokeStyle = C.pot; ctx.lineWidth = 12; ctx.lineCap = 'round';
+    for (let k = 0; k < 4; k++) { const ph = (t * 0.7 + k * 0.25) % 1, bx = x + (k + 0.5) * (n * 56) / 4; ctx.globalAlpha = heat * 0.85 * Math.sin(ph * Math.PI); ctx.beginPath();
+      for (let j = 0; j <= 20; j++) { const yy = y - 30 - ph * 240 - j * 8; const xx = bx + Math.sin(j * 0.6 + t * 5 + k) * 18; j ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); } ctx.stroke(); }
+    ctx.restore(); }
+}
+/** a dial gauge: v 0..1 (left = low), red zone on the left third; label under it */
+export function gauge(x, y, s, v, label) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.beginPath(); ctx.arc(0, 0, 200, Math.PI, TAU); ctx.lineTo(200, 40); ctx.lineTo(-200, 40); ctx.closePath(); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 10; ctx.strokeStyle = C.ink; ctx.stroke();
+  ctx.lineWidth = 34; ctx.beginPath(); ctx.arc(0, 0, 150, Math.PI, Math.PI * 1.33); ctx.strokeStyle = C.red; ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, 0, 150, Math.PI * 1.36, TAU); ctx.strokeStyle = C2.water; ctx.stroke();
+  const a = Math.PI + clamp(v) * Math.PI; line([[0, 0], [Math.cos(a) * 160, Math.sin(a) * 160]], C.ink, 14); circle(0, 0, 22, C.ink);
+  if (label) { ctx.font = '900 46px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.ink; ctx.fillText(label, 0, 90); }
+  ctx.restore();
+}
+/** a chalkboard (navy board, white frame) */
+export function board(x, y, w, h) { rr(x - 20, y - 20, w + 40, h + 40, 20); ctx.fillStyle = C2.door; ctx.fill(); rr(x, y, w, h, 10); ctx.fillStyle = C.navy; ctx.fill(); }
