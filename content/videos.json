@@ -275,9 +275,9 @@
       "experiment": null,
       "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-03-rip-current.mp4",
       "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-03-rip-current.jpg",
-      "status": "ready",
-      "slot": null,
-      "scheduled_for": null,
+      "status": "scheduled",
+      "slot": "18:00",
+      "scheduled_for": "2026-12-04T18:00:00+07:00",
       "posted": null,
       "tiktok_url": null,
       "instagram_url": null,
@@ -286,7 +286,13 @@
         "NOAA National Weather Service, 'Rip Currents & Beach Hazards' (weather.gov/wrn/spring-rip-currents-sm): rip currents can move at up to eight feet per second, faster than an Olympic swimmer",
         "United States Lifesaving Association, usla.org/page/ripcurrents: average speeds 1-2 ft/s, measured as fast as 8 ft/s, faster than an Olympic swimmer; rip currents don't pull you under; escape by swimming along the shoreline then angling toward the beach, or float/tread water; yell and wave for help; signs: narrow gap of darker, seemingly calmer water between breaking waves, foam or debris moving seaward"
       ],
-      "notes": "First stick-story video. Hook 'Stop fighting a rip current. Swim sideways instead.' scored 85.8 (hookscore; 3 rounds of candidates, earlier best 56). kit: added the beach set (pipeline/styles/stick-story/example/src/core/beach.js): top-down beachMap with breakers + rip channel and seaward foam, seaSide/seaFront in-water view, beachView from the sand, swimTop, swimmerSide (front crawl), treader, pathArrow, energyBar, speech bubble, warning ring. Fixed a kit bug: main.js now preloads the 800-weight font (first captions rendered in a serif fallback). Captions use the channel look (outlined Inter Black, one yellow word) instead of stick-story's dark bar, for channel consistency. Voice am_michael, music tension. QA: 2 rounds (fixed a sliding pill clipped at the edge, swimmer and walker cut at frame edges, WAVES label over the hero's head, two 4-word captions shrinking, tight caption word spacing). Caption lint READY, humanizer 78.8. Render: 948 frames in ~26 s (2D)."
+      "notes": "First stick-story video. Hook 'Stop fighting a rip current. Swim sideways instead.' scored 85.8 (hookscore; 3 rounds of candidates, earlier best 56). kit: added the beach set (pipeline/styles/stick-story/example/src/core/beach.js): top-down beachMap with breakers + rip channel and seaward foam, seaSide/seaFront in-water view, beachView from the sand, swimTop, swimmerSide (front crawl), treader, pathArrow, energyBar, speech bubble, warning ring. Fixed a kit bug: main.js now preloads the 800-weight font (first captions rendered in a serif fallback). Captions use the channel look (outlined Inter Black, one yellow word) instead of stick-story's dark bar, for channel consistency. Voice am_michael, music tension. QA: 2 rounds (fixed a sliding pill clipped at the edge, swimmer and walker cut at frame edges, WAVES label over the hero's head, two 4-word captions shrinking, tight caption word spacing). Caption lint READY, humanizer 78.8. Render: 948 frames in ~26 s (2D).",
+      "buffer_post_ids": {
+        "tiktok": "6b121fa02171fcbd6bfe5ac9",
+        "instagram": "6b121fa1714919c4a85b17de",
+        "youtube": "6b121fa22171fcbd6bfe5b54"
+      },
+      "approved": "2026-12-04 by owner in Claude session"
     },
     {
       "id": "2026-12-03-emu-war",
@@ -335,9 +341,9 @@
       "experiment": null,
       "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-03-emu-war.mp4",
       "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-03-emu-war.jpg",
-      "status": "ready",
-      "slot": null,
-      "scheduled_for": null,
+      "status": "scheduled",
+      "slot": "09:00",
+      "scheduled_for": "2026-12-05T09:00:00+07:00",
       "posted": null,
       "tiktok_url": null,
       "instagram_url": null,
@@ -347,7 +353,13 @@
         "Wikipedia, 'Emu War' (citing Jenkins 1988, Robin 2009 and Trove newspapers): farmers were WWI soldier settlers who asked Defence Minister Sir George Pearce for machine guns; Major Meredith, two soldiers, two Lewis guns, 10,000 rounds; ambush of 1,000+ emus near a dam where the gun jammed; a gun mounted on a truck could not fire because the ride was too rough; Meredith's report claimed 986 kills for 9,860 rounds (10 rounds per bird)",
         "Wikipedia, 'Emu' and Australian Museum: emus can run at about 48 km/h"
       ],
-      "notes": "Hook score 62.6 ('How did twenty thousand emus beat the Australian army?'). Voice am_michael (channel voice, not the style's bm_george). 46 s (slightly over 45). QA: 2 rounds (map zoom cropped ribbon; no emus at 'a thousand emus'; title card overlapped emu head). Kit: added emu(), lewisGun(), truck(), wheat(), soldier role to paper-atlas kit; paper-atlas captions switched to channel look + reusable title card (script.json title_card) in captions.js/main.js."
+      "notes": "Hook score 62.6 ('How did twenty thousand emus beat the Australian army?'). Voice am_michael (channel voice, not the style's bm_george). 46 s (slightly over 45). QA: 2 rounds (map zoom cropped ribbon; no emus at 'a thousand emus'; title card overlapped emu head). Kit: added emu(), lewisGun(), truck(), wheat(), soldier role to paper-atlas kit; paper-atlas captions switched to channel look + reusable title card (script.json title_card) in captions.js/main.js.",
+      "buffer_post_ids": {
+        "tiktok": "6b121fa45d26d3b54cf528c7",
+        "instagram": "6b121fa5bc85def9b19b1152",
+        "youtube": "6b121fa65d26d3b54cf52b37"
+      },
+      "approved": "2026-12-04 by owner in Claude session"
     }
   ]
 }
