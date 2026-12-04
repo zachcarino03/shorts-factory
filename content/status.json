@@ -28,5 +28,15 @@
     "video_id": null,
     "started": "2026-12-04T01:13:12Z",
     "updated": "2026-12-04T01:13:12Z"
+  },
+  "approver": {
+    "state": "idle",
+    "step": 4,
+    "steps": 4,
+    "label": "Emailed approval links for 2 videos",
+    "detail": "no approvals yet; 2 ready videos offered",
+    "video_id": null,
+    "started": "2026-12-04T23:37:00+07:00",
+    "updated": "2026-12-04T23:37:00+07:00"
   }
 }
