@@ -1,13 +1,13 @@
 {
   "producer": {
     "state": "working",
-    "step": 6,
+    "step": 8,
     "steps": 12,
-    "label": "Writing the script",
-    "detail": "Why doorknobs zap you in winter",
+    "label": "Building the shots",
+    "detail": "18 shots, 44.9 s",
     "video_id": "2026-12-04-static-shock",
     "started": "2026-12-03T08:09:11Z",
-    "updated": "2026-12-04T02:10:30Z"
+    "updated": "2026-12-04T02:16:07Z"
   },
   "strategist": {
     "state": "idle",
