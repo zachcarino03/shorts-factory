@@ -1,13 +1,13 @@
 {
   "producer": {
-    "state": "idle",
-    "step": 12,
+    "state": "working",
+    "step": 1,
     "steps": 12,
-    "label": "Made a video: Why Do Doorknobs Zap You in Winter?",
-    "detail": "inside-out, 45 s, ready",
-    "video_id": "2026-12-04-static-shock",
-    "started": "2026-12-03T08:09:11Z",
-    "updated": "2026-12-04T02:18:16Z"
+    "label": "Setting up the machine",
+    "detail": "What if your shadow quit its job?",
+    "video_id": "2026-12-04-fantasy-shadow-quit",
+    "started": "2026-12-04T08:07:54Z",
+    "updated": "2026-12-04T08:07:54Z"
   },
   "strategist": {
     "state": "idle",
