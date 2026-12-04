@@ -25,5 +25,10 @@
   "voice_engine": "chatterbox",
   "energy_high": 0.9,
   "energy_low": 0.5,
-  "voice_note": "Owner 2026-12-04: liked 0.9 (hype) and 0.5 (calm). Hook, twist/reveal and payoff lines high, explaining lines calm. Base timbre = 'voice' (Kokoro), cloned by Chatterbox."
+  "voice_note": "Owner 2026-12-04: liked 0.9 (hype) and 0.5 (calm). Hook, twist/reveal and payoff lines high, explaining lines calm. Base timbre = 'voice' (Kokoro), cloned by Chatterbox. Owner 2026-12-04: Fenrir (funny, dramatic) for fantasy what-ifs and Tall Tale/Stick Story stories; Michael for science, body and mysteries.",
+  "voice_by_kind": {
+    "fantasy": "am_fenrir",
+    "story": "am_fenrir",
+    "default": "am_michael"
+  }
 }
