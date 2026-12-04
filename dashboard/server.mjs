@@ -38,7 +38,7 @@ async function commit(files, msg) {
 async function agentRuns() {
   const r = await git('log', '-200', '--format=%cI%x09%s', 'origin/main');
   const last = {};
-  for (const line of r.out.split('\n')) { const [at, s] = line.split('\t'); const m = /^(producer|strategist|reporter|scheduler|dashboard)\b/i.exec(s || ''); if (m && !last[m[1].toLowerCase()]) last[m[1].toLowerCase()] = { at, subject: s }; }
+  for (const line of r.out.split('\n')) { const [at, s] = line.split('\t'); const m = /^(producer|strategist|reporter|scheduler|approver|dashboard)\b/i.exec(s || ''); if (m && !last[m[1].toLowerCase()]) last[m[1].toLowerCase()] = { at, subject: s }; }
   return last;
 }
 async function activity() {

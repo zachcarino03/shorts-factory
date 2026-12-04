@@ -33,5 +33,19 @@
     "active": true,
     "url": "https://claude.ai/code/routines/trig_01NCXQUWPmb3iryQjbk7BjMN",
     "model": "Haiku"
+  },
+  "approver": {
+    "name": "Approver",
+    "does": "Emails you one-tap approve links at 4 PM; schedules only what you approve.",
+    "when": "8:00, 16:00, 17:00, 20:00",
+    "cron_utc": [
+      "0 1 * * *",
+      "0 9 * * *",
+      "0 10 * * *",
+      "0 13 * * *"
+    ],
+    "active": true,
+    "url": "https://claude.ai/code/routines/trig_01JXvfpY4k3vQS2irUf7bFT4",
+    "model": "Haiku"
   }
 }

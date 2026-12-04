@@ -32,6 +32,8 @@ function slotDate(dayOffset, hour) { const n = local(new Date()); const d = new 
 const dayLabel = (d) => d.toLocaleDateString('en-US', { timeZone: TZ, weekday: 'short' });
 const dateLabel = (d) => d.toLocaleDateString('en-US', { timeZone: TZ, month: 'short', day: 'numeric' });
 
+const approveLink = (ids) => { const d = local(new Date()).toISOString().slice(0, 10) + '-studio-' + Date.now().toString(36); const q = new URLSearchParams({ filename: `approvals/${d}.txt`, value: ids.join('\n') + '\n', message: `approve ${d}` }); return `https://github.com/zachcarino03/shorts-factory/new/main?${q.toString().replace(/\+/g, '%20')}`; };
+
 // ── views ──
 function home() {
   const days = [...Array(7)].map((_, i) => SLOTS.map((h) => ({ at: slotDate(i + 1, h), h })));
@@ -52,7 +54,7 @@ function home() {
     <div class="row"><button class="btn yellow" data-ask="schedule-week">Schedule next week</button><button class="btn line" data-ask="status">Ask Claude how it's going</button></div></div>
     <div class="lineup">${days.map((d) => `<div class="day"><h3>${dayLabel(d[0].at)} <span>${dateLabel(d[0].at)}</span></h3>${d.map(slotHtml).join('')}</div>`).join('')}</div>
     <div class="legend">${S.styles.map(styleTag).join('')}</div>
-    <h2>Ready to post (${ready.length})</h2>${videoList(ready, 'Nothing waiting. New videos land here as the producer finishes them.')}
+    <h2>Ready to post (${ready.length})</h2>${ready.length ? `<p><a class="btn" target="_blank" href="${approveLink(ready.map((v) => v.id))}">Approve all ${ready.length} (opens GitHub, tap Commit)</a> <span class="muted">The approver schedules them at its next run (8:00, 16:00, 17:00, 20:00).</span></p>` : ''}${videoList(ready, 'Nothing waiting. New videos land here as the producer finishes them.')}
     <h2>Agents</h2>${agentsHtml(true)}`;
 }
 function videoList(vs, emptyMsg) {
@@ -137,7 +139,7 @@ function reports() {
 }
 const PERSONA = {
   producer: { name: 'Producer', icon: '🎬', bg: '#FFD43B' }, strategist: { name: 'Strategist', icon: '📈', bg: '#4FD1E8' },
-  reporter: { name: 'Reporter', icon: '📬', bg: '#F07BA0' }, scheduler: { name: 'Scheduler', icon: '📅', bg: '#6DBE45' },
+  reporter: { name: 'Reporter', icon: '📬', bg: '#F07BA0' }, scheduler: { name: 'Scheduler', icon: '📅', bg: '#6DBE45' }, approver: { name: 'Approver', icon: '✅', bg: '#6DBE45' },
   posted: { name: 'The Why Show', icon: '?', bg: '#16233A', fg: '#FFD43B' }, owner: { name: 'You', icon: '★', bg: '#CDB58A' }, setup: { name: 'Claude', icon: '✳', bg: '#E4E9EF' },
 };
 const av = (k) => { const p = PERSONA[k] || PERSONA.setup; return `<span class="ava" style="background:${p.bg};color:${p.fg || '#16233A'}" aria-hidden="true">${p.icon}</span>`; };
@@ -149,7 +151,7 @@ function nextRun(crons) {
 const until = (d) => { if (!d) return ''; const m = Math.round((d - Date.now()) / 60000); return m < 60 ? `in ${m} min` : `in ${Math.floor(m / 60)} h ${m % 60} min`; };
 const clock = (d) => d ? d.toLocaleTimeString('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' }) : '';
 function agentCards(compact) {
-  return `<div class="agents">${['producer', 'strategist', 'reporter'].map((k) => {
+  return `<div class="agents">${['producer', 'strategist', 'reporter', 'approver'].filter((k) => S.agents[k]).map((k) => {
     const a = S.agents[k] || {}, st = (S.status || {})[k] || {}, last = S.lastRuns[k], nx = nextRun(a.cron_utc);
     const fresh = st.updated && Date.now() - new Date(st.updated) < 3 * 3600e3;
     const state = st.state === 'working' && fresh ? 'working' : st.state === 'failed' ? 'failed' : 'idle';
