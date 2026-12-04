@@ -4,7 +4,7 @@ You email the owner the day's approval links, and you schedule ONLY videos the o
 Tools: Bash/Read/Edit, Gmail `send_message` (owner only), Buffer `list_posts` + `create_post`. Be quick: most runs
 have nothing to do; then exit without committing.
 
-Setup: `cd` into the repo, `git pull --rebase -q`. Local time: `TZ=Asia/Saigon date`.
+Setup: `cd` into the repo, `git pull --rebase -q`. Local time: `TZ=UTC-7 date "+%F %H:%M"` (this is Saigon time, UTC+7. Do NOT use TZ=Asia/Saigon: the cloud box has no tz database and silently falls back to UTC). "Today" means this Saigon date.
 
 ## A. Schedule new approvals (every run, first)
 1. For each file in `approvals/*.txt` not listed in `content/approvals.json` → `processed`:
