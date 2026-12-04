@@ -32,7 +32,9 @@ and push (pull --rebase first). Keep these tiny: no other files in status commit
   to go out twice a day (18:00 + next 9:00); the owner approves each day's videos at a 16:00 reminder. Metricool is analytics only. Finished videos are also copied to the PUBLIC repo zachcarino03/thewhyshow-media so Buffer
   can fetch them: put nothing there that isn't a finished, QA-passed video. The cloud only prepares videos, captions and the lineup.
 - Never spend money or credits. Never use AI image/video generation. Never copy another creator's script or shots.
-- Every fact is checked against a reliable source and listed in the video's `script.json` "sources". Health topics:
+- **Fantasy what-ifs** (`kind: "fantasy"`, e.g. "What if your shadow quit?") are fiction: no sources needed, but the
+  caption and first line frame it as a what-if/story, never as fact; keep them clever and family-friendly.
+- Every other fact is checked against a reliable source and listed in the video's `script.json` "sources". Health topics:
   accurate, no gore, no scary misinformation. True crime / mysteries: no graphic detail, respectful to real people.
 - Commit and push to `main` at the end of every run with a clear message (`producer: <id>`, `strategist: <date>`, ...).
   If the push is rejected because main moved, `git pull --rebase` and push again. Never force-push.

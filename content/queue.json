@@ -163,6 +163,50 @@
       "status": "queued",
       "added": "2026-12-03",
       "by": "strategist"
+    },
+    {
+      "id": "fantasy-shadow-quit",
+      "topic": "What if your shadow quit its job?",
+      "style": "tall-tale",
+      "angle": "Your shadow hands in a resignation letter; life without it gets weird (no shade, vampires suspicious, sundials broken); twist: it comes back with demands.",
+      "kind": "fantasy",
+      "priority": 0,
+      "status": "queued",
+      "added": "2026-12-04",
+      "by": "owner-request"
+    },
+    {
+      "id": "fantasy-buy-hours",
+      "topic": "In this town, you can buy extra hours",
+      "style": "tall-tale",
+      "angle": "A shop sells 25th hours in jars; everyone gets busier, not happier; twist: the shopkeeper is buying hours from kids' boredom.",
+      "kind": "fantasy",
+      "priority": 2,
+      "status": "queued",
+      "added": "2026-12-04",
+      "by": "owner-request"
+    },
+    {
+      "id": "fantasy-lies-birds",
+      "topic": "In this town, every lie turns into a bird",
+      "style": "tall-tale",
+      "angle": "Small lies = sparrows, big lies = pigeons; the mayor's office is a flock; twist ending.",
+      "kind": "fantasy",
+      "priority": 8,
+      "status": "queued",
+      "added": "2026-12-04",
+      "by": "owner-request"
+    },
+    {
+      "id": "fantasy-gravity-sundays",
+      "topic": "What if gravity took Sundays off?",
+      "style": "stick-story",
+      "angle": "How a town survives 24 hours without gravity: tie everything down, weekly rituals; twist: Monday morning landing.",
+      "kind": "fantasy",
+      "priority": 11,
+      "status": "queued",
+      "added": "2026-12-04",
+      "by": "owner-request"
     }
   ]
 }

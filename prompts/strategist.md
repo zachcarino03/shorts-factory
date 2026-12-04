@@ -72,3 +72,11 @@ Unattended cloud run. Read `CLAUDE.md` first. No setup script needed (no renderi
    (keep or drop, with the numbers) and assign at most one new `experiment` to a queued item. Never copy any
    creator's script, visuals or exact hooks.
 8. Commit `strategist: <date>` and push.
+
+## Content mix (owner, 2026-12-04)
+- **Fantasy what-ifs: about 1 in 4 queued items** (`"kind": "fantasy"`). Cool, simple concepts a kid or adult gets in
+  one line: "What if your shadow quit?", "In this town, you can buy extra hours", "What if gravity took Sundays off?",
+  "In this town, lies turn into birds". Mostly `tall-tale` (cartoon people in a dressed 3D world) or `stick-story`.
+  Each needs a twist ending. Look for which fantasy hooks are trending on TikTok/YouTube Shorts in the trend step.
+- The rest stays true explainers/stories (fact-checked). Body/science is our best performer on YouTube so far: keep it
+  frequent.

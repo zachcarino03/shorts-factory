@@ -23,7 +23,16 @@ Zack D. Films' top Shorts, 4.5M-5.7M views, vs ours)
    in a close-up. Add each new detail helper to the kit (step 8b) so it compounds.
 5. **Show hands and interaction.** Theirs repeatedly shows a hand doing the thing (pressing, pulling, touching).
    When the script describes an action, show a hand or character performing it in close-up.
-6. **Voice with energy** (see Standards → Voice).
+7. **The "AI cartoon" look that's trending (owner's examples, 2026-12-04: a 1920s street with round-head detectives,
+   9.7K-26K likes; a workshop with a pegboard of tools).** What makes it pretty to watch: (a) **dense set dressing**:
+   every wall has things on it (shop signs with lettering, posters, awnings, plants, tools on a pegboard, jars, drawers
+   with labels), nothing empty or flat; (b) **soft warm light** with gentle shadows and a slightly painted texture;
+   (c) **characters big in frame** (waist-up or closer) with **exaggerated faces**: wide eyes, gritted teeth, one raised
+   brow, smug half-lidded looks; (d) **thick clean outlines** on characters and props, saturated but not neon colours;
+   (e) **one bold white caption word with a black edge**, centre-low. Tall Tale already has (c)-(e): give it (a) and (b)
+   on every set (minimum 12 distinct dressed props visible in a wide shot, labels/signs with real words) and use it for
+   most story and fantasy videos. Build props in code (no AI generators); add each new prop to the kit (step 8b).
+8. **Voice with energy** (see Standards → Voice).
 
 ## Standards (proven or near-universal for short-form explainers)
 - **Visual change every 1.5-2.5 s** (cut, camera move, reveal or new label). A static shot over 3 s is a retention leak.
