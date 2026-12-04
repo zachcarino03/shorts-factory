@@ -167,7 +167,8 @@ const agentsHtml = agentCards;
 
 // ── command deck: original sprite drones that fly to their stations while working ──
 const DECK = {
-  producer: { station: [165, 215], work: [262, 205], dock: [372, 300], label: 'RENDER BAY', sub: 'video production', col: '#FFB547' },
+  producer: { station: [165, 150], work: [262, 150], dock: [372, 285], label: 'RENDER BAY', sub: 'video production', col: '#FFB547' },
+  approver: { station: [165, 340], work: [262, 340], dock: [372, 128], label: 'POST GATE', sub: 'your approvals', col: '#6DBE45' },
   strategist: { station: [838, 118], work: [742, 112], dock: [632, 102], label: 'INTEL LAB', sub: 'stats + research', col: '#4FD1E8' },
   reporter: { station: [838, 318], work: [742, 312], dock: [632, 330], label: 'COMMS', sub: 'daily report', col: '#F07BA0' },
 };
@@ -190,6 +191,13 @@ function botSVG(k) {
       <g class="eye"><rect x="-12" y="-5" width="24" height="9" rx="4.5" fill="#06121E"/><circle cx="-5" cy="-0.5" r="3" fill="${c}"/><circle cx="5" cy="-0.5" r="3" fill="${c}"/></g>
       <path class="beam" d="M22 -2 L92 -30 L92 24 Z" fill="url(#beamC)"/>
       <ellipse cx="0" cy="28" rx="13" ry="3" fill="${c}" opacity=".35"/>${zz}</g>${tag}`;
+  if (k === 'approver') return `<g class="body">
+      <rect x="-3" y="-34" width="6" height="10" rx="2" fill="${c}"/>
+      <path d="M0 -26 L22 -18 L20 6 Q14 20 0 26 Q-14 20 -20 6 L-22 -18 Z" fill="#0E2236" stroke="${c}" stroke-width="2.5"/>
+      <g class="eye"><rect x="-11" y="-12" width="22" height="9" rx="4.5" fill="#06121E"/><circle cx="-5" cy="-7.5" r="3" fill="${c}"/><circle cx="5" cy="-7.5" r="3" fill="${c}"/></g>
+      <path d="M-7 5 L-2 10 L8 0" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <g class="env"><rect x="22" y="-12" width="18" height="18" rx="3" fill="${c}"/><path d="M26 -3 L30 1 L36 -6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+      <ellipse cx="0" cy="32" rx="13" ry="3" fill="${c}" opacity=".35"/>${zz}</g>${tag}`;
   return `<g class="body">
       <line x1="10" y1="-22" x2="18" y2="-40" stroke="${c}" stroke-width="2"/><circle cx="18" cy="-41" r="3.5" fill="${c}"/>
       <polygon points="-22,-10 -12,-24 12,-24 22,-10 22,12 12,20 -12,20 -22,12" fill="#0E2236" stroke="${c}" stroke-width="2.5"/>
@@ -200,12 +208,13 @@ function botSVG(k) {
 function deckSVG() {
   const st = (k) => { const d = DECK[k], [x, y] = d.station, R = 50, L = 2 * Math.PI * R;
     const icon = k === 'producer' ? `<rect x="-16" y="-12" width="32" height="24" rx="3" fill="none" stroke="${d.col}" stroke-width="2"/><path d="M-5 -6 L7 0 L-5 6 Z" fill="${d.col}"/>`
+      : k === 'approver' ? `<rect x="-15" y="-13" width="30" height="27" rx="4" fill="none" stroke="${d.col}" stroke-width="2"/><line x1="-15" y1="-5" x2="15" y2="-5" stroke="${d.col}" stroke-width="1.5"/><path d="M-6 4 L-1 9 L8 0" fill="none" stroke="${d.col}" stroke-width="2.5" stroke-linecap="round"/>`
       : k === 'strategist' ? `<circle r="15" fill="none" stroke="${d.col}" stroke-width="2"/><ellipse rx="7" ry="15" fill="none" stroke="${d.col}" stroke-width="1.5"/><line x1="-15" x2="15" stroke="${d.col}" stroke-width="1.5"/>`
       : `<path d="M-14 6 A16 16 0 0 1 14 -10" fill="none" stroke="${d.col}" stroke-width="2"/><path d="M-8 6 A9 9 0 0 1 8 -4" fill="none" stroke="${d.col}" stroke-width="2"/><circle cx="-12" cy="8" r="3" fill="${d.col}"/>`;
     return `<g class="station" data-st="${k}" transform="translate(${x},${y})"><circle class="pad" r="40" stroke-width="1.5"/>
       <circle class="arc" r="${R}" stroke-dasharray="${L}" stroke-dashoffset="${L}" transform="rotate(-90)" data-arc data-len="${L}"/>${icon}
       <text class="stlabel" text-anchor="middle" y="${k === 'producer' ? 72 : -62}">${d.label}</text><text class="stsub" text-anchor="middle" y="${k === 'producer' ? 88 : -48}">${d.sub}</text></g>`; };
-  const stream = (k) => { const [x, y] = DECK[k].station, mx = (x + C0[0]) / 2, my = (y + C0[1]) / 2 + (k === 'producer' ? 40 : k === 'strategist' ? -30 : 30);
+  const stream = (k) => { const [x, y] = DECK[k].station, mx = (x + C0[0]) / 2, my = (y + C0[1]) / 2 + (k === 'producer' ? -30 : k === 'approver' ? 30 : k === 'strategist' ? -30 : 30);
     return `<path class="stream" data-stream="${k}" d="M${x} ${y} Q${mx} ${my} ${C0[0]} ${C0[1]}"/>`; };
   return `<svg viewBox="0 0 1000 430" role="img" aria-label="Agent command deck: where each agent is and what it is doing">
     <defs><linearGradient id="beamY" x1="1" x2="0"><stop offset="0" stop-color="#FFB547" stop-opacity=".9"/><stop offset="1" stop-color="#FFB547" stop-opacity="0"/></linearGradient>
@@ -213,7 +222,7 @@ function deckSVG() {
       <radialGradient id="coreG"><stop offset="0" stop-color="#4FD1E8" stop-opacity=".55"/><stop offset=".6" stop-color="#0FA3C4" stop-opacity=".12"/><stop offset="1" stop-color="#0FA3C4" stop-opacity="0"/></radialGradient></defs>
     <text class="hudtxt" x="22" y="28">THE WHY SHOW // AGENT COMMAND DECK</text><text class="hudtxt" x="978" y="28" text-anchor="end" data-clock>--:--:--</text>
     <text class="hudtxt" x="22" y="412" data-sys>SYSTEMS NOMINAL</text><text class="hudtxt" x="978" y="412" text-anchor="end">TIKTOK · INSTAGRAM · YOUTUBE · 09:00 + 18:00 ICT</text>
-    ${['producer', 'strategist', 'reporter'].map(stream).join('')}
+    ${['producer', 'approver', 'strategist', 'reporter'].map(stream).join('')}
     <g transform="translate(${C0[0]},${C0[1]})">
       <circle class="corehalo" r="118" fill="url(#coreG)"/>
       <circle class="ring r3" r="112" fill="none" stroke="#4FD1E8" stroke-opacity=".25" stroke-dasharray="2 6"/>
@@ -222,8 +231,8 @@ function deckSVG() {
       <circle r="54" fill="rgba(3,10,20,.9)" stroke="#4FD1E8" stroke-opacity=".7"/>
       <text class="hudbig" text-anchor="middle" y="-4" style="fill:#FFD43B">?</text>
       <text class="hudtxt" text-anchor="middle" y="16" data-core>ALL IDLE</text></g>
-    ${['producer', 'strategist', 'reporter'].map(st).join('')}
-    ${['producer', 'strategist', 'reporter'].map((k) => `<g class="bot" data-bot="${k}" style="transform: translate(${DECK[k].dock[0]}px, ${DECK[k].dock[1]}px)">${botSVG(k)}</g>`).join('')}
+    ${['producer', 'approver', 'strategist', 'reporter'].map(st).join('')}
+    ${['producer', 'approver', 'strategist', 'reporter'].map((k) => `<g class="bot" data-bot="${k}" style="transform: translate(${DECK[k].dock[0]}px, ${DECK[k].dock[1]}px)">${botSVG(k)}</g>`).join('')}
   </svg>`;
 }
 let deckEl = null, deckClock = null;
@@ -244,7 +253,7 @@ function updateDeck() {
     const { st, state, pct } = agentState(k), a = S.agents[k] || {}, bot = deckEl.querySelector(`[data-bot="${k}"]`), sta = deckEl.querySelector(`[data-st="${k}"]`);
     const pos = state === 'working' ? DECK[k].work : DECK[k].dock;
     bot.setAttribute('class', `bot ${state}`); bot.style.transform = `translate(${pos[0]}px, ${pos[1]}px)`;
-    const nx = nextRun(a.cron_utc), verb = { producer: 'RENDERING', strategist: 'ANALYZING', reporter: 'SENDING' }[k];
+    const nx = nextRun(a.cron_utc), verb = { producer: 'RENDERING', strategist: 'ANALYZING', reporter: 'SENDING', approver: 'SCHEDULING' }[k];
     const word = ((st.label || verb).match(/[A-Za-z]+/) || [verb])[0].toUpperCase().slice(0, 12);
     bot.querySelector('[data-tag]').textContent = state === 'working' ? `${word} ${pct}%` : state === 'failed' ? 'NEEDS A LOOK' : `STANDBY · ${nx ? clock(nx) : '--'}`;
     sta.setAttribute('class', `station ${state === 'working' ? 'on' : state === 'failed' ? 'fail' : ''}`);
