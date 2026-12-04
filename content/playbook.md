@@ -4,13 +4,26 @@ The producer reads this before every video and applies it. The strategist rewrit
 every Monday from our numbers + competitor research, and moves proven rules into "Standards". Goal: every week a little
 better than the last, measured by views, average watch time and completion, not by opinion.
 
-## This week's upgrades (2026-12-02, seed)
-1. **Hook lands in the first second, on screen AND in the voice.** Open on the most surprising image of the story, with
-   the first caption already up at t=0. Target hook score 55+ (gum 38, Eiffel 54).
-2. **Nothing blocks the subject.** Keep poles, props and set pieces out of the line between camera and character (Eiffel
-   0:09 had a pole across the con man). Check the contact sheet for this specifically.
-3. **No placeholder-looking set pieces.** Every building, prop and background must read as a finished object with
-   detail (Eiffel's flat green building at the street's end looked unfinished).
+## This week's upgrades (2026-12-04, owner request: "up the quality of animation", from a frame-by-frame study of
+Zack D. Films' top Shorts, 4.5M-5.7M views, vs ours)
+1. **Fill the frame (biggest gap).** Theirs: the subject fills 60-90% of the frame (macro shots of tongue spines, a
+   door bolt, a hand on a button). Ours: wide shots with small subjects (tiny ship, small stick figure). Rule: at least
+   half the shots are close-ups or macros where the subject fills >= 60% of the frame; open wide only to set the scene,
+   then push in. Use the kits' BokehPass (focus on the subject, background soft) on every close-up.
+2. **Never reuse an angle.** Theirs: a new camera position every ~2.5 s (low angle, over-the-shoulder, POV, top-down,
+   inside-the-object). Ours repeated the same barrels/ship set 4-5 times. Rule: no two shots share camera position +
+   framing; each shot moves (push-in, orbit, tilt, track) and the move has easing.
+3. **Bright, readable light.** Run `pipeline/scripts/framecheck.sh` on the draft and final render: average luma >= 75,
+   dark frames <= 10% (competitors: 88-128 and 0-1%; Mary Celeste: 45 and 70% = fail). Mysteries stay moody through
+   colour (blue/teal key, warm practicals, rim light) not by being black: key light + rim light on the subject always,
+   background lifted off pure black.
+4. **Surface detail on whatever is in close-up.** Theirs: hundreds of instanced spines, fur strands, panel seams,
+   glossy clearcoat. Rule: the close-up subject gets real detail: InstancedMesh for repeated bits (hairs, spines,
+   rivets, cells, grass), bevelled edges, a noise bump/normal, roughness variation; no plain single-colour primitives
+   in a close-up. Add each new detail helper to the kit (step 8b) so it compounds.
+5. **Show hands and interaction.** Theirs repeatedly shows a hand doing the thing (pressing, pulling, touching).
+   When the script describes an action, show a hand or character performing it in close-up.
+6. **Voice with energy** (see Standards → Voice).
 
 ## Standards (proven or near-universal for short-form explainers)
 - **Visual change every 1.5-2.5 s** (cut, camera move, reveal or new label). A static shot over 3 s is a retention leak.
@@ -23,12 +36,15 @@ better than the last, measured by views, average watch time and completion, not 
   whatever frame YouTube, TikTok or Instagram picks early looks like a real cover. Then the title fades out fast and the
   normal captions start. Why: YouTube auto-picked a blank face (gum) and a mid-sentence "much." (Eiffel) as covers.
 - **Captions:** 1-3 words, one yellow word, never covering the subject's face or the key prop.
+- **Voice (2026-12-04, owner: "sounds kinda bland"):** excited storyteller, not a reader. Script for the ear: short
+  punchy lines, real questions, "wait", "here's the crazy part", exclamation where it's earned; vary line length. Use the
+  expressive voice settings in `channel.json` (`voice_engine`, `exaggeration`); never flat, never shouting.
 - **Sound:** every cut and reveal has a soft effect; music ducked under the voice; no harsh peaks.
 - **Length 30-45 s.** Longer only if the story needs it and holds tension.
 - **Facts:** two reliable sources per claim; mysteries say "nobody knows" when nobody knows.
 
 ## Quality checklist (producer scores 1-5 each before rendering; log `quality` in videos.json)
-hook_first_second · title_card (frame 0 reads as a cover) · visual_change_rate · subject_clear (nothing blocking, no placeholders) · story_payoff ·
+hook_first_second · voice_energy · frame_fill (close-ups fill >= 60%) · brightness (framecheck PASS) · angle_variety · title_card (frame 0 reads as a cover) · visual_change_rate · subject_clear (nothing blocking, no placeholders) · story_payoff ·
 caption_readability · sound_design · style_polish (lighting, materials, motion feel finished) · fact_confidence
 Anything under 3: fix before rendering (counts toward the QA rounds).
 
@@ -37,6 +53,7 @@ Ideas queue: voice bm_george vs am_michael on a history topic · 30 s vs 45 s cu
 shocking-statement hook · cold open on the payoff image. The strategist reads results after 72 h and promotes winners.
 
 ## Known issues log (newest first)
+- 2026-12-04 mary-celeste: avg luma 45, 70% near-black frames; same barrel set reused 4x; ship always tiny in frame. Owner: voice bland, animation below competitors.
 - 2026-12-03 all YouTube Shorts: auto-picked covers were weak (blank face; mid-sentence "much."). Fixed going forward by the title-card standard.
 - 2026-12-02 eiffel-tower-sold: pole occluding subject ~0:09; flat placeholder-like building at street end 0:00-0:05.
 - 2026-12-01 swallow-gum: hook score 38 (too generic: "What happens if you swallow your gum?").

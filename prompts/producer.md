@@ -47,7 +47,8 @@ For research, 2 good sources per fact is enough. Quality bar stays the same: nev
 10. **Render** in the background (3D on CPU is slow): `nohup node tools/capture.mjs video renders/<id>.mp4 > renders/log.txt 2>&1 &`
    and wait for it (check the log every few minutes). Then a share copy that fits in git:
    `ffmpeg -y -i renders/<id>.mp4 -c:v libx264 -crf 23 -preset slow -c:a aac -b:a 160k -movflags +faststart ../../out/<id>.mp4`
-   (must be < 45 MB; raise crf if not) and a cover frame: `node tools/capture.mjs frames ../../out/cover-<id> "0.2"` (the title card)
+   (must be < 45 MB; raise crf if not). Then `pipeline/scripts/framecheck.sh renders/<id>.mp4` must print PASS (if not:
+   raise exposure/lights and re-render; counts as a QA round) and a cover frame: `node tools/capture.mjs frames ../../out/cover-<id> "0.2"` (the title card)
    then move that jpg to `out/<id>.jpg`. Verify the mp4 with ffprobe (duration ≈ script, has an audio stream).
 11. **Publish the file for scheduling.** The public media repo `zachcarino03/thewhyshow-media` is cloned next to this
     one (find it with `ls ..` or `ls /home/user`). Copy `out/<id>.mp4` and `out/<id>.jpg` into its root, commit
