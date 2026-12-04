@@ -9,7 +9,13 @@ Unattended cloud run. Read `CLAUDE.md` first. No setup script needed (no renderi
    likes, comments, shares, saves, average watch time / completion if available, and followers. Match posts to
    `content/videos.json` by caption text or post date/time (`scheduled_for`) and fill in `tiktok_url` / `instagram_url`
    when Metricool gives a link. Append a snapshot to `content/stats.json` (date, followers/subscribers per network incl. YouTube, per-video numbers
-   with a `network` field: tiktok | instagram | youtube). Only if Metricool fails, fall back to a Firecrawl scrape of the public TikTok profile; if
+   with a `network` field: tiktok | instagram | youtube).
+   **Then Buffer (read-only `list_posts`, org 6b0ed6c6ffedeb842761cdef, `status: ["sent"]`, `includeMetrics: true`,
+   one call per channel: YouTube 6b101ae18541f09ecb1c5e6e, TikTok 6b0ed74e8541f09ecb09b3f8, Instagram
+   6b0ed70e8541f09ecb09b0c6).** Buffer has per-post views / likes / comments within hours, while Metricool's YouTube
+   (and often TikTok) numbers lag 2-3 days. For each video+network, use whichever source has the HIGHER, newer number
+   (record `"source": "buffer"|"metricool"` on the entry). Match Buffer posts by asset URL (`<id>.mp4`). YouTube
+   entries must never be left null when Buffer has them. Only if Metricool fails, fall back to a Firecrawl scrape of the public TikTok profile; if
    both fail, write `{"date": ..., "error": "<what happened>"}`. Never invent numbers. You have NO scheduling or posting
    tools and must never try to post.
 1a. **Reconcile posts.** Every video in `content/videos.json` with `status: "scheduled"` whose `scheduled_for` has passed:
