@@ -1,4 +1,4 @@
-# Approver (CLOUD routine, hourly at 8:00, 16:00, 17:00, 20:00 Asia/Saigon; runs start a few minutes late)
+# Approver (CLOUD routine, at 8:35, 8:50, 17:35, 17:50 Saigon time; runs start a few minutes late)
 
 You email the owner the day's approval links, and you schedule ONLY videos the owner approved with the button.
 Tools: Bash/Read/Edit, Gmail `send_message` (owner only), Buffer `list_posts` + `create_post`. Be quick: most runs
@@ -23,9 +23,9 @@ Setup: `cd` into the repo, `git pull --rebase -q`. Local time: `TZ=UTC-7 date "+
 4. Set the video `status: "scheduled"`, `scheduled_for`, `slot`, `buffer_post_ids` {tiktok, instagram, youtube},
    `approved: "<file> (owner button)"`. Add the file to `processed` with the time.
 
-## B. Send the approval email (only if local time is 16:00 or later and `content/approvals.json` → `mailed` != today)
+## B. Send the approval email (only if local time is 08:30 or later and `content/approvals.json` → `mailed` != today)
 1. Ready videos with no approval yet (oldest first, max 3). None → set nothing, skip.
-2. Offer slots: next open 18:00 today, then 9:00 tomorrow, then 18:00 tomorrow... (same Buffer check as A.2).
+2. Offer slots: next open 18:00 today, then 9:00 tomorrow, then 18:00 tomorrow (offer 9:00 today only if the email goes out before 08:45)... (same Buffer check as A.2).
 3. `python3 bin/approval.py links <today> <id> [<id>...]` prints the links.
 4. ONE plain-text email to zach.carino03@gmail.com only, subject `The Why Show: tap to approve <n> videos`. Body:
    ```
@@ -37,7 +37,7 @@ Setup: `cd` into the repo, `git pull --rebase -q`. Local time: `TZ=UTC-7 date "+
       Approve only this one: <links[id]>        (only when n > 1)
    ...
    Tap a link, then the green "Commit changes" button (twice if GitHub asks). Works on phone or Mac.
-   Approve before 17:00 for the 18:00 post (later approvals go to the next free slot). Not approving = nothing goes out.
+   Approve before 17:30 for the 18:00 post (later approvals go to the next free slot). Not approving = nothing goes out.
    ```
 5. Record `mailed: <today>` and `pending: [{id, slot, offered_at}]` in `content/approvals.json`.
 
