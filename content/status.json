@@ -1,13 +1,13 @@
 {
   "producer": {
-    "state": "idle",
-    "step": 12,
+    "state": "working",
+    "step": 2,
     "steps": 12,
-    "label": "Made a video: How 20,000 Emus Beat the Australian Army",
-    "detail": "paper-atlas, 46 s, ready",
-    "video_id": "2026-12-03-emu-war",
+    "label": "Picking the topic",
+    "detail": "Why do doorknobs shock you in winter?",
+    "video_id": "2026-12-04-static-shock",
     "started": "2026-12-03T08:09:11Z",
-    "updated": "2026-12-03T08:18:07Z"
+    "updated": "2026-12-04T02:07:46Z"
   },
   "strategist": {
     "state": "idle",
