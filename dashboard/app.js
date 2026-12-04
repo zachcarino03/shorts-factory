@@ -89,7 +89,7 @@ function numbers() {
   const per = S.styles.map((s) => ({ s, n: rows.filter((x) => x.v.style === s).length, m: med(rows.filter((x) => x.v.style === s).map((x) => x.views || 0)) })).filter((x) => x.n);
   const max = Math.max(1, ...per.map((x) => x.m));
   const top = [...rows].sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 8);
-  return `<h1>Numbers</h1><p class="lede">From the strategist's last read of your TikTok, ${esc(last.date)}.</p>
+  return `<h1>Numbers</h1><p class="lede">From the strategist's last read of TikTok, Instagram and YouTube (via Metricool + Buffer), ${esc(last.date)}.</p>
     <div class="kpis"><div class="kpi"><b>${fmt(last.followers && typeof last.followers === 'object' ? Object.values(last.followers).reduce((a, x) => a + (x || 0), 0) : last.followers)}</b><span>followers on all platforms</span></div><div class="kpi"><b>${fmt(total)}</b><span>views across ${rows.length} videos</span></div><div class="kpi"><b>${fmt(med(rows.map((x) => x.views || 0)))}</b><span>views on a typical video</span></div></div>
     <h2>By platform</h2><div class="kpis">${[['tiktok', 'TikTok'], ['instagram', 'Instagram'], ['youtube', 'YouTube Shorts']].map(([k, l]) => `<div class="kpi"><b>${fmt(net(k))}</b><span>${l} views${fol(k) != null ? ` · ${fmt(fol(k))} followers` : ''}</span></div>`).join('')}</div>
     <h2>Typical views by style</h2><div class="bars">${per.map((x) => `<div class="bar" style="${sw(x.s)}"><span>${STYLE_NAME[x.s]} <small>(${x.n})</small></span><div class="track"><div class="fill" style="width:${(x.m / max * 100).toFixed(1)}%"></div></div><span class="v">${fmt(x.m)}</span></div>`).join('')}</div>
