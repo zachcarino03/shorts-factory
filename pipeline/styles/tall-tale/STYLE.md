@@ -19,7 +19,9 @@ Example: `example/` = **THE GIRL WHO WAS MAILED TO GRANDMA** (1914; 52 s, 21 sho
   trick step by step, one picture per clause, short reaction beats, end on a punchline that flips the start.
 - Narration: upbeat storyteller, `am_michael` x1.05. Music `"bounce"` (light comedy). Lots of small sounds: `pop`,
   `plop`, `boing`, `stamp`, `ding`, `chirp`, `chug`, `whoosh` on cuts.
-- True stories only, checked against good sources (museums, encyclopaedias, major outlets) and listed in `script.json`
+- **Fantasy what-ifs** (queue `kind: "fantasy"`) also use this style: same world and rules, an impossible premise
+  stated in line 1 ("What if your shadow quit?"), escalating consequences, a twist ending. No sources needed.
+- Otherwise true stories only, checked against good sources (museums, encyclopaedias, major outlets) and listed in `script.json`
   "sources". If sources disagree on a number, use the one most of them give and keep the wording simple.
 
 ## 2. Engine map (`example/src/`)
