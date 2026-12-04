@@ -16,9 +16,10 @@ Never run this from the cloud. Nothing is scheduled until the owner says yes to 
 
 ## Rhythm (daily approval)
 Two videos a day, made at 9:00 and 15:00, posted at **18:00 the same day and 9:00 the next day** (Asia/Ho_Chi_Minh).
-A reminder task runs **daily at 16:00** (`prompts/reminder.md`): it shows the owner the day's new `ready` videos,
-emails them, and on the owner's yes schedules them into the next open slots (18:00 today, 9:00 tomorrow, then later
-slots if there's a backlog). Buffer Free holds 10 scheduled posts per channel; the daily flow keeps 1-3 waiting.
+**Approval (since 2026-12-04): the cloud approver (`prompts/approver.md`)** emails the owner at 16:00 with
+one-tap approve links (GitHub, works on phone). When the owner taps and commits, the approver schedules those videos
+into the next open slots (18:00 today, 9:00 tomorrow, ...) on its next half-hourly run. The owner can still approve in
+a local Claude session (say yes in chat), which follows the steps below. Buffer Free holds 10 scheduled posts per channel; the daily flow keeps 1-3 waiting.
 The owner can also say "schedule next week" anytime to approve a bigger batch.
 
 ## Steps

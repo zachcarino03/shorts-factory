@@ -11,6 +11,7 @@ Three scheduled agents share this repo. Each run starts from a fresh clone: read
 | Producer | `prompts/producer.md` | 2x a day (9:00, 15:00) | one new video per run (`videos/<id>/`, `out/<id>.mp4`), `content/videos.json`, `content/queue.json` |
 | Strategist | `prompts/strategist.md` | daily | `content/stats.json` (scraped views), `content/insights.md`, refills `content/queue.json` |
 | Reporter | `prompts/reporter.md` | daily | one summary email to the owner, `content/reports/<date>.md` |
+| Approver | `prompts/approver.md` | every 30 min 8:00-8:30, 16:00-17:30, 20:00-20:30 | approval email with one-tap links; schedules ONLY owner-approved videos in Buffer |
 
 ## Usage budget
 These runs are paid for by the owner's Claude plan. Do the job well, but don't waste effort: read only what you need,
@@ -25,7 +26,8 @@ label = what you produced) or fail (state failed, detail = the reason). Commit e
 and push (pull --rebase first). Keep these tiny: no other files in status commits.
 
 ## Ground rules (all agents)
-- **Never post, upload or publish anything publicly.** Once a week the owner approves next week's list in a local
+- **Only the Approver schedules posts, and only videos the owner approved by committing `approvals/*.txt` on github.com
+  (verified with `bin/approval.py verify`). Agents never write to `approvals/`.** Everyone else: **never post, upload or publish anything publicly.** Once a week the owner approves next week's list in a local
   session ("schedule next week", see `prompts/poster.md`) and the videos are scheduled through Buffer (TikTok + Instagram + YouTube Shorts)
   to go out twice a day (18:00 + next 9:00); the owner approves each day's videos at a 16:00 reminder. Metricool is analytics only. Finished videos are also copied to the PUBLIC repo zachcarino03/thewhyshow-media so Buffer
   can fetch them: put nothing there that isn't a finished, QA-passed video. The cloud only prepares videos, captions and the lineup.
