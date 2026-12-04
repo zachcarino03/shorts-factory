@@ -110,7 +110,7 @@
       ],
       "youtube_buffer_id": "6b101b2568fa7a42c5200f80",
       "youtube_scheduled_for": "2026-12-02T21:15:00+07:00",
-      "youtube_url": null,
+      "youtube_url": "https://www.youtube.com/watch?v=L0ZKhPFRwAQ",
       "youtube_title": "Why Does Ice Cream Give You Brain Freeze?",
       "hashtags_yt": [
         "shorts",
@@ -149,7 +149,7 @@
       "slot": "2026-12-02T12:00:00+07:00",
       "scheduled_for": "2026-12-02T12:00:00+07:00",
       "posted": "2026-12-02T12:00:00+07:00",
-      "tiktok_url": null,
+      "tiktok_url": "https://www.tiktok.com/@thewhyshow.tv/video/7714567047652314386",
       "instagram_url": "https://www.instagram.com/reel/DgbwOQPRBYC/",
       "sources": [
         "Wikipedia, 'Victor Lustig' (1925: after reading a newspaper article about the cost of upkeep of the Eiffel Tower, he posed as Deputy Director-General of the Ministere de Postes et Telegraphes, had a forger make fake government stationery, met a small group of scrap metal dealers at an expensive hotel, said the sale must stay secret because of public outcry; Andre Poisson paid, plus a bribe; Lustig fled to Austria; Poisson was too ashamed to tell police; later in 1925 he tried again, the police were informed and he fled to the U.S.)",
@@ -202,12 +202,12 @@
       "hook_score": 58.2,
       "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-02-mary-celeste.mp4",
       "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-02-mary-celeste.jpg",
-      "status": "scheduled",
+      "status": "posted",
       "slot": "2026-12-03T09:00:00+07:00",
       "scheduled_for": "2026-12-03T09:00:00+07:00",
-      "posted": null,
-      "tiktok_url": null,
-      "instagram_url": null,
+      "posted": "2026-12-03T09:00:00+07:00",
+      "tiktok_url": "https://www.tiktok.com/@thewhyshow.tv/video/7714892011525967156",
+      "instagram_url": "https://www.instagram.com/reel/DgeAlGlTZLV/",
       "sources": [
         "Smithsonian Magazine, 'Abandoned Ship: The Mary Celeste' (2007): left New York Nov 7, 1872 with Capt. Benjamin Briggs, his wife Sarah, their 2-year-old daughter Sophia and seven crewmen (ten people); found by Capt. David Morehouse's Dei Gratia; only lifeboat missing; one of two pumps disassembled; 1,701 barrels of industrial alcohol largely intact; six-month supply of food and water aboard; log slate put the ship six miles from Santa Maria (Azores) on Nov 25, found some 400 miles east; drift study says it 'basically just sailed itself'; MacGregor/Richardson theory: fouled pump meant Briggs couldn't tell whether the ship would sink, so he may have ordered it abandoned",
         "Wikipedia, 'Mary Celeste': discovered adrift and deserted off the Azores on December 4, 1872 by the Dei Gratia, seaworthy, under partial sail, lifeboat missing; last log entry 8am November 25, nine days earlier, off Santa Maria Island, nearly 400 nautical miles from where it was found; amply provisioned; none of those aboard were ever seen or heard from again",
@@ -220,7 +220,7 @@
       },
       "youtube_buffer_id": "6b101b0b35fdc3d8fec9f71c",
       "youtube_scheduled_for": "2026-12-03T09:00:00+07:00",
-      "youtube_url": null,
+      "youtube_url": "https://www.youtube.com/watch?v=5rhWKScjU8g",
       "youtube_title": "Where Did Everyone on the Mary Celeste Go?",
       "hashtags_yt": [
         "shorts",

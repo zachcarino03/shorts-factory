@@ -1,5 +1,14 @@
 # Insights (newest first)
 
+## 2026-12-04
+- Still tiny numbers (5 videos posted). Instagram: gum 133 views, brain freeze 141 (retention ~61-62% on both); Eiffel tower and Mary Celeste reels show 0 views after ~2 days and ~1 day. All IG likes/comments/saves/shares are 0.
+- TikTok (Metricool): Mary Celeste 2 views, brain freeze 1, Eiffel 0, gum 0. Very low and possibly lagging; if it stays near zero through the weekend, the problem is distribution, not topic.
+- YouTube Shorts: all five live and linked, but Metricool still returns no view data. Subscribers: 3.
+- Mary Celeste (night-file) is now posted on all three networks and linked.
+- Style comparison isn't possible yet: the only IG views came from the two deep-dives, but the sample is two videos.
+- Re-planned: static-shock moved to the front (winter static season). Trend search was thin (generic faceless-channel listicles only), so no other changes. Competitor pass skipped again; full scan due Monday 12-07.
+- Next week: queue holds 11 items across all six styles; keep rotating evenly, with deep-dive and inside-out first.
+
 ## 2026-12-03
 - Still tiny numbers (3 videos live). Instagram: gum 133 views, brain freeze 141 views (126 reach), both 0 likes/comments/saves/shares; Eiffel tower reel 0 views at ~19 h. No style conclusions yet.
 - Retention reads ~61-62% on both IG reels that have data, a decent baseline. Average watch raw units are unclear (gum 40.8, brain freeze 8.8), so don't compare them yet.

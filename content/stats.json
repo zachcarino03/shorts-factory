@@ -110,6 +110,82 @@
           "views": null
         }
       ]
+    },
+    {
+      "date": "2026-12-04",
+      "source": "Metricool (brandId 8488448), last 30 days",
+      "followers": {
+        "youtube": 3,
+        "instagram": null,
+        "tiktok": null
+      },
+      "note": "TikTok views tiny and lagging (2/1/0/0). YouTube per-video stats null (lag). IG: Mary Celeste 0 views at ~1 day, Eiffel 0 views at ~2 days, gum 133, brain-freeze 141. Small sample.",
+      "videos": [
+        {
+          "id": "2026-12-02-mary-celeste",
+          "network": "tiktok",
+          "tiktok_url": "https://www.tiktok.com/@thewhyshow.tv/video/7714892011525967156",
+          "views": 2,
+          "likes": 0,
+          "comments": 0,
+          "shares": 0
+        },
+        {
+          "id": "2026-12-02-brain-freeze",
+          "network": "tiktok",
+          "tiktok_url": "https://www.tiktok.com/@thewhyshow.tv/video/7714661046006336788",
+          "views": 1,
+          "likes": 0,
+          "comments": 0,
+          "shares": 0
+        },
+        {
+          "id": "2026-12-02-eiffel-tower-sold",
+          "network": "tiktok",
+          "tiktok_url": "https://www.tiktok.com/@thewhyshow.tv/video/7714567047652314386",
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "shares": 0
+        },
+        {
+          "id": "2026-12-01-swallow-gum",
+          "network": "tiktok",
+          "tiktok_url": "https://www.tiktok.com/@thewhyshow.tv/video/7714338798099811605",
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "shares": 0
+        },
+        {
+          "id": "2026-12-01-swallow-gum",
+          "network": "instagram",
+          "views": 133,
+          "reach": 116,
+          "likes": 0,
+          "retention_pct": 61.9
+        },
+        {
+          "id": "2026-12-01-brain-freeze",
+          "network": "instagram",
+          "views": 141,
+          "reach": 126,
+          "likes": 0,
+          "retention_pct": 61.1
+        },
+        {
+          "id": "2026-12-02-eiffel-tower-sold",
+          "network": "instagram",
+          "views": 0,
+          "reach": 0
+        },
+        {
+          "id": "2026-12-02-mary-celeste",
+          "network": "instagram",
+          "views": 0,
+          "reach": 0
+        }
+      ]
     }
   ]
 }

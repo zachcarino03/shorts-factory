@@ -148,10 +148,11 @@
       "topic": "Why do you get shocked touching a doorknob in winter?",
       "style": "inside-out",
       "angle": "Dry winter air lets charge build up; the spark can be thousands of volts but carries almost no energy. Static electricity is still partly a mystery to scientists.",
-      "priority": 6,
+      "priority": 0,
       "status": "queued",
       "added": "2026-12-03",
-      "by": "strategist"
+      "by": "strategist",
+      "replanned": "2026-12-04: moved up, winter static season is peak now and the doorknob hook is relatable"
     },
     {
       "id": "great-dying",
