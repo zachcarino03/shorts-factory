@@ -1,13 +1,13 @@
 {
   "producer": {
-    "state": "working",
-    "step": 10,
+    "state": "idle",
+    "step": 12,
     "steps": 12,
-    "label": "Rendering the video",
-    "detail": "39.9 s, ~960 frames",
+    "label": "Made a video: What If Your Shadow Quit?",
+    "detail": "tall-tale fantasy, 40 s, ready",
     "video_id": "2026-12-04-fantasy-shadow-quit",
     "started": "2026-12-04T08:07:54Z",
-    "updated": "2026-12-04T08:30:37Z"
+    "updated": "2026-12-04T08:38:33Z"
   },
   "strategist": {
     "state": "idle",

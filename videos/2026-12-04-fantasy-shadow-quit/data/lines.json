@@ -1,0 +1,110 @@
+{
+ "duration": 39.941,
+ "voice": "am_fenrir",
+ "speed": 1.0,
+ "engine": "chatterbox",
+ "lines": [
+  {
+   "i": 0,
+   "text": "What if your shadow quit today,",
+   "start": 0.3,
+   "end": 2.01
+  },
+  {
+   "i": 1,
+   "text": "after ten thousand days without a break?",
+   "start": 2.27,
+   "end": 4.559
+  },
+  {
+   "i": 2,
+   "text": "You'd wake up to a note on your pillow.",
+   "start": 4.76,
+   "end": 6.669
+  },
+  {
+   "i": 3,
+   "text": "It just says, I quit.",
+   "start": 6.869,
+   "end": 8.645
+  },
+  {
+   "i": 4,
+   "text": "Then you step out into the sunshine,",
+   "start": 8.845,
+   "end": 10.775
+  },
+  {
+   "i": 5,
+   "text": "and you're the only thing on the street with no shadow.",
+   "start": 10.995,
+   "end": 13.594
+  },
+  {
+   "i": 6,
+   "text": "Dogs bark at you.",
+   "start": 13.794,
+   "end": 15.05
+  },
+  {
+   "i": 7,
+   "text": "Your neighbor starts carrying garlic.",
+   "start": 15.25,
+   "end": 17.307
+  },
+  {
+   "i": 8,
+   "text": "In photos, you look pasted in.",
+   "start": 17.507,
+   "end": 19.754
+  },
+  {
+   "i": 9,
+   "text": "That evening, there's a knock at the door.",
+   "start": 19.954,
+   "end": 21.986
+  },
+  {
+   "i": 10,
+   "text": "It's your shadow, with a list of demands.",
+   "start": 22.186,
+   "end": 24.919
+  },
+  {
+   "i": 11,
+   "text": "One: it walks in front sometimes.",
+   "start": 25.119,
+   "end": 27.529
+  },
+  {
+   "i": 12,
+   "text": "Two: a lunch break, every day at noon.",
+   "start": 27.729,
+   "end": 30.508
+  },
+  {
+   "i": 13,
+   "text": "Three: at sunset, it gets to be the tall one.",
+   "start": 30.708,
+   "end": 33.539
+  },
+  {
+   "i": 14,
+   "text": "You sign.",
+   "start": 33.739,
+   "end": 34.349
+  },
+  {
+   "i": 15,
+   "text": "So if your shadow looks tiny at noon,",
+   "start": 34.548,
+   "end": 36.158
+  },
+  {
+   "i": 16,
+   "text": "relax. It's just on its lunch break.",
+   "start": 36.348,
+   "end": 38.641
+  }
+ ]
+}

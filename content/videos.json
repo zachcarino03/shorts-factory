@@ -422,6 +422,70 @@
         "Sobarzo et al., Nature 2025, 'Spontaneous ordering of identical materials into a triboelectric series' (ERC news: 'Scientists uncover missing link in static electricity mystery'). https://erc.europa.eu/news-events/news/scientists-uncover-missing-link-static-electricity-mystery"
       ],
       "notes": "First inside-out video. Hook 'Stop touching doorknobs with your finger in winter. Use your key instead.' scored 85.6 (hookscore, round 1 of 5 candidates). 18 shots, 2D canvas render 1078 frames in 25 s. QA: 2 rounds (warning sign collided with raised hand and vanished under the red X; drops overlapped the humidity gauge; stray dot before the 10,000 V pill popped; closing spark ran off-screen). kit: added inside-out title card (captions.js TITLE + main.js), static-electricity set in kit.js (electron, spark, side-view hand point/key, key, doorClose/knob, carpet, shoe, windowView summer/winter, drop, radiator, gauge, chalkboard), hero static hair (zap) and arm poses head/reach/hold; documented in STYLE.md. Caption lint READY, humanizer 61.7 REVIEW (no machine fingerprints)."
+    },
+    {
+      "id": "2026-12-04-fantasy-shadow-quit",
+      "title": "What If Your Shadow Quit?",
+      "style": "tall-tale",
+      "kind": "fantasy",
+      "topic": "What if your shadow quit its job?",
+      "created": "2026-12-04",
+      "duration_s": 40.0,
+      "file": "out/2026-12-04-fantasy-shadow-quit.mp4",
+      "caption": "What if your shadow quit? A short what-if story about a shadow that worked 10,000 days straight and finally walked out.\n\nJust a short story, not science. Day one without it: a note on your pillow, two words, \"I quit.\" You step onto Main Street at 9 a.m. and you're the only thing out there with no shadow. The dog next door loses it. Your neighbor buys garlic. Every group photo looks like you got pasted in with scissors.\n\nThen, around 7 p.m., a knock. It's back, holding three demands.\n\nWeirdly, demand number two matches real life: your shadow really is shortest around noon, when the sun sits highest. Here, that's its lunch break.\n\nFollow for the next what-if.",
+      "hashtags": [
+        "thewhyshow",
+        "explained",
+        "didyouknow",
+        "learnontiktok",
+        "whatif",
+        "shadow",
+        "storytime",
+        "animation"
+      ],
+      "hashtags_ig": [
+        "whatif",
+        "shadow",
+        "shortstory",
+        "animation",
+        "storytime"
+      ],
+      "youtube_title": "What If Your Shadow Quit?",
+      "hashtags_yt": [
+        "shorts",
+        "whatif",
+        "animation"
+      ],
+      "youtube_url": null,
+      "hook_score": 80.0,
+      "quality": {
+        "hook_first_second": 4,
+        "voice_energy": 4,
+        "frame_fill": 4,
+        "brightness": 4,
+        "angle_variety": 4,
+        "title_card": 4,
+        "visual_change_rate": 4,
+        "subject_clear": 4,
+        "story_payoff": 4,
+        "caption_readability": 4,
+        "sound_design": 4,
+        "style_polish": 4,
+        "fact_confidence": 5
+      },
+      "experiment": null,
+      "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-04-fantasy-shadow-quit.mp4",
+      "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-04-fantasy-shadow-quit.jpg",
+      "status": "ready",
+      "slot": null,
+      "scheduled_for": null,
+      "posted": null,
+      "tiktok_url": null,
+      "instagram_url": null,
+      "sources": [
+        "Fiction (fantasy what-if): framed as a story in line 1 and in the caption. Only real-world hint: shadows are shortest around midday when the sun is highest, longest near sunset, and fall in front of you when the sun is behind you (basic optics)."
+      ],
+      "notes": "First fantasy what-if (owner request). Hook 'What if your shadow quit today, after ten thousand days without a break?' scored 80.0 (hookscore, round 2; round 1 best was 56.8). Voice: Chatterbox engine with am_fenrir (no Kokoro fallback), 39.9 s. 19 shots across 4 sets (main street, bedroom, day meadow, sunset meadow). QA: 3 rounds (round 1: tight framing on the day counter and picnic shots, parked cars blocking the hero, a pole and a porch post across faces, hero hidden behind his shadow, feet shot missing its subject, soft note macro, cropped OUT TO LUNCH sign; round 2: sticker outline never drew because restyle ran after set, passer-by shadow not readable, noon clock over the shadow's face; round 3: no-shadow ring off-screen and in the caption zone). kit: tall-tale gets the title card + yellow-word captions (captions.js, main.js), a 'shadow' toon look (dark silhouette, glowing face) and 'sticker' look (white die-cut edge), a barking Dog cut-out, PROPS garlic/sandwich/pen/boxOfStuff/scroll, and a bedroom + cafe prop kit (bed, nightstand, bookshelf, rug, plant, frame, note, cafeTable, chair); documented in STYLE.md. Caption lint READY, humanizer 83.0 PASS."
     }
   ]
 }

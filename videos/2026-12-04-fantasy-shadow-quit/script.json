@@ -1,0 +1,95 @@
+{
+  "title": "What If Your Shadow Quit?",
+  "title_card": "WHAT IF YOUR | *SHADOW QUIT?",
+  "kind": "fantasy",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "engine": "chatterbox",
+  "energy_high": 0.9,
+  "energy_low": 0.5,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.2,
+  "music": "bounce",
+  "sources": [
+    "Fiction (fantasy what-if): no factual claims. The ending leans on everyday optics: a shadow is shortest around midday when the sun is highest, longest near sunset, and falls in front of you when the sun is behind you."
+  ],
+  "lines": [
+    {
+      "text": "What if your shadow quit today,",
+      "caps": "WHAT *IF | YOUR *SHADOW | *QUIT TODAY",
+      "energy": "high"
+    },
+    {
+      "text": "after ten thousand days without a break?",
+      "caps": "AFTER *10,000 | *DAYS | WITHOUT A *BREAK?",
+      "energy": "high"
+    },
+    {
+      "text": "You'd wake up to a note on your pillow.",
+      "caps": "YOU'D *WAKE UP | TO A *NOTE | ON YOUR *PILLOW"
+    },
+    {
+      "text": "It just says, I quit.",
+      "caps": "IT JUST *SAYS | *I QUIT."
+    },
+    {
+      "text": "Then you step out into the sunshine,",
+      "caps": "THEN *YOU | *STEP OUT | INTO THE *SUNSHINE"
+    },
+    {
+      "text": "and you're the only thing on the street with no shadow.",
+      "caps": "AND *YOU'RE | THE *ONLY THING | ON THE *STREET | WITH *NO SHADOW",
+      "energy": "high"
+    },
+    {
+      "text": "Dogs bark at you.",
+      "caps": "*DOGS | BARK AT *YOU"
+    },
+    {
+      "text": "Your neighbor starts carrying garlic.",
+      "caps": "YOUR *NEIGHBOR | STARTS *CARRYING | *GARLIC"
+    },
+    {
+      "text": "In photos, you look pasted in.",
+      "caps": "IN *PHOTOS | YOU *LOOK | *PASTED IN"
+    },
+    {
+      "text": "That evening, there's a knock at the door.",
+      "caps": "THAT *EVENING | THERE'S A *KNOCK | AT THE *DOOR",
+      "energy": "high"
+    },
+    {
+      "text": "It's your shadow, with a list of demands.",
+      "caps": "IT'S YOUR *SHADOW | WITH A *LIST | OF *DEMANDS",
+      "energy": "high"
+    },
+    {
+      "text": "One: it walks in front sometimes.",
+      "caps": "*ONE: | IT *WALKS | IN *FRONT | *SOMETIMES"
+    },
+    {
+      "text": "Two: a lunch break, every day at noon.",
+      "caps": "*TWO: | A *LUNCH BREAK | EVERY *DAY | AT *NOON"
+    },
+    {
+      "text": "Three: at sunset, it gets to be the tall one.",
+      "caps": "*THREE: | AT *SUNSET | IT *GETS | TO *BE | THE *TALL ONE"
+    },
+    {
+      "text": "You sign.",
+      "caps": "YOU *SIGN."
+    },
+    {
+      "text": "So if your shadow looks tiny at noon,",
+      "caps": "SO *IF | YOUR *SHADOW | LOOKS *TINY | AT *NOON",
+      "energy": "high"
+    },
+    {
+      "text": "relax. It's just on its lunch break.",
+      "caps": "*RELAX. | IT'S *JUST | ON ITS *LUNCH | *BREAK.",
+      "energy": "high",
+      "gap": 0.3
+    }
+  ]
+}

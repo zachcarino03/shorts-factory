@@ -164,3 +164,80 @@ export function chickCrate(n = 6) {
   g.update = (t) => chicks.forEach((c, i) => { c.position.y = 0.38 + Math.max(0, Math.sin(t * 7 + i * 1.7)) * 0.07; c.rotation.z = Math.sin(t * 5 + i) * 0.15; });
   g.chicks = chicks; return g;
 }
+
+// ── added 2026-12-04 (shadow-quit): a dressed bedroom kit, a café table, a handwritten note ──
+/** a single bed facing +z (headboard at z = -1.05): frame, mattress, quilt, pillow. g.pillowTop = where a note sits */
+export function bed({ quilt = '#3C6FB6', quilt2 = '#F2C230', frame = '#8A5A36' } = {}) {
+  const g = new THREE.Group(), wood = mat({ map: T.planks(frame, [1, 1]) });
+  box(1.3, 0.3, 2.1, wood, 0, 0.25, 0, g);                                       // frame
+  box(1.4, 1.2, 0.1, wood, 0, 0.6, -1.05, g); box(1.4, 0.7, 0.08, wood, 0, 0.45, 1.05, g);
+  box(1.2, 0.22, 2.0, mat({ color: '#F4EFE4' }), 0, 0.5, 0, g);                // mattress
+  const qt = canvasTex('quilt' + quilt + quilt2, 256, 256, (c) => { for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { c.fillStyle = (i + j) % 2 ? quilt : quilt2; c.fillRect(i * 32, j * 32, 32, 32); } c.strokeStyle = 'rgba(255,255,255,0.5)'; c.setLineDash([5, 5]); c.lineWidth = 2; for (let i = 1; i < 8; i++) { c.beginPath(); c.moveTo(i * 32, 0); c.lineTo(i * 32, 256); c.stroke(); c.beginPath(); c.moveTo(0, i * 32); c.lineTo(256, i * 32); c.stroke(); } });
+  const q = box(1.28, 0.08, 1.35, mat({ map: qt }), 0, 0.64, 0.32, g); q.rotation.x = 0.02;
+  const pil = new THREE.Mesh(new THREE.SphereGeometry(0.5, 24, 12), mat({ color: '#FFFDF4' })); pil.scale.set(0.95, 0.2, 0.5); pil.position.set(0, 0.68, -0.7); pil.castShadow = pil.receiveShadow = true; g.add(pil);
+  g.pillowTop = new THREE.Vector3(0, 0.79, -0.66); return g;
+}
+/** nightstand with a lamp (warm glow), an alarm clock and a book */
+export function nightstand() {
+  const g = new THREE.Group(), wood = mat({ map: T.planks('#B07A48', [0.5, 0.5]) });
+  box(0.55, 0.6, 0.45, wood, 0, 0.3, 0, g); box(0.4, 0.04, 0.02, mat({ color: '#E2B33C', metalness: 0.5 }), 0, 0.42, 0.235, g);
+  cyl(0.08, 0.1, 0.05, mat({ color: '#3A3A3F' }), -0.12, 0.625, -0.05, g); cyl(0.015, 0.015, 0.3, mat({ color: '#C9A13B', metalness: 0.5 }), -0.12, 0.78, -0.05, g);
+  const shade = cyl(0.09, 0.16, 0.18, new THREE.MeshStandardMaterial({ color: '#F2D37A', emissive: '#FFC46A', emissiveIntensity: 0.8, side: THREE.DoubleSide }), -0.12, 0.98, -0.05, g); shade.castShadow = false;
+  const lt = new THREE.PointLight('#FFC98A', 1.6, 4, 1.8); lt.position.set(-0.12, 0.95, 0.05); g.add(lt);
+  const face = canvasTex('clockface', 128, 128, (c) => { c.fillStyle = '#FFFDF4'; c.fillRect(0, 0, 128, 128); c.strokeStyle = INK; c.lineWidth = 6; c.beginPath(); c.moveTo(64, 64); c.lineTo(64, 26); c.moveTo(64, 64); c.lineTo(92, 64); c.stroke(); for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283; c.fillStyle = INK; c.fillRect(62 + Math.sin(a) * 50, 62 - Math.cos(a) * 50, 4, 4); } });
+  const ck = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.05, 24), [mat({ color: '#D8343F' }), mat({ map: face }), mat({ color: '#D8343F' })]); ck.rotation.x = Math.PI / 2; ck.position.set(0.12, 0.68, 0.0); ck.castShadow = true; g.add(ck);
+  [-1, 1].forEach((s) => { const b = new THREE.Mesh(new THREE.SphereGeometry(0.03, 8, 6), mat({ color: '#E2B33C', metalness: 0.5 })); b.position.set(0.12 + s * 0.045, 0.75, 0); g.add(b); });
+  box(0.16, 0.04, 0.22, mat({ color: '#2E8A5A' }), 0.12, 0.62, -0.1, g);
+  return g;
+}
+/** a bookshelf full of coloured books, 1.2 wide x 1.8 tall, back against -z */
+export function bookshelf(w = 1.2, h = 1.8) {
+  const g = new THREE.Group(), wood = mat({ map: T.planks('#7A4A2E', [1, 1]) });
+  box(w, h, 0.05, wood, 0, h / 2, -0.15, g); [-1, 1].forEach((s) => box(0.05, h, 0.32, wood, s * w / 2, h / 2, 0, g));
+  const cols = ['#D8343F', '#3C6FB6', '#2E8A5A', '#E2B33C', '#8C6FC9', '#E58A6A', '#F4EFE4', '#2B5E73'];
+  for (let r = 0; r < 4; r++) { const y = 0.05 + r * h / 4; box(w, 0.04, 0.32, wood, 0, y, 0, g);
+    let x = -w / 2 + 0.06; let i = r * 11; while (x < w / 2 - 0.12) { const bw = 0.05 + rnd(i) * 0.05, bh = 0.24 + rnd(i * 2) * 0.12; const b = box(bw, bh, 0.24, mat({ color: cols[i % cols.length] }), x + bw / 2, y + 0.02 + bh / 2, 0, g); if (rnd(i * 5) > 0.85) b.rotation.z = 0.25; x += bw + 0.008; i++; } }
+  const pot = cyl(0.08, 0.06, 0.14, mat({ color: '#C9603F' }), w / 2 - 0.15, h + 0.07, 0, g); const leaf = new THREE.Mesh(new THREE.IcosahedronGeometry(0.16, 1), mat({ color: '#4E9A3C' })); leaf.position.set(w / 2 - 0.15, h + 0.26, 0); leaf.castShadow = true; g.add(leaf);
+  return g;
+}
+/** a round rug (canvas pattern) lying flat */
+export function rug(r = 1.2, a = '#D8343F', b = '#F2C230') {
+  const t = canvasTex('rug' + a + b, 256, 256, (c) => { [a, b, '#F4EFE4', a, b].forEach((col, i) => { c.fillStyle = col; c.beginPath(); c.arc(128, 128, 128 - i * 24, 0, 7); c.fill(); }); });
+  const m = new THREE.Mesh(new THREE.CircleGeometry(r, 48), new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: 1 })); m.rotation.x = -Math.PI / 2; m.position.y = 0.012; m.receiveShadow = true; return m;
+}
+/** a potted plant (big leaves) */
+export function plant(s = 1) {
+  const g = new THREE.Group(); cyl(0.2 * s, 0.15 * s, 0.4 * s, mat({ color: '#3C6FB6' }), 0, 0.2 * s, 0, g);
+  for (let i = 0; i < 7; i++) { const l = new THREE.Mesh(new THREE.SphereGeometry(0.16 * s, 12, 8), mat({ color: i % 2 ? '#4E9A3C' : '#5DB04A' })); l.scale.set(0.5, 1.6, 0.25); const a = i / 7 * 6.28; l.position.set(Math.cos(a) * 0.14 * s, 0.62 * s + rnd(i) * 0.1, Math.sin(a) * 0.14 * s); l.rotation.set(Math.sin(a) * 0.6, 0, -Math.cos(a) * 0.6); l.castShadow = true; g.add(l); }
+  return g;
+}
+/** a framed picture on a wall (lines = little drawing kind: 'sun' | 'boat' | 'dog') */
+export function frame(kind = 'sun', w = 0.6, h = 0.48, col = '#C9A13B') {
+  const t = canvasTex('frame' + kind, 256, 200, (c) => { c.fillStyle = '#E9F2F7'; c.fillRect(0, 0, 256, 200); c.fillStyle = '#79C25A'; c.fillRect(0, 140, 256, 60); c.strokeStyle = INK; c.lineWidth = 5;
+    if (kind === 'sun') { c.fillStyle = '#F2C230'; c.beginPath(); c.arc(190, 60, 28, 0, 7); c.fill(); c.stroke(); }
+    else if (kind === 'boat') { c.fillStyle = '#3C6FB6'; c.fillRect(0, 120, 256, 80); c.fillStyle = '#D8343F'; c.beginPath(); c.moveTo(80, 120); c.lineTo(170, 120); c.lineTo(150, 145); c.lineTo(100, 145); c.fill(); c.stroke(); c.fillStyle = '#FFFFFF'; c.beginPath(); c.moveTo(125, 115); c.lineTo(125, 50); c.lineTo(165, 110); c.fill(); c.stroke(); }
+    else { c.fillStyle = '#C8935A'; c.beginPath(); c.ellipse(128, 130, 50, 26, 0, 0, 7); c.fill(); c.stroke(); c.beginPath(); c.arc(178, 100, 22, 0, 7); c.fill(); c.stroke(); } });
+  const g = new THREE.Group(), fm = mat({ color: col, metalness: 0.3, roughness: 0.5 });
+  box(w + 0.08, h + 0.08, 0.04, fm, 0, 0, 0, g); const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat({ map: t })); p.position.z = 0.025; g.add(p); return g;
+}
+/** a handwritten note (paper plane, lying flat on its back side): text in marker */
+export function note(text = 'I QUIT.', w = 0.34, h = 0.24) {
+  const t = canvasTex('note' + text, 512, 360, (c) => { c.fillStyle = '#FFFDF4'; c.fillRect(0, 0, 512, 360); c.strokeStyle = '#A9C7E8'; c.lineWidth = 3; for (let y = 70; y < 360; y += 46) { c.beginPath(); c.moveTo(0, y); c.lineTo(512, y); c.stroke(); } c.strokeStyle = '#E58A9A'; c.beginPath(); c.moveTo(60, 0); c.lineTo(60, 360); c.stroke();
+    c.fillStyle = '#2A2342'; c.font = 'italic 900 118px Inter'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.save(); c.translate(280, 190); c.rotate(-0.06); c.fillText(text, 0, 0); c.restore(); });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat({ map: t, side: THREE.DoubleSide, roughness: 0.9 })); m.rotation.x = -Math.PI / 2; m.castShadow = m.receiveShadow = true; const g = new THREE.Group(); g.add(m); g.mesh = m; return g;
+}
+/** a café table with a checked cloth, a cup and a plate; and a chair */
+export function cafeTable(cloth = '#D8343F') {
+  const g = new THREE.Group();
+  const ct = canvasTex('cloth' + cloth, 128, 128, (c) => { for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { c.fillStyle = (i + j) % 2 ? cloth : '#FFFDF4'; c.fillRect(i * 16, j * 16, 16, 16); } });
+  cyl(0.45, 0.45, 0.04, mat({ map: ct }), 0, 0.76, 0, g, 32); cyl(0.46, 0.46, 0.12, mat({ map: ct }), 0, 0.7, 0, g, 32);
+  cyl(0.04, 0.04, 0.72, mat({ color: '#2A2A33', metalness: 0.6, roughness: 0.4 }), 0, 0.37, 0, g); cyl(0.22, 0.22, 0.03, mat({ color: '#2A2A33', metalness: 0.6 }), 0, 0.015, 0, g);
+  cyl(0.05, 0.04, 0.09, mat({ color: '#FFFDF4' }), 0.18, 0.825, 0.05, g); cyl(0.14, 0.14, 0.015, mat({ color: '#FFFDF4' }), -0.12, 0.79, 0.08, g);
+  return g;
+}
+export function chair(col = '#2E8A5A') {
+  const g = new THREE.Group(), m = mat({ color: col });
+  box(0.42, 0.05, 0.42, m, 0, 0.46, 0, g); box(0.42, 0.5, 0.05, m, 0, 0.72, -0.19, g);
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => box(0.04, 0.46, 0.04, m, a * 0.18, 0.23, b * 0.18, g));
+  return g;
+}
