@@ -57,6 +57,48 @@ hook_first_second · voice_energy · frame_fill (close-ups fill >= 60%) · brigh
 caption_readability · sound_design · style_polish (lighting, materials, motion feel finished) · fact_confidence
 Anything under 3: fix before rendering (counts toward the QA rounds).
 
+## Growth and monetization notes (from Social Media Skills, 2026-12-05)
+Our own short notes distilled from the "Social Media Skills" plugin (MIT licence, text not copied). **All of this is
+guidance, verify with our own numbers.** Nobody outside the platforms knows the real algorithm; a rule here is only
+kept once our stats back it. It never overrides the rules above. Ignore the plugin's paid AI video/image/voice tools.
+- **What the platforms reward (guidance).** Watch-through and replays come first, then shares/sends (Instagram DM
+  shares are said to beat likes for reaching strangers), then likes. Follower count is not what gets a video shown:
+  each video is tried on a small cold audience first. On YouTube Shorts there is no thumbnail click: the signal is
+  "viewed vs swiped away" in the first seconds, so the first frame and first line carry everything.
+- **Hook (first 3 s).** The title card (frame 0) plus the first spoken line must work with sound off. Make the hook a
+  specific, true gap (a number, a name, something at stake), pulled from the strongest fact in the script. Write 5
+  hooks using different mechanisms (curiosity gap, stakes, specific number, myth-bust, mistake). The payoff must
+  deliver exactly what the hook promised: a hook the video doesn't pay off causes a mid-video drop-off.
+- **Retention (guidance).** Aim for ~70%+ average watched; loop the ending so the last line flows back to the first
+  frame (replays count). Cut any line that doesn't grab, teach or set up the payoff. This matches the 1.5-2.5 s
+  visual-change rule above.
+- **Search words ("triple mention").** People search TikTok, Instagram and YouTube like Google. Put ONE plain search
+  phrase for the topic (what a person would type, e.g. "what happens if you swallow gum") in the spoken script, on
+  screen once, and the caption's first line. Don't stuff keywords; one topic phrase per video. Find phrases with the
+  platform's search autocomplete (via Firecrawl on public pages); never invent search-volume numbers.
+- **YouTube title/description.** Put the search phrase early in `youtube_title` (it must still read as a hook,
+  max 70 chars) and write a 1-2 line description that repeats it plainly.
+- **Hashtags are a small signal, not a reach hack.** 3-5 specific niche/topic tags (our 5-8 TikTok limit stays a
+  ceiling, not a target); Instagram max 5. Never `#fyp`, `#viral`, `#explore` or generic mega-tags; keep
+  `channel.json` hashtag_base plus topic tags, and vary the set by topic instead of pasting one block.
+- **Only judge on patterns.** One video's numbers are noise (and ours are tiny: 5-10 videos so far). Compare groups of
+  3+ videos by style, hook type or length. Per platform watch: average % viewed / watch time, shares + saves per view,
+  and where viewers came from (feed vs search). Ignore follower count and likes as goals.
+- **One test at a time.** Change one thing (hook type, length, voice, ending), keep topic style similar, decide in
+  advance what counts as a win (about +20% on average watch or shares, repeated), and repeat 3 times before it becomes
+  a rule. This is the same "max 1 experiment per ~7 videos" budget as below, not extra.
+- **Recycle later, refreshed.** After ~90 days, a clear winner can be re-made with a new hook and new visuals (never
+  an identical re-post). Skip news-tied topics.
+- **Trends.** Ride a trend only if (1) it fits the channel, (2) it is safe (no tragedies, no politics, nothing
+  divisive), (3) it is still rising. Use the trend's format or timing hook with our own facts, never someone's script.
+- **Money facts (verified, keep exactly).** TikTok Creator Rewards pays only on videos OVER 1 minute and needs 10,000
+  followers, 100,000 views in 30 days and age 18+. YouTube Shorts monetization (Partner Programme) needs 1,000
+  subscribers plus 10 million Shorts views in 90 days, and Shorts of any length count. Instagram has no regular
+  per-view pay. Income is never promised; sponsors and products come after an audience exists. Our 30-45 s videos earn
+  nothing on TikTok today: a 60+ s story cut is a possible later experiment, only if the story truly holds tension.
+- **Never:** buy followers/views, trade follows, mass-post near-identical videos, or fake engagement. Hard rules in
+  CLAUDE.md (no paid generators, owner approves every post) apply to everything above.
+
 ## Experiments (max 1 in every ~7 videos, one variable at a time; log `experiment` in videos.json)
 Ideas queue: voice bm_george vs am_michael on a history topic · 30 s vs 45 s cut of a similar story · question hook vs
 shocking-statement hook · cold open on the payoff image. The strategist reads results after 72 h and promotes winners.

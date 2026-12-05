@@ -64,6 +64,8 @@ For research, 2 good sources per fact is enough. Quality bar stays the same: nev
     (ignore the hashtag check for the TikTok set), then `python3 .claude/skills/ig-human/detect.py caption.txt` and
     rewrite anything it flags as machine-sounding (no em dashes, no slop words). Append to `content/videos.json`: title,
     style, topic, created, duration_s, file, `caption`, `hashtags` (TikTok: 5-8, incl. `channel.json` hashtag_base),
+    (Playbook "Growth and monetization notes": put ONE plain search phrase for the topic in the spoken script, on screen
+    once, and the caption's first line, and early in `youtube_title`; hashtags are specific topic tags, never `#fyp`/`#viral`; the last line should loop back to the hook; the payoff must deliver what the hook promised.)
     `hashtags_ig` (Instagram: max 5, most specific first), `youtube_title` (YouTube Shorts title: max 70 chars, the hook
     as a question, e.g. "Where Did Everyone on the Mary Celeste Go?"), `hashtags_yt` (YouTube: `shorts` + 2 topic tags), `hook_score`, `quality` (the checklist scores), `experiment` (or null), `media_url`, `cover_url`, sources, `"status": "ready"`. Queue item →
     `done`. Commit `producer: <id>` (the project folder, out/<id>.mp4, out/<id>.jpg, content/) and push.

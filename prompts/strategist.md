@@ -71,6 +71,13 @@ Unattended cloud run. Read `CLAUDE.md` first. No setup script needed (no renderi
    concrete, checkable instructions; move upgrades that clearly worked into "Standards"; review last week's experiment
    (keep or drop, with the numbers) and assign at most one new `experiment` to a queued item. Never copy any
    creator's script, visuals or exact hooks.
+   **Growth notes (playbook section "Growth and monetization notes"):** judge on groups of 3+ videos, never one post;
+   compare watch time / average % viewed, shares + saves per view and feed-vs-search source, not likes or followers.
+   Run ONE experiment at a time with the win rule written in the queue item's `experiment` note before it posts
+   (about +20% on average watch or shares, repeated ~3 times before it becomes a Standard). Each Monday add a short
+   "Monetization progress" line to insights: followers/subscribers and 30-day views vs the thresholds (TikTok 10k
+   followers + 100k views/30 days, videos over 1 min; YouTube 1,000 subs + 10M Shorts views/90 days). Mark every
+   playbook growth note as confirmed or still unproven by our data. Never invent numbers.
 8. Commit `strategist: <date>` and push.
 
 ## Content mix (owner, 2026-12-04)
