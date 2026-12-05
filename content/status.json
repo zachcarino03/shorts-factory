@@ -1,13 +1,13 @@
 {
   "producer": {
-    "state": "idle",
-    "step": 12,
+    "state": "working",
+    "step": 1,
     "steps": 12,
-    "label": "Made a video: What If Your Shadow Quit?",
-    "detail": "tall-tale fantasy, 40 s, ready",
-    "video_id": "2026-12-04-fantasy-shadow-quit",
-    "started": "2026-12-04T08:07:54Z",
-    "updated": "2026-12-04T08:38:33Z"
+    "label": "Setting up and picking the topic",
+    "detail": "What happens if you stop sleeping?",
+    "video_id": "2026-12-05-no-sleep",
+    "started": "2026-12-05T02:07:56Z",
+    "updated": "2026-12-05T02:07:56Z"
   },
   "strategist": {
     "state": "idle",
