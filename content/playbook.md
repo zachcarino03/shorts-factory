@@ -52,9 +52,17 @@ Zack D. Films' top Shorts, 4.5M-5.7M views, vs ours)
 - **Length 30-45 s.** Longer only if the story needs it and holds tension.
 - **Facts:** two reliable sources per claim; mysteries say "nobody knows" when nobody knows.
 
+## Clarity standard (2026-12-05, owner reference: a top animated-explainer short with 83K likes; learn the principles, never copy shots or characters)
+1. One subject per shot. Close-ups: subject fills ~50%+ of the frame, one clear emotion (eyebrows and mouth do the work).
+2. Quiet backgrounds. Keep the background low-contrast and soft (depth blur, muted colors) so the subject pops. No busy props behind the subject.
+3. Thick outlines, flat colors: about 3 colors per shot, heavy dark outline around every character and key prop.
+4. Alternate camera: wide establishing shot, medium shot, face close-up. Never hold the same framing for 3 shots in a row.
+5. Big captions: 1-2 words, white with a heavy dark outline, centered about 60% down the frame, readable at a glance on a phone. Bigger beats smaller.
+6. Title is a "why/what" question that names the odd thing (e.g. "Why This Village Hangs Coffins on Cliffs"). Specific beats generic.
+
 ## Quality checklist (producer scores 1-5 each before rendering; log `quality` in videos.json)
 hook_first_second · voice_energy · frame_fill (close-ups fill >= 60%) · brightness (framecheck PASS) · angle_variety · title_card (frame 0 reads as a cover) · visual_change_rate · subject_clear (nothing blocking, no placeholders) · story_payoff ·
-caption_readability · sound_design · style_polish (lighting, materials, motion feel finished) · fact_confidence
+caption_readability (big, outlined, 1-2 words) · background_calm (soft, low-contrast behind the subject) · sound_design · style_polish (lighting, materials, motion feel finished) · fact_confidence
 Anything under 3: fix before rendering (counts toward the QA rounds).
 
 ## Growth and monetization notes (from Social Media Skills, 2026-12-05)

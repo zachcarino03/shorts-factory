@@ -45,7 +45,7 @@ For research, 2 good sources per fact is enough. Quality bar stays the same: nev
    video's `notes` ("kit: added <what>"), so later videos start from a better base. Don't break the example: after
    changing a core file, run `node tools/capture.mjs check` in the style's example folder.
 9. **QA.** `node tools/capture.mjs sheet review/all.jpg 1 10` and look at the whole sheet (Read the jpg), then key frames
-   (`node tools/capture.mjs frames review/f "t1,t2"`). Check everything in CLAUDE.md's QA list, then score the playbook's quality checklist (1-5 each) and fix anything under 3. Fix and re-check, at most
+   (`node tools/capture.mjs frames review/f "t1,t2"`). Check everything in CLAUDE.md's QA list, then check the playbook's Clarity standard on the sheet (busy backgrounds, small subjects, thin or small captions, same framing 3 shots in a row = fix) and score the quality checklist (1-5 each) and fix anything under 3. Fix and re-check, at most
    2 rounds (3 only if a frame is still broken). Don't render a sheet that has an obvious problem.
 10. **Render** in the background (3D on CPU is slow): `nohup node tools/capture.mjs video renders/<id>.mp4 > renders/log.txt 2>&1 &`
    and wait for it (check the log every few minutes). Then a share copy that fits in git:
