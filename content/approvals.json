@@ -22,12 +22,12 @@
     {
       "id": "2026-12-05-no-sleep",
       "slot": "2026-12-05T18:00:00+07:00",
-      "note": "filled empty slot on owner request (\"ok fill the gaps\"); YouTube at 18:05 to stay >24h after rip-current; replaces offered Mon 18:00"
+      "note": "all 3 channels at the same time on owner request"
     },
     {
       "id": "2026-12-05-blood-color",
       "slot": "2026-12-07T09:00:00+07:00",
-      "note": "filled empty slot on owner request (\"ok fill the gaps\"); YouTube at 09:10 to stay >24h after shadow-quit"
+      "note": "all 3 channels at the same time on owner request"
     }
   ]
 }

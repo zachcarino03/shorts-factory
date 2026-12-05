@@ -14,12 +14,11 @@ Setup: `cd` into the repo, `git pull --rebase -q`. Local time: `TZ=UTC-7 date "+
 2. For each approved id that is `ready` in `content/videos.json` and not yet scheduled: pick its slot. Use the `slot`
    offered in `content/approvals.json` → `pending` if that time is still >= 30 min away; otherwise the next open
    slot (9:00 / 18:00 Asia/Saigon) that has no post yet. Check Buffer `list_posts` (org 6b0ed6c6ffedeb842761cdef,
-   status scheduled + sent, dueAt within the next 3 days) so nothing is double-booked and at most 2 YouTube posts
-   fall within any 24 h.
+   status scheduled + sent, dueAt within the next 3 days) so nothing is double-booked. Owner rule: ALL THREE
+   channels post at the exact same time, always (never offset YouTube). Pick slots 9:00/18:00 only.
 3. `python3 bin/approval.py posts <id> <slot as YYYY-MM-DDTHH:MM:00+07:00>` prints 3 JSON objects: call
    `create_post` once with EACH object exactly as printed (TikTok, Instagram, YouTube). Never change the text, never
-   use shareNow. If one fails: YouTube "daily posting limit" → retry that one only, 24 h after the earlier YouTube
-   post; Buffer's 10-waiting limit → leave the video `ready` and note it. Don't retry anything else.
+   use shareNow. If one fails: YouTube "daily posting limit" → leave that YouTube post as is and tell the owner (still same-time rule: don't move it); Buffer's 10-waiting limit → leave the video `ready` and note it. Don't retry anything else.
 4. Set the video `status: "scheduled"`, `scheduled_for`, `slot`, `buffer_post_ids` {tiktok, instagram, youtube},
    `approved: "<file> (owner button)"`. Add the file to `processed` with the time.
 
