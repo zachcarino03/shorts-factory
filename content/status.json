@@ -1,13 +1,13 @@
 {
   "producer": {
-    "state": "idle",
-    "step": 12,
+    "state": "working",
+    "step": 1,
     "steps": 12,
-    "label": "Made a video: What Happens If You Never Sleep?",
-    "detail": "deep-dive, 42 s, ready",
-    "video_id": "2026-12-05-no-sleep",
-    "started": "2026-12-05T02:07:56Z",
-    "updated": "2026-12-05T02:33:54Z"
+    "label": "Setting up the machine",
+    "detail": "Why is blood red?",
+    "video_id": "2026-12-05-blood-color",
+    "started": "2026-12-05T08:07:56Z",
+    "updated": "2026-12-05T08:07:56Z"
   },
   "strategist": {
     "state": "idle",
