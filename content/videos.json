@@ -568,6 +568,77 @@
         "Wikipedia, 'Randy Gardner sleep deprivation experiment' (moodiness, concentration and short-term memory problems, paranoia and hallucinations during the attempt; slept 14 h 40 min afterwards). https://en.wikipedia.org/wiki/Randy_Gardner_sleep_deprivation_experiment"
       ],
       "notes": "Hook 'What happens if you never sleep? After 24 hours, you're basically drunk.' scored 79.4 (hookscore round 2; round 1 best 48.6). Voice: Chatterbox (no Kokoro fallback), am_michael, 42.3 s, hook/reveal/Randy/payoff lines high energy. 14 shots, 4 looks (kitchen, x-ray glass head + brain macros, warm-graded 1964 kitchen, top-down bed). Glymphatic 'brain washes itself' claim is based on mouse studies (NIH 2013); worded as 'while you sleep, your brain washes itself' without numbers. QA: 2 rounds (round 1: hero's body blocked the falling-mug close-up, cyan wash blew the brain macros out to white, head cropped in the 24-hours and day-counter shots, bed shot framed on the blanket, hallucination ghost hidden behind Randy; round 2: ghost's floating eyes removed). Known soft spot: 'seeing things' ghost is faint and out of focus. framecheck PASS (avg luma 135, 4% dark). kit: deep-dive gets the title card (captions.js, main.js), glassHead() x-ray head with brain, specks() instanced specks, bed() prop (sets.js), documented in STYLE.md. Caption lint READY, humanizer 79.5 PASS."
+    },
+    {
+      "id": "2026-12-05-blood-color",
+      "title": "Why Do Veins Look Blue If Blood Is Red?",
+      "style": "deep-dive",
+      "topic": "Why is blood red, and why do veins look blue?",
+      "created": "2026-12-05",
+      "duration_s": 42.9,
+      "file": "out/2026-12-05-blood-color.mp4",
+      "caption": "Your veins look blue, but the blood inside them is red. There are 48 blood types now and every single one is red.\n\nSo why don't veins look red? Red light dives deep into your skin and the blood in the vein soaks it up. Blue light bounces back out before it gets that far. Less red comes back from that spot, and your brain calls it blue.\n\nWant blood that's actually blue? Ask an octopus. It carries oxygen with copper instead of iron.\n\nFollow for a new weird body fact every day.\n\nwhy are veins blue, blood color, is blood blue, octopus blue blood",
+      "hashtags": [
+        "thewhyshow",
+        "explained",
+        "didyouknow",
+        "learnontiktok",
+        "blood",
+        "veins",
+        "bodyscience",
+        "octopus"
+      ],
+      "hashtags_ig": [
+        "veins",
+        "bloodcolor",
+        "bodyscience",
+        "octopus",
+        "science"
+      ],
+      "youtube_title": "Why Do Veins Look Blue If Blood Is Red?",
+      "hashtags_yt": [
+        "shorts",
+        "blood",
+        "bodyscience"
+      ],
+      "youtube_url": null,
+      "hook_score": 54.4,
+      "quality": {
+        "hook_first_second": 4,
+        "voice_energy": 4,
+        "frame_fill": 4,
+        "brightness": 5,
+        "angle_variety": 4,
+        "title_card": 4,
+        "visual_change_rate": 4,
+        "subject_clear": 4,
+        "story_payoff": 4,
+        "caption_readability": 4,
+        "sound_design": 4,
+        "style_polish": 4,
+        "fact_confidence": 5
+      },
+      "experiment": null,
+      "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-05-blood-color.mp4",
+      "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-05-blood-color.jpg",
+      "status": "ready",
+      "slot": null,
+      "scheduled_for": null,
+      "posted": null,
+      "tiktok_url": null,
+      "instagram_url": null,
+      "sources": [
+        "ISBT, 'Announcement about the new PIGZ blood group system' (22 Aug 2025: the 48th blood group system, recognised at ISBT Milan, June 2025). https://www.isbtweb.org/resource/isbt-announcement-about-the-new-pigz-blood-group-system.html",
+        "ISBT Red Cell Immunogenetics and Blood Group Terminology Working Party, annual report 2025-2026 (48 blood group systems, 371 antigens). https://isbtweb.foleon.com/annual-report/annual-report-2025/isbt-rci-working-party",
+        "Cleveland Clinic, 'What color is blood?' (blood is always red; iron in hemoglobin binds oxygen; oxygen-poor blood is darker red, never blue). https://health.clevelandclinic.org/what-color-is-blood",
+        "Live Science, 'Blood in your veins is not blue: here's why it's always red' (deoxygenated blood is dark red; veins look blue because of how light penetrates and reflects from skin). https://www.livescience.com/62724-blood-in-your-veins-not-blue.html",
+        "Ask A Biologist (Arizona State University), 'Is blood blue?' (blood is red in veins and arteries; the blue look is about light). https://askabiologist.asu.edu/questions/is-blood-blue",
+        "The Conversation, 'Why do our veins look blue when our blood is red?' (red light penetrates deeper and is absorbed by blood in the vein; blue light is reflected by the skin before reaching it; less red comes back from the vein than from the skin around it). https://theconversation.com/ive-always-wondered-why-do-our-veins-look-blue-when-our-blood-is-red-83143",
+        "Kienle et al. 1996, 'Why do veins appear blue? A new look at an old question', Applied Optics 35(7):1151. https://opg.optica.org/abstract.cfm?URI=ao-35-7-1151",
+        "National Geographic, 'Animal blood comes in a rainbow of colors' (octopuses and horseshoe crabs: copper-based hemocyanin makes blood blue). https://www.nationalgeographic.com/animals/article/animal-blood-comes-in-a-rainbow-of-colors",
+        "Scientific American, 'Octopuses survive sub-zero temps thanks to specialized blue blood' (octopus hemocyanin, copper-based, blue when oxygenated). https://www.scientificamerican.com/blog/octopus-chronicles/octopuses-survive-sub-zero-temps-thanks-to-specialized-blue-blood/"
+      ],
+      "notes": "Hook 'Nobody tells you that the blood in your veins was never blue.' scored 54.4 (top of 5; the strategist's 48-blood-types line scored 25.9, so it became line 2). Voice engine: chatterbox (no fallback). Framecheck PASS: avg luma 127, 0% dark. QA: 3 rounds (veins too thin to see, skin lab washed out white, vial rack angle, hand over face in S08), all fixed before rendering. Kit: added forearmVeins, vialRack, bloodCell, skinSlab, beam, octopus, underwater to deep-dive sets.js (+ STYLE.md row, with a lighting tip for pale clay sets)."
     }
   ]
 }

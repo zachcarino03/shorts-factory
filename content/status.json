@@ -1,13 +1,13 @@
 {
   "producer": {
-    "state": "working",
-    "step": 10,
+    "state": "idle",
+    "step": 12,
     "steps": 12,
-    "label": "Rendering the video",
-    "detail": "43 s, ~1030 frames",
+    "label": "Made a video: Why Do Veins Look Blue If Blood Is Red?",
+    "detail": "deep-dive, 43 s, ready",
     "video_id": "2026-12-05-blood-color",
     "started": "2026-12-05T08:07:56Z",
-    "updated": "2026-12-05T08:25:33Z"
+    "updated": "2026-12-05T08:34:08Z"
   },
   "strategist": {
     "state": "idle",
