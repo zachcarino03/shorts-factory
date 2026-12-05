@@ -1,13 +1,13 @@
 {
   "producer": {
     "state": "working",
-    "step": 4,
+    "step": 7,
     "steps": 12,
-    "label": "Researching and fact-checking",
-    "detail": "What happens if you stop sleeping?",
+    "label": "Recording the voice",
+    "detail": "118 words, chatterbox",
     "video_id": "2026-12-05-no-sleep",
     "started": "2026-12-05T02:07:56Z",
-    "updated": "2026-12-05T02:08:53Z"
+    "updated": "2026-12-05T02:09:41Z"
   },
   "strategist": {
     "state": "idle",
