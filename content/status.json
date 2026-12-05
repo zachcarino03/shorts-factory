@@ -1,13 +1,13 @@
 {
   "producer": {
     "state": "working",
-    "step": 1,
+    "step": 3,
     "steps": 12,
-    "label": "Setting up the machine",
+    "label": "Learning the style",
     "detail": "Why is blood red?",
     "video_id": "2026-12-05-blood-color",
     "started": "2026-12-05T08:07:56Z",
-    "updated": "2026-12-05T08:07:56Z"
+    "updated": "2026-12-05T08:09:17Z"
   },
   "strategist": {
     "state": "idle",
