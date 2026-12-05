@@ -1,13 +1,13 @@
 {
   "producer": {
     "state": "working",
-    "step": 9,
+    "step": 10,
     "steps": 12,
-    "label": "Checking every frame (QA)",
-    "detail": "14 shots, 42 s",
+    "label": "Rendering the video",
+    "detail": "42 s, 1015 frames",
     "video_id": "2026-12-05-no-sleep",
     "started": "2026-12-05T02:07:56Z",
-    "updated": "2026-12-05T02:19:58Z"
+    "updated": "2026-12-05T02:24:43Z"
   },
   "strategist": {
     "state": "idle",
