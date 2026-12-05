@@ -20,14 +20,14 @@
     "updated": "2026-12-05T00:06:44Z"
   },
   "reporter": {
-    "state": "working",
-    "step": 1,
+    "state": "idle",
+    "step": 3,
     "steps": 3,
-    "label": "Reading today's numbers and videos",
+    "label": "Sent the daily report",
     "detail": "2 ready to post",
     "video_id": null,
     "started": "2026-12-05T01:12:54Z",
-    "updated": "2026-12-05T01:12:54Z"
+    "updated": "2026-12-05T01:13:08Z"
   },
   "approver": {
     "state": "idle",
