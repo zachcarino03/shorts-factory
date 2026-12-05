@@ -1,5 +1,15 @@
 # Insights (newest first)
 
+## 2026-12-05
+- First real YouTube numbers (via Buffer): gum 1,203 views, brain freeze 1,225, Eiffel tower 1,154, rip current 521 at ~5 h, Mary Celeste 68 (posted later in the day). Likes 10-26 each (about 1-2%). Instagram is far lower (133-159 views) and TikTok is ~0.
+- Body science is still the best earner on YouTube (gum, brain freeze ~1,200 each), but the Eiffel tall-tale matches them, so it's two styles in a three-way tie, not a winner. Small sample (5 videos).
+- Instagram: rip current 159 views, Mary Celeste and Eiffel still 0 views after 1-3 days, so Instagram seems to push or skip a reel in the first hours. All IG likes/shares/saves are 0.
+- TikTok: all five videos at 0-3 views. Mary Celeste averaged 16 s watched on its 3 views. That's a distribution problem, not a topic problem; don't change topics for it.
+- Mary Celeste on YouTube (68 views, 0 likes) is far behind the others. It's a night-file with a question ending; watch whether mystery topics trail on every network.
+- Re-planned: no-sleep, hiccups, buy-hours (fantasy), stomach-growl moved to the front. Body science is working, and 'In this town...' what-ifs are showing up in Instagram search results now. Trend search was otherwise thin; competitor scan still due Monday 12-07.
+- Gaps: follower counts weren't returned; the YouTube link for rip-current isn't available yet, so it is still blank.
+- Next week: lead with body science (no-sleep, hiccups, stomach-growl), one fantasy a day-or-two (buy-hours, clouds-rent), and one survival and one history item. Queue has 16 items.
+
 ## 2026-12-04
 - Still tiny numbers (5 videos posted). Instagram: gum 133 views, brain freeze 141 (retention ~61-62% on both); Eiffel tower and Mary Celeste reels show 0 views after ~2 days and ~1 day. All IG likes/comments/saves/shares are 0.
 - TikTok (Metricool): Mary Celeste 2 views, brain freeze 1, Eiffel 0, gum 0. Very low and possibly lagging; if it stays near zero through the weekend, the problem is distribution, not topic.

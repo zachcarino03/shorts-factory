@@ -222,6 +222,144 @@
           "metrics_updated": "2026-12-03T14:33Z"
         }
       ]
+    },
+    {
+      "date": "2026-12-05",
+      "source": "Metricool (IG, TikTok) + Buffer (YouTube, TikTok), brandId 8488448",
+      "followers": {
+        "youtube": null,
+        "instagram": null,
+        "tiktok": null
+      },
+      "note": "YouTube now has real numbers from Buffer: ~1,150-1,225 views on gum, brain freeze and Eiffel; Mary Celeste 68 (posted later, ~9 h old); rip current 521 at ~5 h. Buffer metrics last refreshed 12-04 ~16:22Z. TikTok still ~0. Follower counts not returned this run.",
+      "videos": [
+        {
+          "id": "2026-12-01-swallow-gum",
+          "network": "youtube",
+          "views": 1203,
+          "likes": 14,
+          "comments": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-01-brain-freeze",
+          "network": "youtube",
+          "views": 1225,
+          "likes": 26,
+          "comments": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-02-eiffel-tower-sold",
+          "network": "youtube",
+          "views": 1154,
+          "likes": 10,
+          "comments": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-02-mary-celeste",
+          "network": "youtube",
+          "views": 68,
+          "likes": 0,
+          "comments": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-03-rip-current",
+          "network": "youtube",
+          "views": 521,
+          "likes": 19,
+          "comments": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-01-swallow-gum",
+          "network": "instagram",
+          "views": 133,
+          "reach": 116,
+          "likes": 0,
+          "source": "metricool"
+        },
+        {
+          "id": "2026-12-01-brain-freeze",
+          "network": "instagram",
+          "views": 141,
+          "reach": 126,
+          "likes": 0,
+          "source": "metricool"
+        },
+        {
+          "id": "2026-12-02-eiffel-tower-sold",
+          "network": "instagram",
+          "views": 0,
+          "reach": 0,
+          "likes": 0,
+          "source": "metricool"
+        },
+        {
+          "id": "2026-12-02-mary-celeste",
+          "network": "instagram",
+          "views": 0,
+          "reach": 0,
+          "likes": 0,
+          "source": "metricool"
+        },
+        {
+          "id": "2026-12-03-rip-current",
+          "network": "instagram",
+          "views": 159,
+          "reach": 122,
+          "likes": 0,
+          "source": "metricool"
+        },
+        {
+          "id": "2026-12-02-mary-celeste",
+          "network": "tiktok",
+          "views": 3,
+          "likes": 0,
+          "comments": 0,
+          "shares": 0,
+          "avg_watch_s": 16.37,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-01-brain-freeze",
+          "network": "tiktok",
+          "views": 1,
+          "likes": 0,
+          "comments": 0,
+          "shares": 0,
+          "source": "metricool"
+        },
+        {
+          "id": "2026-12-02-eiffel-tower-sold",
+          "network": "tiktok",
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "shares": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-01-swallow-gum",
+          "network": "tiktok",
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "shares": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-03-rip-current",
+          "network": "tiktok",
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "shares": 0,
+          "source": "buffer"
+        }
+      ]
     }
   ]
 }

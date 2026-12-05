@@ -56,21 +56,22 @@
       "topic": "Why does your stomach growl?",
       "style": "inside-out",
       "angle": "it's mostly your intestines; the 'housekeeping' wave sweeps through when empty; it happens when you're full too, just quieter",
-      "priority": 1,
+      "priority": 4,
       "status": "queued",
       "added": "2026-12-01",
-      "by": "seed"
+      "by": "seed",
+      "replanned": "2026-12-05: moved up: body-science question hook, same shape as brain freeze"
     },
     {
       "id": "no-sleep",
       "topic": "What happens if you stop sleeping?",
       "style": "deep-dive",
       "angle": "24h feels like being tipsy, microsleeps, the brain's cleanup system stalls; the record-holder story",
-      "priority": 2,
+      "priority": 1,
       "status": "queued",
       "added": "2026-12-01",
       "by": "seed",
-      "replanned": "2026-12-03: moved up; sleep science is trending (pink-noise sleep studies, sleep apnea pill news)."
+      "replanned": "2026-12-05: moved up: body science is our best YouTube performer (~1,200 views each)"
     },
     {
       "id": "pepsi-jet",
@@ -127,10 +128,11 @@
       "topic": "What causes hiccups?",
       "style": "deep-dive",
       "angle": "Hiccups are a reflex arc: the diaphragm spasms and the glottis snaps shut, making the 'hic'. Nobody is sure why we evolved it.",
-      "priority": 5,
+      "priority": 2,
       "status": "queued",
       "added": "2026-12-02",
-      "by": "strategist"
+      "by": "strategist",
+      "replanned": "2026-12-05: moved up: body science wins on YouTube"
     },
     {
       "id": "blood-color",
@@ -181,10 +183,11 @@
       "style": "tall-tale",
       "angle": "A shop sells 25th hours in jars; everyone gets busier, not happier; twist: the shopkeeper is buying hours from kids' boredom.",
       "kind": "fantasy",
-      "priority": 2,
+      "priority": 3,
       "status": "queued",
       "added": "2026-12-04",
-      "by": "owner-request"
+      "by": "owner-request",
+      "replanned": "2026-12-05: moved up: 'In this town...' what-ifs are circulating on Instagram now"
     },
     {
       "id": "fantasy-lies-birds",
@@ -207,6 +210,58 @@
       "status": "queued",
       "added": "2026-12-04",
       "by": "owner-request"
+    },
+    {
+      "id": "great-fire-london-bakery",
+      "topic": "The Great Fire of London started in a bakery",
+      "style": "paper-atlas",
+      "angle": "The fire began in Thomas Farriner's bakery on Pudding Lane in 1666; the city was mostly wooden and the baker's household barely escaped.",
+      "priority": 20,
+      "status": "queued",
+      "added": "2026-12-05",
+      "by": "strategist"
+    },
+    {
+      "id": "why-yawn-contagious",
+      "topic": "Why are yawns contagious?",
+      "style": "deep-dive",
+      "angle": "Seeing or hearing a yawn can set off your own; scientists still debate why, with empathy and mirror-type responses among the leading ideas.",
+      "priority": 21,
+      "status": "queued",
+      "added": "2026-12-05",
+      "by": "strategist"
+    },
+    {
+      "id": "fantasy-clouds-rent",
+      "topic": "In this town, you can rent a cloud",
+      "style": "tall-tale",
+      "angle": "A town where clouds are rented by the hour; twist: the renter who wanted sunshine discovers everyone else wanted rain.",
+      "priority": 22,
+      "status": "queued",
+      "added": "2026-12-05",
+      "by": "strategist",
+      "kind": "fantasy"
+    },
+    {
+      "id": "fantasy-dog-boss",
+      "topic": "What if your dog became your boss?",
+      "style": "stick-story",
+      "angle": "Role-reversal what-if with a twist ending, family-friendly.",
+      "priority": 23,
+      "status": "queued",
+      "added": "2026-12-05",
+      "by": "strategist",
+      "kind": "fantasy"
+    },
+    {
+      "id": "cold-water-shock",
+      "topic": "What to do if you fall into freezing water",
+      "style": "stick-story",
+      "angle": "Cold water shock: the first minute is the danger; float, control breathing, then swim. Source NOAA/RNLI.",
+      "priority": 24,
+      "status": "queued",
+      "added": "2026-12-05",
+      "by": "strategist"
     }
   ]
 }
