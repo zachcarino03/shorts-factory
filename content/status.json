@@ -1,13 +1,13 @@
 {
   "producer": {
     "state": "working",
-    "step": 7,
+    "step": 9,
     "steps": 12,
-    "label": "Recording the voice",
-    "detail": "118 words, chatterbox",
+    "label": "Checking every frame (QA)",
+    "detail": "14 shots, 42 s",
     "video_id": "2026-12-05-no-sleep",
     "started": "2026-12-05T02:07:56Z",
-    "updated": "2026-12-05T02:09:41Z"
+    "updated": "2026-12-05T02:19:58Z"
   },
   "strategist": {
     "state": "idle",
