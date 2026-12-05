@@ -8,7 +8,7 @@
       "created": "2026-12-01",
       "duration_s": 38.0,
       "file": "out/2026-12-01-swallow-gum.mp4",
-      "caption": "What really happens if you swallow gum? Everyone says it sits in your stomach for 7 years. It doesn't. The real trip takes a day or two, and honestly it's a weirder story than the myth.\n\nSend this to the friend who still believes it \ud83d\ude05\n\nChewing gum myths, busted.",
+      "caption": "What really happens if you swallow gum? Everyone says it sits in your stomach for 7 years. It doesn't. The real trip takes a day or two, and honestly it's a weirder story than the myth.\n\nSend this to the friend who still believes it 😅\n\nChewing gum myths, busted.",
       "hashtags": [
         "thewhyshow",
         "whathappensif",
@@ -71,7 +71,7 @@
       "created": "2026-12-01",
       "duration_s": 40.9,
       "file": "out/2026-12-01-brain-freeze.mp4",
-      "caption": "Your brain isn't actually cold... so why does brain freeze hurt so much? \ud83e\udde0 Here's what really happens (and the 5-second fix). Follow for more.",
+      "caption": "Your brain isn't actually cold... so why does brain freeze hurt so much? 🧠 Here's what really happens (and the 5-second fix). Follow for more.",
       "hashtags": [
         "thewhyshow",
         "explained",
@@ -551,9 +551,9 @@
       "experiment": null,
       "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-05-no-sleep.mp4",
       "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-05-no-sleep.jpg",
-      "status": "ready",
-      "slot": null,
-      "scheduled_for": null,
+      "status": "scheduled",
+      "slot": "2026-12-05T18:00:00+07:00",
+      "scheduled_for": "2026-12-05T18:00:00+07:00",
       "posted": null,
       "tiktok_url": null,
       "instagram_url": null,
@@ -567,7 +567,13 @@
         "NPR 2024, 'Lessons from sleeplessness: the 60th anniversary of Randy Gardner's world record' (17-year-old, San Diego, 264 hours ~ 11 days, ended Jan 8 1964, monitored by Stanford's William Dement; afterwards slept about 14 hours). https://www.npr.org/2024/01/28/1227217274/sleep-deprivation-record",
         "Wikipedia, 'Randy Gardner sleep deprivation experiment' (moodiness, concentration and short-term memory problems, paranoia and hallucinations during the attempt; slept 14 h 40 min afterwards). https://en.wikipedia.org/wiki/Randy_Gardner_sleep_deprivation_experiment"
       ],
-      "notes": "Hook 'What happens if you never sleep? After 24 hours, you're basically drunk.' scored 79.4 (hookscore round 2; round 1 best 48.6). Voice: Chatterbox (no Kokoro fallback), am_michael, 42.3 s, hook/reveal/Randy/payoff lines high energy. 14 shots, 4 looks (kitchen, x-ray glass head + brain macros, warm-graded 1964 kitchen, top-down bed). Glymphatic 'brain washes itself' claim is based on mouse studies (NIH 2013); worded as 'while you sleep, your brain washes itself' without numbers. QA: 2 rounds (round 1: hero's body blocked the falling-mug close-up, cyan wash blew the brain macros out to white, head cropped in the 24-hours and day-counter shots, bed shot framed on the blanket, hallucination ghost hidden behind Randy; round 2: ghost's floating eyes removed). Known soft spot: 'seeing things' ghost is faint and out of focus. framecheck PASS (avg luma 135, 4% dark). kit: deep-dive gets the title card (captions.js, main.js), glassHead() x-ray head with brain, specks() instanced specks, bed() prop (sets.js), documented in STYLE.md. Caption lint READY, humanizer 79.5 PASS."
+      "notes": "Hook 'What happens if you never sleep? After 24 hours, you're basically drunk.' scored 79.4 (hookscore round 2; round 1 best 48.6). Voice: Chatterbox (no Kokoro fallback), am_michael, 42.3 s, hook/reveal/Randy/payoff lines high energy. 14 shots, 4 looks (kitchen, x-ray glass head + brain macros, warm-graded 1964 kitchen, top-down bed). Glymphatic 'brain washes itself' claim is based on mouse studies (NIH 2013); worded as 'while you sleep, your brain washes itself' without numbers. QA: 2 rounds (round 1: hero's body blocked the falling-mug close-up, cyan wash blew the brain macros out to white, head cropped in the 24-hours and day-counter shots, bed shot framed on the blanket, hallucination ghost hidden behind Randy; round 2: ghost's floating eyes removed). Known soft spot: 'seeing things' ghost is faint and out of focus. framecheck PASS (avg luma 135, 4% dark). kit: deep-dive gets the title card (captions.js, main.js), glassHead() x-ray head with brain, specks() instanced specks, bed() prop (sets.js), documented in STYLE.md. Caption lint READY, humanizer 79.5 PASS.",
+      "buffer_post_ids": {
+        "tiktok": "6b13df00d04dd1d045f01688",
+        "instagram": "6b13df0179316601d74bafdd",
+        "youtube": "6b13df03d04dd1d045f01754"
+      },
+      "approved": "in-chat yes: \"ok fill the gaps\" (2026-12-05)"
     },
     {
       "id": "2026-12-05-blood-color",
@@ -621,9 +627,9 @@
       "experiment": null,
       "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-05-blood-color.mp4",
       "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-05-blood-color.jpg",
-      "status": "ready",
-      "slot": null,
-      "scheduled_for": null,
+      "status": "scheduled",
+      "slot": "2026-12-07T09:00:00+07:00",
+      "scheduled_for": "2026-12-07T09:00:00+07:00",
       "posted": null,
       "tiktok_url": null,
       "instagram_url": null,
@@ -638,7 +644,13 @@
         "National Geographic, 'Animal blood comes in a rainbow of colors' (octopuses and horseshoe crabs: copper-based hemocyanin makes blood blue). https://www.nationalgeographic.com/animals/article/animal-blood-comes-in-a-rainbow-of-colors",
         "Scientific American, 'Octopuses survive sub-zero temps thanks to specialized blue blood' (octopus hemocyanin, copper-based, blue when oxygenated). https://www.scientificamerican.com/blog/octopus-chronicles/octopuses-survive-sub-zero-temps-thanks-to-specialized-blue-blood/"
       ],
-      "notes": "Hook 'Nobody tells you that the blood in your veins was never blue.' scored 54.4 (top of 5; the strategist's 48-blood-types line scored 25.9, so it became line 2). Voice engine: chatterbox (no fallback). Framecheck PASS: avg luma 127, 0% dark. QA: 3 rounds (veins too thin to see, skin lab washed out white, vial rack angle, hand over face in S08), all fixed before rendering. Kit: added forearmVeins, vialRack, bloodCell, skinSlab, beam, octopus, underwater to deep-dive sets.js (+ STYLE.md row, with a lighting tip for pale clay sets)."
+      "notes": "Hook 'Nobody tells you that the blood in your veins was never blue.' scored 54.4 (top of 5; the strategist's 48-blood-types line scored 25.9, so it became line 2). Voice engine: chatterbox (no fallback). Framecheck PASS: avg luma 127, 0% dark. QA: 3 rounds (veins too thin to see, skin lab washed out white, vial rack angle, hand over face in S08), all fixed before rendering. Kit: added forearmVeins, vialRack, bloodCell, skinSlab, beam, octopus, underwater to deep-dive sets.js (+ STYLE.md row, with a lighting tip for pale clay sets).",
+      "buffer_post_ids": {
+        "tiktok": "6b13df046bd34f6c347e38c8",
+        "instagram": "6b13df0579316601d74bb123",
+        "youtube": "6b13df06d04dd1d045f017bb"
+      },
+      "approved": "in-chat yes: \"ok fill the gaps\" (2026-12-05)"
     }
   ]
 }
