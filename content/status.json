@@ -33,10 +33,10 @@
     "state": "idle",
     "step": 3,
     "steps": 3,
-    "label": "Scheduled 2 approved videos in Buffer",
-    "detail": "shadow Dec 6 09:00, static Dec 6 18:00",
-    "video_id": null,
-    "started": "2026-12-05T01:36:48.320859Z",
-    "updated": "2026-12-05T01:36:48.320859Z"
+    "label": "Emailed the approval link for No Sleep",
+    "detail": "slot Mon Dec 7 18:00 (Sat slot would break the YouTube cap)",
+    "video_id": "2026-12-05-no-sleep",
+    "started": "2026-12-05T05:36:09Z",
+    "updated": "2026-12-05T05:36:09Z"
   }
 }
