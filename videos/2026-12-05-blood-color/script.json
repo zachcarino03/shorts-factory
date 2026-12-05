@@ -1,0 +1,89 @@
+{
+  "title": "Why Do Veins Look Blue If Blood Is Red?",
+  "title_card": "WHY ARE VEINS | *BLUE?",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "engine": "chatterbox",
+  "energy_high": 0.9,
+  "energy_low": 0.5,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.26,
+  "music": "tension",
+  "sources": [
+    "ISBT, 'Announcement about the new PIGZ blood group system' (22 Aug 2025: the 48th blood group system, recognised at ISBT Milan, June 2025). https://www.isbtweb.org/resource/isbt-announcement-about-the-new-pigz-blood-group-system.html",
+    "ISBT Red Cell Immunogenetics and Blood Group Terminology Working Party, annual report 2025-2026 (48 blood group systems, 371 antigens). https://isbtweb.foleon.com/annual-report/annual-report-2025/isbt-rci-working-party",
+    "Cleveland Clinic, 'What color is blood?' (blood is always red; iron in hemoglobin binds oxygen; oxygen-poor blood is darker red, never blue). https://health.clevelandclinic.org/what-color-is-blood",
+    "Live Science, 'Blood in your veins is not blue: here's why it's always red' (deoxygenated blood is dark red; veins look blue because of how light penetrates and reflects from skin). https://www.livescience.com/62724-blood-in-your-veins-not-blue.html",
+    "Ask A Biologist (Arizona State University), 'Is blood blue?' (blood is red in veins and arteries; the blue look is about light). https://askabiologist.asu.edu/questions/is-blood-blue",
+    "The Conversation, 'Why do our veins look blue when our blood is red?' (red light penetrates deeper and is absorbed by blood in the vein; blue light is reflected by the skin before reaching it; less red comes back from the vein than from the skin around it). https://theconversation.com/ive-always-wondered-why-do-our-veins-look-blue-when-our-blood-is-red-83143",
+    "Kienle et al. 1996, 'Why do veins appear blue? A new look at an old question', Applied Optics 35(7):1151. https://opg.optica.org/abstract.cfm?URI=ao-35-7-1151",
+    "National Geographic, 'Animal blood comes in a rainbow of colors' (octopuses and horseshoe crabs: copper-based hemocyanin makes blood blue). https://www.nationalgeographic.com/animals/article/animal-blood-comes-in-a-rainbow-of-colors",
+    "Scientific American, 'Octopuses survive sub-zero temps thanks to specialized blue blood' (octopus hemocyanin, copper-based, blue when oxygenated). https://www.scientificamerican.com/blog/octopus-chronicles/octopuses-survive-sub-zero-temps-thanks-to-specialized-blue-blood/"
+  ],
+  "lines": [
+    {
+      "text": "Nobody tells you that the blood in your veins was never blue.",
+      "caps": "Nobody *tells you | that the *blood | in your *veins | was never *blue",
+      "energy": "high"
+    },
+    {
+      "text": "Scientists now count forty-eight blood types,",
+      "caps": "*Scientists | now *count | *48 | blood *types"
+    },
+    {
+      "text": "and every single one of them is red.",
+      "caps": "and every *single one | of *them | is *red",
+      "energy": "high"
+    },
+    {
+      "text": "That red comes from iron in your blood cells,",
+      "caps": "That *red | comes from *iron | in your *blood cells"
+    },
+    {
+      "text": "which grabs oxygen and turns bright red.",
+      "caps": "which *grabs | *oxygen | and *turns | *bright red"
+    },
+    {
+      "text": "When it drops the oxygen off, it turns darker,",
+      "caps": "When it *drops | the oxygen *off | it turns *darker"
+    },
+    {
+      "text": "but it never, ever turns blue.",
+      "caps": "but it *never | *ever | turns *blue",
+      "energy": "high"
+    },
+    {
+      "text": "So why do veins look blue?",
+      "caps": "So *why | do *veins | look *blue?",
+      "energy": "high"
+    },
+    {
+      "text": "Red light dives deep into your skin and gets soaked up by the blood,",
+      "caps": "*Red light | dives *deep | into your *skin | and gets *soaked up | by the *blood"
+    },
+    {
+      "text": "while blue light bounces right back out.",
+      "caps": "while *blue light | *bounces | right back *out"
+    },
+    {
+      "text": "Less red comes back from the vein, so your brain sees blue.",
+      "caps": "Less *red | comes *back | from the *vein | so your *brain | sees *blue"
+    },
+    {
+      "text": "Want real blue blood? Ask an octopus.",
+      "caps": "Want *real | blue *blood? | Ask an *octopus",
+      "energy": "high"
+    },
+    {
+      "text": "Its blood carries oxygen with copper instead of iron.",
+      "caps": "Its *blood | carries *oxygen | with *copper | instead of *iron"
+    },
+    {
+      "text": "So the octopus has the blue blood. Your veins are just good liars.",
+      "caps": "So the *octopus | *has the | *blue blood | Your *veins | are *just | good *liars",
+      "energy": "high",
+      "gap": 0.2
+    }
+  ]
+}

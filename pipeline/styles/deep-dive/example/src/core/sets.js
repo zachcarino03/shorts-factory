@@ -180,3 +180,130 @@ export function bed(o = {}) {
   const blanket = sdfMesh((p) => rbox(p, [0, top + 0.1, 1.35], [Wd / 2 + 0.03, 0.13, 0.72], 0.08) + 0.008 * noise3(p[0] * 6, p[1] * 6, p[2] * 6), [[-0.66, top - 0.06, 0.55], [0.66, top + 0.3, 2.15]], 0.02, blanketM); g.add(blanket);
   return { group: g, top, blanket };
 }
+
+// ═════════════════════════ BLOOD KIT (added 2026-12-05, blood-color) ═════════════════════════
+/** blue-grey veins under the skin of a Human's forearm (side 'L' | 'R'). Returns the meshes (toggle .visible). */
+export function forearmVeins(h, side = 'R', o = {}) {
+  const el = h.arm[side].el, mat = new THREE.MeshStandardMaterial({ color: o.color || '#5E80C8', roughness: 0.6, transparent: true, opacity: o.opacity ?? 0.85 });
+  const out = [], rAt = (y) => 0.039 + (0.031 - 0.039) * Math.min(1, -y / 0.23);
+  for (const [a0, a1, w] of [[0.15, -0.25, 0.0062], [0.9, 0.55, 0.0052], [-0.75, -0.35, 0.005], [2.2, 1.8, 0.005], [-2.0, -1.6, 0.005]]) {
+    const pts = []; for (let i = 0; i <= 12; i++) { const u = i / 12, y = -0.02 - u * 0.22, a = a0 + (a1 - a0) * u + 0.08 * Math.sin(u * 9 + a0 * 5), r = rAt(y) - 0.0012;
+      pts.push(new THREE.Vector3(Math.sin(a) * r, y, Math.cos(a) * r + 0.004 * u)); }
+    const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, w, 8, false), mat); el.add(m); out.push(m);
+  }
+  return out;
+}
+/** test-tube rack: rows x cols vials of blood. Origin = rack centre on its base. Returns { group, n, pos(i), setVial(i, fill, color), done() } */
+export function vialRack(rows = 4, cols = 12, o = {}) {
+  const g = new THREE.Group(), sp = o.spacing || 0.052, r = 0.0135, hgt = 0.11, n = rows * cols;
+  const W = cols * sp + 0.04, D = rows * sp + 0.04;
+  const wood = std(o.wood || '#E9E4DA', 0.5);
+  const base = shadowed(new THREE.Mesh(new THREE.BoxGeometry(W, 0.015, D), wood)); base.position.y = 0.0075; g.add(base);
+  const shelf = new THREE.Mesh(new THREE.BoxGeometry(W, 0.012, D), wood); shelf.position.y = 0.07; shelf.castShadow = true; g.add(shelf);
+  for (const sx of [-1, 1]) { const s = shadowed(new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.08, D), wood)); s.position.set(sx * (W / 2 - 0.006), 0.04, 0); g.add(s); }
+  const glass = new THREE.InstancedMesh(new THREE.CapsuleGeometry(r, hgt - 2 * r, 6, 20), new THREE.MeshPhysicalMaterial({ color: '#EAF4FF', roughness: 0.05, clearcoat: 1, transparent: true, opacity: 0.12, depthWrite: false }), n);
+  const liq = new THREE.InstancedMesh(new THREE.CylinderGeometry(r * 0.86, r * 0.86, 1, 20).translate(0, 0.5, 0), new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: 0.25, clearcoat: 0.8, emissive: '#2A0006', emissiveIntensity: 0.25 }), n);
+  const caps = new THREE.InstancedMesh(new THREE.CylinderGeometry(r * 1.15, r * 1.15, 0.022, 20), std('#ffffff', 0.4), n);
+  const CAPC = ['#E04848', '#3F7FD9', '#F2C14E', '#5BAE6A', '#9A6ADB', '#F28C38'];
+  const M = new THREE.Matrix4(), P = [], C = new THREE.Color();
+  for (let i = 0; i < n; i++) { const rr = Math.floor(i / cols), cc = i % cols; P.push(new THREE.Vector3((cc - (cols - 1) / 2) * sp, 0.015, (rr - (rows - 1) / 2) * sp));
+    M.makeTranslation(P[i].x, 0.015 + hgt / 2, P[i].z); glass.setMatrixAt(i, M); M.makeTranslation(P[i].x, 0.015 + hgt + 0.005, P[i].z); caps.setMatrixAt(i, M); caps.setColorAt(i, C.set(CAPC[(rr * 5 + cc * 7) % 6])); }
+  for (const im of [liq, caps]) { im.castShadow = true; g.add(im); } g.add(glass);
+  const setVial = (i, fill, color) => { M.makeScale(1, Math.max(1e-4, fill * (hgt - 0.02)), 1).setPosition(P[i].x, 0.017, P[i].z); liq.setMatrixAt(i, M); liq.setColorAt(i, C.set(color)); };
+  for (let i = 0; i < n; i++) setVial(i, 1, '#B3121F');
+  const done = () => { liq.instanceMatrix.needsUpdate = true; liq.instanceColor.needsUpdate = true; };
+  done(); return { group: g, n, pos: (i) => P[i].clone(), setVial, done, height: hgt };
+}
+/** one red blood cell (biconcave disc), radius ~0.32 x scale. Returns the mesh; recolour via .material.color */
+let RBCGEO = null;
+export function bloodCell(color = '#D8243A') {
+  if (!RBCGEO) { const prof = []; for (let i = 0; i <= 32; i++) { const t = i / 32, rr = t * 0.32; prof.push(new THREE.Vector2(rr, 0.05 * (0.35 + 0.65 * Math.sqrt(Math.max(0, 1 - t * t))) * (0.6 + 0.8 * t * t))); }
+    const top = new THREE.LatheGeometry(prof, 64), bot = top.clone(); bot.scale(1, -1, 1); bot.index && bot.index.array.reverse();
+    RBCGEO = mergeGeo(top, bot); }
+  return new THREE.Mesh(RBCGEO, new THREE.MeshPhysicalMaterial({ color, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.2, emissive: '#5C0610', emissiveIntensity: 0.35, side: THREE.DoubleSide, sheen: 0.6, sheenColor: new THREE.Color('#ff8090') }));
+}
+function mergeGeo(a, b) { const pa = a.toNonIndexed(), pb = b.toNonIndexed(), n = pa.attributes.position.count + pb.attributes.position.count, pos = new Float32Array(n * 3);
+  pos.set(pa.attributes.position.array, 0); pos.set(pb.attributes.position.array, pa.attributes.position.count * 3); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.computeVertexNormals(); return g; }
+/** skin cross-section block: epidermis / dermis / fat with a vein running along x. Top surface at y = 0, size w x d,
+ *  vein centre at y = -veinDepth. Returns { group, vein, veinM, tint (plane over the vein on the top surface: .material.opacity) } */
+export function skinSlab(o = {}) {
+  const g = new THREE.Group(), w = o.w || 1.4, d = o.d || 0.7, vd = o.veinDepth || 0.2;
+  const layer = (h, y, col, rough = 0.7) => { const m = shadowed(new THREE.Mesh(new THREE.BoxGeometry(w, h, d), std(col, rough))); m.position.y = y - h / 2; g.add(m); return m; };
+  layer(0.035, 0, o.skin || '#E9B596', 0.55); layer(0.17, -0.035, '#D97272', 0.75); layer(0.25, -0.205, '#E2B95A', 0.8);
+  // little bumps on the skin surface (pores/texture) so the close-up isn't a flat box
+  const bump = new THREE.InstancedMesh(new THREE.SphereGeometry(0.006, 8, 6), std(o.skin || '#E9B596', 0.6), 260), M = new THREE.Matrix4();
+  for (let i = 0; i < 260; i++) { const x = (Math.sin(i * 12.9898) * 43758.5453 % 1) * w * 0.98, z = (Math.sin(i * 78.233) * 12345.678 % 1) * d * 0.98; M.makeScale(1, 0.4, 1).setPosition(x / 2, 0, z / 2); bump.setMatrixAt(i, M); }
+  g.add(bump);
+  // fat lobules on the cut face
+  const lob = new THREE.InstancedMesh(new THREE.SphereGeometry(0.03, 14, 10), std('#EBC870', 0.7), 40);
+  for (let i = 0; i < 40; i++) { M.makeScale(1, 0.8, 0.35).setPosition(-w / 2 + 0.04 + (i % 20) * (w - 0.08) / 19, -0.25 - Math.floor(i / 20) * 0.09 - 0.02 * Math.sin(i), d / 2); lob.setMatrixAt(i, M); }
+  g.add(lob);
+  const veinM = new THREE.MeshPhysicalMaterial({ color: '#7A0E1C', roughness: 0.3, clearcoat: 1, emissive: '#3A0008', emissiveIntensity: 0.5 });
+  const vein = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, w + 0.002, 40), veinM)); vein.rotation.z = Math.PI / 2; vein.position.y = -vd; g.add(vein);
+  const wallM = std('#B3485A', 0.5), ring = new THREE.Mesh(new THREE.TorusGeometry(0.058, 0.007, 10, 40), wallM); ring.position.set(0, -vd, d / 2); g.add(ring);
+  const tint = new THREE.Mesh(new THREE.PlaneGeometry(w, 0.16), new THREE.MeshBasicMaterial({ color: '#5577CC', transparent: true, opacity: 0, depthWrite: false })); tint.rotation.x = -Math.PI / 2; tint.position.y = 0.002; g.add(tint);
+  return { group: g, vein, veinM, tint, w, d, veinDepth: vd };
+}
+/** glowing light beam from a to b (a thin emissive cylinder + soft halo). .set(a, b, k) draws k (0..1) of it. */
+export function beam(color, r = 0.012) {
+  const g = new THREE.Group(), core = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 1, 12).translate(0, 0.5, 0), new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(2.2) }));
+  const halo = new THREE.Mesh(new THREE.CylinderGeometry(r * 3, r * 3, 1, 12).translate(0, 0.5, 0), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.25, depthWrite: false, blending: THREE.AdditiveBlending }));
+  g.add(core, halo); const up = new THREE.Vector3(0, 1, 0), dir = new THREE.Vector3();
+  return { group: g, set(a, b, k = 1) { dir.subVectors(b, a); const L = dir.length() * k; g.visible = L > 1e-4; g.position.copy(a); g.quaternion.setFromUnitVectors(up, dir.normalize()); g.scale.set(1, Math.max(1e-4, L), 1); } };
+}
+/** stylised octopus: mantle + eyes (SDF) and 8 tapered tentacles rebuilt every frame by .update(t, swim).
+ *  Origin = centre under the mantle; faces +z. Returns { group, update, body } */
+export function octopus(o = {}) {
+  const g = new THREE.Group(), col = rgb(o.color || '#E8734F'), spot = rgb('#C2493A');
+  const bodyM = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.4, clearcoat: 0.6, clearcoatRoughness: 0.4, sheen: 0.4, sheenColor: new THREE.Color('#FFC0A8') });
+  const body = shadowed(new THREE.Mesh(mesh((p) => {
+    let d = ellipsoid(p, [0, 0.28, -0.08], [0.2, 0.25, 0.22]);
+    d = smin(d, ellipsoid(p, [0, 0.07, 0.02], [0.17, 0.11, 0.17]), 0.08);
+    for (const s of [-1, 1]) d = smin(d, sphere(p, [s * 0.085, 0.13, 0.13], 0.05), 0.03);
+    return d + 0.006 * noise3(p[0] * 18, p[1] * 18, p[2] * 18);
+  }, [[-0.26, -0.06, -0.33], [0.26, 0.56, 0.24]], 0.008, (p) => { const n = noise3(p[0] * 14 + 3, p[1] * 14, p[2] * 14); return n > 0.35 ? spot : col; }), bodyM));
+  g.add(body);
+  const white = new THREE.MeshPhysicalMaterial({ color: '#FFF6E8', roughness: 0.2, clearcoat: 1 }), pupil = new THREE.MeshBasicMaterial({ color: '#111' });
+  for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.038, 24, 16), white); e.position.set(s * 0.09, 0.15, 0.165); g.add(e);
+    const pu = new THREE.Mesh(new THREE.CapsuleGeometry(0.011, 0.025, 4, 12), pupil); pu.rotation.z = Math.PI / 2; pu.position.set(s * 0.093, 0.15, 0.2); g.add(pu); }
+  const armM = new THREE.MeshPhysicalMaterial({ color: o.color || '#E8734F', roughness: 0.45, clearcoat: 0.5, sheen: 0.4, sheenColor: new THREE.Color('#FFC0A8') });
+  const suckM = std('#F6C9B0', 0.5), arms = [];
+  for (let i = 0; i < 8; i++) { const m = shadowed(new THREE.Mesh(new THREE.BufferGeometry(), armM)); g.add(m);
+    const s = new THREE.InstancedMesh(new THREE.SphereGeometry(0.012, 10, 8), suckM, 10); g.add(s); arms.push({ m, s, a: (i + 0.5) / 8 * Math.PI * 2 }); }
+  const M = new THREE.Matrix4(), V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const update = (t, swim = 0.5) => {
+    arms.forEach(({ m, s, a }, i) => {
+      const pts = []; for (let k = 0; k <= 8; k++) { const u = k / 8, curl = 0.9 * u * u + swim * 0.35 * Math.sin(t * 3 + i * 0.8 - u * 4) * u;
+        const r = 0.1 + 0.42 * u, y = 0.04 - 0.12 * u + 0.18 * curl * u, aa = a + 0.25 * Math.sin(t * 1.7 + i + u * 3) * u;
+        pts.push(V(Math.cos(aa) * r, y, Math.sin(aa) * r)); }
+      const curve = new THREE.CatmullRomCurve3(pts), geo = new THREE.TubeGeometry(curve, 40, 0.05, 10, false), pos = geo.attributes.position;
+      for (let k = 0; k <= 40; k++) { const c = curve.getPointAt(k / 40), tp = 1 - 0.85 * (k / 40); for (let j = 0; j <= 10; j++) { const idx = k * 11 + j; pos.setXYZ(idx, c.x + (pos.getX(idx) - c.x) * tp, c.y + (pos.getY(idx) - c.y) * tp, c.z + (pos.getZ(idx) - c.z) * tp); } }
+      geo.computeVertexNormals(); m.geometry.dispose(); m.geometry = geo;
+      for (let k = 0; k < 10; k++) { const u = 0.1 + k * 0.08, c = curve.getPointAt(u); M.makeScale(1 - 0.7 * u, 0.6 * (1 - 0.7 * u), 1 - 0.7 * u).setPosition(c.x, c.y - 0.045 * (1 - 0.85 * u), c.z); s.setMatrixAt(k, M); }
+      s.instanceMatrix.needsUpdate = true;
+    });
+  };
+  update(0); return { group: g, update, body };
+}
+/** underwater stage: deep blue gradient, fog, god-ray planes, drifting particles. .update(t) */
+export function underwater(E) {
+  const scene = new THREE.Scene(); scene.environment = E.envMap; scene.environmentIntensity = 0.25;
+  scene.background = canvasTex(64, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#3FA7C9'); gr.addColorStop(0.5, '#1A5F8A'); gr.addColorStop(1, '#0A2A4A'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  scene.fog = new THREE.Fog('#1D5E86', 2.5, 9);
+  const sand = new THREE.Mesh(new THREE.PlaneGeometry(30, 30, 80, 80), std('#C9B48A', 0.9)); const sp = sand.geometry.attributes.position;
+  for (let i = 0; i < sp.count; i++) sp.setZ(i, 0.06 * noise3(sp.getX(i) * 0.8, sp.getY(i) * 0.8, 0)); sand.geometry.computeVertexNormals(); sand.rotation.x = -Math.PI / 2; sand.receiveShadow = true; scene.add(sand);
+  const rockM = std('#5E6E78', 0.85);
+  for (let i = 0; i < 9; i++) { const r = shadowed(new THREE.Mesh(new THREE.DodecahedronGeometry(0.2 + 0.25 * ((i * 37) % 10) / 10, 1), rockM)); r.position.set(-2.4 + i * 0.62, 0.05, -1.6 - (i % 3) * 0.7); r.scale.y = 0.6; scene.add(r); }
+  const weedM = std('#3E8A5A', 0.7), weeds = [];
+  for (let i = 0; i < 14; i++) { const w = shadowed(new THREE.Mesh(new THREE.CapsuleGeometry(0.025, 0.6 + (i % 4) * 0.15, 4, 8), weedM)); w.position.set(-2 + (i * 0.33) % 4.2, 0.35, -1.2 - (i % 4) * 0.45); scene.add(w); weeds.push(w); }
+  const rays = []; for (let i = 0; i < 5; i++) { const r = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 7), new THREE.MeshBasicMaterial({ color: '#BFF0FF', transparent: true, opacity: 0.07, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide })); r.position.set(-1.6 + i * 0.8, 3, -2.2); r.rotation.z = 0.25; scene.add(r); rays.push(r); }
+  const NP = 160, parts = new THREE.InstancedMesh(new THREE.SphereGeometry(0.008, 6, 4), new THREE.MeshBasicMaterial({ color: '#D8F4FF', transparent: true, opacity: 0.6 }), NP); scene.add(parts);
+  const L = lightRig(scene, { key: '#DDF3FF', keyI: 3.2, keyPos: [1.5, 5, 2], target: [0, 0.3, 0], rimCol: '#7FD6FF', rimI: 1.4, hemiI: 0.9, shadowBox: 2.5 });
+  const M = new THREE.Matrix4();
+  return { scene, update(t) {
+    weeds.forEach((w, i) => (w.rotation.z = 0.12 * Math.sin(t * 1.3 + i)));
+    rays.forEach((r, i) => (r.material.opacity = 0.05 + 0.03 * Math.sin(t * 0.9 + i * 1.7)));
+    for (let i = 0; i < NP; i++) { const x = ((Math.sin(i * 91.7) * 1e4) % 1) * 3, y = (((Math.sin(i * 13.1) * 1e4) % 1 + 1) % 1) * 2.4 + 0.05, z = ((Math.sin(i * 47.3) * 1e4) % 1) * 2 - 0.3;
+      M.makeTranslation(x + 0.05 * Math.sin(t + i), (y + t * 0.05) % 2.5, z); parts.setMatrixAt(i, M); }
+    parts.instanceMatrix.needsUpdate = true; } };
+}

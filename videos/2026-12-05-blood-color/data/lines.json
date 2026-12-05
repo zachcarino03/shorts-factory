@@ -1,0 +1,92 @@
+{
+ "duration": 42.937,
+ "voice": "am_michael",
+ "speed": 1.0,
+ "engine": "chatterbox",
+ "lines": [
+  {
+   "i": 0,
+   "text": "Nobody tells you that the blood in your veins was never blue.",
+   "start": 0.35,
+   "end": 3.443
+  },
+  {
+   "i": 1,
+   "text": "Scientists now count forty-eight blood types,",
+   "start": 3.703,
+   "end": 6.003
+  },
+  {
+   "i": 2,
+   "text": "and every single one of them is red.",
+   "start": 6.073,
+   "end": 8.139
+  },
+  {
+   "i": 3,
+   "text": "That red comes from iron in your blood cells,",
+   "start": 8.399,
+   "end": 10.729
+  },
+  {
+   "i": 4,
+   "text": "which grabs oxygen and turns bright red.",
+   "start": 11.059,
+   "end": 13.516
+  },
+  {
+   "i": 5,
+   "text": "When it drops the oxygen off, it turns darker,",
+   "start": 13.776,
+   "end": 16.456
+  },
+  {
+   "i": 6,
+   "text": "but it never, ever turns blue.",
+   "start": 16.746,
+   "end": 18.911
+  },
+  {
+   "i": 7,
+   "text": "So why do veins look blue?",
+   "start": 19.171,
+   "end": 21.01
+  },
+  {
+   "i": 8,
+   "text": "Red light dives deep into your skin and gets soaked up by the blood,",
+   "start": 21.27,
+   "end": 25.06
+  },
+  {
+   "i": 9,
+   "text": "while blue light bounces right back out.",
+   "start": 25.45,
+   "end": 27.542
+  },
+  {
+   "i": 10,
+   "text": "Less red comes back from the vein, so your brain sees blue.",
+   "start": 27.802,
+   "end": 31.246
+  },
+  {
+   "i": 11,
+   "text": "Want real blue blood? Ask an octopus.",
+   "start": 31.506,
+   "end": 34.321
+  },
+  {
+   "i": 12,
+   "text": "Its blood carries oxygen with copper instead of iron.",
+   "start": 34.581,
+   "end": 37.728
+  },
+  {
+   "i": 13,
+   "text": "So the octopus has the blue blood. Your veins are just good liars.",
+   "start": 37.988,
+   "end": 41.737
+  }
+ ]
+}
