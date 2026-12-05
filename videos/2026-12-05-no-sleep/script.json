@@ -1,0 +1,39 @@
+{
+  "title": "What Happens If You Never Sleep?",
+  "title_card": "WHAT IF YOU | NEVER *SLEPT?",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "engine": "chatterbox",
+  "energy_high": 0.9,
+  "energy_low": 0.5,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.26,
+  "music": "tension",
+  "sources": [
+    "CDC / NIOSH, 'Training for Nurses on Shift Work and Long Work Hours', module 3 (being awake for 24 hours is similar to a blood alcohol content of 0.10%, above the 0.08% US driving limit). https://www.cdc.gov/niosh/work-hour-training-for-nurses/longhours/mod3/08.html",
+    "OSHA, 'Drowsy driving' (17 hours awake ~ BAC .05; 24 hours awake ~ BAC .10). https://www.osha.gov/motor-vehicle-safety/drowsy-driving",
+    "Williamson & Feyer 2000, Occupational and Environmental Medicine (sleep deprivation vs alcohol on performance). https://pmc.ncbi.nlm.nih.gov/articles/PMC1739867",
+    "Sleep Foundation, 'Drowsy driving' white paper (microsleeps: brief involuntary lapses of a few seconds; 24 h awake ~ 0.10% BAC). https://www.sleepfoundation.org/professionals/whitepapers-and-position-statements/white-paper-consequences-drowsy-driving",
+    "NIH News Release 2013, 'Brain may flush out toxins during sleep' (Xie et al., Science: space between brain cells widens during sleep so fluid washes out waste such as beta-amyloid; study in mice). https://www.nih.gov/news-events/news-releases/brain-may-flush-out-toxins-during-sleep",
+    "Scientific American, 'How your brain's nightly cleanse keeps it healthy' (glymphatic system most active during sleep). https://www.scientificamerican.com/article/how-sleep-cleans-the-brain-and-keeps-you-healthy/",
+    "NPR 2024, 'Lessons from sleeplessness: the 60th anniversary of Randy Gardner's world record' (17-year-old, San Diego, 264 hours ~ 11 days, ended Jan 8 1964, monitored by Stanford's William Dement; afterwards slept about 14 hours). https://www.npr.org/2024/01/28/1227217274/sleep-deprivation-record",
+    "Wikipedia, 'Randy Gardner sleep deprivation experiment' (moodiness, concentration and short-term memory problems, paranoia and hallucinations during the attempt; slept 14 h 40 min afterwards). https://en.wikipedia.org/wiki/Randy_Gardner_sleep_deprivation_experiment"
+  ],
+  "lines": [
+    { "text": "What happens if you never sleep?", "caps": "What if you | *never | sleep?", "energy": "high" },
+    { "text": "After twenty-four hours, you're basically drunk.", "caps": "After *24 hours | you're basically | *drunk", "energy": "high" },
+    { "text": "Your reactions get as sloppy", "caps": "Your *reactions | get as *sloppy" },
+    { "text": "as someone way over the legal limit.", "caps": "as someone | way *over | the legal *limit" },
+    { "text": "Keep going, and your brain starts sneaking in microsleeps,", "caps": "Keep *going | your *brain | starts sneaking in | *microsleeps" },
+    { "text": "tiny naps a few seconds long that you don't even notice.", "caps": "tiny *naps | a few *seconds | you don't even | *notice" },
+    { "text": "But here's the wild part: while you sleep, your brain washes itself,", "caps": "Here's the | *wild part | while you *sleep | your brain | *washes itself", "energy": "high" },
+    { "text": "flushing out the junk that builds up all day.", "caps": "*flushing out | the *junk | that builds up | all *day" },
+    { "text": "No sleep, and that junk just piles up.", "caps": "No *sleep | that junk | just *piles up" },
+    { "text": "In nineteen sixty-four, a seventeen-year-old named Randy Gardner", "caps": "In *1964 | a *17-year-old | named *Randy | Gardner", "energy": "high" },
+    { "text": "stayed awake for eleven days straight.", "caps": "stayed *awake | for *11 days | straight" },
+    { "text": "He got moody, forgetful, and even started seeing things.", "caps": "He got *moody | *forgetful | and even started | *seeing things" },
+    { "text": "When it was over, he slept for about fourteen hours.", "caps": "When it was *over | he *slept | for about | *14 hours" },
+    { "text": "Because if you won't sleep, your brain will do it for you.", "caps": "If you *won't sleep | your *brain | will do it | for *you", "energy": "high", "gap": 0.2 }
+  ]
+}

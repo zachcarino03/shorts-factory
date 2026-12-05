@@ -1,6 +1,6 @@
 // Deep Dive sets: each returns { scene, update(t) } built around the origin; people stand on y = 0, facing +z.
 import * as THREE from 'three';
-import { rbox, ellipsoid, capsule, smin, sphere, mesh, rgb, noise3 } from './sdf.js';
+import { rbox, ellipsoid, capsule, smin, ssub, sphere, mesh, rgb, noise3 } from './sdf.js';
 import { lightRig } from './engine.js';
 
 const std = (color, rough = 0.7, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: rough, ...extra });
@@ -133,4 +133,50 @@ export function gut() {
   const lens = all.getLengths(2000), tot = lens[lens.length - 1];
   const uOf = (p) => { let best = 0, bd = 1e9; for (let i = 0; i <= 400; i++) { const d = all.getPointAt(i / 400).distanceTo(p); if (d < bd) { bd = d; best = i / 400; } } return best; };
   return { mesh, path: all, stomachU: uOf(head[5]), pylorusU: uOf(pts[0]), gutStartU: uOf(pts[2]), length: tot, L };
+}
+
+// ═════════════════════════ GLASS HEAD + BRAIN (added 2026-12-05, no-sleep) ═════════════════════════
+/** turn a Human's head into clean x-ray glass (hair, eyes, lids off) and put a folded brain inside.
+ *  Returns { brain, brainM, center } (center = head-local brain centre). Add props to h.head in head-local coords. */
+export function glassHead(h, xmat, o = {}) {
+  h.parts.forEach((p) => { if (p.parent === h.head) p.material = xmat; });
+  const hp = h.parts.filter((p) => p.parent === h.head); if (hp[1]) hp[1].visible = false;   // hair
+  h.head.children.forEach((c) => { if (!h.parts.includes(c)) c.visible = false; });         // eyes + lids
+  const col = o.color || '#F2A3B8';
+  const brainM = new THREE.MeshPhysicalMaterial({ color: col, roughness: 0.35, clearcoat: 0.8, clearcoatRoughness: 0.3, emissive: col, emissiveIntensity: 0.22, transparent: true, opacity: o.opacity ?? 0.55, depthWrite: false });
+  const brain = new THREE.Mesh(mesh((p) => {
+    let d = ellipsoid(p, [0, 0.182, -0.015], [0.086, 0.07, 0.096]);
+    d = ssub(d, capsule(p, [0, 0.27, -0.12], [0, 0.27, 0.1], 0.006), 0.01);                       // the split between the halves
+    return d + 0.0045 * Math.abs(noise3(p[0] * 70, p[1] * 70, p[2] * 70));                          // folds
+  }, [[-0.1, 0.1, -0.12], [0.1, 0.26, 0.1]], o.step || 0.0028), brainM);
+  h.head.add(brain);
+  return { brain, brainM, center: new THREE.Vector3(0, 0.182, -0.015) };
+}
+/** n small instanced specks scattered just above an ellipsoid surface (brain waste, cells, dust). Returns
+ *  { mesh, base: [{ p, n }], set(i, pos, s) }; parent it where the ellipsoid lives (e.g. h.head). */
+export function specks(n, c, r, size, color, emissive = 0.4, seed = 1) {
+  const g = new THREE.IcosahedronGeometry(size, 1), m = new THREE.MeshStandardMaterial({ color, roughness: 0.6, emissive: color, emissiveIntensity: emissive });
+  const im = new THREE.InstancedMesh(g, m, n), base = [], M = new THREE.Matrix4(), Q = new THREE.Quaternion(), Sv = new THREE.Vector3();
+  let s = seed; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < n; i++) {
+    const u = rnd() * 2 - 1, a = rnd() * Math.PI * 2, q = Math.sqrt(1 - u * u), nn = new THREE.Vector3(q * Math.cos(a), u, q * Math.sin(a));
+    const p = new THREE.Vector3(c.x + nn.x * r.x, c.y + nn.y * r.y, c.z + nn.z * r.z); base.push({ p, n: nn, k: rnd() });
+  }
+  const set = (i, pos, sc) => { M.compose(pos, Q, Sv.setScalar(Math.max(1e-4, sc))); im.setMatrixAt(i, M); };
+  base.forEach((b, i) => set(i, b.p, 1)); im.instanceMatrix.needsUpdate = true;
+  return { mesh: im, base, set, done: () => (im.instanceMatrix.needsUpdate = true) };
+}
+
+// ═════════════════════════ BED (added 2026-12-05, no-sleep) ═════════════════════════
+/** a simple bed: frame, mattress, pillow, blanket. Origin = floor under the head end's centre, length runs toward +z.
+ *  Lay a Human on it: h.group.rotation.x = -PI/2; h.group.position.set(x, bed.top + 0.12, z0 + 1.95) (feet toward +z). */
+export function bed(o = {}) {
+  const g = new THREE.Group(), L = 2.1, Wd = 1.1, top = 0.52;
+  const frame = sdfMesh((p) => rbox(p, [0, 0.17, L / 2], [Wd / 2 + 0.04, 0.12, L / 2 + 0.04], 0.03), [[-0.7, -0.02, -0.15], [0.7, 0.35, L + 0.15]], 0.025, std(o.frame || '#8A5A3B', 0.6)); g.add(frame);
+  const head = sdfMesh((p) => rbox(p, [0, 0.5, -0.02], [Wd / 2 + 0.06, 0.5, 0.05], 0.04), [[-0.7, -0.02, -0.12], [0.7, 1.06, 0.08]], 0.02, std(o.frame || '#8A5A3B', 0.6)); g.add(head);
+  const matt = sdfMesh((p) => rbox(p, [0, 0.4, L / 2], [Wd / 2, 0.11, L / 2 - 0.02], 0.06), [[-0.62, 0.26, -0.05], [0.62, 0.55, L + 0.05]], 0.02, std('#F4F1EA', 0.8)); g.add(matt);
+  const pillow = sdfMesh((p) => rbox(p, [0, top + 0.05, 0.25], [0.34, 0.05, 0.16], 0.05) + 0.004 * noise3(p[0] * 20, p[1] * 20, p[2] * 20), [[-0.42, top - 0.04, 0.05], [0.42, top + 0.14, 0.45]], 0.012, std(o.pillow || '#FFFFFF', 0.85)); g.add(pillow);
+  const blanketM = std(o.blanket || '#4F7CB8', 0.85, { map: canvasTex(256, 256, (c, w, h) => { c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.fillStyle = 'rgba(0,0,0,0.10)'; for (let i = 0; i < 8; i++) c.fillRect(0, i * 32, w, 14); }, [3, 4]) });
+  const blanket = sdfMesh((p) => rbox(p, [0, top + 0.1, 1.35], [Wd / 2 + 0.03, 0.13, 0.72], 0.08) + 0.008 * noise3(p[0] * 6, p[1] * 6, p[2] * 6), [[-0.66, top - 0.06, 0.55], [0.66, top + 0.3, 2.15]], 0.02, blanketM); g.add(blanket);
+  return { group: g, top, blanket };
 }

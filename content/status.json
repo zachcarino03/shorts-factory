@@ -1,13 +1,13 @@
 {
   "producer": {
-    "state": "working",
-    "step": 10,
+    "state": "idle",
+    "step": 12,
     "steps": 12,
-    "label": "Rendering the video",
-    "detail": "42 s, 1015 frames",
+    "label": "Made a video: What Happens If You Never Sleep?",
+    "detail": "deep-dive, 42 s, ready",
     "video_id": "2026-12-05-no-sleep",
     "started": "2026-12-05T02:07:56Z",
-    "updated": "2026-12-05T02:24:43Z"
+    "updated": "2026-12-05T02:33:54Z"
   },
   "strategist": {
     "state": "idle",

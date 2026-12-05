@@ -498,6 +498,76 @@
         "youtube": "6b136aa2791eaf0af23eca33"
       },
       "approved": "approvals/2026-12-04.txt (owner button)"
+    },
+    {
+      "id": "2026-12-05-no-sleep",
+      "title": "What Happens If You Never Sleep?",
+      "style": "deep-dive",
+      "topic": "What happens if you stop sleeping?",
+      "created": "2026-12-05",
+      "duration_s": 42.3,
+      "file": "out/2026-12-05-no-sleep.mp4",
+      "caption": "What happens if you never sleep? Sleep deprivation hits fast: after 24 hours awake, you react like you're over the limit.\n\nKeep going and your brain sneaks in microsleeps. Tiny naps. A few seconds each. You won't even notice them.\n\nHere's the part I didn't know: sleep is when your brain cleans house. Researchers found it flushes out waste while you're out cold, so skipping sleep means the junk just sits there.\n\nAnd the record? In 1964, 17-year-old Randy Gardner stayed awake for 11 days for a science fair project. He got moody, forgetful, started seeing things. Then he slept about 14 hours straight.\n\nSo that's what happens if you don't sleep.\n\nFollow for more body science.",
+      "hashtags": [
+        "thewhyshow",
+        "explained",
+        "didyouknow",
+        "learnontiktok",
+        "sleep",
+        "sleepdeprivation",
+        "brain",
+        "science"
+      ],
+      "hashtags_ig": [
+        "sleepdeprivation",
+        "sleepscience",
+        "brain",
+        "bodyscience",
+        "science"
+      ],
+      "youtube_title": "What Happens to Your Brain If You Never Sleep?",
+      "hashtags_yt": [
+        "shorts",
+        "sleep",
+        "brain"
+      ],
+      "youtube_url": null,
+      "hook_score": 79.4,
+      "quality": {
+        "hook_first_second": 4,
+        "voice_energy": 4,
+        "frame_fill": 4,
+        "brightness": 5,
+        "angle_variety": 4,
+        "title_card": 4,
+        "visual_change_rate": 4,
+        "subject_clear": 4,
+        "story_payoff": 4,
+        "caption_readability": 4,
+        "sound_design": 4,
+        "style_polish": 3,
+        "fact_confidence": 5
+      },
+      "experiment": null,
+      "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-05-no-sleep.mp4",
+      "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-05-no-sleep.jpg",
+      "status": "ready",
+      "slot": null,
+      "scheduled_for": null,
+      "posted": null,
+      "tiktok_url": null,
+      "instagram_url": null,
+      "sources": [
+        "CDC / NIOSH, 'Training for Nurses on Shift Work and Long Work Hours', module 3 (being awake for 24 hours is similar to a blood alcohol content of 0.10%, above the 0.08% US driving limit). https://www.cdc.gov/niosh/work-hour-training-for-nurses/longhours/mod3/08.html",
+        "OSHA, 'Drowsy driving' (17 hours awake ~ BAC .05; 24 hours awake ~ BAC .10). https://www.osha.gov/motor-vehicle-safety/drowsy-driving",
+        "Williamson & Feyer 2000, Occupational and Environmental Medicine (sleep deprivation vs alcohol on performance). https://pmc.ncbi.nlm.nih.gov/articles/PMC1739867",
+        "Sleep Foundation, 'Drowsy driving' white paper (microsleeps: brief involuntary lapses of a few seconds; 24 h awake ~ 0.10% BAC). https://www.sleepfoundation.org/professionals/whitepapers-and-position-statements/white-paper-consequences-drowsy-driving",
+        "NIH News Release 2013, 'Brain may flush out toxins during sleep' (Xie et al., Science: space between brain cells widens during sleep so fluid washes out waste such as beta-amyloid; study in mice). https://www.nih.gov/news-events/news-releases/brain-may-flush-out-toxins-during-sleep",
+        "Scientific American, 'How your brain's nightly cleanse keeps it healthy' (glymphatic system most active during sleep). https://www.scientificamerican.com/article/how-sleep-cleans-the-brain-and-keeps-you-healthy/",
+        "NPR 2024, 'Lessons from sleeplessness: the 60th anniversary of Randy Gardner's world record' (17-year-old, San Diego, 264 hours ~ 11 days, ended Jan 8 1964, monitored by Stanford's William Dement; afterwards slept about 14 hours). https://www.npr.org/2024/01/28/1227217274/sleep-deprivation-record",
+        "Wikipedia, 'Randy Gardner sleep deprivation experiment' (moodiness, concentration and short-term memory problems, paranoia and hallucinations during the attempt; slept 14 h 40 min afterwards). https://en.wikipedia.org/wiki/Randy_Gardner_sleep_deprivation_experiment"
+      ],
+      "notes": "Hook 'What happens if you never sleep? After 24 hours, you're basically drunk.' scored 79.4 (hookscore round 2; round 1 best 48.6). Voice: Chatterbox (no Kokoro fallback), am_michael, 42.3 s, hook/reveal/Randy/payoff lines high energy. 14 shots, 4 looks (kitchen, x-ray glass head + brain macros, warm-graded 1964 kitchen, top-down bed). Glymphatic 'brain washes itself' claim is based on mouse studies (NIH 2013); worded as 'while you sleep, your brain washes itself' without numbers. QA: 2 rounds (round 1: hero's body blocked the falling-mug close-up, cyan wash blew the brain macros out to white, head cropped in the 24-hours and day-counter shots, bed shot framed on the blanket, hallucination ghost hidden behind Randy; round 2: ghost's floating eyes removed). Known soft spot: 'seeing things' ghost is faint and out of focus. framecheck PASS (avg luma 135, 4% dark). kit: deep-dive gets the title card (captions.js, main.js), glassHead() x-ray head with brain, specks() instanced specks, bed() prop (sets.js), documented in STYLE.md. Caption lint READY, humanizer 79.5 PASS."
     }
   ]
 }
