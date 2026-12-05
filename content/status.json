@@ -33,10 +33,10 @@
     "state": "idle",
     "step": 3,
     "steps": 3,
-    "label": "Emailed the approval link for No Sleep",
-    "detail": "slot Mon Dec 7 18:00 (Sat slot would break the YouTube cap)",
-    "video_id": "2026-12-05-no-sleep",
-    "started": "2026-12-05T05:36:09Z",
-    "updated": "2026-12-05T05:36:09Z"
+    "label": "Checked approvals; nothing new to schedule",
+    "detail": "no-sleep and blood-color already in Buffer; today's email already sent",
+    "video_id": null,
+    "started": "2026-12-05T10:36:04Z",
+    "updated": "2026-12-05T10:36:04Z"
   }
 }
