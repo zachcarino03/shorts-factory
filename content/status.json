@@ -31,12 +31,12 @@
   },
   "approver": {
     "state": "idle",
-    "step": 4,
-    "steps": 4,
-    "label": "Emailed approval links for 2 videos",
-    "detail": "no approvals yet; 2 ready videos offered",
+    "step": 3,
+    "steps": 3,
+    "label": "Scheduled 2 approved videos in Buffer",
+    "detail": "shadow Dec 6 09:00, static Dec 6 18:00",
     "video_id": null,
-    "started": "2026-12-04T23:37:00+07:00",
-    "updated": "2026-12-04T23:37:00+07:00"
+    "started": "2026-12-05T01:36:48.320859Z",
+    "updated": "2026-12-05T01:36:48.320859Z"
   }
 }

@@ -408,9 +408,9 @@
       "experiment": null,
       "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-04-static-shock.mp4",
       "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-04-static-shock.jpg",
-      "status": "ready",
-      "slot": null,
-      "scheduled_for": null,
+      "status": "scheduled",
+      "slot": "2026-12-06T18:00:00+07:00",
+      "scheduled_for": "2026-12-06T18:00:00+07:00",
       "posted": null,
       "tiktok_url": null,
       "instagram_url": null,
@@ -421,7 +421,13 @@
         "Science News, 'Squishy materials reveal new physics of static electricity': scientists still don't understand how the charge transfer works. https://www.sciencenews.org/article/static-electricity-charge-triboelectric",
         "Sobarzo et al., Nature 2025, 'Spontaneous ordering of identical materials into a triboelectric series' (ERC news: 'Scientists uncover missing link in static electricity mystery'). https://erc.europa.eu/news-events/news/scientists-uncover-missing-link-static-electricity-mystery"
       ],
-      "notes": "First inside-out video. Hook 'Stop touching doorknobs with your finger in winter. Use your key instead.' scored 85.6 (hookscore, round 1 of 5 candidates). 18 shots, 2D canvas render 1078 frames in 25 s. QA: 2 rounds (warning sign collided with raised hand and vanished under the red X; drops overlapped the humidity gauge; stray dot before the 10,000 V pill popped; closing spark ran off-screen). kit: added inside-out title card (captions.js TITLE + main.js), static-electricity set in kit.js (electron, spark, side-view hand point/key, key, doorClose/knob, carpet, shoe, windowView summer/winter, drop, radiator, gauge, chalkboard), hero static hair (zap) and arm poses head/reach/hold; documented in STYLE.md. Caption lint READY, humanizer 61.7 REVIEW (no machine fingerprints)."
+      "notes": "First inside-out video. Hook 'Stop touching doorknobs with your finger in winter. Use your key instead.' scored 85.6 (hookscore, round 1 of 5 candidates). 18 shots, 2D canvas render 1078 frames in 25 s. QA: 2 rounds (warning sign collided with raised hand and vanished under the red X; drops overlapped the humidity gauge; stray dot before the 10,000 V pill popped; closing spark ran off-screen). kit: added inside-out title card (captions.js TITLE + main.js), static-electricity set in kit.js (electron, spark, side-view hand point/key, key, doorClose/knob, carpet, shoe, windowView summer/winter, drop, radiator, gauge, chalkboard), hero static hair (zap) and arm poses head/reach/hold; documented in STYLE.md. Caption lint READY, humanizer 61.7 REVIEW (no machine fingerprints).",
+      "buffer_post_ids": {
+        "tiktok": "6b136aa6791eaf0af23ecaf4",
+        "instagram": "6b136aa7553e4aa09cd95f4f",
+        "youtube": "6b136aa9553e4aa09cd96071"
+      },
+      "approved": "approvals/2026-12-04.txt (owner button)"
     },
     {
       "id": "2026-12-04-fantasy-shadow-quit",
@@ -476,16 +482,22 @@
       "experiment": null,
       "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-04-fantasy-shadow-quit.mp4",
       "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-04-fantasy-shadow-quit.jpg",
-      "status": "ready",
-      "slot": null,
-      "scheduled_for": null,
+      "status": "scheduled",
+      "slot": "2026-12-06T09:00:00+07:00",
+      "scheduled_for": "2026-12-06T09:00:00+07:00",
       "posted": null,
       "tiktok_url": null,
       "instagram_url": null,
       "sources": [
         "Fiction (fantasy what-if): framed as a story in line 1 and in the caption. Only real-world hint: shadows are shortest around midday when the sun is highest, longest near sunset, and fall in front of you when the sun is behind you (basic optics)."
       ],
-      "notes": "First fantasy what-if (owner request). Hook 'What if your shadow quit today, after ten thousand days without a break?' scored 80.0 (hookscore, round 2; round 1 best was 56.8). Voice: Chatterbox engine with am_fenrir (no Kokoro fallback), 39.9 s. 19 shots across 4 sets (main street, bedroom, day meadow, sunset meadow). QA: 3 rounds (round 1: tight framing on the day counter and picnic shots, parked cars blocking the hero, a pole and a porch post across faces, hero hidden behind his shadow, feet shot missing its subject, soft note macro, cropped OUT TO LUNCH sign; round 2: sticker outline never drew because restyle ran after set, passer-by shadow not readable, noon clock over the shadow's face; round 3: no-shadow ring off-screen and in the caption zone). kit: tall-tale gets the title card + yellow-word captions (captions.js, main.js), a 'shadow' toon look (dark silhouette, glowing face) and 'sticker' look (white die-cut edge), a barking Dog cut-out, PROPS garlic/sandwich/pen/boxOfStuff/scroll, and a bedroom + cafe prop kit (bed, nightstand, bookshelf, rug, plant, frame, note, cafeTable, chair); documented in STYLE.md. Caption lint READY, humanizer 83.0 PASS."
+      "notes": "First fantasy what-if (owner request). Hook 'What if your shadow quit today, after ten thousand days without a break?' scored 80.0 (hookscore, round 2; round 1 best was 56.8). Voice: Chatterbox engine with am_fenrir (no Kokoro fallback), 39.9 s. 19 shots across 4 sets (main street, bedroom, day meadow, sunset meadow). QA: 3 rounds (round 1: tight framing on the day counter and picnic shots, parked cars blocking the hero, a pole and a porch post across faces, hero hidden behind his shadow, feet shot missing its subject, soft note macro, cropped OUT TO LUNCH sign; round 2: sticker outline never drew because restyle ran after set, passer-by shadow not readable, noon clock over the shadow's face; round 3: no-shadow ring off-screen and in the caption zone). kit: tall-tale gets the title card + yellow-word captions (captions.js, main.js), a 'shadow' toon look (dark silhouette, glowing face) and 'sticker' look (white die-cut edge), a barking Dog cut-out, PROPS garlic/sandwich/pen/boxOfStuff/scroll, and a bedroom + cafe prop kit (bed, nightstand, bookshelf, rug, plant, frame, note, cafeTable, chair); documented in STYLE.md. Caption lint READY, humanizer 83.0 PASS.",
+      "buffer_post_ids": {
+        "tiktok": "6b136a9feaa13026b62b1fc5",
+        "instagram": "6b136aa0eaa13026b62b2003",
+        "youtube": "6b136aa2791eaf0af23eca33"
+      },
+      "approved": "approvals/2026-12-04.txt (owner button)"
     }
   ]
 }
