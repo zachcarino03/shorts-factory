@@ -1,13 +1,13 @@
 {
   "producer": {
     "state": "working",
-    "step": 3,
+    "step": 8,
     "steps": 12,
-    "label": "Learning the style",
-    "detail": "Why is blood red?",
+    "label": "Building the shots",
+    "detail": "Why is blood red? 42.9 s",
     "video_id": "2026-12-05-blood-color",
     "started": "2026-12-05T08:07:56Z",
-    "updated": "2026-12-05T08:09:17Z"
+    "updated": "2026-12-05T08:17:33Z"
   },
   "strategist": {
     "state": "idle",
