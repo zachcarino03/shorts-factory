@@ -1,13 +1,13 @@
 {
   "producer": {
     "state": "working",
-    "step": 1,
+    "step": 4,
     "steps": 12,
-    "label": "Setting up and picking the topic",
+    "label": "Researching and fact-checking",
     "detail": "What happens if you stop sleeping?",
     "video_id": "2026-12-05-no-sleep",
     "started": "2026-12-05T02:07:56Z",
-    "updated": "2026-12-05T02:07:56Z"
+    "updated": "2026-12-05T02:08:53Z"
   },
   "strategist": {
     "state": "idle",
