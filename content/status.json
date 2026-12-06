@@ -1,13 +1,13 @@
 {
   "producer": {
-    "state": "idle",
-    "step": 12,
+    "state": "working",
+    "step": 1,
     "steps": 12,
-    "label": "Made a video: The Kid Who Tried to Buy a Fighter Jet With Pepsi Points",
-    "detail": "tall-tale, 45 s, ready",
-    "video_id": "2026-12-06-pepsi-jet",
-    "started": "2026-12-06T02:07:53Z",
-    "updated": "2026-12-06T02:53:43Z"
+    "label": "Setting up the machine",
+    "detail": "The shortest war in history",
+    "video_id": "2026-12-06-shortest-war",
+    "started": "2026-12-06T08:07:48Z",
+    "updated": "2026-12-06T08:07:48Z"
   },
   "strategist": {
     "state": "idle",
