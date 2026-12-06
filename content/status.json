@@ -1,13 +1,13 @@
 {
   "producer": {
     "state": "working",
-    "step": 7,
+    "step": 8,
     "steps": 12,
-    "label": "Recording the voice",
-    "detail": "Pepsi fighter jet, 18 lines",
+    "label": "Building the shots",
+    "detail": "17 shots: jet, dorm, street, office, courtroom",
     "video_id": "2026-12-06-pepsi-jet",
     "started": "2026-12-06T02:07:53Z",
-    "updated": "2026-12-06T02:12:31Z"
+    "updated": "2026-12-06T02:22:09Z"
   },
   "strategist": {
     "state": "idle",
