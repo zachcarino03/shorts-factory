@@ -1,0 +1,98 @@
+{
+  "title": "The Kid Who Tried to Buy a Fighter Jet With Pepsi Points",
+  "title_card": "A *FIGHTER JET | FOR *PEPSI POINTS?",
+  "kind": "story",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "engine": "chatterbox",
+  "energy_high": 0.9,
+  "energy_low": 0.5,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.2,
+  "music": "bounce",
+  "sources": [
+    "Leonard v. Pepsico, Inc., 88 F. Supp. 2d 116 (S.D.N.Y. 1999), opinion of Judge Kimba Wood: ad offered 'HARRIER FIGHTER 7,000,000 PEPSI POINTS'; ~190 Pepsis a day for 100 years; points bought at 10 cents; ~$700,000 raised; check for $700,008.50 (March 1996); Harrier cost roughly $23 million; no objective person could reasonably have concluded the commercial actually offered a Harrier jet; Pepsi changed the ad to 700,000,000 points and added '(Just Kidding)'. https://law.justia.com/cases/federal/district-courts/FSupp2/88/116/2579076/",
+    "Wikipedia, Leonard v. Pepsico, Inc. (citing CBS News, IndieWire): John Leonard, 21-year-old business student; five investors lent $700,000; 10 cents per point; check $700,008.50 incl. $10 shipping; ad re-released at 700,000,000 points. https://en.wikipedia.org/wiki/Leonard_v._Pepsico,_Inc.",
+    "Harvard H2O Contract Law casebook, Leonard v. Pepsico (same opinion text). https://opencasebook.org/casebooks/18289-contract-law/resources/2.1.4-leonard-v-pepsico/"
+  ],
+  "lines": [
+    {
+      "text": "Stop laughing.",
+      "caps": "*STOP | *LAUGHING.",
+      "energy": "high"
+    },
+    {
+      "text": "This kid really tried to buy a fighter jet",
+      "caps": "THIS *KID | *REALLY TRIED | TO *BUY | A *FIGHTER JET",
+      "energy": "high"
+    },
+    {
+      "text": "with Pepsi points.",
+      "caps": "WITH *PEPSI | *POINTS.",
+      "energy": "high"
+    },
+    {
+      "text": "In nineteen ninety-six, a Pepsi ad offered a Harrier jet",
+      "caps": "IN *1996 | A PEPSI *AD | *OFFERED | A *HARRIER JET"
+    },
+    {
+      "text": "for seven million points.",
+      "caps": "FOR *7 MILLION | *POINTS."
+    },
+    {
+      "text": "But John Leonard, twenty-one, read the rules:",
+      "caps": "BUT *JOHN | *LEONARD | *21 | READ THE *RULES"
+    },
+    {
+      "text": "you could just buy points, at ten cents each.",
+      "caps": "YOU COULD *JUST | *BUY POINTS | AT *10 CENTS | *EACH.",
+      "energy": "high"
+    },
+    {
+      "text": "Seven million points? Seven hundred thousand dollars,",
+      "caps": "*7 MILLION | *POINTS? | *$700,000"
+    },
+    {
+      "text": "for a jet worth about twenty-three million.",
+      "caps": "FOR A *JET | *WORTH | ABOUT *$23 MILLION."
+    },
+    {
+      "text": "So he found five investors,",
+      "caps": "SO HE *FOUND | *FIVE | *INVESTORS"
+    },
+    {
+      "text": "and mailed Pepsi a check.",
+      "caps": "AND *MAILED | PEPSI A *CHECK.",
+      "energy": "high"
+    },
+    {
+      "text": "Pepsi said: it's a joke.",
+      "caps": "PEPSI *SAID: | IT'S A *JOKE."
+    },
+    {
+      "text": "So he sued.",
+      "caps": "SO HE *SUED.",
+      "energy": "high"
+    },
+    {
+      "text": "In nineteen ninety-nine, a judge sided with Pepsi:",
+      "caps": "IN *1999 | A *JUDGE | SIDED WITH *PEPSI"
+    },
+    {
+      "text": "no reasonable person would take that offer seriously.",
+      "caps": "NO *REASONABLE | *PERSON | *WOULD TAKE | THAT *OFFER | *SERIOUSLY."
+    },
+    {
+      "text": "Then Pepsi changed the ad to seven hundred million points,",
+      "caps": "THEN PEPSI *CHANGED | THE *AD | TO *700 MILLION | *POINTS",
+      "energy": "high"
+    },
+    {
+      "text": "and added two words: just kidding.",
+      "caps": "AND *ADDED | *TWO WORDS: | *JUST | *KIDDING.",
+      "energy": "high",
+      "gap": 0.3
+    }
+  ]
+}

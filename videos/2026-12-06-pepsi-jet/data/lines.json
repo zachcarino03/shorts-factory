@@ -1,0 +1,110 @@
+{
+ "duration": 45.222,
+ "voice": "am_fenrir",
+ "speed": 1.0,
+ "engine": "chatterbox",
+ "lines": [
+  {
+   "i": 0,
+   "text": "Stop laughing.",
+   "start": 0.3,
+   "end": 1.919
+  },
+  {
+   "i": 1,
+   "text": "This kid really tried to buy a fighter jet",
+   "start": 2.119,
+   "end": 4.699
+  },
+  {
+   "i": 2,
+   "text": "with Pepsi points.",
+   "start": 4.949,
+   "end": 6.028
+  },
+  {
+   "i": 3,
+   "text": "In nineteen ninety-six, a Pepsi ad offered a Harrier jet",
+   "start": 6.228,
+   "end": 9.948
+  },
+  {
+   "i": 4,
+   "text": "for seven million points.",
+   "start": 10.068,
+   "end": 11.563
+  },
+  {
+   "i": 5,
+   "text": "But John Leonard, twenty-one, read the rules:",
+   "start": 11.763,
+   "end": 14.543
+  },
+  {
+   "i": 6,
+   "text": "you could just buy points, at ten cents each.",
+   "start": 14.803,
+   "end": 17.133
+  },
+  {
+   "i": 7,
+   "text": "Seven million points? Seven hundred thousand dollars,",
+   "start": 17.333,
+   "end": 21.283
+  },
+  {
+   "i": 8,
+   "text": "for a jet worth about twenty-three million.",
+   "start": 21.553,
+   "end": 24.201
+  },
+  {
+   "i": 9,
+   "text": "So he found five investors,",
+   "start": 24.401,
+   "end": 26.151
+  },
+  {
+   "i": 10,
+   "text": "and mailed Pepsi a check.",
+   "start": 26.391,
+   "end": 27.851
+  },
+  {
+   "i": 11,
+   "text": "Pepsi said: it's a joke.",
+   "start": 28.051,
+   "end": 29.925
+  },
+  {
+   "i": 12,
+   "text": "So he sued.",
+   "start": 30.125,
+   "end": 31.679
+  },
+  {
+   "i": 13,
+   "text": "In nineteen ninety-nine, a judge sided with Pepsi:",
+   "start": 31.879,
+   "end": 34.899
+  },
+  {
+   "i": 14,
+   "text": "no reasonable person would take that offer seriously.",
+   "start": 35.039,
+   "end": 38.209
+  },
+  {
+   "i": 15,
+   "text": "Then Pepsi changed the ad to seven hundred million points,",
+   "start": 38.409,
+   "end": 41.679
+  },
+  {
+   "i": 16,
+   "text": "and added two words: just kidding.",
+   "start": 41.949,
+   "end": 43.922
+  }
+ ]
+}

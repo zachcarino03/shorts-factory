@@ -241,3 +241,104 @@ export function chair(col = '#2E8A5A') {
   [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => box(0.04, 0.46, 0.04, m, a * 0.18, 0.23, b * 0.18, g));
   return g;
 }
+
+// ── added 2026-12-06 (pepsi-jet) ─────────────────────────────────────────────────────────────────────────────
+/** thick ink outline for any mesh (inverted hull, the toon look on 3D props). w = outline thickness in metres */
+export function inkOutline(mesh, w = 0.03, col = INK) {
+  const m = new THREE.MeshBasicMaterial({ color: col, side: THREE.BackSide });
+  m.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', `vec3 transformed = position + normal * ${w.toFixed(4)};`); };
+  m.customProgramCacheKey = () => 'ink' + w.toFixed(4);
+  const o = new THREE.Mesh(mesh.geometry, m); o.userData.ink = true; mesh.add(o); return o;
+}
+/** a chunky cartoon jump jet (Harrier-like), nose toward +x, wheels at y = 0, ~6 m long.
+ *  g.nozzles (4 swivel groups: .rotation.z 0 = blowing back, -PI/2 = straight down) · g.seat (Vector3, cockpit, local)
+ *  g.update(t, thrust 0..1) flickers the exhaust · g.gear (group, hide when flying) */
+export function jumpJet({ paint = '#7F96AE', belly = '#C9D3DC', trim = '#3C6FB6', marks = true } = {}) {
+  const g = new THREE.Group(), body = new THREE.Group(); body.position.y = 1.15; g.add(body);
+  const skin = canvasTex('jetskin' + paint, 512, 256, (c, w, h) => {
+    const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, paint); gr.addColorStop(0.62, paint); gr.addColorStop(0.7, belly); gr.addColorStop(1, belly); c.fillStyle = gr; c.fillRect(0, 0, w, h);
+    c.strokeStyle = 'rgba(20,28,40,0.35)'; c.lineWidth = 2; for (let i = 1; i < 9; i++) { c.beginPath(); c.moveTo(i * w / 9, 0); c.lineTo(i * w / 9, h); c.stroke(); } [0.3, 0.5].forEach((k) => { c.beginPath(); c.moveTo(0, h * k); c.lineTo(w, h * k); c.stroke(); });
+    c.fillStyle = 'rgba(20,28,40,0.4)'; for (let i = 0; i < 9; i++) for (let j = 0; j < 18; j++) c.fillRect(i * w / 9 + 4, j * h / 18 + 3, 2, 2);
+    if (marks) { c.fillStyle = trim; c.beginPath(); c.arc(w * 0.42, h * 0.25, 26, 0, 7); c.fill(); c.fillStyle = '#FFFFFF'; c.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, r = k % 2 ? 9 : 22; c.lineTo(w * 0.42 + Math.cos(a) * r, h * 0.25 + Math.sin(a) * r); } c.fill(); c.fillStyle = '#D8343F'; c.fillRect(w * 0.42 - 70, h * 0.25 - 5, 36, 10); c.fillRect(w * 0.42 + 34, h * 0.25 - 5, 36, 10); }
+  });
+  const skinM = mat({ map: skin, roughness: 0.45, metalness: 0.25 }), darkM = mat({ color: '#3A4350', roughness: 0.5, metalness: 0.4 }), paintM = mat({ color: paint, roughness: 0.45, metalness: 0.25 });
+  const add = (m, x = 0, y = 0, z = 0, ink = 0.035) => { m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; body.add(m); if (ink) inkOutline(m, ink); return m; };
+  // fuselage along x
+  const fus = add(new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.58, 4.2, 28, 1), skinM), -0.2, 0, 0); fus.rotation.z = Math.PI / 2; fus.scale.set(1, 1, 0.92);
+  const nose = add(new THREE.Mesh(new THREE.ConeGeometry(0.42, 1.4, 28), paintM), 2.6, 0, 0); nose.rotation.z = -Math.PI / 2; nose.scale.set(1, 1, 0.92);
+  const tip = add(new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 8), darkM), 3.28, 0, 0, 0);
+  const tail = add(new THREE.Mesh(new THREE.ConeGeometry(0.58, 1.3, 28), paintM), -2.95, 0.05, 0); tail.rotation.z = Math.PI / 2; tail.scale.set(1, 1, 0.7);
+  // canopy (glass bubble) + frame
+  const glass = new THREE.MeshStandardMaterial({ color: '#9FD6F2', roughness: 0.05, metalness: 0.3, transparent: true, opacity: 0.5, depthWrite: false, envMapIntensity: 1.5 });
+  const can = add(new THREE.Mesh(new THREE.SphereGeometry(0.5, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2), glass), 1.35, 0.3, 0, 0.025); can.scale.set(1.7, 0.95, 0.72);
+  g.seat = new THREE.Vector3(1.25, 1.15 + 0.05, 0);
+  // intakes (big round cheeks)
+  [-1, 1].forEach((s) => { const it = add(new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.4, 1.3, 20, 1, true), paintM), 0.55, 0.0, s * 0.56); it.rotation.z = Math.PI / 2; it.material = paintM.clone(); it.material.side = THREE.DoubleSide;
+    const lip = add(new THREE.Mesh(new THREE.TorusGeometry(0.37, 0.05, 8, 24), darkM), 1.2, 0, s * 0.56, 0); lip.rotation.y = Math.PI / 2;
+    const fan = add(new THREE.Mesh(new THREE.CircleGeometry(0.33, 20), darkM), 1.0, 0, s * 0.56, 0); fan.rotation.y = Math.PI / 2; });
+  // wings: swept trapezoid, high mounted, slight droop
+  const wingShape = new THREE.Shape(); wingShape.moveTo(0.9, 0); wingShape.lineTo(-0.9, 0); wingShape.lineTo(-1.25, 2.5); wingShape.lineTo(-0.6, 2.5); wingShape.closePath();
+  const wingGeo = new THREE.ExtrudeGeometry(wingShape, { depth: 0.08, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 2 });
+  [-1, 1].forEach((s) => { const w = add(new THREE.Mesh(wingGeo, skinM), -0.4, 0.42, 0, 0.03); w.rotation.x = s * (Math.PI / 2 + 0.1);
+    const pod = add(new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.35, 4, 8), darkM), -1.0, 0.25, s * 2.35, 0.02); pod.rotation.z = Math.PI / 2; });
+  // tail fin + tailplanes
+  const finShape = new THREE.Shape(); finShape.moveTo(0, 0); finShape.lineTo(1.2, 0); finShape.lineTo(0.35, 1.2); finShape.lineTo(-0.1, 1.2); finShape.closePath();
+  const fin = add(new THREE.Mesh(new THREE.ExtrudeGeometry(finShape, { depth: 0.07, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 1 }), paintM), -3.35, 0.3, -0.035, 0.03);
+  const tpShape = new THREE.Shape(); tpShape.moveTo(0.5, 0); tpShape.lineTo(-0.4, 0); tpShape.lineTo(-0.5, 1.1); tpShape.lineTo(-0.15, 1.1); tpShape.closePath();
+  const tpGeo = new THREE.ExtrudeGeometry(tpShape, { depth: 0.05, bevelEnabled: false });
+  [-1, 1].forEach((s) => { const tp = add(new THREE.Mesh(tpGeo, paintM), -3.0, 0.15, 0, 0.025); tp.rotation.x = s > 0 ? Math.PI / 2 : -Math.PI / 2; });
+  // trim stripe + fin flash
+  const fl = add(new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.25, 0.09), mat({ color: trim })), -3.0, 1.0, 0, 0);
+  // swivel nozzles (the jump-jet trick): 4 stubby pipes under the wings + exhaust cones
+  g.nozzles = []; const hot = new THREE.MeshBasicMaterial({ color: '#FFB347', transparent: true, opacity: 0.0, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false });
+  [[0.35, 1], [0.35, -1], [-0.75, 1], [-0.75, -1]].forEach(([x, s]) => { const pv = new THREE.Group(); pv.position.set(x, -0.2, s * 0.62); body.add(pv);
+    const n = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 0.45, 14), darkM); n.rotation.z = Math.PI / 2; n.position.x = -0.15; n.castShadow = true; pv.add(n); inkOutline(n, 0.02);
+    const flame = new THREE.Mesh(new THREE.ConeGeometry(0.2, 1.1, 14, 1, true), hot); flame.rotation.z = Math.PI / 2; flame.position.x = -0.95; pv.add(flame); pv.flame = flame; g.nozzles.push(pv); });
+  // landing gear
+  const gear = new THREE.Group(); body.add(gear); g.gear = gear;
+  [[1.6, 0], [-1.2, 0]].forEach(([x, z]) => { const st = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.8, 8), darkM); st.position.set(x, -0.75, z); gear.add(st);
+    const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.16, 18), mat({ color: '#22242A' })); wh.rotation.x = Math.PI / 2; wh.position.set(x, -0.95, z); wh.castShadow = true; gear.add(wh); });
+  [-1, 1].forEach((s) => { const st = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.0, 6), darkM); st.position.set(-1.0, -0.25, s * 2.35); gear.add(st);
+    const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.1, 14), mat({ color: '#22242A' })); wh.rotation.x = Math.PI / 2; wh.position.set(-1.0, -0.8, s * 2.35); gear.add(wh); });
+  g.body = body;
+  g.update = (t, thrust = 0) => { g.nozzles.forEach((pv, i) => { pv.flame.material.opacity = thrust * (0.55 + 0.25 * Math.sin(t * 40 + i * 2)); pv.flame.scale.set(1, 0.8 + 0.4 * thrust + 0.1 * Math.sin(t * 33 + i), 1); }); };
+  g.swivel = (a) => g.nozzles.forEach((pv) => (pv.rotation.z = a));
+  return g;
+}
+/** a cola can (~0.12 m tall x2 scale for toons): s = scale. Plain text label, no brand logo */
+const canGeo = new THREE.CylinderGeometry(0.1, 0.1, 0.3, 20);
+export function colaCan(s = 1, label = 'COLA') {
+  const t = canvasTex('can' + label, 256, 128, (c, w, h) => { c.fillStyle = '#1F4FA8'; c.fillRect(0, 0, w, h); c.fillStyle = '#D8343F'; c.fillRect(0, h * 0.62, w, h * 0.16); c.fillStyle = '#FFFFFF'; c.fillRect(0, h * 0.58, w, h * 0.05); c.font = '900 44px Inter'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(label, w * 0.3, h * 0.36); c.fillText(label, w * 0.8, h * 0.36); c.fillStyle = '#C9D3DC'; c.fillRect(0, 0, w, 7); c.fillRect(0, h - 7, w, 7); });
+  const m = new THREE.Mesh(canGeo, [mat({ map: t, roughness: 0.35, metalness: 0.4 }), mat({ color: '#C9D3DC', metalness: 0.7, roughness: 0.3 }), mat({ color: '#C9D3DC', metalness: 0.7, roughness: 0.3 })]);
+  m.position.y = 0.15; m.castShadow = m.receiveShadow = true; const g = new THREE.Group(); g.add(m); g.scale.setScalar(s); return g;
+}
+/** a pyramid of cans. g.cans = list (bottom row first), show the first n with g.show(n) */
+export function canPyramid(rows = 6, s = 1, label = 'COLA') {
+  const g = new THREE.Group(); g.cans = [];
+  for (let r = 0; r < rows; r++) for (let i = 0; i < rows - r; i++) { const c = colaCan(s, label); c.position.set((i - (rows - r - 1) / 2) * 0.21 * s, r * 0.305 * s, (rnd(r * 9 + i) - 0.5) * 0.02); c.rotation.y = rnd(r * 3 + i) * 6.28; g.add(c); g.cans.push(c); }
+  g.show = (n) => g.cans.forEach((c, i) => (c.visible = i < n)); return g;
+}
+/** a giant presentation cheque on a board (plane, 2:1). g.mesh */
+export function bigCheck(amount = '$700,008.50', { to = 'PEPSICO', from = 'JOHN LEONARD', w = 1.6 } = {}) {
+  const t = canvasTex('check' + amount, 1024, 480, (c, cw, ch) => {
+    c.fillStyle = '#E9F2E1'; c.fillRect(0, 0, cw, ch); c.strokeStyle = '#7FA36A'; c.lineWidth = 3; for (let i = 0; i < cw; i += 16) { c.beginPath(); c.moveTo(i, 0); c.lineTo(i + 40, ch); c.stroke(); }
+    c.strokeStyle = INK; c.lineWidth = 14; c.strokeRect(10, 10, cw - 20, ch - 20); c.fillStyle = INK; c.textBaseline = 'middle';
+    c.font = '800 38px Inter'; c.textAlign = 'left'; c.fillText('PAY TO THE', 50, 90); c.fillText('ORDER OF', 50, 132); c.font = '900 64px Inter'; c.fillText(to, 260, 115);
+    c.fillStyle = '#FFFFFF'; c.fillRect(640, 200, 340, 100); c.strokeRect(640, 200, 340, 100); c.fillStyle = '#1F5A2E'; c.font = '900 62px Inter'; c.textAlign = 'center'; c.fillText(amount, 810, 252);
+    c.fillStyle = INK; c.font = '700 34px Inter'; c.textAlign = 'left'; c.fillText('FOR: 1 HARRIER JET', 50, 250); c.fillRect(50, 380, 460, 5); c.fillRect(560, 380, 420, 5);
+    c.font = 'italic 700 48px Caladea'; c.fillText(from, 580, 350); c.font = '700 26px Inter'; c.fillText('MEMO', 50, 410);
+  });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, w * 480 / 1024), mat({ map: t, side: THREE.DoubleSide, roughness: 0.7 })); m.castShadow = true;
+  const back = new THREE.Mesh(new THREE.BoxGeometry(w + 0.04, w * 480 / 1024 + 0.04, 0.02), mat({ color: INK })); back.position.z = -0.012;
+  const g = new THREE.Group(); g.add(m, back); g.mesh = m; return g;
+}
+/** a billboard / TV screen whose picture is a live 2D canvas: g.paint((ctx, w, h) => {...}) redraws it. Feet at y = 0 */
+export function liveBoard(w = 4, h = 2.25, { pole = 3, frame = '#2A2638', res = 256 } = {}) {
+  const cv = document.createElement('canvas'); cv.width = Math.round(w * res); cv.height = Math.round(h * res); const c2 = cv.getContext('2d');
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  const g = new THREE.Group();
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })); scr.position.set(0, pole + h / 2, 0.08); g.add(scr);
+  box(w + 0.3, h + 0.3, 0.14, mat({ color: frame, roughness: 0.5 }), 0, pole + h / 2, 0, g);
+  if (pole > 0) [-w / 3, w / 3].forEach((x) => box(0.16, pole, 0.16, mat({ color: '#5A5560' }), x, pole / 2, -0.05, g));
+  g.paint = (fn) => { c2.setTransform(1, 0, 0, 1, 0, 0); fn(c2, cv.width, cv.height); tex.needsUpdate = true; }; g.screen = scr; return g;
+}
