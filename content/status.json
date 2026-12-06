@@ -1,13 +1,13 @@
 {
   "producer": {
     "state": "working",
-    "step": 2,
+    "step": 7,
     "steps": 12,
-    "label": "Picked the topic",
-    "detail": "The guy who tried to buy a fighter jet with Pepsi points",
+    "label": "Recording the voice",
+    "detail": "Pepsi fighter jet, 18 lines",
     "video_id": "2026-12-06-pepsi-jet",
     "started": "2026-12-06T02:07:53Z",
-    "updated": "2026-12-06T02:07:53Z"
+    "updated": "2026-12-06T02:12:31Z"
   },
   "strategist": {
     "state": "idle",
