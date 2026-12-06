@@ -1,13 +1,13 @@
 {
   "producer": {
     "state": "working",
-    "step": 8,
+    "step": 10,
     "steps": 12,
-    "label": "Building the shots",
-    "detail": "17 shots: jet, dorm, street, office, courtroom",
+    "label": "Rendering the video",
+    "detail": "45 s, ~1085 frames",
     "video_id": "2026-12-06-pepsi-jet",
     "started": "2026-12-06T02:07:53Z",
-    "updated": "2026-12-06T02:22:09Z"
+    "updated": "2026-12-06T02:38:28Z"
   },
   "strategist": {
     "state": "idle",
