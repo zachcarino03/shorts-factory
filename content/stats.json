@@ -360,6 +360,172 @@
           "source": "buffer"
         }
       ]
+    },
+    {
+      "date": "2026-12-06",
+      "source": "Buffer (all 3 networks, last refreshed 12-05) + Metricool post links",
+      "followers": {
+        "youtube": null,
+        "instagram": null,
+        "tiktok": null
+      },
+      "note": "Buffer metrics were last refreshed 12-05 (13-17 UTC), so numbers are near-identical to yesterday; the new rows are emu-war (YT 1,026, IG 139) and no-sleep (YT 1,053 at ~6 h, IG 140). TikTok ~0 on everything. Follower counts not returned (Metricool brandSummary has no follower metric). Static-shock, shadow-quit and blood-color are still scheduled.",
+      "videos": [
+        {
+          "id": "2026-12-01-swallow-gum",
+          "network": "youtube",
+          "views": 1203,
+          "likes": 14,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-01-brain-freeze",
+          "network": "youtube",
+          "views": 1250,
+          "likes": 26,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-02-eiffel-tower-sold",
+          "network": "youtube",
+          "views": 1111,
+          "likes": 10,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-02-mary-celeste",
+          "network": "youtube",
+          "views": 109,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-03-rip-current",
+          "network": "youtube",
+          "views": 1138,
+          "likes": 19,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-03-emu-war",
+          "network": "youtube",
+          "views": 1026,
+          "likes": 21,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-05-no-sleep",
+          "network": "youtube",
+          "views": 1053,
+          "likes": 24,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-01-swallow-gum",
+          "network": "instagram",
+          "views": 133,
+          "likes": 0,
+          "source": "buffer",
+          "avg_watch_s": 40.46
+        },
+        {
+          "id": "2026-12-01-brain-freeze",
+          "network": "instagram",
+          "views": 141,
+          "likes": 0,
+          "source": "buffer",
+          "avg_watch_s": 8.58
+        },
+        {
+          "id": "2026-12-02-eiffel-tower-sold",
+          "network": "instagram",
+          "views": 0,
+          "likes": 0,
+          "source": "buffer",
+          "avg_watch_s": 7.15
+        },
+        {
+          "id": "2026-12-02-mary-celeste",
+          "network": "instagram",
+          "views": 0,
+          "likes": 0,
+          "source": "buffer",
+          "avg_watch_s": 5.16
+        },
+        {
+          "id": "2026-12-03-rip-current",
+          "network": "instagram",
+          "views": 159,
+          "likes": 0,
+          "source": "buffer",
+          "avg_watch_s": 15.74
+        },
+        {
+          "id": "2026-12-03-emu-war",
+          "network": "instagram",
+          "views": 139,
+          "likes": 3,
+          "source": "buffer",
+          "avg_watch_s": 12.14
+        },
+        {
+          "id": "2026-12-05-no-sleep",
+          "network": "instagram",
+          "views": 140,
+          "likes": 0,
+          "source": "buffer",
+          "avg_watch_s": 15.68
+        },
+        {
+          "id": "2026-12-01-swallow-gum",
+          "network": "tiktok",
+          "views": 0,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-01-brain-freeze",
+          "network": "tiktok",
+          "views": 1,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-02-eiffel-tower-sold",
+          "network": "tiktok",
+          "views": 0,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-02-mary-celeste",
+          "network": "tiktok",
+          "views": 3,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-03-rip-current",
+          "network": "tiktok",
+          "views": 0,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-03-emu-war",
+          "network": "tiktok",
+          "views": 0,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-05-no-sleep",
+          "network": "tiktok",
+          "views": 0,
+          "likes": 0,
+          "source": "buffer"
+        }
+      ]
     }
   ]
 }

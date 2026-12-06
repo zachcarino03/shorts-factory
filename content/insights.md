@@ -1,5 +1,15 @@
 # Insights (newest first)
 
+## 2026-12-06
+- Buffer's numbers haven't refreshed since yesterday afternoon, so little moved. New rows: emu war (history) 1,026 YouTube views / 139 IG, and no-sleep (body science) 1,053 YouTube views after ~6 h and 140 IG.
+- YouTube is now consistent: six of seven videos land at about 1,000-1,250 views, regardless of style (body science, history, survival). Mary Celeste (night-file) is the one outlier at 109, again hinting mystery topics trail. Sample is small.
+- Instagram: 133-159 views per reel, 0-3 likes, stable. Average watch is highest on gum (~40 s of 38 s clip, probably rewatch) and ~12-16 s on the others; the hook-to-payoff gap is the thing to tighten.
+- TikTok: 0-3 views on every video. Still a distribution issue; no topic changes because of it.
+- Re-planned: hiccups moved up to keep the body-science run going; added moldy-food (inside-out), a current high-view explainer topic in our best lane.
+- Competitor scan and trend search were light again (search returned mostly generic results); the full scan is due Monday 12-07.
+- Gaps: follower/subscriber counts not available this run.
+- Next week: lead with body science (stomach-growl, hiccups, moldy-food), keep about 1 in 4 fantasy items, one survival and one history item; keep mystery topics to one a week until Mary Celeste's gap is explained.
+
 ## 2026-12-05
 - First real YouTube numbers (via Buffer): gum 1,203 views, brain freeze 1,225, Eiffel tower 1,154, rip current 521 at ~5 h, Mary Celeste 68 (posted later in the day). Likes 10-26 each (about 1-2%). Instagram is far lower (133-159 views) and TikTok is ~0.
 - Body science is still the best earner on YouTube (gum, brain freeze ~1,200 each), but the Eiffel tall-tale matches them, so it's two styles in a three-way tie, not a winner. Small sample (5 videos).

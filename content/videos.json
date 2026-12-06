@@ -260,7 +260,7 @@
         "ripcurrent",
         "beachsafety"
       ],
-      "youtube_url": null,
+      "youtube_url": "https://www.youtube.com/watch?v=quCWNDhMZxc",
       "hook_score": 85.8,
       "quality": {
         "hook_first_second": 4,
@@ -325,7 +325,7 @@
         "emuwar",
         "history"
       ],
-      "youtube_url": null,
+      "youtube_url": "https://www.youtube.com/watch?v=_k-OnS9xoKc",
       "hook_score": 62.6,
       "quality": {
         "hook_first_second": 4,
@@ -341,12 +341,12 @@
       "experiment": null,
       "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-03-emu-war.mp4",
       "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-03-emu-war.jpg",
-      "status": "scheduled",
+      "status": "posted",
       "slot": "09:00",
       "scheduled_for": "2026-12-05T09:00:00+07:00",
-      "posted": null,
+      "posted": "2026-12-05T09:00:00+07:00",
       "tiktok_url": null,
-      "instagram_url": null,
+      "instagram_url": "https://www.instagram.com/reel/DgjKJveibs4/",
       "sources": [
         "Encyclopaedia Britannica, 'Emu War' (1932, Western Australia; three Royal Australian Artillery soldiers sent with machine guns to cull roughly 20,000 emus; fewer than 1,000 reported killed; national ridicule; later bounties)",
         "National Geographic, 'The bizarre story of when Australia went to war with emus, and lost' (2024): nearly 20,000 emus driven onto farms in 1932, breaking fences; three soldiers with two Lewis guns arrived 2 November 1932; emus scattered; a gun jammed during an ambush at a watering hole; the operation was called off",
@@ -531,7 +531,7 @@
         "sleep",
         "brain"
       ],
-      "youtube_url": null,
+      "youtube_url": "https://www.youtube.com/watch?v=XUETbiSkpNk",
       "hook_score": 79.4,
       "quality": {
         "hook_first_second": 4,
@@ -551,12 +551,12 @@
       "experiment": null,
       "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-05-no-sleep.mp4",
       "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-05-no-sleep.jpg",
-      "status": "scheduled",
+      "status": "posted",
       "slot": "2026-12-05T18:00:00+07:00",
       "scheduled_for": "2026-12-05T18:00:00+07:00",
-      "posted": null,
+      "posted": "2026-12-05T18:00:00+07:00",
       "tiktok_url": null,
-      "instagram_url": null,
+      "instagram_url": "https://www.instagram.com/reel/DgkH3ceMYNW/",
       "sources": [
         "CDC / NIOSH, 'Training for Nurses on Shift Work and Long Work Hours', module 3 (being awake for 24 hours is similar to a blood alcohol content of 0.10%, above the 0.08% US driving limit). https://www.cdc.gov/niosh/work-hour-training-for-nurses/longhours/mod3/08.html",
         "OSHA, 'Drowsy driving' (17 hours awake ~ BAC .05; 24 hours awake ~ BAC .10). https://www.osha.gov/motor-vehicle-safety/drowsy-driving",

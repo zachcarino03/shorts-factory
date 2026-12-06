@@ -13,11 +13,11 @@
     "state": "idle",
     "step": 7,
     "steps": 7,
-    "label": "Read stats (YouTube ~1,200 views on body science), queue at 16",
-    "detail": "IG 133-159, TikTok ~0",
+    "label": "Read stats (YouTube ~1,000-1,250 on body/history), queue at 17",
+    "detail": "IG 139-159, TikTok ~0; Buffer metrics unrefreshed since 12-05",
     "video_id": null,
-    "started": "2026-12-05T00:06:00Z",
-    "updated": "2026-12-05T00:06:44Z"
+    "started": "2026-12-06T00:06:00Z",
+    "updated": "2026-12-06T00:15:00Z"
   },
   "reporter": {
     "state": "idle",

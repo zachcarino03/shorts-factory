@@ -128,11 +128,11 @@
       "topic": "What causes hiccups?",
       "style": "deep-dive",
       "angle": "Hiccups are a reflex arc: the diaphragm spasms and the glottis snaps shut, making the 'hic'. Nobody is sure why we evolved it.",
-      "priority": 2,
+      "priority": 5,
       "status": "queued",
       "added": "2026-12-02",
       "by": "strategist",
-      "replanned": "2026-12-05: moved up: body science wins on YouTube"
+      "replanned": "2026-12-06: moved to front of body-science block; body science still best on YouTube (~1,000-1,250 views each)"
     },
     {
       "id": "blood-color",
@@ -262,6 +262,17 @@
       "status": "queued",
       "added": "2026-12-05",
       "by": "strategist"
+    },
+    {
+      "id": "moldy-food",
+      "topic": "What happens if you accidentally eat moldy food?",
+      "style": "inside-out",
+      "angle": "most of the time your stomach acid and gut handle it; the real risk is mycotoxins and people with allergies; why you can't just cut off the fuzzy part on soft foods (check USDA moldy-food guidance)",
+      "priority": 4,
+      "status": "queued",
+      "added": "2026-12-06",
+      "by": "strategist",
+      "replanned": "2026-12-06: added; 'what happens if you eat moldy food' is a current high-view explainer topic and fits our best-performing body-science lane"
     }
   ]
 }
