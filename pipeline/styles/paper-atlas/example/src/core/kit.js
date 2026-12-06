@@ -1,6 +1,6 @@
 // Paper Atlas: the COMPONENT ZOO. History told with paper cut-outs on aged parchment: every shape is cut paper
 // (light edge + soft drop shadow), maps are stylized, routes are crimson, dates ride on gold ribbons.
-import { ctx, W, H, TAU, lerp, clamp, rnd, rr, circle, ell, line } from './lib.js';
+import { ctx, W, H, TAU, lerp, clamp, eio, rnd, rr, circle, ell, line } from './lib.js';
 
 export const P = {
   parch: '#E9DCBC', parchDark: '#D6C39B', ink: '#3E2C1E', sepia: '#8A6A48', crimson: '#A8322D', gold: '#C8952F',
@@ -65,9 +65,9 @@ export function label(text, x, y, size = 36, color = P.ink) { ctx.font = `700 ${
 /** a paper figure standing on (x, y). o = { h (default 640), dir, role: 'king'|'queen'|'sailor'|'scholar'|'guard'|'merchant'|'worker', walk, arm (deg raise of front arm) } */
 export function figure(o) {
   const h = o.h || 640, d = o.dir || 1, s = h / 640, wk = o.walk != null ? Math.sin(o.walk) : 0;
-  const R = { king: [P.wine, P.gold], queen: [P.royal, P.gold], sailor: [P.royal, P.ink], scholar: [P.green, P.ink], guard: [P.sepia, P.stoneDark], soldier: ['#7C7448', '#4E4A2E'], merchant: [P.wine, P.ink], worker: [P.sepia, P.ink] }[o.role || 'merchant'];
+  const R = { king: [P.wine, P.gold], queen: [P.royal, P.gold], sailor: [P.royal, P.ink], scholar: [P.green, P.ink], guard: [P.sepia, P.stoneDark], soldier: ['#7C7448', '#4E4A2E'], sultan: ['#F3EEE0', P.gold], merchant: [P.wine, P.ink], worker: [P.sepia, P.ink] }[o.role || 'merchant'];
   ctx.save(); ctx.translate(o.x, o.y); ctx.scale(s * d, s);
-  const robe = o.role === 'king' || o.role === 'queen' || o.role === 'scholar';
+  const robe = o.role === 'king' || o.role === 'queen' || o.role === 'scholar' || o.role === 'sultan';
   // legs
   if (!robe) for (const k of [-1, 1]) cut(P_poly([[k * 22 - 18, -250], [k * 22 + 18, -250], [k * 22 + 16 + k * wk * 30, 0], [k * 22 - 16 + k * wk * 30, 0]]), P.ink, { shadow: 0.6, edge: 4 });
   // back arm
@@ -91,6 +91,7 @@ function hat(role) {
   if (role === 'merchant') { cut(P_rr(-48, -680, 96, 90, 8), P.ink, { shadow: 0.5, edge: 4 }); cut(P_rr(-82, -598, 164, 18, 9), P.ink, { shadow: 0, edge: 4 }); }
   if (role === 'scholar') cut(P_rr(-70, -625, 140, 40, 12), P.ink, { shadow: 0.5, edge: 4 });
   if (role === 'soldier') { cut(() => { ctx.beginPath(); ctx.ellipse(0, -590, 120, 26, 0, 0, TAU); }, '#8A7650', { shadow: 0.5, edge: 4 }); cut(() => { ctx.beginPath(); ctx.arc(0, -592, 60, Math.PI, TAU); ctx.closePath(); }, '#8A7650', { shadow: 0.3, edge: 4 }); cut(P_poly([[-120, -600], [-70, -660], [-40, -600]]), '#8A7650', { shadow: 0.3, edge: 3 }); rr(-62, -606, 124, 14, 4); ctx.fillStyle = P.ink; ctx.fill(); }
+  if (role === 'sultan') { cut(P_poly([[-46, -512], [46, -512], [26, -470], [0, -440], [-26, -470]]), '#3E2C1E', { shadow: 0.3, edge: 3 }); cut(() => { ctx.beginPath(); ctx.ellipse(0, -600, 84, 52, 0, 0, TAU); }, '#F7F2E4', { shadow: 0.5, edge: 4 }); cut(() => { ctx.beginPath(); ctx.ellipse(0, -640, 60, 40, 0, 0, TAU); }, '#F7F2E4', { shadow: 0.3, edge: 4 }); circle(0, -612, 12, P.gold); }
   if (role === 'worker') cut(() => { ctx.beginPath(); ctx.arc(0, -575, 70, Math.PI, TAU); ctx.closePath(); }, P.sepia, { shadow: 0.5, edge: 4 });
 }
 
@@ -223,4 +224,67 @@ export function wheat(y0, y1, t = 0, seed = 0, flat = null) {
     for (let i = 0; i < 26; i++) { const x = -60 + i * 46 + rnd(i + r * 30 + seed) * 30; if (flat && flat(x, y)) continue; const sw = Math.sin(t * 2 + i * 0.6 + r) * 10;
       ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + sw * 0.5, y - hh * 0.6, x + sw, y - hh); ctx.stroke();
       ell(x + sw, y - hh - 10, 7 + r * 2, 20 + r * 4, r % 2 ? '#B9862A' : '#E3BC5C', sw * 0.01); } }
+}
+
+
+// ═════════════════════════ PALACE, WARSHIPS, CLOCK, FIRE (added 2026-12-06, shortest-war) ═════════════════════════
+/** paper flame: layered crimson / orange / gold, flickering (s = size, 0 = none) */
+export function flame(x, y, s, t, seed = 0) {
+  if (s <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(s, s * (1 + 0.08 * Math.sin(t * 9 + seed)));
+  const f = (w, h, c) => cut(() => { ctx.beginPath(); ctx.moveTo(-w, 0); ctx.quadraticCurveTo(-w * 1.1, -h * 0.5, -w * 0.2 + Math.sin(t * 6 + seed) * 8, -h); ctx.quadraticCurveTo(w * 0.2, -h * 0.55, w * 0.5, -h * 0.75 + Math.sin(t * 7 + seed) * 6); ctx.quadraticCurveTo(w * 1.1, -h * 0.4, w, 0); ctx.closePath(); }, c, { shadow: 0.4, edge: 3 });
+  f(70, 190, P.crimson); f(50, 140, '#E0782E'); f(28, 90, '#F2C14E'); ctx.restore();
+}
+/** paper smoke puff (a = opacity) */
+export function smoke(x, y, s, a = 1, c = '#8F8578') { if (s <= 0 || a <= 0) return; ctx.save(); ctx.globalAlpha = clamp(a); ctx.translate(x, y); ctx.scale(s, s); cut(() => { ctx.beginPath(); for (const [dx, dy, r] of [[-60, 0, 60], [0, -30, 75], [60, 0, 58], [0, 25, 60]]) { ctx.moveTo(dx + r, dy); ctx.arc(dx, dy, r, 0, TAU); } }, c, { shadow: 0.4, edge: 4 }); ctx.restore(); }
+/** arched window / door (filled) */
+function arch(cx, cy, w, h, c) { ctx.beginPath(); ctx.moveTo(cx - w / 2, cy + h / 2); ctx.lineTo(cx - w / 2, cy - h / 2 + w / 2); ctx.arc(cx, cy - h / 2 + w / 2, w / 2, Math.PI, TAU); ctx.lineTo(cx + w / 2, cy + h / 2); ctx.closePath(); ctx.fillStyle = c; ctx.fill(); }
+/** a whitewashed coastal palace (base centre x, y; ~760 x 990 at s = 1).
+ *  o = { t, flag: 0..1 raised, down: 0..1 pole falls, burn: 0..1 fire + smoke, glow: 0..1 lit windows, flagColor } */
+export function palace(x, y, s = 1, o = {}) {
+  const t = o.t || 0, flag = o.flag == null ? 1 : o.flag, down = o.down || 0, burn = o.burn || 0, glow = o.glow || 0;
+  const wall = '#F1E7CE', shade = '#DCCDA8', win = burn > 0 ? `rgb(${lerp(90, 235, burn)},${lerp(70, 120, burn)},${lerp(50, 40, burn)})` : glow > 0 ? `rgba(242,190,90,${0.4 + 0.6 * glow})` : '#5A4632';
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  for (const wx of [-380, 160]) { cut(P_rr(wx, -380, 220, 380, 4), shade, { shadow: 0.7, edge: 5 }); for (const ry of [-290, -160]) for (const dx of [55, 155]) arch(wx + dx, ry, 46, 84, win); }
+  cut(P_rr(-210, -580, 420, 580, 4), wall, { shadow: 0.8, edge: 6 });
+  for (let i = 0; i < 9; i++) cut(P_rr(-206 + i * 46, -612, 30, 36, 3), wall, { shadow: 0.3, edge: 3 });
+  cut(P_rr(-85, -790, 170, 220, 4), wall, { shadow: 0.6, edge: 5 });
+  for (let i = 0; i < 4; i++) cut(P_rr(-82 + i * 44, -822, 28, 36, 3), wall, { shadow: 0.3, edge: 3 });
+  for (const ry of [-480, -340, -200]) { for (const dx of [-140, -47, 47, 140]) arch(dx, ry, 54, 96, win); ctx.strokeStyle = 'rgba(62,44,30,0.45)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-210, ry + 62); ctx.lineTo(210, ry + 62); ctx.stroke(); }
+  arch(0, -700, 60, 100, win); arch(0, -60, 120, 130, '#3E2C1E');
+  // flagpole on the tower (falls with o.down)
+  ctx.save(); ctx.translate(0, -822); ctx.rotate(eio(clamp(down)) * 1.45);
+  cut(P_rr(-6, -230, 12, 230, 4), P.ink, { shadow: 0.5, edge: 3 });
+  if (flag > 0) { const fy = -225 + (1 - flag) * 170; cut(() => { ctx.beginPath(); ctx.moveTo(6, fy); for (let k = 0; k <= 8; k++) ctx.lineTo(6 + k * 22, fy + Math.sin(t * 6 - k * 0.8) * 9 * (k / 8)); for (let k = 8; k >= 0; k--) ctx.lineTo(6 + k * 22, fy + 95 + Math.sin(t * 6 - k * 0.8) * 9 * (k / 8)); ctx.closePath(); }, o.flagColor || P.crimson, { shadow: 0.4, edge: 3 }); }
+  ctx.restore();
+  if (burn > 0) { for (const [fx, fy, k] of [[-150, -612, 1], [120, -612, 0.8], [-300, -380, 0.7], [270, -380, 0.9], [0, -822, 0.6]]) flame(fx, fy + 10, burn * k * 0.9, t, fx); for (let i = 0; i < 5; i++) { const ph = (t * 0.25 + i / 5) % 1; smoke(-200 + i * 100 + ph * 80, -700 - ph * 500, (0.6 + ph) * burn, (1 - ph) * burn * 0.9, '#7E766B'); } }
+  ctx.restore();
+}
+/** an 1890s steam warship in profile (base = waterline centre; ~700 x 520 at s = 1). Guns point the way dir faces.
+ *  o = { dir, t, fire: 0..1 (muzzle flash then a growing smoke puff), funnel: 0..1 funnel smoke } */
+export function warship(x, y, s = 1, o = {}) {
+  const d = o.dir || 1, t = o.t || 0, fire = o.fire || 0, grey = '#66707A', dark = '#4A525B';
+  ctx.save(); ctx.translate(x, y + Math.sin(t * 1.6 + x) * 4); ctx.scale(s * d, s);
+  for (const mx of [-230, 190]) cut(P_rr(mx - 5, -380, 10, 330, 3), P.ink, { shadow: 0.4, edge: 2 });
+  ctx.strokeStyle = 'rgba(62,44,30,0.6)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-230, -370); ctx.lineTo(190, -370); ctx.moveTo(-230, -370); ctx.lineTo(-330, -40); ctx.moveTo(190, -370); ctx.lineTo(330, -40); ctx.stroke();
+  for (const fx of [-95, -15]) { cut(P_rr(fx, -250, 50, 170, 6), '#C9A66B', { shadow: 0.5, edge: 3 }); rr(fx, -250, 50, 26, 4); ctx.fillStyle = P.ink; ctx.fill(); }
+  cut(P_rr(-170, -110, 290, 74, 6), '#D6CBB0', { shadow: 0.5, edge: 4 }); cut(P_rr(60, -175, 90, 70, 6), '#D6CBB0', { shadow: 0.5, edge: 4 });
+  for (let i = 0; i < 5; i++) { rr(-150 + i * 52, -92, 24, 24, 4); ctx.fillStyle = '#3E2C1E'; ctx.fill(); }
+  for (const [gx, gy, len] of [[220, -84, 150], [-250, -84, -130]]) { cut(P_rr(Math.min(gx, gx + len), gy - 9, Math.abs(len), 18, 5), dark, { shadow: 0.4, edge: 3 }); cut(P_circ(gx - Math.sign(len) * 20, gy + 4, 34), grey, { shadow: 0.4, edge: 3 }); }
+  cut(P_poly([[-340, -50], [300, -50], [370, -50], [330, 40], [-300, 40], [-345, 0]]), grey, { shadow: 0.8, edge: 5 });
+  rr(-300, 24, 620, 14, 3); ctx.fillStyle = '#7A4A3A'; ctx.fill();
+  cut(P_rr(-238, -378, 70, 46, 3), P.edge, { shadow: 0.3, edge: 2 }); rr(-238, -362, 70, 12, 0); ctx.fillStyle = P.crimson; ctx.fill(); rr(-209, -378, 12, 46, 0); ctx.fill();
+  if (o.funnel) for (let i = 0; i < 3; i++) { const ph = (t * 0.6 + i / 3) % 1; for (const fx of [-70, 10]) smoke(fx - ph * 160, -280 - ph * 200, 0.3 + ph * 0.4, (1 - ph) * 0.7 * o.funnel, '#9A9288'); }
+  if (fire > 0) { const fl = clamp(1 - fire * 3); if (fl > 0) { ctx.save(); ctx.translate(380, -84); ctx.scale(fl, fl); cut(P_poly(Array.from({ length: 16 }, (_, i) => { const a = i / 16 * TAU, r = i % 2 ? 40 : 95; return [Math.cos(a) * r * 1.2, Math.sin(a) * r * 0.7]; })), '#F2C14E', { shadow: 0.3, edge: 3 }); ctx.restore(); } smoke(420 + fire * 160, -100 - fire * 60, 0.5 + fire * 1.1, clamp(1.3 - fire), '#A79F93'); }
+  ctx.restore();
+}
+/** a paper clock face; h, m = time; o = { alarm: 0..1 crimson ring pulse, noHour: hide the hour hand (stopwatch) } */
+export function clock(x, y, r, h, m, o = {}) {
+  ctx.save(); ctx.translate(x, y);
+  cut(P_circ(0, 0, r * 1.12), P.sepia, { shadow: 0.9, edge: 6 }); cut(P_circ(0, 0, r), P.edge, { shadow: 0, edge: 0 });
+  if (o.alarm) { ctx.strokeStyle = P.crimson; ctx.lineWidth = r * 0.07; ctx.globalAlpha = clamp(o.alarm); ctx.beginPath(); ctx.arc(0, 0, r * 0.92, 0, TAU); ctx.stroke(); ctx.globalAlpha = 1; }
+  for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; ctx.save(); ctx.rotate(a); rr(-r * 0.025, -r * 0.88, r * 0.05, i % 3 ? r * 0.1 : r * 0.17, 3); ctx.fillStyle = P.ink; ctx.fill(); ctx.restore(); }
+  const hand = (a, len, w, c) => { ctx.save(); ctx.rotate(a); cut(P_rr(-w / 2, -len, w, len + w, w / 2), c, { shadow: 0.5, edge: 2 }); ctx.restore(); };
+  if (!o.noHour) hand(((h % 12) + m / 60) / 12 * TAU, r * 0.5, r * 0.08, P.ink); hand(m / 60 * TAU, r * 0.78, r * 0.05, o.alarm ? P.crimson : P.ink);
+  cut(P_circ(0, 0, r * 0.07), P.gold, { shadow: 0.3, edge: 2 });
+  ctx.restore();
 }

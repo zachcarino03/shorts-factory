@@ -718,6 +718,73 @@
         "Harvard H2O Contract Law casebook, Leonard v. Pepsico (same opinion text). https://opencasebook.org/casebooks/18289-contract-law/resources/2.1.4-leonard-v-pepsico/"
       ],
       "notes": "Hook 'Stop laughing. This kid really tried to buy a fighter jet with Pepsi points.' scored 77.5 (hookscore). Voice: chatterbox, am_fenrir (story). Trimmed the '190 Pepsis a day' line to keep it ~45 s. Search phrase: 'Pepsi fighter jet' (spoken 'fighter jet with Pepsi points', title card, caption line 1, YouTube title). QA: 2 rounds (check covered face/jet, cans blocked face, blank billboard, pilot hidden by canopy depth write, courtroom sign near captions, John's head over JUST KIDDING; all fixed). kit: added jumpJet (cartoon Harrier with swivel nozzles + exhaust), inkOutline (toon outline for 3D props), colaCan/canPyramid, bigCheck, liveBoard (billboard with live canvas), PROPS.gavel/can/smallCheck."
+    },
+    {
+      "id": "2026-12-06-shortest-war",
+      "title": "The Shortest War in History Lasted 38 Minutes",
+      "style": "paper-atlas",
+      "topic": "The shortest war in history lasted 38 minutes",
+      "created": "2026-12-06",
+      "duration_s": 45.4,
+      "file": "out/2026-12-06-shortest-war.mp4",
+      "caption": "The shortest war in history lasted 38 minutes. In 1896, Britain told Zanzibar's new sultan to leave his palace by 9 a.m.\n\nHe didn't. So at nine, five British warships opened fire, and before ten the palace was burning and it was all over. The weird part? His supporters got the bill for the shells.\n\nHonestly, I'd have just left. Follow for more.\n\nshortest war in history, Anglo-Zanzibar War, Zanzibar 1896",
+      "hashtags": [
+        "thewhyshow",
+        "explained",
+        "didyouknow",
+        "learnontiktok",
+        "shortestwar",
+        "anglozanzibarwar",
+        "zanzibar",
+        "historyfacts"
+      ],
+      "hashtags_ig": [
+        "shortestwar",
+        "anglozanzibarwar",
+        "zanzibar",
+        "historyfacts",
+        "thewhyshow"
+      ],
+      "youtube_title": "Shortest War in History: How Was It Over in 38 Minutes?",
+      "youtube_description": "The shortest war in history: in 1896 Britain gave Zanzibar's new sultan until 9 a.m. to leave his palace. The Anglo-Zanzibar War was over in about 38 minutes.",
+      "hashtags_yt": [
+        "shorts",
+        "history",
+        "zanzibar"
+      ],
+      "youtube_url": null,
+      "hook_score": 59.5,
+      "quality": {
+        "hook_first_second": 4,
+        "voice_energy": 4,
+        "frame_fill": 3,
+        "brightness": 5,
+        "angle_variety": 4,
+        "title_card": 4,
+        "visual_change_rate": 4,
+        "subject_clear": 4,
+        "story_payoff": 4,
+        "caption_readability": 4,
+        "background_calm": 4,
+        "sound_design": 4,
+        "style_polish": 3,
+        "fact_confidence": 5
+      },
+      "experiment": null,
+      "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-06-shortest-war.mp4",
+      "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-06-shortest-war.jpg",
+      "status": "ready",
+      "slot": null,
+      "scheduled_for": null,
+      "posted": null,
+      "tiktok_url": null,
+      "instagram_url": null,
+      "sources": [
+        "Encyclopaedia Britannica, 'Anglo-Zanzibar War' (27 August 1896; Khalid ibn Barghash occupied the sultan's palace after Sultan Hamad's death, against Britain's choice of successor; nearly 3,000 soldiers and supporters; ultimatum to leave by 9:00 am; ships opened fire at 9:00 and the palace was quickly engulfed in flames; about 500 casualties on Khalid's side, one British sailor seriously wounded; fire ceased about 40 minutes later; Khalid took refuge in the German consulate; lasted no longer than 40 minutes, the shortest war in recorded history)",
+        "Wikipedia, 'Anglo-Zanzibar War' (citing Hernon, Patience, Frankl): Sultan Hamad bin Thuwaini died suddenly on 25 August 1896; his nephew Khalid moved into the palace complex without British approval; British force of two cruisers and three gunboats; ultimatum expired 09:00; bombardment 09:02 to about 09:40, 38 to 45 minutes; the palace flag was shot down; roughly 500 killed or wounded; Khalid received asylum in the German consulate; Khalid's supporters were made to pay reparations covering the cost of the shells fired against them (300,000 rupees)",
+        "WorldAtlas, 'The Anglo-Zanzibar War' and The Bluejackets, 'The (Shortest Ever) War': Khalid's supporters had to pay for the cost of the shells fired at them and the damage"
+      ],
+      "notes": "Hook 'In 1896, Britain gave a sultan until nine a.m. to leave his palace. He didn't.' scored 59.5 (hookscore; 5 candidates, next best 51). Voice: chatterbox, am_michael. Search phrase: 'shortest war in history' (spoken line 3, on screen as SHORTEST WAR / IN HISTORY, caption line 1, YouTube title). Trimmed from 47.6 s to 45.4 s. Casualties (about 500) stated once, calmly, over a muted shot; no violence shown. Timing: Britannica says fire opened at 9:00 and ceased ~40 min later, Wikipedia says 09:02-09:40 (38 min); script says 'at nine' and 'before ten' to stay within both. QA: 1 round (caption chunk with no yellow word and unspoken words, sultan close-up beard read as an open mouth, 1896 ribbon and final clock over the flag pole, stopwatch showing two hands, crates dropping from too high; all fixed). framecheck PASS (luma 174, 0% dark). kit: added palace (whitewashed coastal palace with flag raise/fall + burn), warship (1890s steam cruiser with funnel smoke + gun smoke), clock (with noHour stopwatch mode), flame + smoke moved into the kit, figure role 'sultan' (turban + beard)."
     }
   ]
 }

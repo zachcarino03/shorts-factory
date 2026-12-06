@@ -1,0 +1,92 @@
+{
+ "duration": 45.434,
+ "voice": "am_michael",
+ "speed": 1.0,
+ "engine": "chatterbox",
+ "lines": [
+  {
+   "i": 0,
+   "text": "In eighteen ninety-six, Britain gave a sultan until nine a.m. to leave his palace.",
+   "start": 0.3,
+   "end": 6.099
+  },
+  {
+   "i": 1,
+   "text": "He didn't.",
+   "start": 6.299,
+   "end": 6.933
+  },
+  {
+   "i": 2,
+   "text": "What came next was the shortest war in history.",
+   "start": 7.133,
+   "end": 10.167
+  },
+  {
+   "i": 3,
+   "text": "The old sultan of Zanzibar had just died,",
+   "start": 10.367,
+   "end": 12.827
+  },
+  {
+   "i": 4,
+   "text": "and his nephew Khalid took over the palace without Britain's okay.",
+   "start": 13.067,
+   "end": 16.276
+  },
+  {
+   "i": 5,
+   "text": "So Britain sent five warships into the harbor.",
+   "start": 16.476,
+   "end": 19.115
+  },
+  {
+   "i": 6,
+   "text": "Khalid barricaded the palace with nearly three thousand defenders.",
+   "start": 19.315,
+   "end": 23.426
+  },
+  {
+   "i": 7,
+   "text": "At nine, the deadline passed,",
+   "start": 23.626,
+   "end": 25.476
+  },
+  {
+   "i": 8,
+   "text": "and the ships opened fire.",
+   "start": 25.726,
+   "end": 27.211
+  },
+  {
+   "i": 9,
+   "text": "Before ten, the palace was burning and its flag was shot down.",
+   "start": 27.411,
+   "end": 31.165
+  },
+  {
+   "i": 10,
+   "text": "About five hundred people on Khalid's side were killed or wounded.",
+   "start": 31.365,
+   "end": 35.182
+  },
+  {
+   "i": 11,
+   "text": "Khalid escaped to the German consulate.",
+   "start": 35.383,
+   "end": 37.587
+  },
+  {
+   "i": 12,
+   "text": "Then Britain made his supporters pay for the shells.",
+   "start": 37.787,
+   "end": 40.339
+  },
+  {
+   "i": 13,
+   "text": "Thirty-eight minutes, all because one man wouldn't leave by nine.",
+   "start": 40.539,
+   "end": 44.234
+  }
+ ]
+}

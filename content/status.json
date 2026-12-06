@@ -1,13 +1,13 @@
 {
   "producer": {
-    "state": "working",
-    "step": 10,
+    "state": "idle",
+    "step": 12,
     "steps": 12,
-    "label": "Rendering the video",
-    "detail": "45 s, 18 shots",
+    "label": "Made a video: The Shortest War in History Lasted 38 Minutes",
+    "detail": "paper-atlas, 45 s, ready",
     "video_id": "2026-12-06-shortest-war",
     "started": "2026-12-06T08:07:48Z",
-    "updated": "2026-12-06T08:25:12Z"
+    "updated": "2026-12-06T08:27:50Z"
   },
   "strategist": {
     "state": "idle",

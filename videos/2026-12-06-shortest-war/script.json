@@ -1,0 +1,84 @@
+{
+  "title": "The Shortest War in History Lasted 38 Minutes",
+  "title_card": "A WAR THAT LASTED | *38 MINUTES?",
+  "kind": "history",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "engine": "chatterbox",
+  "energy_high": 0.9,
+  "energy_low": 0.5,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.2,
+  "music": "tension",
+  "sources": [
+    "Encyclopaedia Britannica, 'Anglo-Zanzibar War' (27 August 1896; Khalid ibn Barghash occupied the sultan's palace after Sultan Hamad's death, against Britain's choice of successor; nearly 3,000 soldiers and supporters; ultimatum to leave by 9:00 am; ships opened fire at 9:00 and the palace was quickly engulfed in flames; about 500 casualties on Khalid's side, one British sailor seriously wounded; fire ceased about 40 minutes later; Khalid took refuge in the German consulate; lasted no longer than 40 minutes, the shortest war in recorded history)",
+    "Wikipedia, 'Anglo-Zanzibar War' (citing Hernon, Patience, Frankl): Sultan Hamad bin Thuwaini died suddenly on 25 August 1896; his nephew Khalid moved into the palace complex without British approval; British force of two cruisers and three gunboats; ultimatum expired 09:00; bombardment 09:02 to about 09:40, 38 to 45 minutes; the palace flag was shot down; roughly 500 killed or wounded; Khalid received asylum in the German consulate; Khalid's supporters were made to pay reparations covering the cost of the shells fired against them (300,000 rupees)",
+    "WorldAtlas, 'The Anglo-Zanzibar War' and The Bluejackets, 'The (Shortest Ever) War': Khalid's supporters had to pay for the cost of the shells fired at them and the damage"
+  ],
+  "lines": [
+    {
+      "text": "In eighteen ninety-six, Britain gave a sultan until nine a.m. to leave his palace.",
+      "caps": "In *1896, | Britain gave a *SULTAN | until *9 A.M. | to leave his *PALACE.",
+      "energy": "high"
+    },
+    {
+      "text": "He didn't.",
+      "caps": "He *DIDN'T.",
+      "energy": "high"
+    },
+    {
+      "text": "What came next was the shortest war in history.",
+      "caps": "What came *NEXT | the *SHORTEST war | in *HISTORY.",
+      "energy": "high"
+    },
+    {
+      "text": "The old sultan of Zanzibar had just died,",
+      "caps": "The old *SULTAN | of *ZANZIBAR | had just *DIED,"
+    },
+    {
+      "text": "and his nephew Khalid took over the palace without Britain's okay.",
+      "caps": "his nephew *KHALID | took over the *PALACE | without Britain's *OKAY."
+    },
+    {
+      "text": "So Britain sent five warships into the harbor.",
+      "caps": "Britain *SENT | *FIVE warships | into the *HARBOR."
+    },
+    {
+      "text": "Khalid barricaded the palace with nearly three thousand defenders.",
+      "caps": "Khalid *BARRICADED | the *PALACE | with *3,000 defenders."
+    },
+    {
+      "text": "At nine, the deadline passed,",
+      "caps": "At *NINE, | the deadline *PASSED,"
+    },
+    {
+      "text": "and the ships opened fire.",
+      "caps": "the *SHIPS | opened *FIRE.",
+      "energy": "high"
+    },
+    {
+      "text": "Before ten, the palace was burning and its flag was shot down.",
+      "caps": "Before *TEN, | the palace was *BURNING | its *FLAG | was shot *DOWN."
+    },
+    {
+      "text": "About five hundred people on Khalid's side were killed or wounded.",
+      "caps": "About *500 people | on Khalid's *SIDE | killed or *WOUNDED."
+    },
+    {
+      "text": "Khalid escaped to the German consulate.",
+      "caps": "Khalid *ESCAPED | to the German *CONSULATE."
+    },
+    {
+      "text": "Then Britain made his supporters pay for the shells.",
+      "caps": "*BRITAIN made | his *SUPPORTERS | *PAY | for the *SHELLS.",
+      "energy": "high"
+    },
+    {
+      "text": "Thirty-eight minutes, all because one man wouldn't leave by nine.",
+      "caps": "*38 MINUTES, | because *ONE man | wouldn't *LEAVE | by *NINE.",
+      "energy": "high",
+      "gap": 0.2
+    }
+  ]
+}
