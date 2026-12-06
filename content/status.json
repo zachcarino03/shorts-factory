@@ -1,13 +1,13 @@
 {
   "producer": {
-    "state": "idle",
-    "step": 12,
+    "state": "working",
+    "step": 2,
     "steps": 12,
-    "label": "Made a video: Why Do Veins Look Blue If Blood Is Red?",
-    "detail": "deep-dive, 43 s, ready",
-    "video_id": "2026-12-05-blood-color",
-    "started": "2026-12-05T08:07:56Z",
-    "updated": "2026-12-05T08:34:08Z"
+    "label": "Picked the topic",
+    "detail": "The guy who tried to buy a fighter jet with Pepsi points",
+    "video_id": "2026-12-06-pepsi-jet",
+    "started": "2026-12-06T02:07:53Z",
+    "updated": "2026-12-06T02:07:53Z"
   },
   "strategist": {
     "state": "idle",
