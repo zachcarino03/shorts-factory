@@ -706,9 +706,9 @@
       "experiment": null,
       "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-06-pepsi-jet.mp4",
       "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-06-pepsi-jet.jpg",
-      "status": "ready",
-      "slot": null,
-      "scheduled_for": null,
+      "status": "scheduled",
+      "slot": "2026-12-07T18:00:00+07:00",
+      "scheduled_for": "2026-12-07T18:00:00+07:00",
       "posted": null,
       "tiktok_url": null,
       "instagram_url": null,
@@ -717,7 +717,13 @@
         "Wikipedia, Leonard v. Pepsico, Inc. (citing CBS News, IndieWire): John Leonard, 21-year-old business student; five investors lent $700,000; 10 cents per point; check $700,008.50 incl. $10 shipping; ad re-released at 700,000,000 points. https://en.wikipedia.org/wiki/Leonard_v._Pepsico,_Inc.",
         "Harvard H2O Contract Law casebook, Leonard v. Pepsico (same opinion text). https://opencasebook.org/casebooks/18289-contract-law/resources/2.1.4-leonard-v-pepsico/"
       ],
-      "notes": "Hook 'Stop laughing. This kid really tried to buy a fighter jet with Pepsi points.' scored 77.5 (hookscore). Voice: chatterbox, am_fenrir (story). Trimmed the '190 Pepsis a day' line to keep it ~45 s. Search phrase: 'Pepsi fighter jet' (spoken 'fighter jet with Pepsi points', title card, caption line 1, YouTube title). QA: 2 rounds (check covered face/jet, cans blocked face, blank billboard, pilot hidden by canopy depth write, courtroom sign near captions, John's head over JUST KIDDING; all fixed). kit: added jumpJet (cartoon Harrier with swivel nozzles + exhaust), inkOutline (toon outline for 3D props), colaCan/canPyramid, bigCheck, liveBoard (billboard with live canvas), PROPS.gavel/can/smallCheck."
+      "notes": "Hook 'Stop laughing. This kid really tried to buy a fighter jet with Pepsi points.' scored 77.5 (hookscore). Voice: chatterbox, am_fenrir (story). Trimmed the '190 Pepsis a day' line to keep it ~45 s. Search phrase: 'Pepsi fighter jet' (spoken 'fighter jet with Pepsi points', title card, caption line 1, YouTube title). QA: 2 rounds (check covered face/jet, cans blocked face, blank billboard, pilot hidden by canopy depth write, courtroom sign near captions, John's head over JUST KIDDING; all fixed). kit: added jumpJet (cartoon Harrier with swivel nozzles + exhaust), inkOutline (toon outline for 3D props), colaCan/canPyramid, bigCheck, liveBoard (billboard with live canvas), PROPS.gavel/can/smallCheck.",
+      "buffer_post_ids": {
+        "tiktok": "6b153a891835e1e9e93ce7d0",
+        "instagram": "6b153a8bb4760ec00e6c3831",
+        "youtube": "6b153a8c917a597febb02a02"
+      },
+      "approved": "approvals/2026-12-06.txt (owner button)"
     },
     {
       "id": "2026-12-06-shortest-war",

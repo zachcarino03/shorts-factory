@@ -1,12 +1,6 @@
 {
   "mailed": "2026-12-06",
-  "pending": [
-    {
-      "id": "2026-12-06-pepsi-jet",
-      "slot": "2026-12-07T18:00:00+07:00",
-      "offered_at": "2026-12-06T12:35:00+07:00"
-    }
-  ],
+  "pending": [],
   "processed": [
     {
       "file": "approvals/2026-12-04.txt",
@@ -17,6 +11,11 @@
       "file": "approvals/2026-12-05.txt",
       "at": "2026-12-05T17:35:00+07:00",
       "result": "OK: 2026-12-05-no-sleep (already scheduled earlier: Buffer ids in content/videos.json, not re-created)"
+    },
+    {
+      "file": "approvals/2026-12-06.txt",
+      "at": "2026-12-06T17:36:03+07:00",
+      "result": "OK: 2026-12-06-pepsi-jet"
     }
   ],
   "rejected": [],
@@ -39,6 +38,10 @@
       "id": "2026-12-05-blood-color",
       "slot": "2026-12-07T09:00:00+07:00",
       "note": "all 3 channels at the same time on owner request"
+    },
+    {
+      "id": "2026-12-06-pepsi-jet",
+      "slot": "2026-12-07T18:00:00+07:00"
     }
   ]
 }
