@@ -33,10 +33,10 @@
     "state": "idle",
     "step": 3,
     "steps": 3,
-    "label": "Checked approvals; nothing new to schedule",
-    "detail": "no-sleep and blood-color already in Buffer; today's email already sent",
-    "video_id": null,
-    "started": "2026-12-05T10:36:04Z",
-    "updated": "2026-12-05T10:36:04Z"
+    "label": "Emailed approval link for 2026-12-06-pepsi-jet",
+    "detail": "slot Tomorrow 18:00 (2026-12-07)",
+    "video_id": "2026-12-06-pepsi-jet",
+    "started": "2026-12-06T12:35:00+07:00",
+    "updated": "2026-12-06T12:36:00+07:00"
   }
 }

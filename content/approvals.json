@@ -1,6 +1,12 @@
 {
-  "mailed": "2026-12-05",
-  "pending": [],
+  "mailed": "2026-12-06",
+  "pending": [
+    {
+      "id": "2026-12-06-pepsi-jet",
+      "slot": "2026-12-07T18:00:00+07:00",
+      "offered_at": "2026-12-06T12:35:00+07:00"
+    }
+  ],
   "processed": [
     {
       "file": "approvals/2026-12-04.txt",
