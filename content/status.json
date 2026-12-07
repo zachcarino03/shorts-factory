@@ -1,13 +1,13 @@
 {
   "producer": {
-    "state": "idle",
-    "step": 12,
+    "state": "working",
+    "step": 1,
     "steps": 12,
-    "label": "Made a video: The Shortest War in History Lasted 38 Minutes",
-    "detail": "paper-atlas, 45 s, ready",
-    "video_id": "2026-12-06-shortest-war",
-    "started": "2026-12-06T08:07:48Z",
-    "updated": "2026-12-06T08:27:50Z"
+    "label": "Setting up",
+    "detail": "What to do if you get lost in the woods",
+    "video_id": "2026-12-07-lost-in-woods",
+    "started": "2026-12-07T02:07:48Z",
+    "updated": "2026-12-07T02:07:48Z"
   },
   "strategist": {
     "state": "idle",
