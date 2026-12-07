@@ -33,10 +33,10 @@
     "state": "idle",
     "step": 3,
     "steps": 3,
-    "label": "Emailed approval for The Shortest War",
-    "detail": "1 ready video offered for Dec 8 09:00; nothing new to schedule",
+    "label": "Scheduled 1 approved video",
+    "detail": "2026-12-06-shortest-war, Dec 8 09:00 (TikTok, Instagram, YouTube)",
     "video_id": "2026-12-06-shortest-war",
-    "started": "2026-12-07T08:35:00+07:00",
-    "updated": "2026-12-07T08:35:00+07:00"
+    "started": "2026-12-07T05:36:17Z",
+    "updated": "2026-12-07T05:36:17Z"
   }
 }

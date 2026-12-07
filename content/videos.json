@@ -779,9 +779,9 @@
       "experiment": null,
       "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-06-shortest-war.mp4",
       "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-06-shortest-war.jpg",
-      "status": "ready",
-      "slot": null,
-      "scheduled_for": null,
+      "status": "scheduled",
+      "slot": "2026-12-08T09:00:00+07:00",
+      "scheduled_for": "2026-12-08T09:00:00+07:00",
       "posted": null,
       "tiktok_url": null,
       "instagram_url": null,
@@ -790,7 +790,13 @@
         "Wikipedia, 'Anglo-Zanzibar War' (citing Hernon, Patience, Frankl): Sultan Hamad bin Thuwaini died suddenly on 25 August 1896; his nephew Khalid moved into the palace complex without British approval; British force of two cruisers and three gunboats; ultimatum expired 09:00; bombardment 09:02 to about 09:40, 38 to 45 minutes; the palace flag was shot down; roughly 500 killed or wounded; Khalid received asylum in the German consulate; Khalid's supporters were made to pay reparations covering the cost of the shells fired against them (300,000 rupees)",
         "WorldAtlas, 'The Anglo-Zanzibar War' and The Bluejackets, 'The (Shortest Ever) War': Khalid's supporters had to pay for the cost of the shells fired at them and the damage"
       ],
-      "notes": "Hook 'In 1896, Britain gave a sultan until nine a.m. to leave his palace. He didn't.' scored 59.5 (hookscore; 5 candidates, next best 51). Voice: chatterbox, am_michael. Search phrase: 'shortest war in history' (spoken line 3, on screen as SHORTEST WAR / IN HISTORY, caption line 1, YouTube title). Trimmed from 47.6 s to 45.4 s. Casualties (about 500) stated once, calmly, over a muted shot; no violence shown. Timing: Britannica says fire opened at 9:00 and ceased ~40 min later, Wikipedia says 09:02-09:40 (38 min); script says 'at nine' and 'before ten' to stay within both. QA: 1 round (caption chunk with no yellow word and unspoken words, sultan close-up beard read as an open mouth, 1896 ribbon and final clock over the flag pole, stopwatch showing two hands, crates dropping from too high; all fixed). framecheck PASS (luma 174, 0% dark). kit: added palace (whitewashed coastal palace with flag raise/fall + burn), warship (1890s steam cruiser with funnel smoke + gun smoke), clock (with noHour stopwatch mode), flame + smoke moved into the kit, figure role 'sultan' (turban + beard)."
+      "notes": "Hook 'In 1896, Britain gave a sultan until nine a.m. to leave his palace. He didn't.' scored 59.5 (hookscore; 5 candidates, next best 51). Voice: chatterbox, am_michael. Search phrase: 'shortest war in history' (spoken line 3, on screen as SHORTEST WAR / IN HISTORY, caption line 1, YouTube title). Trimmed from 47.6 s to 45.4 s. Casualties (about 500) stated once, calmly, over a muted shot; no violence shown. Timing: Britannica says fire opened at 9:00 and ceased ~40 min later, Wikipedia says 09:02-09:40 (38 min); script says 'at nine' and 'before ten' to stay within both. QA: 1 round (caption chunk with no yellow word and unspoken words, sultan close-up beard read as an open mouth, 1896 ribbon and final clock over the flag pole, stopwatch showing two hands, crates dropping from too high; all fixed). framecheck PASS (luma 174, 0% dark). kit: added palace (whitewashed coastal palace with flag raise/fall + burn), warship (1890s steam cruiser with funnel smoke + gun smoke), clock (with noHour stopwatch mode), flame + smoke moved into the kit, figure role 'sultan' (turban + beard).",
+      "buffer_post_ids": {
+        "tiktok": "6b1645c9171fd13e2f6a0bc6",
+        "instagram": "6b1645cb171fd13e2f6a0bfc",
+        "youtube": "6b1645cc66486dea50a2fae5"
+      },
+      "approved": "approvals/2026-12-07.txt (owner button)"
     },
     {
       "id": "2026-12-07-lost-in-woods",
