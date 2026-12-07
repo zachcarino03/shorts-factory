@@ -1,13 +1,13 @@
 {
   "producer": {
     "state": "working",
-    "step": 7,
+    "step": 10,
     "steps": 12,
-    "label": "Recording the voice",
-    "detail": "Why Do You Get Goosebumps? (hook 60.8)",
+    "label": "Rendering the video",
+    "detail": "Why Do You Get Goosebumps? 40 s",
     "video_id": "2026-12-07-goosebumps",
     "started": "2026-12-07T08:08:07Z",
-    "updated": "2026-12-07T08:12:37Z"
+    "updated": "2026-12-07T08:15:36Z"
   },
   "strategist": {
     "state": "idle",
