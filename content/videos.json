@@ -8,7 +8,7 @@
       "created": "2026-12-01",
       "duration_s": 38.0,
       "file": "out/2026-12-01-swallow-gum.mp4",
-      "caption": "What really happens if you swallow gum? Everyone says it sits in your stomach for 7 years. It doesn't. The real trip takes a day or two, and honestly it's a weirder story than the myth.\n\nSend this to the friend who still believes it \ud83d\ude05\n\nChewing gum myths, busted.",
+      "caption": "What really happens if you swallow gum? Everyone says it sits in your stomach for 7 years. It doesn't. The real trip takes a day or two, and honestly it's a weirder story than the myth.\n\nSend this to the friend who still believes it 😅\n\nChewing gum myths, busted.",
       "hashtags": [
         "thewhyshow",
         "whathappensif",
@@ -71,7 +71,7 @@
       "created": "2026-12-01",
       "duration_s": 40.9,
       "file": "out/2026-12-01-brain-freeze.mp4",
-      "caption": "Your brain isn't actually cold... so why does brain freeze hurt so much? \ud83e\udde0 Here's what really happens (and the 5-second fix). Follow for more.",
+      "caption": "Your brain isn't actually cold... so why does brain freeze hurt so much? 🧠 Here's what really happens (and the 5-second fix). Follow for more.",
       "hashtags": [
         "thewhyshow",
         "explained",
@@ -791,6 +791,76 @@
         "WorldAtlas, 'The Anglo-Zanzibar War' and The Bluejackets, 'The (Shortest Ever) War': Khalid's supporters had to pay for the cost of the shells fired at them and the damage"
       ],
       "notes": "Hook 'In 1896, Britain gave a sultan until nine a.m. to leave his palace. He didn't.' scored 59.5 (hookscore; 5 candidates, next best 51). Voice: chatterbox, am_michael. Search phrase: 'shortest war in history' (spoken line 3, on screen as SHORTEST WAR / IN HISTORY, caption line 1, YouTube title). Trimmed from 47.6 s to 45.4 s. Casualties (about 500) stated once, calmly, over a muted shot; no violence shown. Timing: Britannica says fire opened at 9:00 and ceased ~40 min later, Wikipedia says 09:02-09:40 (38 min); script says 'at nine' and 'before ten' to stay within both. QA: 1 round (caption chunk with no yellow word and unspoken words, sultan close-up beard read as an open mouth, 1896 ribbon and final clock over the flag pole, stopwatch showing two hands, crates dropping from too high; all fixed). framecheck PASS (luma 174, 0% dark). kit: added palace (whitewashed coastal palace with flag raise/fall + burn), warship (1890s steam cruiser with funnel smoke + gun smoke), clock (with noHour stopwatch mode), flame + smoke moved into the kit, figure role 'sultan' (turban + beard)."
+    },
+    {
+      "id": "2026-12-07-lost-in-woods",
+      "title": "Lost in the Woods? Don't Keep Wandering",
+      "style": "stick-story",
+      "topic": "What to do if you get lost in the woods",
+      "created": "2026-12-07",
+      "duration_s": 45.0,
+      "file": "out/2026-12-07-lost-in-woods.mp4",
+      "caption": "Lost in the woods? The worst thing you can do is keep wandering. Here's what to do if you're lost.\n\nIn a 2009 Max Planck study, people who tried to walk straight through a forest under clouds walked in circles and never noticed. That's why rangers teach one word for hiking safety: STOP. Stop, Think, Observe, Plan. Unless you know the way out, you stay put, and you signal in threes.\n\nFollow for more.\n\n#lostinthewoods #hikingsafety #survivaltips",
+      "hashtags": [
+        "thewhyshow",
+        "explained",
+        "didyouknow",
+        "learnontiktok",
+        "lostinthewoods",
+        "hikingsafety",
+        "survivaltips"
+      ],
+      "hashtags_ig": [
+        "lostinthewoods",
+        "hikingsafety",
+        "survivaltips",
+        "hiking",
+        "thewhyshow"
+      ],
+      "youtube_title": "Lost in the Woods? Why You Should Stop Walking",
+      "youtube_description": "What to do if you get lost in the woods: remember STOP (Stop, Think, Observe, Plan), stay put unless you know the way out, and signal in threes. In a 2009 study, people walking through a forest under clouds went in circles without noticing.",
+      "hashtags_yt": [
+        "shorts",
+        "hikingsafety",
+        "survivaltips"
+      ],
+      "youtube_url": null,
+      "hook_score": 84.2,
+      "quality": {
+        "hook_first_second": 4,
+        "voice_energy": 4,
+        "frame_fill": 3,
+        "brightness": 5,
+        "angle_variety": 4,
+        "title_card": 5,
+        "visual_change_rate": 4,
+        "subject_clear": 4,
+        "story_payoff": 4,
+        "caption_readability": 4,
+        "background_calm": 4,
+        "sound_design": 4,
+        "style_polish": 3,
+        "fact_confidence": 5
+      },
+      "experiment": null,
+      "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-07-lost-in-woods.mp4",
+      "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-07-lost-in-woods.jpg",
+      "sources": [
+        "US Forest Service, 'If You Get Lost' (fs.usda.gov/visit/know-before-you-go/if-you-get-lost): S.T.O.P. = Stop, Think, Observe, Plan; as soon as you realize you may be lost: stop, stay calm, stay put; think how you got here and what landmarks you should see; observe, don't walk aimlessly, stay on a trail if you're on one; if you are not very, very confident in the route, it's always better to stay put",
+        "NY State DEC 'Lost in the Woods' (extapps.dec.ny.gov/docs/legal_protection_pdf/lostinwoods.pdf) and Michigan DNR 'Lost in the Woods': same STOP method (Stop, Think, Observe, Plan) and stay put",
+        "Max Planck Society press release 'Walking in circles' (mpg.de/596269, 2009) on Souman et al., Current Biology 19:1538 (2009, doi:10.1016/j.cub.2009.07.053): people told to walk straight through the Bienwald forest kept a straight path only while the sun was visible; under clouds they walked in circles 'without even noticing it', crossing their own tracks",
+        "ABC News/HealthDay 'Lost Hikers, Backpackers Really Do Walk in Circles' (2009) and EU CORDIS 'Lost? You will walk in circles': the cloudy-day forest walkers circled and some crossed their own path",
+        "Parks Canada, 'Hug a tree' (Kouchibouguac National Park): if lost, stay in one place so you can be found; help searchers find you by answering their calls",
+        "Be Ready Utah (beready.utah.gov, Emergency Signaling): three of anything in a repeating sequence is an international sign of distress; three blasts of a whistle is a universal distress signal; a whistle carries further than a voice; use bright colours to be seen",
+        "Field & Stream, 'What is the international emergency signal for distress': three blasts/shots/fires = distress"
+      ],
+      "status": "ready",
+      "slot": null,
+      "scheduled_for": null,
+      "posted": null,
+      "tiktok_url": null,
+      "instagram_url": null,
+      "notes": "Hook 'Lost in the woods? The worst thing you can do is keep wandering.' scored 84.2 (hookscore; 5 candidates + 2 rewrites; 'keep wandering' chosen over 'keep walking' to match USFS 'do not walk aimlessly'). Voice: chatterbox, am_fenrir (story voice), not kokoro-fallback. Narration came out 47.7 s; sped up 6% with ffmpeg atempo (pitch kept) and re-aligned with Whisper to 45.0 s. Search phrase 'lost in the woods' spoken (lines 1 and 15), on screen (title card), caption line 1, YouTube title. Last line 'So next time you're lost in the woods? Stop.' loops to the cover. QA: 2 rounds (STOP sign peeking in before its word, seated hiker floating above the log x2, whistle on the forehead instead of the mouth, trail blaze floating with no tree, small map pills/hiker; all fixed). framecheck PASS (luma 128, 0% dark). kit: added forest set (src/core/forest.js: parallax forest day/cloudy/dusk, top-down forestMap, dashed/circle paths, footprints, stop sign, whistle, sound arcs, log, trail sign, blaze, campfire, fern, mushroom, cloud), title-card overlay for stick-story (script.json title_card), and a caption-matcher fix (exact word before prefix, so 'three' no longer grabs 'threes'). Frame fill only 3: 3 close-ups of 16 shots; next stick-story should push in more."
     }
   ]
 }

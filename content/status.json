@@ -1,13 +1,13 @@
 {
   "producer": {
-    "state": "working",
-    "step": 10,
+    "state": "idle",
+    "step": 12,
     "steps": 12,
-    "label": "Rendering the video",
-    "detail": "45 s, 16 shots",
+    "label": "Made a video: Lost in the Woods? Don't Keep Wandering",
+    "detail": "stick-story, 45 s, ready",
     "video_id": "2026-12-07-lost-in-woods",
     "started": "2026-12-07T02:07:48Z",
-    "updated": "2026-12-07T02:19:53Z"
+    "updated": "2026-12-07T02:23:58Z"
   },
   "strategist": {
     "state": "idle",
