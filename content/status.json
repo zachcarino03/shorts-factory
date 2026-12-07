@@ -33,10 +33,10 @@
     "state": "idle",
     "step": 3,
     "steps": 3,
-    "label": "Scheduled Pepsi jet for Dec 7 18:00",
-    "detail": "approved file verified; 3 Buffer posts created",
-    "video_id": "2026-12-06-pepsi-jet",
-    "started": "2026-12-06T17:36:03+07:00",
-    "updated": "2026-12-06T17:36:03+07:00"
+    "label": "Emailed approval for The Shortest War",
+    "detail": "1 ready video offered for Dec 8 09:00; nothing new to schedule",
+    "video_id": "2026-12-06-shortest-war",
+    "started": "2026-12-07T08:35:00+07:00",
+    "updated": "2026-12-07T08:35:00+07:00"
   }
 }
