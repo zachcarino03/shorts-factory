@@ -72,6 +72,14 @@ sleeve off-screen left, returns the fingertip / key tip · `K.key(x, y, s, rot)`
 · `K.shoe(x, y, s, lift)` · `K.windowView(x, y, w, h, 'summer'|'winter', t)` · `K.drop(x, y, s, a)` · `K.radiator(x, y, w, t, heat)`
 · `K.gauge(x, y, s, v, label)` · `K.board(x, y, w, h)` chalkboard. Hero: `zap: 0..1` (+ `zapT: t`) makes the hair stand up;
 new arm poses `K.ARM.head` (scratch), `reach`, `hold` (show a prop to camera).
+**Goosebumps set (2026-12-07)** `K.C3` tones (dermis, fat, muscle, nerve, stem green, cat orange, mouse grey) ·
+`K.skinCut(x, y, s, { pull, signal, stem, t })` skin cross-section (epidermis/dermis/fat, hair + follicle, arrector pili
+muscle, nerve); `pull` 0..1 stands the hair up and raises the bump, `signal` 0..1 runs a yellow pulse to the muscle (1..2 to
+the stem cells), `stem` lights the stem cells; returns `{ tip, root, muscle, nerveEnd, stem, exit }` for tags ·
+`K.skinMacro(x, y, w, h, bump, { n, len, thick, color, base, shade, bumpR, t })` top-down skin/fur macro, `bump` number or
+`i => 0..1` to pop bumps one by one · `K.cat(x, y, s, puff, t)` flat cat (puffs, arches, bottlebrush tail) · `K.mouse(x, y, s, t,
+fur, shiver)` · `K.snowflake(x, y, r, rot, a, col)` · `K.note(x, y, s, rot, a)` music note · `K.headphones(x, y, s)` (pass the
+man's x, y, s) · `K.furCoat(x, y, s, grow, t)` fur silhouette behind the hero (draw before `man`).
 **Title card** `script.json` `"title_card": "WHY DO DOORKNOBS | *ZAP YOU?"` draws the hook big at y 420 for the first 0.6 s
 (frame 0 = the cover; captions start after it). Compose shot 1 so the subject sits below y 650.
 **Backgrounds** `K.room()` (A, real world) · `K.xray(t)` (B, x-ray film + scan line) · `K.insideStomach(t, acid)` (C, macro).

@@ -1,0 +1,104 @@
+{
+ "duration": 40.196,
+ "voice": "am_michael",
+ "speed": 1.0,
+ "engine": "chatterbox",
+ "lines": [
+  {
+   "i": 0,
+   "text": "Why do you get goosebumps?",
+   "start": 0.4,
+   "end": 1.887
+  },
+  {
+   "i": 1,
+   "text": "Your skin still thinks you have fur.",
+   "start": 2.127,
+   "end": 3.9
+  },
+  {
+   "i": 2,
+   "text": "Every hair has a tiny muscle at its root,",
+   "start": 4.14,
+   "end": 6.55
+  },
+  {
+   "i": 3,
+   "text": "and when you're cold or scared, a nerve makes it squeeze.",
+   "start": 6.79,
+   "end": 10.312
+  },
+  {
+   "i": 4,
+   "text": "It yanks the hair straight up,",
+   "start": 10.552,
+   "end": 12.092
+  },
+  {
+   "i": 5,
+   "text": "and the skin around it bumps up.",
+   "start": 12.222,
+   "end": 13.947
+  },
+  {
+   "i": 6,
+   "text": "On furry animals, raised fur traps warm air,",
+   "start": 14.187,
+   "end": 17.427
+  },
+  {
+   "i": 7,
+   "text": "and a scared cat puffs up to look bigger.",
+   "start": 17.567,
+   "end": 19.976
+  },
+  {
+   "i": 8,
+   "text": "But we lost most of our fur,",
+   "start": 20.216,
+   "end": 21.716
+  },
+  {
+   "i": 9,
+   "text": "so we just get bumps,",
+   "start": 22.046,
+   "end": 23.156
+  },
+  {
+   "i": 10,
+   "text": "from cold, fear, even a great song.",
+   "start": 23.326,
+   "end": 25.667
+  },
+  {
+   "i": 11,
+   "text": "Useless, right? Wait.",
+   "start": 25.907,
+   "end": 27.483
+  },
+  {
+   "i": 12,
+   "text": "In twenty twenty, Harvard scientists found, in mice,",
+   "start": 27.723,
+   "end": 31.287
+  },
+  {
+   "i": 13,
+   "text": "the same nerve wakes up stem cells,",
+   "start": 31.287,
+   "end": 33.243
+  },
+  {
+   "i": 14,
+   "text": "and if the cold sticks around, they grow new hair.",
+   "start": 33.423,
+   "end": 36.14
+  },
+  {
+   "i": 15,
+   "text": "So your skin might still be trying to grow fur.",
+   "start": 36.38,
+   "end": 39.056
+  }
+ ]
+}

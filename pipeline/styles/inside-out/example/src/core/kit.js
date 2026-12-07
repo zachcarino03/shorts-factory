@@ -468,3 +468,194 @@ export function gauge(x, y, s, v, label) {
 }
 /** a chalkboard (navy board, white frame) */
 export function board(x, y, w, h) { rr(x - 20, y - 20, w + 40, h + 40, 20); ctx.fillStyle = C2.door; ctx.fill(); rr(x, y, w, h, 10); ctx.fillStyle = C.navy; ctx.fill(); }
+
+// ═════════════════════════ GOOSEBUMPS SET (added 2026-12-07, goosebumps) ═════════════════════════
+// Skin cross-section with a hair, its arrector pili muscle and nerve; a goosebump skin macro; a flat cat; a mouse.
+export const C3 = { dermis: '#F2B3A6', dermisShade: '#E79B8E', fat: '#F7D98A', fatEdge: '#E8C46A', epi: '#E8B89A', epiShade: '#D49C7E',
+  muscle: '#C9566E', muscleHi: '#E57A8A', nerve: '#FFF4D6', nerveEdge: '#D9C79A', stem: '#7FD67F', stemDark: '#3E9E54',
+  cat: '#E8A04A', catShade: '#C9822F', catHi: '#F6C27A', mouse: '#A9A4B0', mouseShade: '#8C8794', mouseHi: '#C9C5CF', snow: '#FFFFFF' };
+const gauss = (x) => Math.exp(-x * x);
+/**
+ * Skin cross-section macro. (x, y) = where the hair leaves the skin; s = scale (1 = ~1000 px wide section).
+ * o = { pull 0..1 (muscle squeezes, hair stands up, bump rises), signal 0..1 (yellow pulse runs down the nerve to the
+ *   muscle; > 1 also runs on to the stem cells), stem 0..1 (stem cells light up), grow 0..1 (a new hair grows from the
+ *   bulb), t (time, for wobble), labels: false }
+ * Returns { tip, root, muscle, nerveEnd, stem } points in canvas px for tags.
+ */
+export function skinCut(x, y, s, o = {}) {
+  const pull = o.pull || 0, t = o.t || 0;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  const bump = (px) => -pull * 46 * gauss(px / 95);           // the goosebump: surface raised round the hair
+  const X0 = -760, X1 = 760;
+  // layers: fat (bottom), dermis, epidermis; each surface follows the bump
+  ctx.fillStyle = C3.fat; ctx.fillRect(X0, 560, X1 - X0, 700);
+  for (let i = 0; i < 9; i++) { const cx = X0 + 60 + i * 175 + (i % 2) * 60; ell(cx, 640 + (i % 2) * 70, 80, 52, C3.fatEdge); ell(cx - 6, 632 + (i % 2) * 70, 66, 40, C3.fat); }
+  ctx.beginPath(); ctx.moveTo(X0, 580);
+  for (let px = X0; px <= X1; px += 20) ctx.lineTo(px, 560 + Math.sin(px * 0.012) * 18);
+  ctx.lineTo(X1, -10); ctx.lineTo(X0, -10); ctx.closePath(); ctx.fillStyle = C3.dermis; ctx.fill();
+  // dermis fibres (flat, darker tone)
+  ctx.strokeStyle = C3.dermisShade; ctx.lineWidth = 7; ctx.lineCap = 'round';
+  for (let i = 0; i < 14; i++) { const fx = X0 + 40 + rnd(i) * 1400, fy = 160 + rnd(i + 20) * 360; if (Math.abs(fx + 120) < 170 && fy < 470) continue; ctx.beginPath(); ctx.moveTo(fx, fy); ctx.quadraticCurveTo(fx + 50, fy - 20, fx + 110, fy + 4); ctx.stroke(); }
+  // epidermis band (top 70 px) following the bump
+  ctx.beginPath(); ctx.moveTo(X0, bump(X0));
+  for (let px = X0; px <= X1; px += 10) ctx.lineTo(px, bump(px));
+  for (let px = X1; px >= X0; px -= 10) ctx.lineTo(px, 72 + bump(px) * 0.55);
+  ctx.closePath(); ctx.fillStyle = C3.epi; ctx.fill();
+  ctx.beginPath(); for (let px = X0; px <= X1; px += 10) ctx[px === X0 ? 'moveTo' : 'lineTo'](px, 58 + bump(px) * 0.6);
+  ctx.strokeStyle = C3.epiShade; ctx.lineWidth = 10; ctx.stroke();
+  // hair + follicle: one straight axis through the exit point, tilting upright as the muscle pulls
+  const a = lerp(-0.78, -0.12, pull) + Math.sin(t * 3) * 0.01;   // angle from vertical (negative: hair leans right above the skin)
+  const dx = -Math.sin(a), dy = -Math.cos(a);                    // unit vector pointing out of the skin (up-right)
+  const ex = 0, ey = bump(0);
+  const root = [ex - dx * 470, ey - dy * 470];
+  // follicle sheath
+  ctx.save(); ctx.translate(ex, ey); ctx.rotate(Math.atan2(dy, dx) + Math.PI / 2);
+  rr(-40, -10, 80, 470, 36); ctx.fillStyle = C3.epiShade; ctx.fill(); rr(-26, 0, 52, 455, 26); ctx.fillStyle = C3.epi; ctx.fill();
+  ell(0, 470, 62, 52, C3.epiShade); ell(0, 466, 46, 38, C.pinkDark);           // the bulb
+  ctx.restore();
+  // stem cells: a cluster on the follicle's bulge, below the muscle attachment
+  const bulge = [ex - dx * 290, ey - dy * 290], nx = -dy, ny = dx;            // nx,ny = normal pointing right-ish
+  const stem = [bulge[0] + nx * 52, bulge[1] + ny * 52];
+  const sOn = o.stem || 0;
+  for (let i = 0; i < 6; i++) {
+    const u = (i - 2.5) * 34, px = bulge[0] + nx * 46 - dx * u, py = bulge[1] + ny * 46 - dy * u, r = 19 + 5 * sOn + Math.sin(t * 8 + i) * 2 * sOn;
+    if (sOn > 0) { ctx.save(); ctx.globalAlpha = 0.35 * sOn; circle(px, py, r + 16, C3.stem); ctx.restore(); }
+    circle(px, py, r, sOn > 0.05 ? C3.stem : C3.dermisShade); circle(px, py, r * 0.45, sOn > 0.05 ? C3.stemDark : C3.epiShade);
+  }
+  // growing new hair inside the follicle (from the bulb up)
+  if (o.grow > 0) { const g = clamp(o.grow), gx = root[0] + dx * 470 * g, gy = root[1] + dy * 470 * g + (g > 0.98 ? 0 : 0); line([root, [lerp(root[0], ex + dx * 260, g), lerp(root[1], ey + dy * 260, g)]], C3.stemDark, 14); circle(gx, gy, 0, C.ink); }
+  // the hair shaft: through the follicle and out above the skin
+  const tip = [ex + dx * 430, ey + dy * 430];
+  line([[root[0] + dx * 30, root[1] + dy * 30], tip], C.hair, 22); line([[root[0] + dx * 60, root[1] + dy * 60], [ex + dx * 300, ey + dy * 300]], C.hairHi, 6);
+  // arrector pili muscle: from the follicle (just above the bulge) to under the epidermis on the right
+  const mA = [ex - dx * 250 + nx * 26, ey - dy * 250 + ny * 26], mB = [210, 70 + bump(210) * 0.5];
+  const mw = lerp(30, 50, pull), mid = [(mA[0] + mB[0]) / 2 + 8, (mA[1] + mB[1]) / 2 + 30 - pull * 22];
+  ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(mA[0], mA[1]); ctx.quadraticCurveTo(mid[0], mid[1], mB[0], mB[1]); ctx.strokeStyle = C3.muscle; ctx.lineWidth = mw; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(lerp(mA[0], mB[0], 0.15), lerp(mA[1], mB[1], 0.15) - 6); ctx.quadraticCurveTo(mid[0] - 6, mid[1] - 10, lerp(mA[0], mB[0], 0.85), lerp(mA[1], mB[1], 0.85) - 6); ctx.strokeStyle = C3.muscleHi; ctx.lineWidth = mw * 0.28; ctx.stroke();
+  const muscle = [lerp(mA[0], mB[0], 0.5) + 8, lerp(mA[1], mB[1], 0.5) + 12];
+  // nerve: comes in from the lower right, branches to the muscle (and to the stem cells)
+  const N0 = [760, 470], N1 = [430, 330], nEnd = [muscle[0] + 10, muscle[1] + 14];
+  const nerveTo = (P, w) => { ctx.beginPath(); ctx.moveTo(N0[0], N0[1]); ctx.quadraticCurveTo(N1[0], N1[1], P[0], P[1]); ctx.strokeStyle = C3.nerveEdge; ctx.lineWidth = w + 8; ctx.stroke(); ctx.strokeStyle = C3.nerve; ctx.lineWidth = w; ctx.stroke(); };
+  nerveTo(nEnd, 16); nerveTo(stem, 11);
+  const qpt = (P, u) => [(1 - u) * (1 - u) * N0[0] + 2 * (1 - u) * u * N1[0] + u * u * P[0], (1 - u) * (1 - u) * N0[1] + 2 * (1 - u) * u * N1[1] + u * u * P[1]];
+  const sg = o.signal || 0;
+  if (sg > 0 && sg < 1) for (let k = 0; k < 3; k++) { const u = clamp(sg * 1.2 - k * 0.1); if (u > 0 && u < 1) { const p = qpt(nEnd, u); circle(p[0], p[1], 20 - k * 4, C.yellow); } }
+  if (sg > 1 && sg < 2) for (let k = 0; k < 3; k++) { const u = clamp((sg - 1) * 1.2 - k * 0.1); if (u > 0 && u < 1) { const p = qpt(stem, u); circle(p[0], p[1], 18 - k * 4, C.yellow); } }
+  ctx.restore();
+  const P = (p) => [x + p[0] * s, y + p[1] * s];
+  return { tip: P(tip), root: P(root), muscle: P(muscle), nerveEnd: P(nEnd), stem: P(stem), exit: P([ex, ey]) };
+}
+/**
+ * Goosebump skin macro filling a box: flat skin, n hairs lying flat that stand up and get a bump round their base.
+ * bump 0..1 (or a function i => 0..1 to pop them one by one). len = hair length, color = hair colour, base = skin colour.
+ */
+export function skinMacro(x, y, w, h, bump, o = {}) {
+  const len = o.len || 90, col = o.color || C.hair, base = o.base || C.skin, shade = o.shade || C.skinShade, n = o.n || 34, t = o.t || 0;
+  ctx.save(); rr(x, y, w, h, o.r ?? 0); ctx.clip();
+  ctx.fillStyle = base; ctx.fillRect(x, y, w, h);
+  // pore lines (flat darker tone) for skin texture
+  ctx.strokeStyle = shade; ctx.globalAlpha = 0.35; ctx.lineWidth = 4;
+  for (let i = 0; i < 26; i++) { const px = x + rnd(i + 90) * w, py = y + rnd(i + 140) * h; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + 40, py + 14); ctx.stroke(); }
+  ctx.globalAlpha = 1;
+  const cols = Math.round(Math.sqrt(n * w / h)), rows = Math.ceil(n / cols);
+  for (let i = 0; i < n; i++) {
+    const c = i % cols, r = Math.floor(i / cols);
+    const px = x + (c + 0.5 + (r % 2) * 0.5 + (rnd(i) - 0.5) * 0.5) * w / cols, py = y + (r + 0.5 + (rnd(i + 7) - 0.5) * 0.5) * h / rows;
+    const b = clamp(typeof bump === 'function' ? bump(i) : bump);
+    // the bump: shade ring + raised highlight
+    if (b > 0) { const R = (o.bumpR || 34) * eoK(b); ell(px + 4, py + 6, R * 1.05, R * 0.9, shade); ell(px, py, R, R * 0.85, base); ell(px - R * 0.3, py - R * 0.3, R * 0.38, R * 0.3, '#F3CDB6'); }
+    // the hair: lies flat (pointing right-down) then stands up toward the viewer (drawn shorter as it points at us)
+    const ang = 0.35 + rnd(i + 3) * 0.3 - b * 1.9, L2 = len * (1 - b * 0.55) * (0.8 + rnd(i + 5) * 0.4);
+    const sway = Math.sin(t * 2 + i) * 0.04;
+    line([[px, py], [px + Math.cos(ang + sway) * L2, py + Math.sin(ang + sway) * L2]], col, o.thick || 9);
+    circle(px, py, (o.thick || 9) * 0.7, col);
+  }
+  ctx.restore();
+}
+const eoK = (t) => 1 - Math.pow(1 - t, 3) * (1 - t * 0.4) + Math.sin(t * Math.PI) * 0.18;
+/** flat side-view cat facing left. puff 0..1 (fur bristles, back arches, tail bottlebrushes up), eyes 'n' | 'wide' */
+export function cat(x, y, s, puff = 0, t = 0, eyes) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  const arch = puff * 70, P = puff;
+  const fur = (cx, cy, rx, ry, n, spike, from = 0, to = TAU, col = C3.cat) => {   // spiky ellipse
+    ctx.beginPath();
+    for (let i = 0; i <= n; i++) { const a = from + (to - from) * i / n, sp = (i % 2 ? spike * (0.7 + rnd(i) * 0.6) : 0); ctx.lineTo(cx + Math.cos(a) * (rx + sp), cy + Math.sin(a) * (ry + sp)); }
+    ctx.closePath(); ctx.fillStyle = col; ctx.fill();
+  };
+  // tail: from the rump, curving up; puffed = thick bristly
+  const tw = lerp(26, 70, P);
+  ctx.lineCap = 'round'; ctx.strokeStyle = C3.catShade; ctx.lineWidth = tw;
+  ctx.beginPath(); ctx.moveTo(190, -40 - arch * 0.5); ctx.quadraticCurveTo(lerp(330, 260, P), lerp(-20, -200, P), lerp(300, 250, P), lerp(-170, -360, P)); ctx.stroke();
+  if (P > 0.05) { ctx.strokeStyle = C3.catShade; ctx.lineWidth = 6; for (let i = 0; i < 18; i++) { const u = i / 17, bx = lerp(200, 250, u), by = lerp(-60, -350, u) - arch * 0.2; const a = (i % 2 ? 1 : -1) * 1.2 + Math.sin(t * 20 + i) * 0.1; ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx + Math.cos(a) * 40 * P, by + Math.sin(a) * 20 * P - 10); ctx.stroke(); } }
+  // legs (stiff and tall when puffed)
+  for (const lx of [-120, -60, 110, 160]) { rr(lx - 20, 0, 40, 150 + arch * 0.4, 20); ctx.fillStyle = lx > 0 ? C3.catShade : C3.cat; ctx.fill(); ell(lx, 150 + arch * 0.4, 28, 14, C3.catHi); }
+  // body (arched up when puffed)
+  ctx.save(); ctx.translate(20, -40 - arch * 0.3);
+  if (P > 0.02) fur(0, -arch * 0.25, 220 + 30 * P, 95 + arch * 0.5, 60, 46 * P, 0, TAU, C3.cat);
+  ell(0, -arch * 0.25, 220, 95 + arch * 0.4, C3.cat);
+  ell(10, 20 - arch * 0.1, 170, 50, C3.catHi);
+  for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(-60 + i * 70, -80 - arch * 0.55); ctx.quadraticCurveTo(-40 + i * 70, -40 - arch * 0.4, -70 + i * 70, -10); ctx.strokeStyle = C3.catShade; ctx.lineWidth = 16; ctx.stroke(); }
+  ctx.restore();
+  // head
+  ctx.save(); ctx.translate(-230, -150 - arch * 0.2);
+  if (P > 0.02) fur(0, 10, 110, 100, 40, 30 * P, 0.3, Math.PI - 0.3, C3.cat);
+  for (const ex of [-60, 50]) { ctx.beginPath(); ctx.moveTo(ex - 40, -50); ctx.lineTo(ex + 6 - P * 10, -150 - P * 6); ctx.lineTo(ex + 50, -60); ctx.closePath(); ctx.fillStyle = C3.cat; ctx.fill(); ctx.beginPath(); ctx.moveTo(ex - 20, -60); ctx.lineTo(ex + 4 - P * 10, -125); ctx.lineTo(ex + 30, -64); ctx.closePath(); ctx.fillStyle = C.pinkLight; ctx.fill(); }
+  ell(0, 0, 112, 100, C3.cat);
+  ell(-50, 50, 50, 36, C3.catHi);
+  const wide = eyes === 'wide' || (eyes == null && P > 0.5);
+  for (const ex of [-56, 30]) { if (wide) { ell(ex, -10, 26, 28, C.white); circle(ex, -8, 14, C.ink); circle(ex + 5, -14, 5, C.white); } else { ell(ex, -6, 13, 18, C.ink); circle(ex + 4, -12, 5, C.white); } }
+  ell(-82, 36, 12, 8, C.pinkDark);
+  if (P > 0.5) { ell(-70, 70, 22, 18 * P, C.mouth); rr(-80, 58, 8, 16, 3); ctx.fillStyle = C.white; ctx.fill(); rr(-62, 58, 8, 16, 3); ctx.fill(); }
+  else { ctx.beginPath(); ctx.moveTo(-100, 60); ctx.quadraticCurveTo(-82, 74, -70, 58); ctx.strokeStyle = C.mouth; ctx.lineWidth = 6; ctx.stroke(); }
+  ctx.strokeStyle = C.ink; ctx.lineWidth = 4; ctx.globalAlpha = 0.6;
+  for (const k of [-1, 0, 1]) { ctx.beginPath(); ctx.moveTo(-100, 40 + k * 10); ctx.lineTo(-190, 30 + k * 26 - P * 10 * k); ctx.stroke(); }
+  ctx.restore();
+  ctx.restore();
+}
+/** flat side-view mouse facing left. fur 0..1 grows a fluffy winter coat (spiky outline), shiver = jitter amount */
+export function mouse(x, y, s, t = 0, fur = 0, shiver = 0) {
+  ctx.save(); ctx.translate(x + Math.sin(t * 70) * shiver * 6, y); ctx.scale(s, s);
+  ctx.strokeStyle = C3.mouseShade; ctx.lineCap = 'round'; ctx.lineWidth = 14;
+  ctx.beginPath(); ctx.moveTo(150, 30); ctx.bezierCurveTo(300, 60, 300, -60, 380, -30 + Math.sin(t * 3) * 10); ctx.stroke();   // tail
+  for (const fx of [-60, 70]) ell(fx, 82, 34, 16, C.pinkLight);
+  if (fur > 0) { ctx.beginPath(); for (let i = 0; i <= 70; i++) { const a = i / 70 * TAU, sp = i % 2 ? 26 * fur * (0.7 + rnd(i) * 0.6) : 0; ctx.lineTo(10 + Math.cos(a) * (170 + sp), Math.sin(a) * (90 + sp)); } ctx.closePath(); ctx.fillStyle = C3.mouseShade; ctx.fill(); }
+  ell(10, 0, 170, 90, C3.mouse); ell(30, 40, 120, 38, C3.mouseHi);
+  circle(-90, -90, 62, C3.mouseShade); circle(-90, -90, 40, C.pinkLight);                       // ear
+  ctx.beginPath(); ctx.moveTo(-120, -60); ctx.quadraticCurveTo(-260, -20, -250, 10); ctx.quadraticCurveTo(-180, 50, -80, 40); ctx.closePath(); ctx.fillStyle = C3.mouse; ctx.fill();
+  circle(-250, 6, 14, C.pinkDark); ell(-150, -18, 12, 15, C.ink); circle(-146, -23, 5, C.white);
+  ctx.strokeStyle = C.ink; ctx.lineWidth = 3; ctx.globalAlpha = 0.6; for (const k of [-1, 0, 1]) { ctx.beginPath(); ctx.moveTo(-230, 14 + k * 8); ctx.lineTo(-310, 4 + k * 22); ctx.stroke(); }
+  ctx.restore();
+}
+/** a flat snowflake (six spokes), r = radius */
+export function snowflake(x, y, r, rot = 0, a = 1, col = C.white) {
+  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.rotate(rot); ctx.strokeStyle = col; ctx.lineCap = 'round'; ctx.lineWidth = Math.max(4, r * 0.16);
+  for (let i = 0; i < 6; i++) { ctx.rotate(TAU / 6); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -r); ctx.moveTo(0, -r * 0.55); ctx.lineTo(r * 0.25, -r * 0.8); ctx.moveTo(0, -r * 0.55); ctx.lineTo(-r * 0.25, -r * 0.8); ctx.stroke(); }
+  ctx.restore();
+}
+/** a music note (ink, yellow-free), s = scale (1 = ~120 px tall) */
+export function note(x, y, s = 1, rot = 0, a = 1) {
+  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  ell(-26, 40, 30, 22, C.ink, -0.4); ell(44, 24, 30, 22, C.ink, -0.4);
+  ctx.fillStyle = C.ink; ctx.fillRect(-4, -70, 12, 110); ctx.fillRect(66, -86, 12, 110);
+  ctx.beginPath(); ctx.moveTo(-4, -70); ctx.lineTo(78, -86); ctx.lineTo(78, -56); ctx.lineTo(-4, -40); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+/** headphones over the hero's head, in the hero's local coords (call inside man's transform: x, y, s of the man) */
+export function headphones(x, y, s = 1) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.beginPath(); ctx.arc(0, -350, 132, Math.PI * 1.05, Math.PI * 1.95); ctx.strokeStyle = C.ink; ctx.lineWidth = 22; ctx.stroke();
+  for (const sd of [-1, 1]) { rr(sd * 128 - 30, -380, 60, 96, 26); ctx.fillStyle = C.red; ctx.fill(); rr(sd * 128 - 30 + (sd > 0 ? 34 : 0), -372, 26, 80, 12); ctx.fillStyle = C.pinkDark; ctx.fill(); }
+  ctx.restore();
+}
+/** fur coat spikes round the hero's silhouette (drawn BEFORE man() so it sits behind). grow 0..1 */
+export function furCoat(x, y, s, grow, t = 0) {
+  if (grow <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  const blob = (cx, cy, rx, ry, n, sp) => { ctx.beginPath(); for (let i = 0; i <= n; i++) { const a = i / n * TAU, k = i % 2 ? sp * (0.6 + rnd(i + cx) * 0.8) : 0, w = Math.sin(t * 6 + i) * 3; ctx.lineTo(cx + Math.cos(a) * (rx + k + w), cy + Math.sin(a) * (ry + k + w)); } ctx.closePath(); ctx.fill(); };
+  ctx.fillStyle = C.hair; const g = grow;
+  blob(0, -330, 150 * g + 20, 150 * g + 20, 44, 46 * g);           // head mane
+  blob(0, 0, 220 * g + 30, 260 * g + 30, 60, 52 * g);              // body
+  for (const sd of [-1, 1]) blob(sd * 230, -30, 70 * g + 10, 210 * g + 10, 30, 40 * g);
+  ctx.restore();
+}

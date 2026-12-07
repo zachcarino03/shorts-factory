@@ -1,0 +1,92 @@
+{
+  "title": "Why Do You Get Goosebumps?",
+  "title_card": "WHY DO YOU GET | *GOOSEBUMPS?",
+  "kind": "science",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "engine": "chatterbox",
+  "energy_high": 0.9,
+  "energy_low": 0.5,
+  "lead": 0.4,
+  "outro": 0.9,
+  "gap": 0.24,
+  "music": "bed",
+  "sources": [
+    "Live Science, 'Why do we get goosebumps?': arrector pili muscles at the base of each hair contract and pull the hair upright; in furry animals it traps air for warmth and makes them look bigger; in humans it is considered vestigial. https://www.livescience.com/32349-what-causes-goose-bumps.html",
+    "Wikipedia, 'Goose bumps' (cites physiology texts): sympathetic nerve-triggered contraction of arrector pili; triggered by cold, fear and strong emotion; animals like cats puff up their fur when threatened. https://en.wikipedia.org/wiki/Goose_bumps",
+    "Shwartz et al., 'Cell Types Promoting Goosebumps Form a Niche to Regulate Hair Follicle Stem Cells', Cell 2020 (Hsu lab, Harvard), as reported by Harvard Gazette/HSCI and NIH Research Matters: in mice the sympathetic nerve that drives goosebumps also connects to hair follicle stem cells, and prolonged cold makes them activate and grow new hair. https://www.hsci.harvard.edu/goosebumps-hair-follicle-stem-cells , https://www.nih.gov/news-events/nih-research-matters/what-goosebumps-are",
+    "Popular Science, 'Why you get goosebumps when you're scared or inspired', and Salimpoor et al., Nature Neuroscience 2011 (music chills linked to dopamine release): music and strong emotion can cause goosebumps. https://www.popsci.com/science/why-goosebumps-happen/ , https://www.zlab.mcgill.ca/publications/docs/salimpoor_2011_nn.pdf"
+  ],
+  "lines": [
+    {
+      "text": "Why do you get goosebumps?",
+      "caps": "WHY DO YOU GET | *GOOSEBUMPS?",
+      "energy": "high"
+    },
+    {
+      "text": "Your skin still thinks you have fur.",
+      "caps": "YOUR *SKIN | STILL *THINKS | YOU HAVE *FUR",
+      "energy": "high"
+    },
+    {
+      "text": "Every hair has a tiny muscle at its root,",
+      "caps": "EVERY *HAIR | HAS A TINY *MUSCLE | AT ITS *ROOT"
+    },
+    {
+      "text": "and when you're cold or scared, a nerve makes it squeeze.",
+      "caps": "WHEN YOU'RE *COLD | OR *SCARED | A *NERVE | MAKES IT *SQUEEZE"
+    },
+    {
+      "text": "It yanks the hair straight up,",
+      "caps": "IT *YANKS | THE *HAIR | STRAIGHT *UP"
+    },
+    {
+      "text": "and the skin around it bumps up.",
+      "caps": "AND THE *SKIN | *AROUND IT | *BUMPS UP"
+    },
+    {
+      "text": "On furry animals, raised fur traps warm air,",
+      "caps": "ON FURRY *ANIMALS | RAISED *FUR | TRAPS WARM *AIR"
+    },
+    {
+      "text": "and a scared cat puffs up to look bigger.",
+      "caps": "AND A SCARED *CAT | *PUFFS UP | TO LOOK *BIGGER"
+    },
+    {
+      "text": "But we lost most of our fur,",
+      "caps": "BUT WE *LOST | MOST OF OUR *FUR"
+    },
+    {
+      "text": "so we just get bumps,",
+      "caps": "SO WE *JUST | GET *BUMPS"
+    },
+    {
+      "text": "from cold, fear, even a great song.",
+      "caps": "FROM *COLD | *FEAR | EVEN A GREAT *SONG"
+    },
+    {
+      "text": "Useless, right? Wait.",
+      "caps": "*USELESS, RIGHT? | *WAIT",
+      "energy": "high"
+    },
+    {
+      "text": "In twenty twenty, Harvard scientists found, in mice,",
+      "caps": "IN *2020 | *HARVARD SCIENTISTS | FOUND, IN *MICE",
+      "energy": "high"
+    },
+    {
+      "text": "the same nerve wakes up stem cells,",
+      "caps": "THE SAME *NERVE | *WAKES UP | *STEM CELLS"
+    },
+    {
+      "text": "and if the cold sticks around, they grow new hair.",
+      "caps": "IF THE *COLD | STICKS *AROUND | THEY *GROW | NEW *HAIR",
+      "energy": "high"
+    },
+    {
+      "text": "So your skin might still be trying to grow fur.",
+      "caps": "SO YOUR *SKIN | MIGHT *STILL | BE *TRYING | TO GROW *FUR",
+      "energy": "high"
+    }
+  ]
+}

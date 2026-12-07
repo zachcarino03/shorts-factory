@@ -867,6 +867,73 @@
       "tiktok_url": null,
       "instagram_url": null,
       "notes": "Hook 'Lost in the woods? The worst thing you can do is keep wandering.' scored 84.2 (hookscore; 5 candidates + 2 rewrites; 'keep wandering' chosen over 'keep walking' to match USFS 'do not walk aimlessly'). Voice: chatterbox, am_fenrir (story voice), not kokoro-fallback. Narration came out 47.7 s; sped up 6% with ffmpeg atempo (pitch kept) and re-aligned with Whisper to 45.0 s. Search phrase 'lost in the woods' spoken (lines 1 and 15), on screen (title card), caption line 1, YouTube title. Last line 'So next time you're lost in the woods? Stop.' loops to the cover. QA: 2 rounds (STOP sign peeking in before its word, seated hiker floating above the log x2, whistle on the forehead instead of the mouth, trail blaze floating with no tree, small map pills/hiker; all fixed). framecheck PASS (luma 128, 0% dark). kit: added forest set (src/core/forest.js: parallax forest day/cloudy/dusk, top-down forestMap, dashed/circle paths, footprints, stop sign, whistle, sound arcs, log, trail sign, blaze, campfire, fern, mushroom, cloud), title-card overlay for stick-story (script.json title_card), and a caption-matcher fix (exact word before prefix, so 'three' no longer grabs 'threes'). Frame fill only 3: 3 close-ups of 16 shots; next stick-story should push in more."
+    },
+    {
+      "id": "2026-12-07-goosebumps",
+      "title": "Why Do You Get Goosebumps?",
+      "style": "inside-out",
+      "topic": "Why do you get goosebumps?",
+      "created": "2026-12-07",
+      "duration_s": 40.2,
+      "file": "out/2026-12-07-goosebumps.mp4",
+      "caption": "Why do you get goosebumps? Your skin still thinks you have fur. Here's what actually happens when you get goosebumps.\n\nEvery hair on the human body has a tiny muscle at its root, called the arrector pili. When you're cold, scared or moved by a song, a nerve tells it to squeeze, and the hair stands up with a bump around it. On a furry animal that traps warm air or makes it look bigger. On us, it's just bumps.\n\nThe twist: a 2020 Harvard study in the journal Cell, done in mice, found the same nerve also wakes up stem cells that grow new hair when the cold lasts.\n\nFollow for more.\n\n#goosebumps #humanbody #biology",
+      "hashtags": [
+        "thewhyshow",
+        "explained",
+        "didyouknow",
+        "learnontiktok",
+        "goosebumps",
+        "humanbody",
+        "biology"
+      ],
+      "hashtags_ig": [
+        "goosebumps",
+        "humanbody",
+        "biology",
+        "sciencefacts",
+        "didyouknow"
+      ],
+      "youtube_title": "Why Do You Get Goosebumps? Your Skin Still Thinks You Have Fur",
+      "youtube_description": "Why do you get goosebumps? A tiny muscle at the root of every hair, a nerve, and a leftover from our furry ancestors, plus a 2020 Harvard discovery in mice.",
+      "hashtags_yt": [
+        "shorts",
+        "goosebumps",
+        "humanbody"
+      ],
+      "youtube_url": null,
+      "hook_score": 60.8,
+      "quality": {
+        "hook_first_second": 4,
+        "voice_energy": 4,
+        "frame_fill": 4,
+        "brightness": 5,
+        "angle_variety": 4,
+        "title_card": 4,
+        "visual_change_rate": 4,
+        "subject_clear": 4,
+        "story_payoff": 4,
+        "caption_readability": 5,
+        "background_calm": 4,
+        "sound_design": 4,
+        "style_polish": 4,
+        "fact_confidence": 5
+      },
+      "experiment": null,
+      "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-07-goosebumps.mp4",
+      "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-07-goosebumps.jpg",
+      "status": "ready",
+      "slot": null,
+      "scheduled_for": null,
+      "posted": null,
+      "tiktok_url": null,
+      "instagram_url": null,
+      "sources": [
+        "Live Science, 'Why do we get goosebumps?': arrector pili muscles at the base of each hair contract and pull the hair upright; in furry animals it traps air for warmth and makes them look bigger; in humans it is considered vestigial. https://www.livescience.com/32349-what-causes-goose-bumps.html",
+        "Wikipedia, 'Goose bumps' (cites physiology texts): sympathetic nerve-triggered contraction of arrector pili; triggered by cold, fear and strong emotion; animals like cats puff up their fur when threatened. https://en.wikipedia.org/wiki/Goose_bumps",
+        "Shwartz et al., 'Cell Types Promoting Goosebumps Form a Niche to Regulate Hair Follicle Stem Cells', Cell 2020 (Hsu lab, Harvard), as reported by Harvard Gazette/HSCI and NIH Research Matters: in mice the sympathetic nerve that drives goosebumps also connects to hair follicle stem cells, and prolonged cold makes them activate and grow new hair. https://www.hsci.harvard.edu/goosebumps-hair-follicle-stem-cells , https://www.nih.gov/news-events/nih-research-matters/what-goosebumps-are",
+        "Popular Science, 'Why you get goosebumps when you're scared or inspired', and Salimpoor et al., Nature Neuroscience 2011 (music chills linked to dopamine release): music and strong emotion can cause goosebumps. https://www.popsci.com/science/why-goosebumps-happen/ , https://www.zlab.mcgill.ca/publications/docs/salimpoor_2011_nn.pdf"
+      ],
+      "notes": "Hook 'Why do you get goosebumps? Your skin still thinks you have fur.' scored 60.8 (round 2; round 1 best 49.2). Voice: chatterbox (not kokoro-fallback), Michael, hook/twist/payoff lines high energy. Search phrase 'why do you get goosebumps' spoken, on the title card and in the caption's first line. Ending loops back to the hook (fur coat pops again). The hair-growth twist is stated as a mouse study ('in mice', 'might'). QA: 2 rounds (fixed tag sizes, tiny bumps, faint stem cells, WARM AIR pill near the caption zone, cut-off STEM CELLS tag duplicating the caption, small fear icon and mouse). framecheck PASS (avg luma 180, 0% dark). kit: added goosebumps set (skinCut cross-section with muscle/nerve/stem cells, skinMacro, cat, mouse, snowflake, note, headphones, furCoat) to inside-out kit.js + STYLE.md."
     }
   ]
 }

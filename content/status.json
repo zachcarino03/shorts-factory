@@ -1,13 +1,13 @@
 {
   "producer": {
-    "state": "working",
-    "step": 10,
+    "state": "idle",
+    "step": 12,
     "steps": 12,
-    "label": "Rendering the video",
-    "detail": "Why Do You Get Goosebumps? 40 s",
+    "label": "Made a video: Why Do You Get Goosebumps?",
+    "detail": "inside-out, 40 s, ready",
     "video_id": "2026-12-07-goosebumps",
     "started": "2026-12-07T08:08:07Z",
-    "updated": "2026-12-07T08:15:36Z"
+    "updated": "2026-12-07T08:17:24Z"
   },
   "strategist": {
     "state": "idle",
