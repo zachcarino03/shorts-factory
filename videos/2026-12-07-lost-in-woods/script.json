@@ -1,0 +1,91 @@
+{
+  "title": "Lost in the Woods? Don't Keep Wandering",
+  "title_card": "LOST IN THE | *WOODS?",
+  "kind": "story",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "engine": "chatterbox",
+  "energy_high": 0.9,
+  "energy_low": 0.5,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.22,
+  "music": "tension",
+  "sources": [
+    "US Forest Service, 'If You Get Lost' (fs.usda.gov/visit/know-before-you-go/if-you-get-lost): S.T.O.P. = Stop, Think, Observe, Plan; as soon as you realize you may be lost: stop, stay calm, stay put; think how you got here and what landmarks you should see; observe, don't walk aimlessly, stay on a trail if you're on one; if you are not very, very confident in the route, it's always better to stay put",
+    "NY State DEC 'Lost in the Woods' (extapps.dec.ny.gov/docs/legal_protection_pdf/lostinwoods.pdf) and Michigan DNR 'Lost in the Woods': same STOP method (Stop, Think, Observe, Plan) and stay put",
+    "Max Planck Society press release 'Walking in circles' (mpg.de/596269, 2009) on Souman et al., Current Biology 19:1538 (2009, doi:10.1016/j.cub.2009.07.053): people told to walk straight through the Bienwald forest kept a straight path only while the sun was visible; under clouds they walked in circles 'without even noticing it', crossing their own tracks",
+    "ABC News/HealthDay 'Lost Hikers, Backpackers Really Do Walk in Circles' (2009) and EU CORDIS 'Lost? You will walk in circles': the cloudy-day forest walkers circled and some crossed their own path",
+    "Parks Canada, 'Hug a tree' (Kouchibouguac National Park): if lost, stay in one place so you can be found; help searchers find you by answering their calls",
+    "Be Ready Utah (beready.utah.gov, Emergency Signaling): three of anything in a repeating sequence is an international sign of distress; three blasts of a whistle is a universal distress signal; a whistle carries further than a voice; use bright colours to be seen",
+    "Field & Stream, 'What is the international emergency signal for distress': three blasts/shots/fires = distress"
+  ],
+  "lines": [
+    {
+      "text": "Lost in the woods?",
+      "caps": "*Lost | in the *woods?",
+      "energy": "high"
+    },
+    {
+      "text": "The worst thing you can do is keep wandering.",
+      "caps": "The *worst thing | you can *do | is keep *wandering.",
+      "energy": "high"
+    },
+    {
+      "text": "Here's why: in one experiment,",
+      "caps": "Here's *why: | in one *experiment,"
+    },
+    {
+      "text": "people tried to walk straight through a forest, under clouds.",
+      "caps": "people *tried | to walk *straight | through a *forest, | under *clouds."
+    },
+    {
+      "text": "Without the sun, they walked in circles,",
+      "caps": "Without the *sun, | they *walked | in *circles,",
+      "energy": "high"
+    },
+    {
+      "text": "crossing their own tracks without noticing.",
+      "caps": "*crossing | their own *tracks | without *noticing.",
+      "energy": "high"
+    },
+    {
+      "text": "So remember one word: STOP.",
+      "caps": "So *remember | *one word: | *STOP."
+    },
+    {
+      "text": "Step one: Stop. Stay calm, stay put.",
+      "caps": "Step *one: | *Stop. | Stay *calm, | stay *put."
+    },
+    {
+      "text": "Step two: Think. How'd you get here?",
+      "caps": "Step *two: | *Think. | *How'd | you get *here?"
+    },
+    {
+      "text": "Step three: Observe. Any trail? Any sign? Any sound?",
+      "caps": "Step *three: | *Observe. | Any *trail? | Any *sign? | Any *sound?"
+    },
+    {
+      "text": "Step four: Plan. Unless you know the way out, stay put.",
+      "caps": "Step *four: | *Plan. | Unless you *know | the *way out, | stay *put."
+    },
+    {
+      "text": "Staying put makes you easier to find.",
+      "caps": "*Staying put | makes you *easier | to *find."
+    },
+    {
+      "text": "Then make noise in threes: three whistle blasts, three shouts,",
+      "caps": "Then make *noise | in *threes: | three *whistle blasts, | three *shouts,"
+    },
+    {
+      "text": "because three of anything means help!",
+      "caps": "because *three | of *anything | means *help!",
+      "energy": "high"
+    },
+    {
+      "text": "So next time you're lost in the woods? Stop.",
+      "caps": "So next *time | you're *lost | in the *woods? | *Stop.",
+      "energy": "high"
+    }
+  ]
+}

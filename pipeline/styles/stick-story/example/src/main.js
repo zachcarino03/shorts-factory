@@ -2,7 +2,7 @@
 // window.OP is the API tools/capture.mjs drives: ready, bootError, duration(), draw(t), frame(t, q), cues(), shots().
 import { W, H, setCtx, ctx, clamp, eo, eio } from './core/lib.js';
 import { T, loadTiming } from './core/timing.js';
-import { buildCaptions, drawCaption, captionList } from './core/captions.js';
+import { buildCaptions, drawCaption, captionList, setTitle, drawTitleCard, TITLE } from './core/captions.js';
 import { buildShots } from './shots.js';
 
 const cv = document.getElementById('cv');
@@ -25,9 +25,11 @@ function draw(t) {
   ctx.globalAlpha = 1; ctx.letterSpacing = '0px';
 
   // fade from / to black on the first and last 0.25 s
-  const fade = Math.min(clamp(t / 0.25), clamp((T.dur - t) / 0.35));
+  // (no fade-in when a title card opens: frame 0 is the cover)
+  const fade = Math.min(TITLE.text ? 1 : clamp(t / 0.25), clamp((T.dur - t) / 0.35));
   if (fade < 1) { ctx.fillStyle = '#000'; ctx.globalAlpha = 1 - fade; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
-  drawCaption(t);
+  if (t >= TITLE.end) drawCaption(t);
+  drawTitleCard(t);
 }
 
 (async () => {
@@ -35,7 +37,7 @@ function draw(t) {
     await Promise.all([document.fonts.load('900 100px Inter'), document.fonts.load('800 92px Inter')]);
     const script = await (await fetch('script.json', { cache: 'no-store' })).json();
     await loadTiming();
-    buildCaptions(script);
+    setTitle(script.title_card); buildCaptions(script);
     const { shots, cues } = buildShots();
     shots.sort((a, b) => a.at - b.at);
     OP._shots = shots; OP.script = script;

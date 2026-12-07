@@ -1,0 +1,99 @@
+{
+ "duration": 44.989,
+ "voice": "am_fenrir",
+ "speed": 1.0,
+ "engine": "chatterbox",
+ "lines": [
+  {
+   "i": 0,
+   "text": "Lost in the woods?",
+   "start": 0.283,
+   "end": 1.29
+  },
+  {
+   "i": 1,
+   "text": "The worst thing you can do is keep wandering.",
+   "start": 1.497,
+   "end": 3.808
+  },
+  {
+   "i": 2,
+   "text": "Here's why: in one experiment,",
+   "start": 4.016,
+   "end": 5.78
+  },
+  {
+   "i": 3,
+   "text": "people tried to walk straight through a forest, under clouds.",
+   "start": 5.837,
+   "end": 9.796
+  },
+  {
+   "i": 4,
+   "text": "Without the sun, they walked in circles,",
+   "start": 10.004,
+   "end": 12.129
+  },
+  {
+   "i": 5,
+   "text": "crossing their own tracks without noticing.",
+   "start": 12.129,
+   "end": 14.357
+  },
+  {
+   "i": 6,
+   "text": "So remember one word: STOP.",
+   "start": 14.564,
+   "end": 16.636
+  },
+  {
+   "i": 7,
+   "text": "Step one: Stop. Stay calm, stay put.",
+   "start": 16.843,
+   "end": 20.045
+  },
+  {
+   "i": 8,
+   "text": "Step two: Think. How'd you get here?",
+   "start": 20.253,
+   "end": 22.878
+  },
+  {
+   "i": 9,
+   "text": "Step three: Observe. Any trail? Any sign? Any sound?",
+   "start": 23.086,
+   "end": 27.585
+  },
+  {
+   "i": 10,
+   "text": "Step four: Plan. Unless you know the way out, stay put.",
+   "start": 27.792,
+   "end": 31.255
+  },
+  {
+   "i": 11,
+   "text": "Staying put makes you easier to find.",
+   "start": 31.461,
+   "end": 33.79
+  },
+  {
+   "i": 12,
+   "text": "Then make noise in threes: three whistle blasts, three shouts,",
+   "start": 33.997,
+   "end": 38.129
+  },
+  {
+   "i": 13,
+   "text": "because three of anything means help!",
+   "start": 38.233,
+   "end": 40.547
+  },
+  {
+   "i": 14,
+   "text": "So next time you're lost in the woods? Stop.",
+   "start": 40.755,
+   "end": 43.838
+  }
+ ],
+ "tempo": 1.06
+}

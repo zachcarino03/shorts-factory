@@ -25,6 +25,8 @@ Example: `example/` = **WHAT IF THE POWER WENT OUT FOR 3 DAYS?** (34 s, 12 shots
 - Graphics: `stepCard`, `check`, `cross`, `counterPill(text, x, y, s)`, `thought(x, y, s, inner, tailX, tailY)`,
   `cinemaBars(a)` (only on the scary beat), `captionBar`.
 - Beach set (`src/core/beach.js`, `import * as Bc`): `beachMap` (top-down, breakers + rip channel), `seaSide` + `seaFront` (in the water), `beachView` (from the sand), `swimTop`, `swimmerSide`, `treader`, `pathArrow`, `energyBar`, `speech`, `ring`, `umbrellaSide`.
+- Forest set (`src/core/forest.js`, `import * as Fo`, added 2026-12-07): `forest({ mood: 'day'|'cloudy'|'dusk', pan, sun, cover, near })` eye-level parallax woods, `forestMap({ cloud, clear })` top-down crowns, `dashedPath`, `circlePath`, `footprints`; props `stopSign`, `whistle`, `soundArcs`, `log` (sit: person y ≈ GROUND + 0.31·h), `trailSign`, `blaze`, `campfire`, `fern`, `mushroom`, `cloud`.
+- Title card: `script.json` `"title_card": "LOST IN THE | *WOODS?"` draws the hook big in the top half for the first 0.6 s (`captions.js` `drawTitleCard`; captions start after it).
 - New set pieces go in `shots.js` (see `tv`, `plug`, `candle`, `bolt` in the example) or the kit if reusable.
 
 ## 3. QA pitfalls we've hit
