@@ -1,5 +1,16 @@
 # Insights (newest first)
 
+## 2026-12-07
+- Biggest news: the fantasy what-if "What if your shadow quit?" got 2,009 Instagram views (44 likes, 1 share, 1 save, 20 s average watch, reach 1,333), about 14x our usual ~140 per reel. It is one video, so not proof, but it is the first reel Instagram pushed.
+- YouTube stays flat at about 1,000-1,250 per video regardless of style: no-sleep 1,619 (best yet), shadow-quit 1,182, static-shock 993, mystery Mary Celeste still the low outlier at 109.
+- Static-shock (everyday science) IG 164 views, 17 s average watch; matches the usual floor.
+- TikTok: 0-3 views on all nine videos. Distribution problem, not a topic problem.
+- Instagram average watch: shadow-quit 20 s and gum 40 s (rewatch) lead; the rest 8-17 s.
+- Re-planned: buy-hours, lies-birds, clouds-rent, gravity-sundays moved to the front (fantasy outlier). Added two fantasy items (time-thief, echo-lag). Trend search: "In this town" story shorts are a live, crowded format on TikTok/YouTube (mostly Roblox-style); ours differs by cartoon 3D and a twist ending.
+- Gaps: follower/subscriber counts unavailable (Metricool wasn't queried; not exposed before). The full Monday competitor scan was not run this pass (search returned only generic results); no competitor numbers invented.
+- Monetization progress: 30-day views are about 10k across YouTube/IG; far from thresholds (TikTok 10k followers + 100k views; YouTube 1,000 subs + 10M Shorts views). Follower counts unknown.
+- Next week: run fantasy at about 1 in 2 for a few days to test whether the IG lift repeats (win rule: IG views 3x median on at least 2 of the next 3 fantasy videos), keep body science for YouTube, one survival, one history, mystery at most one.
+
 ## 2026-12-06
 - Buffer's numbers haven't refreshed since yesterday afternoon, so little moved. New rows: emu war (history) 1,026 YouTube views / 139 IG, and no-sleep (body science) 1,053 YouTube views after ~6 h and 140 IG.
 - YouTube is now consistent: six of seven videos land at about 1,000-1,250 views, regardless of style (body science, history, survival). Mary Celeste (night-file) is the one outlier at 109, again hinting mystery topics trail. Sample is small.

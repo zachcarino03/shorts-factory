@@ -526,6 +526,216 @@
           "source": "buffer"
         }
       ]
+    },
+    {
+      "date": "2026-12-07",
+      "source": "Buffer (all 3 networks; YouTube refreshed 12-06 18:46 UTC, IG 12-06 13:18, TikTok 12-06 09:23). Metricool not queried (no follower metric available previously).",
+      "followers": {
+        "youtube": null,
+        "instagram": null,
+        "tiktok": null
+      },
+      "note": "New: shadow-quit (fantasy what-if) hit 2,009 Instagram views, 44 likes, 1 share, 1 save, 20 s avg watch, reach 1,333: about 14x the usual ~140. Static-shock IG 164 / YT 993. No-sleep YT up to 1,619. TikTok still ~0 everywhere.",
+      "videos": [
+        {
+          "id": "2026-12-01-swallow-gum",
+          "network": "youtube",
+          "views": 1201,
+          "likes": 14,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-01-brain-freeze",
+          "network": "youtube",
+          "views": 1248,
+          "likes": 26,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-02-eiffel-tower-sold",
+          "network": "youtube",
+          "views": 1100,
+          "likes": 10,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-02-mary-celeste",
+          "network": "youtube",
+          "views": 109,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-03-rip-current",
+          "network": "youtube",
+          "views": 1205,
+          "likes": 20,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-03-emu-war",
+          "network": "youtube",
+          "views": 1158,
+          "likes": 22,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-05-no-sleep",
+          "network": "youtube",
+          "views": 1619,
+          "likes": 25,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-04-fantasy-shadow-quit",
+          "network": "youtube",
+          "views": 1182,
+          "likes": 14,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-04-static-shock",
+          "network": "youtube",
+          "views": 993,
+          "likes": 14,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-01-swallow-gum",
+          "network": "instagram",
+          "views": 133,
+          "likes": 0,
+          "source": "buffer",
+          "avg_watch_s": 40.14
+        },
+        {
+          "id": "2026-12-01-brain-freeze",
+          "network": "instagram",
+          "views": 141,
+          "likes": 0,
+          "source": "buffer",
+          "avg_watch_s": 8.49
+        },
+        {
+          "id": "2026-12-02-eiffel-tower-sold",
+          "network": "instagram",
+          "views": 0,
+          "likes": 0,
+          "source": "buffer",
+          "avg_watch_s": 5.73
+        },
+        {
+          "id": "2026-12-02-mary-celeste",
+          "network": "instagram",
+          "views": 0,
+          "likes": 0,
+          "source": "buffer",
+          "avg_watch_s": 4.44
+        },
+        {
+          "id": "2026-12-03-rip-current",
+          "network": "instagram",
+          "views": 160,
+          "likes": 0,
+          "source": "buffer",
+          "avg_watch_s": 15.43
+        },
+        {
+          "id": "2026-12-03-emu-war",
+          "network": "instagram",
+          "views": 140,
+          "likes": 3,
+          "source": "buffer",
+          "avg_watch_s": 11.93
+        },
+        {
+          "id": "2026-12-05-no-sleep",
+          "network": "instagram",
+          "views": 140,
+          "likes": 0,
+          "source": "buffer",
+          "avg_watch_s": 15.57
+        },
+        {
+          "id": "2026-12-04-fantasy-shadow-quit",
+          "network": "instagram",
+          "views": 2009,
+          "likes": 44,
+          "source": "buffer",
+          "avg_watch_s": 20.33
+        },
+        {
+          "id": "2026-12-04-static-shock",
+          "network": "instagram",
+          "views": 164,
+          "likes": 4,
+          "source": "buffer",
+          "avg_watch_s": 17.41
+        },
+        {
+          "id": "2026-12-01-swallow-gum",
+          "network": "tiktok",
+          "views": 0,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-01-brain-freeze",
+          "network": "tiktok",
+          "views": 1,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-02-eiffel-tower-sold",
+          "network": "tiktok",
+          "views": 0,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-02-mary-celeste",
+          "network": "tiktok",
+          "views": 3,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-03-rip-current",
+          "network": "tiktok",
+          "views": 0,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-03-emu-war",
+          "network": "tiktok",
+          "views": 0,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-05-no-sleep",
+          "network": "tiktok",
+          "views": 0,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-04-fantasy-shadow-quit",
+          "network": "tiktok",
+          "views": 0,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-04-static-shock",
+          "network": "tiktok",
+          "views": 0,
+          "likes": 0,
+          "source": "buffer"
+        }
+      ]
     }
   ]
 }
