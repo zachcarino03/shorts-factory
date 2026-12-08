@@ -736,6 +736,249 @@
           "source": "buffer"
         }
       ]
+    },
+    {
+      "date": "2026-12-08",
+      "source": "Buffer per-post metrics (YT/IG refreshed 12-07 13:18-21:28 UTC, TikTok 12-07 08:24 UTC); Metricool for YouTube subscribers (first time available). Metricool per-video views were null.",
+      "followers": {
+        "youtube": 13,
+        "instagram": null,
+        "tiktok": null
+      },
+      "note": "New posts: blood-color YT 1,056 / IG 165, pepsi-jet YT 992 / IG 215 (after ~13 h). Shadow-quit IG 2,011 unchanged. YouTube subscribers 13 (2 on 12-02 to 14 on 12-06, +12 in a week). TikTok still ~0.",
+      "videos": [
+        {
+          "id": "2026-12-01-swallow-gum",
+          "network": "youtube",
+          "views": 1202,
+          "likes": 14,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-01-brain-freeze",
+          "network": "youtube",
+          "views": 1250,
+          "likes": 26,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-02-eiffel-tower-sold",
+          "network": "youtube",
+          "views": 1101,
+          "likes": 10,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-02-mary-celeste",
+          "network": "youtube",
+          "views": 109,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-03-rip-current",
+          "network": "youtube",
+          "views": 1219,
+          "likes": 19,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-03-emu-war",
+          "network": "youtube",
+          "views": 1162,
+          "likes": 22,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-05-no-sleep",
+          "network": "youtube",
+          "views": 1651,
+          "likes": 25,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-04-fantasy-shadow-quit",
+          "network": "youtube",
+          "views": 1227,
+          "likes": 15,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-04-static-shock",
+          "network": "youtube",
+          "views": 1011,
+          "likes": 14,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-05-blood-color",
+          "network": "youtube",
+          "views": 1056,
+          "likes": 8,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-06-pepsi-jet",
+          "network": "youtube",
+          "views": 992,
+          "likes": 20,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-01-swallow-gum",
+          "network": "instagram",
+          "views": 133,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-01-brain-freeze",
+          "network": "instagram",
+          "views": 141,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-02-eiffel-tower-sold",
+          "network": "instagram",
+          "views": 0,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-02-mary-celeste",
+          "network": "instagram",
+          "views": 0,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-03-rip-current",
+          "network": "instagram",
+          "views": 160,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-03-emu-war",
+          "network": "instagram",
+          "views": 140,
+          "likes": 3,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-05-no-sleep",
+          "network": "instagram",
+          "views": 141,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-04-fantasy-shadow-quit",
+          "network": "instagram",
+          "views": 2011,
+          "likes": 44,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-04-static-shock",
+          "network": "instagram",
+          "views": 164,
+          "likes": 4,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-05-blood-color",
+          "network": "instagram",
+          "views": 165,
+          "likes": 1,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-06-pepsi-jet",
+          "network": "instagram",
+          "views": 215,
+          "likes": 1,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-01-swallow-gum",
+          "network": "tiktok",
+          "views": 0,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-01-brain-freeze",
+          "network": "tiktok",
+          "views": 1,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-02-eiffel-tower-sold",
+          "network": "tiktok",
+          "views": 0,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-02-mary-celeste",
+          "network": "tiktok",
+          "views": 3,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-03-rip-current",
+          "network": "tiktok",
+          "views": 0,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-03-emu-war",
+          "network": "tiktok",
+          "views": 0,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-05-no-sleep",
+          "network": "tiktok",
+          "views": 0,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-04-fantasy-shadow-quit",
+          "network": "tiktok",
+          "views": 0,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-04-static-shock",
+          "network": "tiktok",
+          "views": 0,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-05-blood-color",
+          "network": "tiktok",
+          "views": 0,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-06-pepsi-jet",
+          "network": "tiktok",
+          "views": 0,
+          "likes": 0,
+          "source": "buffer"
+        }
+      ]
     }
   ]
 }

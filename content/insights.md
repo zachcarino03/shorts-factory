@@ -1,5 +1,14 @@
 # Insights (newest first)
 
+## 2026-12-08
+- Two new posts landed: blood-color (body science) YouTube 1,056 / Instagram 165, pepsi-jet (true story) YouTube 992 / Instagram 215, both after ~13 h. Same flat YouTube band (about 1,000-1,250); no style is separating from the pack. No-sleep stays best at 1,651.
+- Instagram: shadow-quit (fantasy) is still the only reel above ~215 (2,011). The two newest reels are 165 and 215, so the post-fantasy lift has not carried over to other styles. One data point; the fantasy test continues.
+- TikTok: 0-3 views on all eleven videos. Still a distribution problem; nothing to change in topics.
+- New data: YouTube subscribers are readable from Metricool (YTEV01): 13 on 12-07 (2 on 12-02, +11 in six days). Instagram and TikTok follower counts still unavailable. Metricool per-video views came back empty, so Buffer is the numbers source.
+- Monetization progress: 13 YouTube subscribers vs 1,000; about 13k 30-day views vs 10M Shorts views in 90 days. TikTok followers unknown (views near 0).
+- Re-planned: none today (queue already has 15 queued items, fantasy at 8 of 15, body science 5). Skipped the trend and competitor scan to save budget; the full scan is due Monday 12-14.
+- Next week: keep fantasy front-loaded to finish the win-rule test (IG views 3x median on 2 of the next 3 fantasy videos), alternate with body science for YouTube, one survival, one history, at most one mystery.
+
 ## 2026-12-07
 - Biggest news: the fantasy what-if "What if your shadow quit?" got 2,009 Instagram views (44 likes, 1 share, 1 save, 20 s average watch, reach 1,333), about 14x our usual ~140 per reel. It is one video, so not proof, but it is the first reel Instagram pushed.
 - YouTube stays flat at about 1,000-1,250 per video regardless of style: no-sleep 1,619 (best yet), shadow-quit 1,182, static-shock 993, mystery Mary Celeste still the low outlier at 109.
