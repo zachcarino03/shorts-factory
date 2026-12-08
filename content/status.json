@@ -31,12 +31,12 @@
   },
   "approver": {
     "state": "idle",
-    "step": 3,
-    "steps": 3,
-    "label": "Scheduled 1 approved video",
-    "detail": "2026-12-06-shortest-war, Dec 8 09:00 (TikTok, Instagram, YouTube)",
-    "video_id": "2026-12-06-shortest-war",
-    "started": "2026-12-07T05:36:17Z",
-    "updated": "2026-12-07T05:36:17Z"
+    "step": 1,
+    "steps": 1,
+    "label": "Emailed approval links for 2 videos",
+    "detail": "lost-in-woods (today 18:00), goosebumps (tomorrow 09:00)",
+    "video_id": null,
+    "started": "2026-12-08T08:36:00+07:00",
+    "updated": "2026-12-08T08:36:00+07:00"
   }
 }
