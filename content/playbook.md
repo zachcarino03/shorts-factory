@@ -49,7 +49,7 @@ Zack D. Films' top Shorts, 4.5M-5.7M views, vs ours)
   punchy lines, real questions, "wait", "here's the crazy part", exclamation where it's earned; vary line length. Use the
   expressive voice settings in `channel.json` (`voice_engine`, `exaggeration`); never flat, never shouting.
 - **Sound:** every cut and reveal has a soft effect; music ducked under the voice; no harsh peaks.
-- **Length 30-45 s.** Longer only if the story needs it and holds tension.
+- **Length 35-50 s** (see "Idea first"). Longer only if the story needs it and holds tension.
 - **Facts:** two reliable sources per claim; mysteries say "nobody knows" when nobody knows.
 
 ## Clarity standard (2026-12-05, owner reference: a top animated-explainer short with 83K likes; learn the principles, never copy shots or characters)
@@ -59,6 +59,28 @@ Zack D. Films' top Shorts, 4.5M-5.7M views, vs ours)
 4. Alternate camera: wide establishing shot, medium shot, face close-up. Never hold the same framing for 3 shots in a row.
 5. Big captions: 1-2 words, white with a heavy dark outline, centered about 60% down the frame, readable at a glance on a phone. Bigger beats smaller.
 6. Title is a "why/what" question that names the odd thing (e.g. "Why This Village Hangs Coffins on Cliffs"). Specific beats generic.
+
+## Idea first (2026-12-08, owner asked us to apply "How to Actually Go Viral on YouTube Shorts" by mr miro; one
+creator's study of 17 channels and ~800 Shorts: strong guidance, still verify with our numbers)
+The idea matters more than the animation. Where these disagree with older notes, these win.
+
+**Topic test (a queued item must pass all four):**
+1. The viewer has seen it, used it or lived it. Winning families: the hidden reason behind an everyday thing; someone
+   who outsmarted a system; what normal life was really like in the past; the secret trick behind a game or device;
+   a world with one strange rule.
+2. It opens a gap: something ordinary caused something huge, someone laughed at turned out right, or a clever loophole.
+3. It isn't a famous story people already know, and a quick search doesn't show it already done many times.
+4. "Did you know that...?" would get "Wait, what? How?", not "Oh, okay".
+The title opens the gap too ("The Ancient Jar That Warned an Empire"), it never just names the topic.
+
+**Script, six beats in order:** (1) the most surprising thing, in the first second, no intro; (2) who and what is at
+stake, one sentence; (3) the problem: someone doubts it, laughs, or a rule makes it impossible; (4) a twist; (5) the
+answer, at the END as the reward, never at the start; (6) the last line leads back into the first.
+Optional: question → absurd funny answer → real answer. No "story, then lesson": the story does the explaining.
+**Length 35-50 s.** Cut any sentence that doesn't move the story.
+**Sound off:** the pictures alone must tell the story.
+**"In this town / world" videos:** the rule is visible in the first second, gets bigger every beat, show what it does
+to people, end on a twist. Our own rule each time, never someone else's.
 
 ## Quality checklist (producer scores 1-5 each before rendering; log `quality` in videos.json)
 hook_first_second · voice_energy · frame_fill (close-ups fill >= 60%) · brightness (framecheck PASS) · angle_variety · title_card (frame 0 reads as a cover) · visual_change_rate · subject_clear (nothing blocking, no placeholders) · story_payoff ·

@@ -61,6 +61,14 @@ Unattended cloud run. Read `CLAUDE.md` first. No setup script needed (no renderi
    - Every `queued` item gets a `why` (one line citing a number, a competitor outlier or a trend) and a `hook_idea`.
      No `why` → remove it. The 4-changes-a-day limit in 1c does not apply to this step.
    - Add a "Verdicts" bullet at the top of today's insights: what we do more of, what we dropped, and why.
+   - **Topic test** (playbook "Idea first"): every `queued` item must pass all four. Search the topic once to see if it
+     is already widely done. Fail → `skipped` with the reason, replace it. Titles/`hook_idea` open a gap.
+   - **Timing:** look 1-3 weeks ahead (holidays, big launches, seasons). Queue a fitting topic so it posts about 5
+     days before the date.
+   - **Top 3 vs bottom 3** (once 6+ videos are 24 h old): compare first second, topic, title, length and twist, and
+     write the one clearest difference in insights.
+   - **Retention:** when Metricool or Buffer gives YouTube average percentage viewed, record it as `avg_view_pct`
+     (aim 100%+). A low value means a slack script or no loop. Few views alone don't mean a bad idea on a new channel.
 4. **Refill the queue** with FRESH ideas so there are 6-8 `queued` items (short on purpose, so new results can change the plan). Follow insights: early on rotate all six
    styles evenly; once there's data, ~70% top-two styles, ~30% others, at least one wildcard a week. Topics must be
    fact-checkable, evergreen or timely-but-safe, not something already in `videos.json`/the queue. Each item gets a

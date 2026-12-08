@@ -26,7 +26,8 @@ For research, 2 good sources per fact is enough. Quality bar stays the same: nev
    payload up front) up to twice, then keep the best. The hook must still be a natural spoken sentence and 100% true.
    Note the winning score in the video's `notes`.
 6. **Script.** `bash bin/new-video.sh <style> <id>`, then write `videos/<id>/script.json` by the SKILL's script rules:
-   conversational, ~90-110 words (30-40 s), a hook question, a surprise/myth, a twist, a punchy last line that loops;
+   conversational, ~95-125 words (35-50 s), the six beats from the playbook's "Idea first" section in order (surprise
+   first, stakes, problem, twist, answer only at the end, last line loops into the first);
    one line per cut with `caps` chunks (1-3 words, one `*`yellow word, words that are actually spoken). Voice: `channel.json` `voice_by_kind` (fantasy what-ifs and
    tall-tale/stick-story stories → `fantasy`/`story` voice, everything else → `default`). Speed and
    the expressive settings from `channel.json`: put `"engine": "chatterbox"`, `energy_high`, `energy_low` in script.json, and
