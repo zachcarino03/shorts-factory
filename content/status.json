@@ -38,5 +38,15 @@
     "video_id": null,
     "started": "2026-12-08T08:36:00+07:00",
     "updated": "2026-12-08T08:36:00+07:00"
+  },
+  "director": {
+    "state": "working",
+    "step": 1,
+    "steps": 8,
+    "label": "Screening new videos",
+    "detail": "Why Do You Get Goosebumps? (2nd pass)",
+    "video_id": "2026-12-07-goosebumps",
+    "started": "2026-12-08T02:15:05Z",
+    "updated": "2026-12-08T02:15:05Z"
   }
 }
