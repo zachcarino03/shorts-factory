@@ -139,7 +139,7 @@ function reports() {
 }
 const PERSONA = {
   producer: { name: 'Producer', icon: '🎬', bg: '#FFD43B' }, strategist: { name: 'Strategist', icon: '📈', bg: '#4FD1E8' },
-  reporter: { name: 'Reporter', icon: '📬', bg: '#F07BA0' }, scheduler: { name: 'Scheduler', icon: '📅', bg: '#6DBE45' }, approver: { name: 'Approver', icon: '✅', bg: '#6DBE45' }, director: { name: 'Director', icon: '🎬', bg: '#F5C542' },
+  reporter: { name: 'Reporter', icon: '📬', bg: '#F07BA0' }, scheduler: { name: 'Scheduler', icon: '📅', bg: '#6DBE45' }, approver: { name: 'Approver', icon: '✅', bg: '#6DBE45' }, director: { name: 'Director', icon: '👑', bg: '#F5C542' },
   posted: { name: 'The Why Show', icon: '?', bg: '#16233A', fg: '#FFD43B' }, owner: { name: 'You', icon: '★', bg: '#CDB58A' }, setup: { name: 'Claude', icon: '✳', bg: '#E4E9EF' },
 };
 const av = (k) => { const p = PERSONA[k] || PERSONA.setup; return `<span class="ava" style="background:${p.bg};color:${p.fg || '#16233A'}" aria-hidden="true">${p.icon}</span>`; };
@@ -167,6 +167,7 @@ const agentsHtml = agentCards;
 
 // ── command deck: original sprite drones that fly to their stations while working ──
 const DECK = {
+  director: { station: [720, -18], work: [610, -18], dock: [500, 28], label: 'REVIEW DESK', sub: 'the team lead', col: '#FFE066' },
   producer: { station: [165, 125], work: [262, 125], dock: [372, 128], label: 'RENDER BAY', sub: 'video production', col: '#FFB547' },
   approver: { station: [165, 340], work: [262, 340], dock: [372, 300], label: 'POST GATE', sub: 'your approvals', col: '#6DBE45' },
   strategist: { station: [838, 118], work: [742, 112], dock: [632, 102], label: 'INTEL LAB', sub: 'stats + research', col: '#4FD1E8' },
@@ -177,6 +178,12 @@ function botSVG(k) {
   const c = DECK[k].col;
   const tag = `<g transform="translate(0,46)"><rect class="tagbg" x="-62" y="-11" width="124" height="20" rx="4"/><text class="tag" text-anchor="middle" y="3" data-tag>STANDBY</text></g>`;
   const zz = `<text class="zz" x="20" y="-26">z</text>`;
+  if (k === 'director') return `<g class="body">
+      <path d="M-14 -24 L-14 -38 L-6 -30 L0 -41 L6 -30 L14 -38 L14 -24 Z" fill="${c}"/>
+      <rect x="-25" y="-24" width="50" height="42" rx="16" fill="#0E2236" stroke="${c}" stroke-width="2.5"/>
+      <g class="eye"><circle cx="-8" cy="-5" r="7" fill="#06121E" stroke="${c}" stroke-width="2"/><circle cx="8" cy="-5" r="7" fill="#06121E" stroke="${c}" stroke-width="2"/><circle cx="-8" cy="-5" r="2.5" fill="${c}"/><circle cx="8" cy="-5" r="2.5" fill="${c}"/></g>
+      <rect x="-8" y="8" width="16" height="3" rx="1.5" fill="${c}" opacity=".7"/>
+      <ellipse cx="0" cy="27" rx="15" ry="3" fill="${c}" opacity=".35"/>${zz}</g>${tag}`;
   if (k === 'producer') return `<g class="body">
       <polygon class="beam" points="-24,-4 -92,-34 -92,26" fill="url(#beamY)"/>
       <circle class="spark" cx="-96" cy="-4" r="2" fill="#FFE08A"/>
@@ -207,7 +214,8 @@ function botSVG(k) {
 }
 function deckSVG() {
   const st = (k) => { const d = DECK[k], [x, y] = d.station, R = 50, L = 2 * Math.PI * R;
-    const icon = k === 'producer' ? `<rect x="-16" y="-12" width="32" height="24" rx="3" fill="none" stroke="${d.col}" stroke-width="2"/><path d="M-5 -6 L7 0 L-5 6 Z" fill="${d.col}"/>`
+    const icon = k === 'director' ? `<circle cx="-3" cy="-3" r="11" fill="none" stroke="${d.col}" stroke-width="2.5"/><line x1="5" y1="5" x2="15" y2="15" stroke="${d.col}" stroke-width="3" stroke-linecap="round"/>`
+      : k === 'producer' ? `<rect x="-16" y="-12" width="32" height="24" rx="3" fill="none" stroke="${d.col}" stroke-width="2"/><path d="M-5 -6 L7 0 L-5 6 Z" fill="${d.col}"/>`
       : k === 'approver' ? `<rect x="-15" y="-13" width="30" height="27" rx="4" fill="none" stroke="${d.col}" stroke-width="2"/><line x1="-15" y1="-5" x2="15" y2="-5" stroke="${d.col}" stroke-width="1.5"/><path d="M-6 4 L-1 9 L8 0" fill="none" stroke="${d.col}" stroke-width="2.5" stroke-linecap="round"/>`
       : k === 'strategist' ? `<circle r="15" fill="none" stroke="${d.col}" stroke-width="2"/><ellipse rx="7" ry="15" fill="none" stroke="${d.col}" stroke-width="1.5"/><line x1="-15" x2="15" stroke="${d.col}" stroke-width="1.5"/>`
       : `<path d="M-14 6 A16 16 0 0 1 14 -10" fill="none" stroke="${d.col}" stroke-width="2"/><path d="M-8 6 A9 9 0 0 1 8 -4" fill="none" stroke="${d.col}" stroke-width="2"/><circle cx="-12" cy="8" r="3" fill="${d.col}"/>`;
@@ -216,13 +224,13 @@ function deckSVG() {
       <text class="stlabel" text-anchor="middle" y="${k === 'producer' ? 72 : -62}">${d.label}</text><text class="stsub" text-anchor="middle" y="${k === 'producer' ? 88 : -48}">${d.sub}</text></g>`; };
   const stream = (k) => { const [x, y] = DECK[k].station, mx = (x + C0[0]) / 2, my = (y + C0[1]) / 2 + (k === 'producer' ? -30 : k === 'approver' ? 30 : k === 'strategist' ? -30 : 30);
     return `<path class="stream" data-stream="${k}" d="M${x} ${y} Q${mx} ${my} ${C0[0]} ${C0[1]}"/>`; };
-  return `<svg viewBox="0 0 1000 430" role="img" aria-label="Agent command deck: where each agent is and what it is doing">
+  return `<svg viewBox="0 -112 1000 542" role="img" aria-label="Agent command deck: where each agent is and what it is doing">
     <defs><linearGradient id="beamY" x1="1" x2="0"><stop offset="0" stop-color="#FFB547" stop-opacity=".9"/><stop offset="1" stop-color="#FFB547" stop-opacity="0"/></linearGradient>
       <linearGradient id="beamC" x1="0" x2="1"><stop offset="0" stop-color="#4FD1E8" stop-opacity=".9"/><stop offset="1" stop-color="#4FD1E8" stop-opacity="0"/></linearGradient>
       <radialGradient id="coreG"><stop offset="0" stop-color="#4FD1E8" stop-opacity=".55"/><stop offset=".6" stop-color="#0FA3C4" stop-opacity=".12"/><stop offset="1" stop-color="#0FA3C4" stop-opacity="0"/></radialGradient></defs>
-    <text class="hudtxt" x="22" y="28">THE WHY SHOW // AGENT COMMAND DECK</text><text class="hudtxt" x="978" y="28" text-anchor="end" data-clock>--:--:--</text>
+    <text class="hudtxt" x="22" y="-84">THE WHY SHOW // AGENT COMMAND DECK</text><text class="hudtxt" x="978" y="-84" text-anchor="end" data-clock>--:--:--</text>
     <text class="hudtxt" x="22" y="412" data-sys>SYSTEMS NOMINAL</text><text class="hudtxt" x="978" y="412" text-anchor="end">TIKTOK · INSTAGRAM · YOUTUBE · 09:00 + 18:00 ICT</text>
-    ${['producer', 'approver', 'strategist', 'reporter'].map(stream).join('')}
+    ${['director', 'producer', 'approver', 'strategist', 'reporter'].map(stream).join('')}
     <g transform="translate(${C0[0]},${C0[1]})">
       <circle class="corehalo" r="118" fill="url(#coreG)"/>
       <circle class="ring r3" r="112" fill="none" stroke="#4FD1E8" stroke-opacity=".25" stroke-dasharray="2 6"/>
@@ -231,8 +239,8 @@ function deckSVG() {
       <circle r="54" fill="rgba(3,10,20,.9)" stroke="#4FD1E8" stroke-opacity=".7"/>
       <text class="hudbig" text-anchor="middle" y="-4" style="fill:#FFD43B">?</text>
       <text class="hudtxt" text-anchor="middle" y="16" data-core>ALL IDLE</text></g>
-    ${['producer', 'approver', 'strategist', 'reporter'].map(st).join('')}
-    ${['producer', 'approver', 'strategist', 'reporter'].map((k) => `<g class="bot" data-bot="${k}" style="transform: translate(${DECK[k].dock[0]}px, ${DECK[k].dock[1]}px)">${botSVG(k)}</g>`).join('')}
+    ${['director', 'producer', 'approver', 'strategist', 'reporter'].map(st).join('')}
+    ${['director', 'producer', 'approver', 'strategist', 'reporter'].map((k) => `<g class="bot" data-bot="${k}" style="transform: translate(${DECK[k].dock[0]}px, ${DECK[k].dock[1]}px)">${botSVG(k)}</g>`).join('')}
   </svg>`;
 }
 let deckEl = null, deckClock = null;
@@ -253,7 +261,7 @@ function updateDeck() {
     const { st, state, pct } = agentState(k), a = S.agents[k] || {}, bot = deckEl.querySelector(`[data-bot="${k}"]`), sta = deckEl.querySelector(`[data-st="${k}"]`);
     const pos = state === 'working' ? DECK[k].work : DECK[k].dock;
     bot.setAttribute('class', `bot ${state}`); bot.style.transform = `translate(${pos[0]}px, ${pos[1]}px)`;
-    const nx = nextRun(a.cron_utc), verb = { producer: 'RENDERING', strategist: 'ANALYZING', reporter: 'SENDING', approver: 'SCHEDULING' }[k];
+    const nx = nextRun(a.cron_utc), verb = { producer: 'RENDERING', strategist: 'ANALYZING', reporter: 'SENDING', approver: 'SCHEDULING', director: 'REVIEWING' }[k];
     const word = ((st.label || verb).match(/[A-Za-z]+/) || [verb])[0].toUpperCase().slice(0, 12);
     bot.querySelector('[data-tag]').textContent = state === 'working' ? `${word} ${pct}%` : state === 'failed' ? 'NEEDS A LOOK' : `STANDBY · ${nx ? clock(nx) : '--'}`;
     sta.setAttribute('class', `station ${state === 'working' ? 'on' : state === 'failed' ? 'fail' : ''}`);
@@ -277,7 +285,8 @@ function feedItems() {
       if (st) text = `Started a new video: <b>${esc(q?.topic || id)}</b> ${q ? styleTag(q.style) : ''}`;
       else if (/test|setup|notes/.test(rest)) text = esc(rest);
       else if (v) { text = v.status === 'failed' ? `Couldn't finish <b>${esc(v.title)}</b>: ${esc(v.error || '')}` : `Finished a new video: <b>${esc(v.title)}</b> ${styleTag(v.style)}`; if (v.file && v.status !== 'failed') media = `<button class="fmedia" data-video="${esc(v.id)}"><img src="${esc(cover(v))}" alt=""><span>${esc(v.caption ? v.caption.split('\n')[0] : '')}${v.hook_score != null ? `<br><small>Hook score ${Math.round(v.hook_score)}</small>` : ''}</span></button>`; }
-    } else if (kind === 'strategist') { who = 'strategist'; tag = 'planning'; text = `Checked the numbers and planned what's next.`; const sec = (S.insights || '').split(/\n(?=## )/).find((x) => x.includes(rest.trim())); if (sec) media = `<div class="fquote">${md(sec.split('\n').slice(1, 5).join('\n'))}</div>`; }
+    } else if (kind === 'director') { who = 'director'; tag = 'videos'; text = `Reviewed: ${esc(rest)}`; }
+    else if (kind === 'strategist') { who = 'strategist'; tag = 'planning'; text = `Checked the numbers and planned what's next.`; const sec = (S.insights || '').split(/\n(?=## )/).find((x) => x.includes(rest.trim())); if (sec) media = `<div class="fquote">${md(sec.split('\n').slice(1, 5).join('\n'))}</div>`; }
     else if (kind === 'reporter') { who = 'reporter'; tag = 'reports'; text = `Sent your daily report by email.`; media = `<button class="btn small line" data-rep="${esc(rest.trim())}.md" data-goto="reports">Read it</button>`; }
     else if (kind === 'scheduler') { who = 'scheduler'; tag = 'videos'; text = `Scheduled posts: ${esc(rest)}`; }
     else if (kind === 'posted') { who = 'posted'; tag = 'videos'; text = `Went live: ${esc(rest)}`; const v = S.videos.find((x) => rest.includes(x.id.replace(/^\d{4}-\d\d-\d\d-/, '')) || rest.includes(x.id)); if (v) media = `<div class="row">${v.tiktok_url ? `<a class="btn small" href="${esc(v.tiktok_url)}" target="_blank" rel="noopener">Open on TikTok</a>` : ''}${v.instagram_url ? `<a class="btn small line" href="${esc(v.instagram_url)}" target="_blank" rel="noopener">Open on Instagram</a>` : ''}${v.youtube_url ? `<a class="btn small line" href="${esc(v.youtube_url)}" target="_blank" rel="noopener">Open on YouTube</a>` : ''}</div>`; }
