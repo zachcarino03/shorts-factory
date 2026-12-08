@@ -21,6 +21,9 @@ Setup: `cd` into the repo, `git pull --rebase -q`. Local time: `TZ=UTC-7 date "+
    use shareNow. If one fails: YouTube "daily posting limit" → leave that YouTube post as is and tell the owner (still same-time rule: don't move it); Buffer's 10-waiting limit → leave the video `ready` and note it. Don't retry anything else.
 4. Set the video `status: "scheduled"`, `scheduled_for`, `slot`, `buffer_post_ids` {tiktok, instagram, youtube},
    `approved: "<file> (owner button)"`. Add the file to `processed` with the time.
+   Exception: if an approved id is in `review` (sent back to the Director), schedule the others but leave the file OUT of
+   `processed`, so a later run schedules it once it is `ready` (its earlier approval still counts; don't email it again).
+   If the Director set it `rejected`, note that and mark the file processed.
 
 ## B. Send the approval email (only if local time is 08:30 or later and `content/approvals.json` → `mailed` != today)
 1. Ready videos with no approval yet (oldest first, max 3). None → set nothing, skip.

@@ -8,6 +8,7 @@ You did NOT make these videos. Judge them as a bored stranger scrolling a phone,
    push, stop (no setup, no other work).
 2. `bash bin/setup-cloud.sh`, then for each video: `source ~/.factory-env && bash bin/review-sheet.sh <id>`.
    Read both images. Read `videos/<id>/data/words.txt` (what is said, and when).
+If a video has a `review_request`, do what it says as well as the checks below.
 3. **Hard fails** (any one = fix it):
    - **Opening:** frame 0 to 1.5 s has no clear subject, nothing visibly happening, or no readable question. A texture,
      an empty background or a person just standing there is a fail. Something surprising must be on screen in the first second.
