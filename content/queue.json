@@ -54,13 +54,16 @@
     {
       "id": "stomach-growl",
       "topic": "Why does your stomach growl?",
-      "style": "inside-out",
+      "style": "deep-dive",
       "angle": "it's mostly your intestines; the 'housekeeping' wave sweeps through when empty; it happens when you're full too, just quieter",
-      "priority": 4,
+      "priority": 2,
       "status": "queued",
       "added": "2026-12-01",
       "by": "seed",
-      "replanned": "2026-12-05: moved up: body-science question hook, same shape as brain freeze"
+      "replanned": "2026-12-08: two-lane plan + topic test (owner video study)",
+      "kind": "fact",
+      "why": "2026-12-08: lane 1 (Why): everyone has heard it; passes topic test",
+      "hook_idea": "That growl isn't coming from your stomach."
     },
     {
       "id": "no-sleep",
@@ -128,11 +131,14 @@
       "topic": "What causes hiccups?",
       "style": "deep-dive",
       "angle": "Hiccups are a reflex arc: the diaphragm spasms and the glottis snaps shut, making the 'hic'. Nobody is sure why we evolved it.",
-      "priority": 5,
+      "priority": 3,
       "status": "queued",
       "added": "2026-12-02",
       "by": "strategist",
-      "replanned": "2026-12-06: moved to front of body-science block; body science still best on YouTube (~1,000-1,250 views each)"
+      "replanned": "2026-12-08: two-lane plan + topic test (owner video study)",
+      "kind": "fact",
+      "why": "2026-12-08: lane 1: everyday, and the gap is real: science still argues why we have it",
+      "hook_idea": "Your body does this and scientists still can't say why."
     },
     {
       "id": "blood-color",
@@ -162,9 +168,10 @@
       "style": "paper-atlas",
       "angle": "About 252 million years ago most marine species vanished, far worse than the dinosaur extinction; volcanic eruptions drove it.",
       "priority": 7,
-      "status": "queued",
+      "status": "skipped",
       "added": "2026-12-03",
-      "by": "strategist"
+      "by": "strategist",
+      "note": "2026-12-08: not lane 1 or 2, and nothing the viewer has lived (topic test 1)"
     },
     {
       "id": "fantasy-shadow-quit",
@@ -187,7 +194,9 @@
       "status": "queued",
       "added": "2026-12-04",
       "by": "owner-request",
-      "replanned": "2026-12-07: shadow-quit what-if got 2,009 IG views (14x normal); fantasy moved to the front"
+      "replanned": "2026-12-08: two-lane plan + topic test (owner video study)",
+      "why": "2026-12-08: lane 2: \"In this town\" structure, same shape as our only hit (shadow quit, IG 14x)",
+      "hook_idea": "In this town, you can buy an extra hour in a jar."
     },
     {
       "id": "fantasy-lies-birds",
@@ -195,23 +204,27 @@
       "style": "tall-tale",
       "angle": "Small lies = sparrows, big lies = pigeons; the mayor's office is a flock; twist ending.",
       "kind": "fantasy",
-      "priority": 3,
+      "priority": 4,
       "status": "queued",
       "added": "2026-12-04",
       "by": "owner-request",
-      "replanned": "2026-12-07: same: \"In this town\" what-ifs are the current trend and our IG outlier"
+      "replanned": "2026-12-08: two-lane plan + topic test (owner video study)",
+      "why": "2026-12-08: lane 2: one strange rule, visible in frame 1 (a bird flying out of a mouth)",
+      "hook_idea": "In this town, every lie you tell turns into a bird."
     },
     {
       "id": "fantasy-gravity-sundays",
-      "topic": "What if gravity took Sundays off?",
-      "style": "stick-story",
+      "topic": "In this town, gravity takes Sundays off",
+      "style": "tall-tale",
       "angle": "How a town survives 24 hours without gravity: tie everything down, weekly rituals; twist: Monday morning landing.",
       "kind": "fantasy",
-      "priority": 5,
+      "priority": 6,
       "status": "queued",
       "added": "2026-12-04",
       "by": "owner-request",
-      "replanned": "2026-12-07: same"
+      "replanned": "2026-12-08: two-lane plan + topic test (owner video study)",
+      "why": "2026-12-08: lane 2: moved from stick-story to tall-tale (two lanes); strange-rule world",
+      "hook_idea": "In this town, gravity takes Sundays off."
     },
     {
       "id": "great-fire-london-bakery",
@@ -219,31 +232,38 @@
       "style": "paper-atlas",
       "angle": "The fire began in Thomas Farriner's bakery on Pudding Lane in 1666; the city was mostly wooden and the baker's household barely escaped.",
       "priority": 20,
-      "status": "queued",
+      "status": "skipped",
       "added": "2026-12-05",
-      "by": "strategist"
+      "by": "strategist",
+      "note": "2026-12-08: famous story people already know (topic test 3)"
     },
     {
       "id": "why-yawn-contagious",
       "topic": "Why are yawns contagious?",
       "style": "deep-dive",
       "angle": "Seeing or hearing a yawn can set off your own; scientists still debate why, with empathy and mirror-type responses among the leading ideas.",
-      "priority": 21,
+      "priority": 5,
       "status": "queued",
       "added": "2026-12-05",
-      "by": "strategist"
+      "by": "strategist",
+      "kind": "fact",
+      "why": "2026-12-08: lane 1: everyone has done it; viewers may yawn watching, which helps the loop",
+      "hook_idea": "You might yawn before this video ends.",
+      "replanned": "2026-12-08: two-lane plan + topic test (owner video study)"
     },
     {
       "id": "fantasy-clouds-rent",
       "topic": "In this town, you can rent a cloud",
       "style": "tall-tale",
       "angle": "A town where clouds are rented by the hour; twist: the renter who wanted sunshine discovers everyone else wanted rain.",
-      "priority": 4,
+      "priority": 5,
       "status": "queued",
       "added": "2026-12-05",
       "by": "strategist",
       "kind": "fantasy",
-      "replanned": "2026-12-07: same"
+      "replanned": "2026-12-08: two-lane plan + topic test (owner video study)",
+      "why": "2026-12-08: lane 2: strange-rule world with a twist",
+      "hook_idea": "In this town, you can rent your own cloud."
     },
     {
       "id": "fantasy-dog-boss",
@@ -251,10 +271,11 @@
       "style": "stick-story",
       "angle": "Role-reversal what-if with a twist ending, family-friendly.",
       "priority": 23,
-      "status": "queued",
+      "status": "skipped",
       "added": "2026-12-05",
       "by": "strategist",
-      "kind": "fantasy"
+      "kind": "fantasy",
+      "note": "2026-12-08: vague idea, no clear rule or gap (topic test 2)"
     },
     {
       "id": "cold-water-shock",
@@ -262,20 +283,24 @@
       "style": "stick-story",
       "angle": "Cold water shock: the first minute is the danger; float, control breathing, then swim. Source NOAA/RNLI.",
       "priority": 24,
-      "status": "queued",
+      "status": "skipped",
       "added": "2026-12-05",
-      "by": "strategist"
+      "by": "strategist",
+      "note": "2026-12-08: stick-story survival steps are outside the two lanes"
     },
     {
       "id": "moldy-food",
       "topic": "What happens if you accidentally eat moldy food?",
-      "style": "inside-out",
+      "style": "deep-dive",
       "angle": "most of the time your stomach acid and gut handle it; the real risk is mycotoxins and people with allergies; why you can't just cut off the fuzzy part on soft foods (check USDA moldy-food guidance)",
       "priority": 4,
       "status": "queued",
       "added": "2026-12-06",
       "by": "strategist",
-      "replanned": "2026-12-06: added; 'what happens if you eat moldy food' is a current high-view explainer topic and fits our best-performing body-science lane"
+      "replanned": "2026-12-08: two-lane plan + topic test (owner video study)",
+      "kind": "fact",
+      "why": "2026-12-08: lane 1: everyone has done it by accident; moved from inside-out to deep-dive",
+      "hook_idea": "You just ate a bite of moldy bread. Now what?"
     },
     {
       "id": "fantasy-time-thief",
@@ -286,7 +311,10 @@
       "priority": 25,
       "status": "queued",
       "added": "2026-12-07",
-      "by": "strategist"
+      "by": "strategist",
+      "why": "2026-12-08: lane 2: strange-rule world",
+      "hook_idea": "In this town, someone steals every Tuesday.",
+      "replanned": "2026-12-08: two-lane plan + topic test (owner video study)"
     },
     {
       "id": "fantasy-echo-lag",
@@ -297,7 +325,23 @@
       "priority": 25,
       "status": "queued",
       "added": "2026-12-07",
-      "by": "strategist"
+      "by": "strategist",
+      "why": "2026-12-08: lane 2: strange-rule world",
+      "hook_idea": "What if your echo answered a day late?",
+      "replanned": "2026-12-08: two-lane plan + topic test (owner video study)"
+    },
+    {
+      "id": "pudding-miles",
+      "topic": "The man who bought 12,000 pudding cups to fly free for life",
+      "style": "tall-tale",
+      "kind": "story",
+      "angle": "In 2000 engineer David Phillips spotted a Healthy Choice promo giving air miles per barcode; pudding cups were 25 cents, so he bought about 12,000 (~$3,000), got volunteers to peel labels in return for the pudding going to charity, and earned 1.25 million miles plus a tax write-off. Verify numbers with 2 sources.",
+      "priority": 3,
+      "status": "queued",
+      "added": "2026-12-08",
+      "by": "owner-video-study",
+      "why": "2026-12-08: lane 2(b): someone who outsmarted the system with an everyday thing, the strongest family in the study",
+      "hook_idea": "This man bought 12,000 pudding cups, and never ate one."
     }
   ]
 }

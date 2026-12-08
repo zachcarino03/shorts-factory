@@ -98,10 +98,13 @@ Unattended cloud run. Read `CLAUDE.md` first. No setup script needed (no renderi
    playbook growth note as confirmed or still unproven by our data. Never invent numbers.
 8. Commit `strategist: <date>` and push.
 
-## Content mix (owner, 2026-12-04; the scoreboard verdicts in step 3b override these proportions)
-- **Fantasy what-ifs: about 1 in 4 queued items** (`"kind": "fantasy"`). Cool, simple concepts a kid or adult gets in
-  one line: "What if your shadow quit?", "In this town, you can buy extra hours", "What if gravity took Sundays off?",
-  "In this town, lies turn into birds". Mostly `tall-tale` (cartoon people in a dressed 3D world) or `stick-story`.
-  Each needs a twist ending. Look for which fantasy hooks are trending on TikTok/YouTube Shorts in the trend step.
-- The rest stays true explainers/stories (fact-checked). Body/science is our best performer on YouTube so far: keep it
-  frequent.
+## Content mix: TWO LANES (decided 2026-12-08, replaces the six-style rotation)
+Why: one niche and one look per lane lets the platforms learn who to show us to ("Idea first" in the playbook).
+Every queued item is in one of these two lanes, about half each. Nothing else gets queued.
+- **Lane 1 "Why" (`deep-dive`):** the hidden reason behind an everyday thing people have felt, seen or used
+  (body, home, food, devices). Our steadiest format. `kind: "fact"`.
+- **Lane 2 "Stories" (`tall-tale`):** (a) "In this town / What if" worlds with one strange rule, `kind: "fantasy"`,
+  twist ending; (b) true stories of someone who outsmarted a system or was laughed at and turned out right
+  (like the Pepsi jet kid), `kind: "story"`, fact-checked. Our one hit (shadow quit) is this lane.
+- `night-file`, `paper-atlas`, `stick-story`, `inside-out`: don't queue them. Scoreboard verdicts now compare the
+  two lanes (and kinds inside lane 2). Review the split after 2026-12-22: keep both lanes or drop the weaker.

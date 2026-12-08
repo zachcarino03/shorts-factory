@@ -55,6 +55,8 @@ voice + Whisper models. It writes `~/.factory-env`; **every later shell command 
 ## The pipeline (summary; the full manual is `pipeline/SKILL.md` + `pipeline/styles/<style>/STYLE.md`)
 - Styles: `deep-dive` (3D body/science), `night-file` (3D mysteries), `tall-tale` (3D funny true stories),
   `inside-out` (2D what-happens-if), `stick-story` (survival steps), `paper-atlas` (history).
+  **Since 2026-12-08 only two are queued: `deep-dive` ("Why" lane) and `tall-tale` ("Stories" lane)** (see
+  `prompts/strategist.md` "Content mix"). The others stay in the repo but get no new videos.
 - New project: `bash bin/new-video.sh <style> <id>` → `videos/<id>/` (copied from the style's example).
 - Then: write `script.json` → `pipeline/scripts/py pipeline/scripts/voice.py videos/<id>` → `... words.py videos/<id>` →
   rewrite `src/shots.js` → in the project: `node tools/capture.mjs check` (must print CHECK OK) → `node tools/capture.mjs cues`

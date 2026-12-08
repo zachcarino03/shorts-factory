@@ -3,7 +3,7 @@
 ## Who I am
 - **Name:** The Why Show
 - **Handle:** @thewhyshow.tv (TikTok and Instagram)
-- **What I do, in one sentence:** 30-45 second animated answers to the "wait, why?" questions people actually wonder about: your body, weird history, unsolved mysteries, true stories too funny to be real, and what to do when things go wrong.
+- **What I do, in one sentence:** 35-50 second animated answers to the "wait, why?" questions people actually wonder about: your body, weird history, unsolved mysteries, true stories too funny to be real, and what to do when things go wrong.
 - **Who I am talking to:** curious people 16-35 scrolling at night who like learning something they can repeat to a friend tomorrow. No experts needed.
 - **What I sell:** nothing yet. The goal is follows and watch time.
 
