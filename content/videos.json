@@ -921,7 +921,7 @@
       "experiment": null,
       "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-07-goosebumps.mp4",
       "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-07-goosebumps.jpg",
-      "status": "ready",
+      "status": "review",
       "slot": null,
       "scheduled_for": null,
       "posted": null,
@@ -943,7 +943,8 @@
           "2020 shot mostly empty, mouse tiny"
         ],
         "date": "2026-12-08"
-      }
+      },
+      "review_request": "Owner (2026-12-08, 2nd pass): the first fix was too weak. All of these must be visibly solved: (1) 0-2.5 s: open on a clear subject doing something surprising (e.g. a close-up face or arm as the bumps pop up), not a skin texture with a '?!' sticker; (2) the LOOKS BIGGER and GOOSEBUMP labels must be readable on a phone; (3) the man just standing on a blank background (about 2-3 s, and the ending) needs action and a fuller frame; (4) the 2020 shot is mostly empty, with the mouse cut off at the edge. Keep the topic and facts."
     }
   ]
 }

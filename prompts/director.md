@@ -23,7 +23,8 @@ If a video has a `review_request`, do what it says as well as the checks below.
 4. **Fix it yourself** in `videos/<id>/src/shots.js` (and `script.json` only if the words are the problem; then redo
    voice + words). Then `node tools/capture.mjs check`, `cues`, `mix.py`, render, share copy, cover, `framecheck.sh`
    (same commands as `prompts/producer.md` steps 8-11), copy the new mp4 + jpg to the media repo and push it.
-   Run `review-sheet.sh` again and look. **One fix round per video.**
+   Run `review-sheet.sh` again and look. Go through your `found` list (and any `review_request`) one item at a time
+   against the NEW images: a bigger sticker on the same weak shot is not a fix. **One fix round per video.**
 5. **Decide.** No hard fail left → `status: "ready"` (only these go in the approval email). Still failing →
    `status: "rejected"`, and put the queue item back to `queued` with `note` saying what to do differently.
    Either way set `director`: `{"verdict": "passed"|"fixed"|"rejected", "found": ["..."], "date": "<date>"}`.
