@@ -126,7 +126,7 @@ export function dateStamp(line1, line2, p = 1, x = 90, y = 1240) {
   const n1 = Math.floor(line1.length * clamp(p * 1.6)), n2 = Math.floor(line2.length * clamp(p * 1.6 - 0.6));
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.shadowColor = 'rgba(0,0,0,0.8)'; ctx.shadowBlur = 12;
   ctx.font = `700 92px ${MONO}`; ctx.fillStyle = P.cream; ctx.fillText(line1.slice(0, n1), x, y);
-  ctx.font = `700 56px ${MONO}`; ctx.fillStyle = P.red; ctx.fillText(line2.slice(0, n2), x, y + 76);
+  ctx.font = `700 60px ${MONO}`; if (n2) { const w2 = ctx.measureText(line2.slice(0, n2)).width; ctx.shadowBlur = 0; ctx.fillStyle = P.red; rr(x - 14, y + 30, w2 + 28, 74, 10); ctx.fill(); } ctx.fillStyle = P.cream; ctx.fillText(line2.slice(0, n2), x, y + 88); ctx.shadowBlur = 12;
   ctx.shadowBlur = 0; if (p < 1 && Math.floor(p * 20) % 2 === 0) { ctx.fillStyle = P.cream; ctx.fillRect(x + (n2 ? ctx.measureText(line2.slice(0, n2)).width : (ctx.font = `700 92px ${MONO}`, ctx.measureText(line1.slice(0, n1)).width)) + 6, y + (n2 ? 18 : -56), 26, n2 ? 46 : 64); }
 }
 /** black redaction bars over text lines (for "the file says…") */

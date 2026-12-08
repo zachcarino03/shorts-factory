@@ -148,11 +148,15 @@ export function buildShots(E) {
   // 0 · cover + hook: the man glowing red against the seawall at dawn, push-in (title card on top for 0.75 s)
   const openShot = (lt, d, t, blit, o = {}) => {
     B.update(t, { note: o.note ?? 0.6 });
-    look(lerpV(V3(-1.25, 0.95, -1.25), V3(-0.95, 0.85, -0.8), eio(clamp(lt / (o.dur || d)))), V3(0, 0.66, B.WALL - 0.45)); render(MAN, { fov: 44 }); blit(); filmTop(t);
+    const k = o.loop ? eio(clamp(lt / (o.dur || d))) : eo(clamp(lt / 3.2));
+    look(lerpV(o.loop ? V3(-1.25, 0.95, -1.25) : V3(-2.1, 1.35, -2.3), V3(-0.95, 0.85, -0.8), k), V3(0, 0.66, B.WALL - 0.45)); render(MAN, { fov: 44 }); blit(); filmTop(t);
+    if (o.halo) halo(o.halo, t);
+  };
+  const halo = (a, t) => { { const [x, y] = toScreen(B.pocket()), r = 95 + 30 * Math.sin(t * 7), o = { halo: a }; ctx.save(); ctx.globalAlpha = o.halo; const g = ctx.createRadialGradient(x, y, 4, x, y, r * 2.2); g.addColorStop(0, 'rgba(255,240,190,0.95)'); g.addColorStop(0.35, 'rgba(255,214,120,0.45)'); g.addColorStop(1, 'rgba(255,200,100,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 2.2, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
   };
   { const nt = Wd('note', 0);
     add({ id: 'S01', at: 0, note: 'medium: the red man against the seawall at dawn, push-in; title card; the note glows in his pocket on "note"', draw(lt, d, t, blit) {
-      openShot(lt, d, t, blit, { note: 0.35 + 0.65 * seg(lt, nt - 0.2, nt + 0.3) });
+      openShot(lt, d, t, blit, { note: 1, halo: 0.55 + 0.45 * seg(lt, nt - 0.2, nt + 0.3) });
     } });
     cue(0.15, 'slide', { dur: 1.6, gain: 0.3 }); cue(nt, 'tock', { gain: 0.35 }); }
 
@@ -160,7 +164,7 @@ export function buildShots(E) {
   { const st = cut(1), sp = Wd('spot', 1) - st;
     add({ id: 'S02', at: st, note: 'macro on the trouser pocket, the glowing scrap; red circle on "spot"', draw(lt, d, t, blit) {
       B.update(t, { note: 1 }); const P = B.pocket();
-      look(lerpV(P.clone().add(V3(-0.95, 0.6, -0.9)), P.clone().add(V3(-0.7, 0.45, -0.62)), eio(lt / d)), P.clone().add(V3(0, 0.08, 0))); render(P, { fov: 38, aperture: 0.002, maxblur: 0.008 }); blit(); filmTop(t);
+      look(lerpV(P.clone().add(V3(-1.7, 0.75, -0.6)), P.clone().add(V3(-1.15, 0.55, -0.4)), eio(lt / d)), P.clone().add(V3(0, 0.08, 0))); render(P, { fov: 38, aperture: 0.002, maxblur: 0.008 }); blit(); filmTop(t); halo(1, t);
       if (lt > sp - 0.15) { const [x, y] = toScreen(P); K.redCircle(x, y, 150, 120, seg(lt, sp - 0.15, sp + 0.35)); }
     } });
     cue(st, 'whoosh', { gain: 0.4 }); cue(st + sp, 'slide', { dur: 0.5, gain: 0.35 }); }
@@ -333,7 +337,7 @@ export function buildShots(E) {
     // 15 · nobody knows: back to the opening frame (loops to the cover), STILL UNKNOWN stamp
     add({ id: 'S16', at: nb, note: 'back on the opening framing (loop): the red man at the seawall; STILL A MYSTERY stamp on "knows"', draw(lt, d, t, blit) {
       const kw = Wd('knows', 13) - nb;
-      openShot(lt, d, t, blit, { note: 0.6, dur: d + 3 });
+      openShot(lt, d, t, blit, { note: 0.6, dur: d + 3, loop: true });
       stamp('STILL A MYSTERY', 540, 300, seg(lt, kw, kw + 0.25), -0.08, 76);
     } });
     cue(nb, 'whoosh', { gain: 0.35 }); cue(Wd('knows', 13), 'slam'); }

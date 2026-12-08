@@ -161,7 +161,7 @@ export function beachDawn(Human, subjectMat) {
   return {
     scene, man, WALL, note,
     /** world position of the trouser pocket (for cameras and 2D marks) */
-    pocket() { man.leg.R.hip.updateMatrixWorld(true); return man.leg.R.hip.localToWorld(nAt.set(0.03, -0.1, 0.06)).clone(); },
+    pocket() { man.leg.R.hip.updateMatrixWorld(true); return man.leg.R.hip.localToWorld(nAt.set(0.088, -0.13, 0.02)).clone(); },
     update(t, o = {}) {
       for (let i = 0; i < pos.count; i++) { const x = base[i * 3], z = base[i * 3 + 2]; pos.setY(i, calmWave(x, z, t)); }
       pos.needsUpdate = true; seaG.computeVertexNormals();
