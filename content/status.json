@@ -41,12 +41,12 @@
   },
   "director": {
     "state": "working",
-    "step": 1,
+    "step": 4,
     "steps": 8,
-    "label": "Screening new videos",
-    "detail": "Why Do You Get Goosebumps? (2nd pass)",
+    "label": "Fixing the video",
+    "detail": "Goosebumps: new opening, fuller hero shots, lab shot, bigger labels",
     "video_id": "2026-12-07-goosebumps",
     "started": "2026-12-08T02:15:05Z",
-    "updated": "2026-12-08T02:15:05Z"
+    "updated": "2026-12-08T02:18:17Z"
   }
 }
