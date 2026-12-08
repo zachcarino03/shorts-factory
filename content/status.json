@@ -31,13 +31,13 @@
   },
   "approver": {
     "state": "idle",
-    "step": 1,
-    "steps": 1,
-    "label": "Emailed approval links for 2 videos",
-    "detail": "lost-in-woods (today 18:00), goosebumps (tomorrow 09:00)",
+    "step": 3,
+    "steps": 3,
+    "label": "Scheduled 2 approved videos in Buffer",
+    "detail": "lost-in-woods (Dec 8 18:00), goosebumps (Dec 9 09:00); approval email already sent today",
     "video_id": null,
-    "started": "2026-12-08T08:36:00+07:00",
-    "updated": "2026-12-08T08:36:00+07:00"
+    "started": "2026-12-08T12:35:00+07:00",
+    "updated": "2026-12-08T12:36:00+07:00"
   },
   "director": {
     "state": "idle",

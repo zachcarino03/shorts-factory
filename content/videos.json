@@ -860,13 +860,19 @@
         "Be Ready Utah (beready.utah.gov, Emergency Signaling): three of anything in a repeating sequence is an international sign of distress; three blasts of a whistle is a universal distress signal; a whistle carries further than a voice; use bright colours to be seen",
         "Field & Stream, 'What is the international emergency signal for distress': three blasts/shots/fires = distress"
       ],
-      "status": "ready",
-      "slot": null,
-      "scheduled_for": null,
+      "status": "scheduled",
+      "slot": "2026-12-08T18:00:00+07:00",
+      "scheduled_for": "2026-12-08T18:00:00+07:00",
       "posted": null,
       "tiktok_url": null,
       "instagram_url": null,
-      "notes": "Hook 'Lost in the woods? The worst thing you can do is keep wandering.' scored 84.2 (hookscore; 5 candidates + 2 rewrites; 'keep wandering' chosen over 'keep walking' to match USFS 'do not walk aimlessly'). Voice: chatterbox, am_fenrir (story voice), not kokoro-fallback. Narration came out 47.7 s; sped up 6% with ffmpeg atempo (pitch kept) and re-aligned with Whisper to 45.0 s. Search phrase 'lost in the woods' spoken (lines 1 and 15), on screen (title card), caption line 1, YouTube title. Last line 'So next time you're lost in the woods? Stop.' loops to the cover. QA: 2 rounds (STOP sign peeking in before its word, seated hiker floating above the log x2, whistle on the forehead instead of the mouth, trail blaze floating with no tree, small map pills/hiker; all fixed). framecheck PASS (luma 128, 0% dark). kit: added forest set (src/core/forest.js: parallax forest day/cloudy/dusk, top-down forestMap, dashed/circle paths, footprints, stop sign, whistle, sound arcs, log, trail sign, blaze, campfire, fern, mushroom, cloud), title-card overlay for stick-story (script.json title_card), and a caption-matcher fix (exact word before prefix, so 'three' no longer grabs 'threes'). Frame fill only 3: 3 close-ups of 16 shots; next stick-story should push in more."
+      "notes": "Hook 'Lost in the woods? The worst thing you can do is keep wandering.' scored 84.2 (hookscore; 5 candidates + 2 rewrites; 'keep wandering' chosen over 'keep walking' to match USFS 'do not walk aimlessly'). Voice: chatterbox, am_fenrir (story voice), not kokoro-fallback. Narration came out 47.7 s; sped up 6% with ffmpeg atempo (pitch kept) and re-aligned with Whisper to 45.0 s. Search phrase 'lost in the woods' spoken (lines 1 and 15), on screen (title card), caption line 1, YouTube title. Last line 'So next time you're lost in the woods? Stop.' loops to the cover. QA: 2 rounds (STOP sign peeking in before its word, seated hiker floating above the log x2, whistle on the forehead instead of the mouth, trail blaze floating with no tree, small map pills/hiker; all fixed). framecheck PASS (luma 128, 0% dark). kit: added forest set (src/core/forest.js: parallax forest day/cloudy/dusk, top-down forestMap, dashed/circle paths, footprints, stop sign, whistle, sound arcs, log, trail sign, blaze, campfire, fern, mushroom, cloud), title-card overlay for stick-story (script.json title_card), and a caption-matcher fix (exact word before prefix, so 'three' no longer grabs 'threes'). Frame fill only 3: 3 close-ups of 16 shots; next stick-story should push in more.",
+      "buffer_post_ids": {
+        "tiktok": "6b17973d94f7f1d40f7223e7",
+        "instagram": "6b17973d7206e7ff62081e33",
+        "youtube": "6b17973fee2d0d4882137fd2"
+      },
+      "approved": "approvals/2026-12-08.txt (owner button)"
     },
     {
       "id": "2026-12-07-goosebumps",
@@ -921,9 +927,9 @@
       "experiment": null,
       "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-07-goosebumps.mp4",
       "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-07-goosebumps.jpg",
-      "status": "ready",
-      "slot": null,
-      "scheduled_for": null,
+      "status": "scheduled",
+      "slot": "2026-12-09T09:00:00+07:00",
+      "scheduled_for": "2026-12-09T09:00:00+07:00",
       "posted": null,
       "tiktok_url": null,
       "instagram_url": null,
@@ -945,7 +951,13 @@
           "narration.wav was not in the repo, so the voice was regenerated with the same Chatterbox Michael settings; timings re-synced (40.2 s)"
         ],
         "date": "2026-12-08"
-      }
+      },
+      "buffer_post_ids": {
+        "tiktok": "6b179741e9a01f6c1ca18549",
+        "instagram": "6b179742eec48920d0eaaf70",
+        "youtube": "6b1797447206e7ff62082671"
+      },
+      "approved": "approvals/2026-12-08.txt (owner button)"
     },
     {
       "id": "2026-12-08-somerton-man",
