@@ -1,13 +1,13 @@
 {
   "producer": {
     "state": "working",
-    "step": 2,
+    "step": 6,
     "steps": 12,
-    "label": "Picked the topic",
-    "detail": "Somerton Man (night-file)",
+    "label": "Writing the script",
+    "detail": "Somerton Man: hook scored 79",
     "video_id": "2026-12-08-somerton-man",
     "started": "2026-12-08T02:07:51Z",
-    "updated": "2026-12-08T02:07:51Z"
+    "updated": "2026-12-08T02:10:29Z"
   },
   "strategist": {
     "state": "idle",
