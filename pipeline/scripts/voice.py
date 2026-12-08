@@ -17,6 +17,10 @@ the Kokoro "voice" as the channel's timbre. Energy per sentence: "energy_high" (
 sentence (hook + payoff) and any line marked "energy": "high"; "energy_low" (default 0.5) for the rest or lines marked
 "energy": "calm" (a number also works). Needs $CBX_PY (or ~/.faceless-shorts/cbx/bin/python) with chatterbox-tts; if it
 is missing or fails, it falls back to Kokoro and says so in lines.json ("engine": "kokoro-fallback").
+
+Emotional engine (2026-12-08, channel default): "engine": "qwen3", "speaker": "Aiden" voices each sentence with Qwen3-TTS
+CustomVoice, acting out the "emotion" direction on its lines (e.g. "Deadpan, trying not to laugh"). Needs $QWEN_PY (or
+~/.faceless-shorts/qwen/bin/python) with qwen-tts (or mlx-audio on Apple Silicon); falls back to Kokoro like Chatterbox.
 """
 import argparse, json, os, re, subprocess, sys, tempfile, urllib.request
 from pathlib import Path
@@ -119,6 +123,24 @@ def main():
                 print(f'chatterbox: {len(groups)} sentences, energy {hi}/{lo}', flush=True)
             except Exception as ex:
                 print(f'WARNING chatterbox failed ({ex}); falling back to Kokoro', flush=True); engine = 'kokoro-fallback'; takes = {}
+    if engine == 'qwen3':
+        py = os.environ.get('QWEN_PY') or str(HOME / 'qwen/bin/python')
+        base = S.get('emotion_base', 'Telling a story to a friend, natural and conversational, like a real person, not a narrator.')
+        with tempfile.TemporaryDirectory() as td:
+            items = []
+            for gi, g in enumerate(groups):
+                emo = [S['lines'][i]['emotion'] for i in g if S['lines'][i].get('emotion')]
+                if not emo: emo = ['Excited and hyped, hooking the listener.' if gi == 0 else 'Amused, landing the punchline.' if gi == len(groups) - 1 else '']
+                items.append({'text': ' '.join(S['lines'][i]['text'] for i in g), 'instruct': (' '.join(emo) + ' ' + base).strip()})
+            Path(td, 'job.json').write_text(json.dumps({'speaker': S.get('speaker', 'Aiden'), 'items': items}))
+            try:
+                if not Path(py).exists(): raise FileNotFoundError(py)
+                subprocess.run([py, str(Path(__file__).with_name('qwen_batch.py')), str(Path(td, 'job.json')), td], check=True, timeout=int(os.environ.get('QWEN_TIMEOUT', 2400)))
+                for gi in range(len(groups)):
+                    sr, w = wavfile.read(Path(td, f'{gi}.wav')); takes[gi] = trim(w.astype(np.float64) / 32768.0)
+                print(f'qwen3: {len(groups)} sentences, speaker {S.get("speaker", "Aiden")}', flush=True)
+            except Exception as ex:
+                print(f'WARNING qwen3 failed ({ex}); falling back to Kokoro', flush=True); engine = 'kokoro-fallback'; takes = {}
     out = [np.zeros(int(S.get('lead', 0.4) * SR))]; t = len(out[0]) / SR; lines = [None] * len(S['lines'])
     for gi, g in enumerate(groups):
         x = takes[gi] if gi in takes else say(' '.join(S['lines'][i]['text'] for i in g))

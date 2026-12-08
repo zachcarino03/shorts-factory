@@ -29,9 +29,13 @@ For research, 2 good sources per fact is enough. Quality bar stays the same: nev
    conversational, ~95-125 words (35-50 s), the six beats from the playbook's "Idea first" section in order (surprise
    first, stakes, problem, twist, answer only at the end, last line loops into the first);
    one line per cut with `caps` chunks (1-3 words, one `*`yellow word, words that are actually spoken). Voice: `channel.json` `voice_by_kind` (fantasy what-ifs and
-   tall-tale/stick-story stories → `fantasy`/`story` voice, everything else → `default`). Speed and
-   the expressive settings from `channel.json`: put `"engine": "chatterbox"`, `energy_high`, `energy_low` in script.json, and
-   mark the hook, the twist/reveal and the payoff lines `"energy": "high"` (the rest stay calm). After voice.py, check
+   tall-tale/stick-story stories → `fantasy`/`story` voice, everything else → `default`; this Kokoro voice is only the
+   fallback). **Emotional voice (owner's pick 2026-12-08):** put `"engine": "qwen3"`, `"speaker": "Aiden"`, `"speed": 1.0`
+   in script.json and give EVERY line an `"emotion"`: a short acting direction for how a real person would say it to a
+   friend ("Wide-eyed and excited, letting you in on a secret", "Deadpan, trying not to laugh", "Speaking as a kid
+   lying, fake-confident", "Nervous, small voice", "Totally shocked, then cracking up laughing"). Change it line to line:
+   hype on the hook, tension before the twist, real surprise on the reveal, a grin on the payoff. Never one flat tone.
+   Qwen speaks slower than Kokoro: if the total runs past 50 s, cut words, don't speed up. After voice.py, check
    `data/lines.json` `engine`: if it says kokoro-fallback, note it in the video's `notes`. Add `sources`.
 7. **Voice + timing.** `source ~/.factory-env && pipeline/scripts/py pipeline/scripts/voice.py videos/<id> && pipeline/scripts/py pipeline/scripts/words.py videos/<id>`.
    Read `data/words.txt` to place shots on words.

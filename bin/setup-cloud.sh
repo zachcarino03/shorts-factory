@@ -48,11 +48,24 @@ elif command -v uv >/dev/null; then
 fi
 [ $CBX_OK = 1 ] && log "chatterbox ok ($CBX)" || log "chatterbox MISSING: videos will use the Kokoro voice"
 
+# Emotional voice (Qwen3-TTS CustomVoice "Aiden", Apache-2.0; added 2026-12-08, owner's pick). Per-sentence emotion.
+# Optional: if any step fails, voice.py falls back to Kokoro. ~3.5 GB model; CPU takes ~5 min per video.
+QW="$HOME/.faceless-shorts/qwen"; QW_OK=0
+if [ -x "$QW/bin/python" ] && "$QW/bin/python" -c "import qwen_tts, scipy" 2>/dev/null; then QW_OK=1
+elif command -v uv >/dev/null; then
+  t 120 uv venv -q -p 3.12 "$QW" >/dev/null 2>&1
+  if [ "$(uname)" = Linux ]; then t 600 uv pip install -q -p "$QW" torch torchaudio --index-url https://download.pytorch.org/whl/cpu >/dev/null 2>&1; fi
+  t 600 uv pip install -q -p "$QW" qwen-tts scipy >/dev/null 2>&1
+  t 1200 "$QW/bin/python" -c "from qwen_tts import Qwen3TTSModel; Qwen3TTSModel.from_pretrained('Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice', device_map='cpu')" >/dev/null 2>&1 && QW_OK=1
+fi
+[ $QW_OK = 1 ] && log "qwen3-tts ok ($QW)" || log "qwen3-tts MISSING: videos will use the Kokoro voice"
+
 GPU=0; [ "$(uname)" = Darwin ] && GPU=1
 {
   echo "export PATH=\"$B:\$PATH\""
   echo "export CHROME=\"$CH\""
   [ $CBX_OK = 1 ] && echo "export CBX_PY=\"$CBX/bin/python\""
+  [ $QW_OK = 1 ] && echo "export QWEN_PY=\"$QW/bin/python\""
   if [ $GPU = 0 ]; then echo 'export SOFTWARE_GL=1'; echo "export QS='&res=0.6&aa=0&shadow=1024'"; echo 'export FPS=24'; fi
 } > "$HOME/.factory-env"
 log "wrote ~/.factory-env"
