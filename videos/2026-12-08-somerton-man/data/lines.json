@@ -1,0 +1,92 @@
+{
+ "duration": 43.451,
+ "voice": "am_michael",
+ "speed": 1.0,
+ "engine": "chatterbox",
+ "lines": [
+  {
+   "i": 0,
+   "text": "In nineteen forty-eight, this man had a note",
+   "start": 0.4,
+   "end": 3.14
+  },
+  {
+   "i": 1,
+   "text": "in a secret pocket you'd never spot.",
+   "start": 3.23,
+   "end": 5.198
+  },
+  {
+   "i": 2,
+   "text": "He's found on a beach in Adelaide, in a suit and tie,",
+   "start": 5.518,
+   "end": 8.308
+  },
+  {
+   "i": 3,
+   "text": "no wallet, no name, the tags cut off his clothes.",
+   "start": 8.478,
+   "end": 11.472
+  },
+  {
+   "i": 4,
+   "text": "Months later, police find the hidden pocket.",
+   "start": 11.792,
+   "end": 14.421
+  },
+  {
+   "i": 5,
+   "text": "Inside, a rolled-up scrap of paper: Tamam Shud.",
+   "start": 14.741,
+   "end": 18.142
+  },
+  {
+   "i": 6,
+   "text": "Persian for: it is finished.",
+   "start": 18.462,
+   "end": 20.608
+  },
+  {
+   "i": 7,
+   "text": "It was torn from a poetry book,",
+   "start": 20.928,
+   "end": 22.778
+  },
+  {
+   "i": 8,
+   "text": "and in the back of that book, a code.",
+   "start": 23.048,
+   "end": 24.978
+  },
+  {
+   "i": 9,
+   "text": "Nobody has ever cracked it.",
+   "start": 25.298,
+   "end": 27.525
+  },
+  {
+   "i": 10,
+   "text": "For seventy years, nobody even knew who the Somerton Man was.",
+   "start": 27.845,
+   "end": 31.566
+  },
+  {
+   "i": 11,
+   "text": "Then in twenty twenty-two, DNA from his hair named him:",
+   "start": 31.886,
+   "end": 35.586
+  },
+  {
+   "i": 12,
+   "text": "Carl Webb, an engineer from Melbourne.",
+   "start": 35.796,
+   "end": 38.213
+  },
+  {
+   "i": 13,
+   "text": "But how he died, and what that note meant? Nobody knows.",
+   "start": 38.533,
+   "end": 41.951
+  }
+ ]
+}

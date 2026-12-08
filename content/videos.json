@@ -946,6 +946,73 @@
         ],
         "date": "2026-12-08"
       }
+    },
+    {
+      "id": "2026-12-08-somerton-man",
+      "title": "What Was in the Somerton Man's Secret Pocket?",
+      "style": "night-file",
+      "topic": "The man on the beach with a secret code in his pocket",
+      "kind": "mystery",
+      "created": "2026-12-08",
+      "duration_s": 43.5,
+      "file": "out/2026-12-08-somerton-man.mp4",
+      "caption": "The Somerton Man mystery: in 1948 a man was found on a beach with a note in a secret pocket you'd never spot.\n\nHe had no wallet, no ID, and the tags on his clothes were cut off. Months later police found a tiny pocket sewn inside his trousers. Rolled up in it was a scrap that said \"Tamam Shud,\" Persian for \"it is finished,\" torn from a book of poems. And when that book turned up, there was a code pencilled in the back. Nobody's cracked it. I've stared at those letters way too long.\n\nIn 2022, DNA from his hair finally named him: Carl \"Charles\" Webb, an engineer from Melbourne. But how he died? Still an unsolved mystery.\n\nFollow for more.",
+      "hashtags": [
+        "thewhyshow",
+        "explained",
+        "didyouknow",
+        "learnontiktok",
+        "somertonman",
+        "tamamshud",
+        "unsolvedmystery"
+      ],
+      "hashtags_ig": [
+        "somertonman",
+        "tamamshud",
+        "unsolvedmystery",
+        "truecrimeaustralia",
+        "coldcase"
+      ],
+      "youtube_title": "Somerton Man Mystery: What Was in His Secret Pocket?",
+      "youtube_description": "The Somerton Man mystery: a man found on an Adelaide beach in 1948 with a hidden note reading 'Tamam Shud', a code nobody has cracked, and a DNA name in 2022.",
+      "hashtags_yt": [
+        "shorts",
+        "somertonman",
+        "unsolvedmystery"
+      ],
+      "youtube_url": null,
+      "hook_score": 79.3,
+      "quality": {
+        "hook_first_second": 4,
+        "voice_energy": 4,
+        "frame_fill": 4,
+        "brightness": 5,
+        "angle_variety": 4,
+        "title_card": 4,
+        "visual_change_rate": 4,
+        "subject_clear": 4,
+        "story_payoff": 4,
+        "caption_readability": 5,
+        "background_calm": 4,
+        "sound_design": 3,
+        "style_polish": 3,
+        "fact_confidence": 5
+      },
+      "experiment": null,
+      "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-08-somerton-man.mp4",
+      "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-08-somerton-man.jpg",
+      "status": "review",
+      "slot": null,
+      "scheduled_for": null,
+      "posted": null,
+      "tiktok_url": null,
+      "instagram_url": null,
+      "sources": [
+        "BBC News, 'Mystery of Australia's Somerton Man solved after 70 years, researcher says' (27 July 2022): body found against a seawall on Somerton Beach, Adelaide, 1 December 1948; suit and tie; no wallet, no cash, no ID; tags on his suit cut off; suspected poisoning; torn scrap reading 'Tamam Shud', meaning 'it's finished'; code in the book never deciphered; buried 1949 as 'the unknown man'; Derek Abbott and Colleen Fitzpatrick used DNA from hairs in the plaster bust to name him Carl Webb, Melbourne-born electrical engineer (b. 1905)",
+        "ABC News, 'SA Police report to coroner into Somerton Man case complete very soon' (5 July 2026): found on Somerton Beach on December 1, 1948; 'Tamam Shud' scrap in his pocket torn from a book of Persian poetry; series of letters in the back of the same book still unexplained; DNA from hairs in the bust identified Carl 'Charles' Webb in 2022; police coronial report still pending; cause of death very unlikely ever to be determined",
+        "Wikipedia, 'Somerton Man': the 'Tamam Shud' scrap was found months later in a fob pocket sewn within the trouser pocket, torn from the final page of a copy of the Rubaiyat of Omar Khayyam; the book was handed in after a police appeal, with pencilled letters (the code) in the back; SA Police and Forensic Science SA have not formally verified the identification"
+      ],
+      "notes": "Hook 'In nineteen forty-eight, this man had a note in a secret pocket you'd never spot.' scored 79.3 (round 3; earlier bests 47.0, 60.4). Voice: chatterbox (not kokoro-fallback), am_michael, hook/reveal/payoff lines high energy. Search phrase 'Somerton Man' spoken (line 11), on screen ('THE SOMERTON MAN') and in the caption's first line. Bright dawn-beach look instead of night (framecheck avg luma 117, 0% dark frames; Mary Celeste was 45). Ending says identity named by DNA (researchers, 2022), cause of death unknown; does not claim police/coroner confirmation (still pending per ABC July 2026). Code letters shown are the published police scan lines. QA: 2 rounds (3D sky was black: sky dome beyond camera far plane; pocket macro too tight; low-contrast labels on wall/sky; blank desk at 8.5 s; scrap text overflowed). Known minor: the man's bent-knee foot sinks into the sand and reads as a small red bump on the opening/closing frames. Render: 1043 frames in 175 s. kit: added beachDawn() + skyDome() to night-file sets3d.js and the title card to night-file captions.js/main.js."
     }
   ]
 }

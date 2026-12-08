@@ -1,13 +1,13 @@
 {
   "producer": {
-    "state": "working",
-    "step": 10,
+    "state": "idle",
+    "step": 12,
     "steps": 12,
-    "label": "Rendering the video",
-    "detail": "43 s, 16 shots (night-file)",
+    "label": "Made a video: What Was in the Somerton Man's Secret Pocket?",
+    "detail": "night-file, 43 s, review",
     "video_id": "2026-12-08-somerton-man",
     "started": "2026-12-08T02:07:51Z",
-    "updated": "2026-12-08T02:21:55Z"
+    "updated": "2026-12-08T02:25:55Z"
   },
   "strategist": {
     "state": "idle",
