@@ -139,7 +139,7 @@ function reports() {
 }
 const PERSONA = {
   producer: { name: 'Producer', icon: '🎬', bg: '#FFD43B' }, strategist: { name: 'Strategist', icon: '📈', bg: '#4FD1E8' },
-  reporter: { name: 'Reporter', icon: '📬', bg: '#F07BA0' }, scheduler: { name: 'Scheduler', icon: '📅', bg: '#6DBE45' }, approver: { name: 'Approver', icon: '✅', bg: '#6DBE45' },
+  reporter: { name: 'Reporter', icon: '📬', bg: '#F07BA0' }, scheduler: { name: 'Scheduler', icon: '📅', bg: '#6DBE45' }, approver: { name: 'Approver', icon: '✅', bg: '#6DBE45' }, director: { name: 'Director', icon: '🎬', bg: '#F5C542' },
   posted: { name: 'The Why Show', icon: '?', bg: '#16233A', fg: '#FFD43B' }, owner: { name: 'You', icon: '★', bg: '#CDB58A' }, setup: { name: 'Claude', icon: '✳', bg: '#E4E9EF' },
 };
 const av = (k) => { const p = PERSONA[k] || PERSONA.setup; return `<span class="ava" style="background:${p.bg};color:${p.fg || '#16233A'}" aria-hidden="true">${p.icon}</span>`; };
@@ -151,7 +151,7 @@ function nextRun(crons) {
 const until = (d) => { if (!d) return ''; const m = Math.round((d - Date.now()) / 60000); return m < 60 ? `in ${m} min` : `in ${Math.floor(m / 60)} h ${m % 60} min`; };
 const clock = (d) => d ? d.toLocaleTimeString('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' }) : '';
 function agentCards(compact) {
-  return `<div class="agents">${['producer', 'strategist', 'reporter', 'approver'].filter((k) => S.agents[k]).map((k) => {
+  return `<div class="agents">${['director', 'producer', 'strategist', 'reporter', 'approver'].filter((k) => S.agents[k]).map((k) => {
     const a = S.agents[k] || {}, st = (S.status || {})[k] || {}, last = S.lastRuns[k], nx = nextRun(a.cron_utc);
     const fresh = st.updated && Date.now() - new Date(st.updated) < 3 * 3600e3;
     const state = st.state === 'working' && fresh ? 'working' : st.state === 'failed' ? 'failed' : 'idle';

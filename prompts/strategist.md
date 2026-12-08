@@ -51,7 +51,17 @@ Unattended cloud run. Read `CLAUDE.md` first. No setup script needed (no renderi
    length vs views; posting time if known. Note anything surprising. Small samples: say so, don't over-fit.
 3. **Write `content/insights.md`**: a new dated section at the top, 5-10 bullets, plain language, ending with
    "Next week: ..." (the mix of styles you'll queue and why).
-4. **Refill the queue** so there are at least 8 `queued` items (4 days at 2/day). Follow insights: early on rotate all six
+3b. **Decide (mandatory, every day).** `python3 bin/scoreboard.py`, then act on it. Numbers beat the old list:
+   - **hits** (3x the median on any network): queue 2 follow-ups that reuse what made it work (same idea shape, hook shape,
+     style) with a NEW topic, priority 1-2.
+   - **MORE** style or kind: about half of the queue. **KEEP**: the rest. **TEST** (under 3 videos): one at a time until it has 3.
+   - **CUT** style or kind: mark its queued items `skipped` (note: the numbers). At most one retest every 2 weeks.
+   - **flops**: write in insights what they share (topic type, hook shape, opening picture) and don't queue that again.
+   - **blocked_networks**: say it plainly in insights; never change topics because of them.
+   - Every `queued` item gets a `why` (one line citing a number, a competitor outlier or a trend) and a `hook_idea`.
+     No `why` → remove it. The 4-changes-a-day limit in 1c does not apply to this step.
+   - Add a "Verdicts" bullet at the top of today's insights: what we do more of, what we dropped, and why.
+4. **Refill the queue** with FRESH ideas so there are 6-8 `queued` items (short on purpose, so new results can change the plan). Follow insights: early on rotate all six
    styles evenly; once there's data, ~70% top-two styles, ~30% others, at least one wildcard a week. Topics must be
    fact-checkable, evergreen or timely-but-safe, not something already in `videos.json`/the queue. Each item gets a
    specific `angle` (the surprising fact or twist). `"by": "strategist"`. Re-prioritise existing items if insights say so.
@@ -80,7 +90,7 @@ Unattended cloud run. Read `CLAUDE.md` first. No setup script needed (no renderi
    playbook growth note as confirmed or still unproven by our data. Never invent numbers.
 8. Commit `strategist: <date>` and push.
 
-## Content mix (owner, 2026-12-04)
+## Content mix (owner, 2026-12-04; the scoreboard verdicts in step 3b override these proportions)
 - **Fantasy what-ifs: about 1 in 4 queued items** (`"kind": "fantasy"`). Cool, simple concepts a kid or adult gets in
   one line: "What if your shadow quit?", "In this town, you can buy extra hours", "What if gravity took Sundays off?",
   "In this town, lies turn into birds". Mostly `tall-tale` (cartoon people in a dressed 3D world) or `stick-story`.

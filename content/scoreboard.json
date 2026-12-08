@@ -1,0 +1,192 @@
+{
+  "updated": "2026-12-08",
+  "network_medians": {
+    "instagram": 141,
+    "youtube": 1202
+  },
+  "blocked_networks": [
+    "tiktok"
+  ],
+  "styles": {
+    "deep-dive": {
+      "videos": 3,
+      "median_score": 1.02,
+      "verdict": "KEEP"
+    },
+    "inside-out": {
+      "videos": 1,
+      "median_score": 1.0,
+      "verdict": "TEST"
+    },
+    "night-file": {
+      "videos": 1,
+      "median_score": 0.05,
+      "verdict": "TEST"
+    },
+    "paper-atlas": {
+      "videos": 1,
+      "median_score": 0.98,
+      "verdict": "TEST"
+    },
+    "stick-story": {
+      "videos": 1,
+      "median_score": 1.07,
+      "verdict": "TEST"
+    },
+    "tall-tale": {
+      "videos": 2,
+      "median_score": 4.05,
+      "verdict": "TEST"
+    }
+  },
+  "kinds": {
+    "fact": {
+      "videos": 8,
+      "median_score": 0.99,
+      "verdict": "KEEP"
+    },
+    "fantasy": {
+      "videos": 1,
+      "median_score": 7.64,
+      "verdict": "TEST"
+    }
+  },
+  "hits": [
+    {
+      "id": "2026-12-04-fantasy-shadow-quit",
+      "title": "What If Your Shadow Quit?",
+      "style": "tall-tale",
+      "kind": "fantasy",
+      "score": 7.64,
+      "best": {
+        "instagram": 14.3,
+        "youtube": 1.0
+      }
+    }
+  ],
+  "flops": [
+    {
+      "id": "2026-12-02-eiffel-tower-sold",
+      "title": "The Man Who Sold The Eiffel Tower",
+      "style": "tall-tale",
+      "kind": "fact",
+      "score": 0.46,
+      "best": {
+        "instagram": 0.0,
+        "youtube": 0.9
+      }
+    },
+    {
+      "id": "2026-12-02-mary-celeste",
+      "title": "The Ship That Sailed On Without Its Crew",
+      "style": "night-file",
+      "kind": "fact",
+      "score": 0.05,
+      "best": {
+        "instagram": 0.0,
+        "youtube": 0.1
+      }
+    }
+  ],
+  "videos": [
+    {
+      "id": "2026-12-04-fantasy-shadow-quit",
+      "title": "What If Your Shadow Quit?",
+      "style": "tall-tale",
+      "kind": "fantasy",
+      "score": 7.64,
+      "best": {
+        "instagram": 14.3,
+        "youtube": 1.0
+      }
+    },
+    {
+      "id": "2026-12-05-no-sleep",
+      "title": "What Happens If You Never Sleep?",
+      "style": "deep-dive",
+      "kind": "fact",
+      "score": 1.19,
+      "best": {
+        "instagram": 1.0,
+        "youtube": 1.4
+      }
+    },
+    {
+      "id": "2026-12-03-rip-current",
+      "title": "Stop Fighting a Rip Current",
+      "style": "stick-story",
+      "kind": "fact",
+      "score": 1.07,
+      "best": {
+        "instagram": 1.1,
+        "youtube": 1.0
+      }
+    },
+    {
+      "id": "2026-12-01-brain-freeze",
+      "title": "Why Does Ice Cream Give You Brain Freeze?",
+      "style": "deep-dive",
+      "kind": "fact",
+      "score": 1.02,
+      "best": {
+        "instagram": 1.0,
+        "youtube": 1.0
+      }
+    },
+    {
+      "id": "2026-12-04-static-shock",
+      "title": "Why Do Doorknobs Zap You in Winter?",
+      "style": "inside-out",
+      "kind": "fact",
+      "score": 1.0,
+      "best": {
+        "instagram": 1.2,
+        "youtube": 0.8
+      }
+    },
+    {
+      "id": "2026-12-03-emu-war",
+      "title": "How 20,000 Emus Beat the Australian Army",
+      "style": "paper-atlas",
+      "kind": "fact",
+      "score": 0.98,
+      "best": {
+        "instagram": 1.0,
+        "youtube": 1.0
+      }
+    },
+    {
+      "id": "2026-12-01-swallow-gum",
+      "title": "What Happens If You Swallow Gum?",
+      "style": "deep-dive",
+      "kind": "fact",
+      "score": 0.97,
+      "best": {
+        "instagram": 0.9,
+        "youtube": 1.0
+      }
+    },
+    {
+      "id": "2026-12-02-eiffel-tower-sold",
+      "title": "The Man Who Sold The Eiffel Tower",
+      "style": "tall-tale",
+      "kind": "fact",
+      "score": 0.46,
+      "best": {
+        "instagram": 0.0,
+        "youtube": 0.9
+      }
+    },
+    {
+      "id": "2026-12-02-mary-celeste",
+      "title": "The Ship That Sailed On Without Its Crew",
+      "style": "night-file",
+      "kind": "fact",
+      "score": 0.05,
+      "best": {
+        "instagram": 0.0,
+        "youtube": 0.1
+      }
+    }
+  ]
+}

@@ -46,5 +46,16 @@
     "active": true,
     "url": "https://claude.ai/code/routines/trig_01JXvfpY4k3vQS2irUf7bFT4",
     "model": "Haiku"
+  },
+  "director": {
+    "name": "Director",
+    "does": "The team lead: watches every new video, fixes or rejects it before you're asked to approve.",
+    "when": "12:00 and 18:00",
+    "cron_utc": [
+      "0 5 * * *",
+      "0 11 * * *"
+    ],
+    "active": true,
+    "model": "Sonnet"
   }
 }

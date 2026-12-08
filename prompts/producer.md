@@ -34,7 +34,7 @@ For research, 2 good sources per fact is enough. Quality bar stays the same: nev
    `data/lines.json` `engine`: if it says kokoro-fallback, note it in the video's `notes`. Add `sources`.
 7. **Voice + timing.** `source ~/.factory-env && pipeline/scripts/py pipeline/scripts/voice.py videos/<id> && pipeline/scripts/py pipeline/scripts/words.py videos/<id>`.
    Read `data/words.txt` to place shots on words.
-8. **Shots.** Rewrite `videos/<id>/src/shots.js`: one shot per line (or two for long lines), the camera/animation always
+8. **Shots.** First 1.5 s: something surprising already moving, never a texture, an empty background or someone just standing. Rewrite `videos/<id>/src/shots.js`: one shot per line (or two for long lines), the camera/animation always
    moving, reveals on their words, labels/pills off faces and out of the caption zone. **Shot 1 opens on a title card**
    (playbook "Title-card cover"): the hook question big over the most striking image for ~0.6 s, then fade to the normal
    captions. If the kit has no title-card overlay yet, build one in the caption look and save it to the kit (8b). Reuse the kit; add components in
@@ -67,7 +67,7 @@ For research, 2 good sources per fact is enough. Quality bar stays the same: nev
     (Playbook "Growth and monetization notes": put ONE plain search phrase for the topic in the spoken script, on screen
     once, and the caption's first line, and early in `youtube_title`; hashtags are specific topic tags, never `#fyp`/`#viral`; the last line should loop back to the hook; the payoff must deliver what the hook promised.)
     `hashtags_ig` (Instagram: max 5, most specific first), `youtube_title` (YouTube Shorts title: max 70 chars, the hook
-    as a question, e.g. "Where Did Everyone on the Mary Celeste Go?"), `hashtags_yt` (YouTube: `shorts` + 2 topic tags), `hook_score`, `quality` (the checklist scores), `experiment` (or null), `media_url`, `cover_url`, sources, `"status": "ready"`. Queue item →
+    as a question, e.g. "Where Did Everyone on the Mary Celeste Go?"), `hashtags_yt` (YouTube: `shorts` + 2 topic tags), `hook_score`, `quality` (the checklist scores), `experiment` (or null), `media_url`, `cover_url`, sources, `"status": "review"` (the Director checks it and only then marks it `ready`), and `kind` copied from the queue item. Queue item →
     `done`. Commit `producer: <id>` (the project folder, out/<id>.mp4, out/<id>.jpg, content/) and push.
 
 Budget: if you're past ~2.5 hours, ship what you have only if QA passed; otherwise mark failed with the reason.

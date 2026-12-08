@@ -9,6 +9,9 @@ Unattended cloud run. Read `CLAUDE.md` first. Pull latest `main`.
    - **Made in the last 24 h** and anything that **failed** (with the reason, in one line).
    - **Numbers** (only from real snapshots): total views since yesterday per platform (TikTok, Instagram, YouTube), top 3 videos, followers / subscribers per platform. If the last scrape
      errored, say "couldn't read stats today" instead of numbers.
+   - **Director**: videos it fixed or rejected since yesterday (one line each, from `director`). If any video has sat in
+     `review` for over 24 h, say the Director didn't run.
+   - **Decisions**: the "Verdicts" bullet from the newest insights (what we're doing more of, what we dropped).
    - **What's working**: the top 3 bullets from the newest insights section.
    - **Up next**: the next 4 queued topics with their style.
    - Keep it under ~250 words. Friendly, no jargon.
