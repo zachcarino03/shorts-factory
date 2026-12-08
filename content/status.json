@@ -1,13 +1,13 @@
 {
   "producer": {
-    "state": "idle",
-    "step": 12,
+    "state": "working",
+    "step": 2,
     "steps": 12,
-    "label": "Made a video: Why Do You Get Goosebumps?",
-    "detail": "inside-out, 40 s, ready",
-    "video_id": "2026-12-07-goosebumps",
-    "started": "2026-12-07T08:08:07Z",
-    "updated": "2026-12-07T08:17:24Z"
+    "label": "Picked the topic",
+    "detail": "Somerton Man (night-file)",
+    "video_id": "2026-12-08-somerton-man",
+    "started": "2026-12-08T02:07:51Z",
+    "updated": "2026-12-08T02:07:51Z"
   },
   "strategist": {
     "state": "idle",
