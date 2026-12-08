@@ -1001,7 +1001,7 @@
       "experiment": null,
       "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-08-somerton-man.mp4",
       "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-08-somerton-man.jpg",
-      "status": "review",
+      "status": "ready",
       "slot": null,
       "scheduled_for": null,
       "posted": null,
@@ -1012,7 +1012,17 @@
         "ABC News, 'SA Police report to coroner into Somerton Man case complete very soon' (5 July 2026): found on Somerton Beach on December 1, 1948; 'Tamam Shud' scrap in his pocket torn from a book of Persian poetry; series of letters in the back of the same book still unexplained; DNA from hairs in the bust identified Carl 'Charles' Webb in 2022; police coronial report still pending; cause of death very unlikely ever to be determined",
         "Wikipedia, 'Somerton Man': the 'Tamam Shud' scrap was found months later in a fob pocket sewn within the trouser pocket, torn from the final page of a copy of the Rubaiyat of Omar Khayyam; the book was handed in after a police appeal, with pencilled letters (the code) in the back; SA Police and Forensic Science SA have not formally verified the identification"
       ],
-      "notes": "Hook 'In nineteen forty-eight, this man had a note in a secret pocket you'd never spot.' scored 79.3 (round 3; earlier bests 47.0, 60.4). Voice: chatterbox (not kokoro-fallback), am_michael, hook/reveal/payoff lines high energy. Search phrase 'Somerton Man' spoken (line 11), on screen ('THE SOMERTON MAN') and in the caption's first line. Bright dawn-beach look instead of night (framecheck avg luma 117, 0% dark frames; Mary Celeste was 45). Ending says identity named by DNA (researchers, 2022), cause of death unknown; does not claim police/coroner confirmation (still pending per ABC July 2026). Code letters shown are the published police scan lines. QA: 2 rounds (3D sky was black: sky dome beyond camera far plane; pocket macro too tight; low-contrast labels on wall/sky; blank desk at 8.5 s; scrap text overflowed). Known minor: the man's bent-knee foot sinks into the sand and reads as a small red bump on the opening/closing frames. Render: 1043 frames in 175 s. kit: added beachDawn() + skyDome() to night-file sets3d.js and the title card to night-file captions.js/main.js."
+      "notes": "Hook 'In nineteen forty-eight, this man had a note in a secret pocket you'd never spot.' scored 79.3 (round 3; earlier bests 47.0, 60.4). Voice: chatterbox (not kokoro-fallback), am_michael, hook/reveal/payoff lines high energy. Search phrase 'Somerton Man' spoken (line 11), on screen ('THE SOMERTON MAN') and in the caption's first line. Bright dawn-beach look instead of night (framecheck avg luma 117, 0% dark frames; Mary Celeste was 45). Ending says identity named by DNA (researchers, 2022), cause of death unknown; does not claim police/coroner confirmation (still pending per ABC July 2026). Code letters shown are the published police scan lines. QA: 2 rounds (3D sky was black: sky dome beyond camera far plane; pocket macro too tight; low-contrast labels on wall/sky; blank desk at 8.5 s; scrap text overflowed). Known minor: the man's bent-knee foot sinks into the sand and reads as a small red bump on the opening/closing frames. Render: 1043 frames in 175 s. kit: added beachDawn() + skyDome() to night-file sets3d.js and the title card to night-file captions.js/main.js. Director 2026-12-08: fixed (opening push-in + glow, note moved to the hip, readable date pills); re-rendered, audio track reused from the producer mix (cues/timing unchanged); framecheck PASS avg luma 118, -14.3 LUFS.",
+      "director": {
+        "verdict": "fixed",
+        "found": [
+          "Opening: ~3 s of the figure sitting still, only captions changing -> now a fast push-in from wide with the note glowing and pulsing from frame 0",
+          "The glowing note sat at the mannequin's crotch and the 'secret pocket' macro framed the crotch (reads as a crude joke) -> note moved to the outer right hip, pocket shot re-framed side-on with a glow halo",
+          "Date-stamp sub-lines (SOMERTON BEACH, NO NAME, DNA FROM HIS HAIR) were small red text on a dark sky, unreadable -> cream text on a red pill (kit fixed too)",
+          "Minor, left as is: 1.6 s still on the hair microscope at 33 s (under the 3 s limit); bent-knee foot bump"
+        ],
+        "date": "2026-12-08"
+      }
     }
   ]
 }

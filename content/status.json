@@ -40,13 +40,13 @@
     "updated": "2026-12-08T08:36:00+07:00"
   },
   "director": {
-    "state": "working",
-    "step": 1,
+    "state": "idle",
+    "step": 8,
     "steps": 8,
-    "label": "Screening new videos",
-    "detail": "What Was in the Somerton Man's Secret Pocket?",
+    "label": "Fixed and passed 1 video",
+    "detail": "What Was in the Somerton Man's Secret Pocket? -> ready",
     "video_id": "2026-12-08-somerton-man",
     "started": "2026-12-08T05:02:23.951573Z",
-    "updated": "2026-12-08T05:02:23.951573Z"
+    "updated": "2026-12-08T05:12:53Z"
   }
 }
