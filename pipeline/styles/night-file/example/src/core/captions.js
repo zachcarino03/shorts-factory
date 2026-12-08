@@ -47,3 +47,25 @@ export function drawCaption(t) {
   let left = n; const shown = c.words.map((w) => { const k = Math.max(0, Math.min(w.txt.length, left)); left -= w.txt.length + 1; return { ...w, txt: w.txt.slice(0, k) }; }).filter((w) => w.txt.length);
   if (shown.length) captionMono(shown, 540, CAPLOOK.y, 1);
 }
+// ── title card (playbook "Title-card cover"): the hook question big in the top half for the first ~0.6 s ──
+// script.json "title_card": "WHAT IF YOU | *NEVER SLEPT?"  ("|" = new line, "*" = the ONE yellow word). Frame 0 = the cover.
+export const TITLE = { text: null, hold: 0.6, fade: 0.15, end: 0, y: 400, size: 140 };
+export function setTitle(text) { TITLE.text = text || null; TITLE.end = text ? TITLE.hold + TITLE.fade : 0; }
+export function drawTitleCard(t) {
+  if (!TITLE.text || t >= TITLE.end) return;
+  const a = 1 - clamp((t - TITLE.hold) / TITLE.fade), size = TITLE.size, sp = size * 0.26, lh = size * 1.1;
+  const rows = TITLE.text.split('|').map((r) => r.trim().split(/\s+/).map((w) => ({ txt: w.replace('*', ''), hi: w.startsWith('*') })));
+  ctx.save(); ctx.globalAlpha = a;
+  const y0 = TITLE.y - (rows.length - 1) * lh / 2;
+  ctx.fillStyle = 'rgba(10,12,18,0.30)'; ctx.fillRect(0, y0 - lh * 0.75, 1080, lh * (rows.length - 1) + lh * 1.5);
+  ctx.font = `900 ${size}px Inter`; ctx.letterSpacing = '-2px'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.lineJoin = 'round';
+  rows.forEach((ws, i) => {
+    ws.forEach((w) => (w.w = ctx.measureText(w.txt).width));
+    const tot = ws.reduce((s, w) => s + w.w, 0) + sp * (ws.length - 1), fit = Math.min(1, 980 / tot);
+    ctx.save(); ctx.translate(540, y0 + i * lh); ctx.scale(fit, fit);
+    let x = -tot / 2;
+    for (const w of ws) { ctx.lineWidth = 30; ctx.strokeStyle = '#111'; ctx.strokeText(w.txt, x, 10); ctx.strokeText(w.txt, x, 0); ctx.fillStyle = w.hi ? C.yellow : C.white; ctx.fillText(w.txt, x, 0); x += w.w + sp; }
+    ctx.restore();
+  });
+  ctx.letterSpacing = '0px'; ctx.restore();
+}

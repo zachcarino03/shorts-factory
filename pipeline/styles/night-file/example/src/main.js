@@ -3,7 +3,7 @@
 // (labels, counters) and the captions go on top. window.OP is the API tools/capture.mjs drives.
 import { W, H, setCtx, ctx, clamp } from './core/lib.js';
 import { T, loadTiming } from './core/timing.js';
-import { buildCaptions, drawCaption, captionList } from './core/captions.js';
+import { buildCaptions, drawCaption, captionList, setTitle, drawTitleCard, TITLE } from './core/captions.js';
 import { makeEngine, RES, AA } from './core/engine.js';
 import { buildShots } from './shots.js';
 
@@ -19,9 +19,10 @@ function draw(t) {
   const blit = () => ctx.drawImage(GL, 0, 0, W, H);
   ctx.save(); sh.draw(lt, d, t, blit); ctx.restore();
   ctx.globalAlpha = 1; ctx.letterSpacing = '0px';
-  const fade = Math.min(clamp(t / 0.25), clamp((T.dur - t) / 0.4));
+  const fade = Math.min(TITLE.text ? 1 : clamp(t / 0.25), clamp((T.dur - t) / 0.4)); // no fade-in under a title card: frame 0 is the cover
   if (fade < 1) { ctx.fillStyle = '#000'; ctx.globalAlpha = 1 - fade; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
   drawCaption(t);
+  drawTitleCard(t);
 }
 
 (async () => {
@@ -29,7 +30,7 @@ function draw(t) {
     await document.fonts.load('900 100px Inter'); await document.fonts.load('700 100px FreeMono');
     const script = await (await fetch('script.json', { cache: 'no-store' })).json();
     await loadTiming();
-    buildCaptions(script);
+    setTitle(script.title_card); buildCaptions(script);
     GL.width = Math.round(1080 * RES); GL.height = Math.round(1920 * RES);
     const E = makeEngine(GL, { w: GL.width, h: GL.height, samples: AA });
     const { shots, cues } = buildShots(E);

@@ -21,6 +21,8 @@ The 3D core (`engine.js`, `sdf.js`, `human.js`) is shared with Deep Dive 3D (see
 | file | gives you |
 |---|---|
 | `core/sets3d.js` | `corridor()`, `houseNight()`, `caseWall(photoCanvases)`, `planeCabin()` (`.update(t, { door, rain, flash })`); `witnessMat()`, `subjectMat()`, `lightCone()` |
+| `core/sets3d.js` (2026-12-08) | `beachDawn(Human, subjectMat)`: bright dawn beach with a seawall, calm sea, pebbles, the subject sitting against the wall (`.pocket()`, `.update(t, { man, note })`); `skyDome(cols)` gradient sky (radius < camera far) |
+| `core/captions.js` (2026-12-08) | title card: `script.json` `"title_card": "WHAT WAS IN HIS \| SECRET *POCKET?"` (wired in main.js) |
 | `core/kit.js` | 2D evidence inserts: `caseFile(x, y, s, label, stamp)`, `polaroid(x, y, s, rot, 'glow'│'dark'│'house')`, `clock`, `cassette`, `marker`, `redacted`, `redCircle(x, y, rx, ry, p)`, `dateStamp`, `captionMono`, `filmLook` |
 People: `new Human({ face: false })` then `.setAllMaterial(SETS.subjectMat())` or `witnessMat()`. Sitting: hips y 0.66,
 `hipL/hipR [88, 0, 2]`, `knL/knR 88`.
