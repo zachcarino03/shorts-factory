@@ -41,12 +41,12 @@
   },
   "director": {
     "state": "idle",
-    "step": 8,
-    "steps": 8,
-    "label": "Fixed and passed 1 video",
-    "detail": "What Was in the Somerton Man's Secret Pocket? -> ready",
-    "video_id": "2026-12-08-somerton-man",
-    "started": "2026-12-08T05:02:23.951573Z",
-    "updated": "2026-12-08T05:12:53Z"
+    "step": 1,
+    "steps": 1,
+    "label": "Nothing to review",
+    "detail": "No videos waiting for review",
+    "video_id": null,
+    "started": "2026-12-08T11:10:23Z",
+    "updated": "2026-12-08T11:10:23Z"
   }
 }
