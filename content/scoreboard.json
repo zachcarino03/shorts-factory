@@ -1,21 +1,21 @@
 {
   "updated": "2026-12-08",
   "network_medians": {
-    "instagram": 141,
-    "youtube": 1202
+    "instagram": 141.0,
+    "youtube": 1182.0
   },
   "blocked_networks": [
     "tiktok"
   ],
   "styles": {
     "deep-dive": {
-      "videos": 3,
-      "median_score": 1.02,
+      "videos": 4,
+      "median_score": 1.03,
       "verdict": "KEEP"
     },
     "inside-out": {
       "videos": 1,
-      "median_score": 1.0,
+      "median_score": 1.01,
       "verdict": "TEST"
     },
     "night-file": {
@@ -25,29 +25,29 @@
     },
     "paper-atlas": {
       "videos": 1,
-      "median_score": 0.98,
+      "median_score": 0.99,
       "verdict": "TEST"
     },
     "stick-story": {
       "videos": 1,
-      "median_score": 1.07,
+      "median_score": 1.08,
       "verdict": "TEST"
     },
     "tall-tale": {
       "videos": 2,
-      "median_score": 4.05,
+      "median_score": 4.06,
       "verdict": "TEST"
     }
   },
   "kinds": {
     "fact": {
-      "videos": 8,
-      "median_score": 0.99,
+      "videos": 9,
+      "median_score": 1.01,
       "verdict": "KEEP"
     },
     "fantasy": {
       "videos": 1,
-      "median_score": 7.64,
+      "median_score": 7.65,
       "verdict": "TEST"
     }
   },
@@ -57,7 +57,7 @@
       "title": "What If Your Shadow Quit?",
       "style": "tall-tale",
       "kind": "fantasy",
-      "score": 7.64,
+      "score": 7.65,
       "best": {
         "instagram": 14.3,
         "youtube": 1.0
@@ -70,7 +70,7 @@
       "title": "The Man Who Sold The Eiffel Tower",
       "style": "tall-tale",
       "kind": "fact",
-      "score": 0.46,
+      "score": 0.47,
       "best": {
         "instagram": 0.0,
         "youtube": 0.9
@@ -94,7 +94,7 @@
       "title": "What If Your Shadow Quit?",
       "style": "tall-tale",
       "kind": "fantasy",
-      "score": 7.64,
+      "score": 7.65,
       "best": {
         "instagram": 14.3,
         "youtube": 1.0
@@ -105,7 +105,7 @@
       "title": "What Happens If You Never Sleep?",
       "style": "deep-dive",
       "kind": "fact",
-      "score": 1.19,
+      "score": 1.2,
       "best": {
         "instagram": 1.0,
         "youtube": 1.4
@@ -116,7 +116,7 @@
       "title": "Stop Fighting a Rip Current",
       "style": "stick-story",
       "kind": "fact",
-      "score": 1.07,
+      "score": 1.08,
       "best": {
         "instagram": 1.1,
         "youtube": 1.0
@@ -127,10 +127,21 @@
       "title": "Why Does Ice Cream Give You Brain Freeze?",
       "style": "deep-dive",
       "kind": "fact",
-      "score": 1.02,
+      "score": 1.03,
       "best": {
         "instagram": 1.0,
-        "youtube": 1.0
+        "youtube": 1.1
+      }
+    },
+    {
+      "id": "2026-12-05-blood-color",
+      "title": "Why Do Veins Look Blue If Blood Is Red?",
+      "style": "deep-dive",
+      "kind": "fact",
+      "score": 1.03,
+      "best": {
+        "instagram": 1.2,
+        "youtube": 0.9
       }
     },
     {
@@ -138,10 +149,10 @@
       "title": "Why Do Doorknobs Zap You in Winter?",
       "style": "inside-out",
       "kind": "fact",
-      "score": 1.0,
+      "score": 1.01,
       "best": {
         "instagram": 1.2,
-        "youtube": 0.8
+        "youtube": 0.9
       }
     },
     {
@@ -149,7 +160,7 @@
       "title": "How 20,000 Emus Beat the Australian Army",
       "style": "paper-atlas",
       "kind": "fact",
-      "score": 0.98,
+      "score": 0.99,
       "best": {
         "instagram": 1.0,
         "youtube": 1.0
@@ -160,7 +171,7 @@
       "title": "What Happens If You Swallow Gum?",
       "style": "deep-dive",
       "kind": "fact",
-      "score": 0.97,
+      "score": 0.98,
       "best": {
         "instagram": 0.9,
         "youtube": 1.0
@@ -171,7 +182,7 @@
       "title": "The Man Who Sold The Eiffel Tower",
       "style": "tall-tale",
       "kind": "fact",
-      "score": 0.46,
+      "score": 0.47,
       "best": {
         "instagram": 0.0,
         "youtube": 0.9

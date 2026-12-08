@@ -112,6 +112,7 @@ Ideas queue: voice bm_george vs am_michael on a history topic · 30 s vs 45 s cu
 shocking-statement hook · cold open on the payoff image. The strategist reads results after 72 h and promotes winners.
 
 ## Known issues log (newest first)
+- 2026-12-08 goosebumps (Director): opening was ~2.5 s of still texture, tags/pills were 64-80 px, hero idle before the first beat, 2020 board small. Fix: open on motion (wave + big ?!), pills/tags >= 92 px, keep tags out of the caption zone and inside the frame, shiver/foreshadow before a reveal, fill the board.
 - 2026-12-04 mary-celeste: avg luma 45, 70% near-black frames; same barrel set reused 4x; ship always tiny in frame. Owner: voice bland, animation below competitors.
 - 2026-12-03 all YouTube Shorts: auto-picked covers were weak (blank face; mid-sentence "much."). Fixed going forward by the title-card standard.
 - 2026-12-02 eiffel-tower-sold: pole occluding subject ~0:09; flat placeholder-like building at street end 0:00-0:05.

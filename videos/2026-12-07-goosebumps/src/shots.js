@@ -20,7 +20,11 @@ export function buildShots() {
     const st = cut(0);
     add({ id: 'S01', at: st, cam: [540, 900], zoom: 0.14, note: 'cover: macro of goosebump skin, hairs standing, bumps raised',
       draw(lt, d, t) {
-        K.skinMacro(-60, -60, W + 120, H + 120, 1, { n: 26, len: 150, thick: 15, bumpR: 58, t });
+        // frame 0 = raised bumps (cover); then they drop and a goosebump wave ripples down the skin, with a "?!" punch
+        const wave = (i) => { const o = rnd(i + 7) * 0.9; return lt < 0.15 ? 1 : lt < 0.5 ? 1 - 0.85 * eo(seg(lt, 0.15, 0.5)) : lerp(0.15, 1, eob(seg(lt, 0.55 + o * 0.7, 0.85 + o * 0.7))); };
+        K.skinMacro(-60, -60, W + 120, H + 120, wave, { n: 26, len: 150, thick: 15, bumpR: 58, t });
+        const q = eob(seg(lt, 0.3, 0.7));
+        if (q > 0) { K.shockLines(540, 1010, 360, 1 - seg(lt, 1.2, 1.9) * 0.5); bigText('?!', 540, 1070, 460, C.yellow, -0.08, q); }
       } });
     cue(st + 0.6, 'whoosh', { gain: 0.5 });
   }
@@ -31,9 +35,11 @@ export function buildShots() {
     add({ id: 'S02', at: st, cam: [540, 760], zoom: 0.1, note: 'hero waist-up; fur coat bursts out on "fur", he looks shocked',
       draw(lt, d, t) {
         fillAll(C.bg);
-        const g = lt > f ? eob(seg(lt, f, f + 0.35)) : 0;
-        K.furCoat(540, 1180, 1.45, g, t);
-        K.man({ x: 540, y: 1180, s: 1.45, eyes: lt > f ? 'wide' : 'n', mouth: lt > f ? 'o' : 'smile', brow: lt > th ? 0.6 : 0, look: lt > th && lt < f ? -1 : 0 });
+        const g = lt > f ? eob(seg(lt, f, f + 0.35)) : lt > th ? 0.22 * eo(seg(lt, th, th + 0.4)) : 0;
+        const shv = lt < f ? Math.sin(lt * 55) * 8 : 0, mx = 540 + shv;
+        K.furCoat(mx, 1180, 1.45, g, t);
+        if (lt < f) bigText('BRRR', 840, 330, 100, C.white, 0.1, eob(seg(lt, 0.1, 0.4)));
+        K.man({ x: mx, y: 1180, s: 1.45, eyes: lt > f ? 'wide' : 'n', mouth: lt > f ? 'o' : 'smile', brow: lt > th ? 0.6 : 0.3, look: lt > th && lt < f ? -1 : 0 });
         if (lt > f) bigText('FLUFF!', 820, 330, 110, C.yellow, -0.12, eob(seg(lt, f, f + 0.3)));
       } });
     cue(st, 'whoosh'); cue(st + f, 'boing', { gain: 0.55 });
@@ -46,9 +52,9 @@ export function buildShots() {
       draw(lt, d, t) {
         fillAll(C.sky);
         const P = K.skinCut(600, 640, 1.05, { pull: 0, t });
-        if (lt > m) K.tag('MUSCLE', 760, 1130, P.muscle[0], P.muscle[1], 80, eob(seg(lt, m, m + 0.3)));
-        if (lt > r) K.tag('ROOT', 230, 1180, P.root[0], P.root[1], 80, eob(seg(lt, r, r + 0.3)));
-        if (lt < m) K.tag('HAIR', 840, 330, P.tip[0] - 40, P.tip[1] + 50, 80, eob(seg(lt, 0.15, 0.45)));
+        if (lt > m) K.tag('MUSCLE', 720, 1010, P.muscle[0], P.muscle[1], 104, eob(seg(lt, m, m + 0.3)));
+        if (lt > r) K.tag('ROOT', 230, 1110, P.root[0], P.root[1], 104, eob(seg(lt, r, r + 0.3)));
+        if (lt < m) K.tag('HAIR', 840, 330, P.tip[0] - 40, P.tip[1] + 50, 104, eob(seg(lt, 0.15, 0.45)));
       } });
     cue(st, 'whoosh'); cue(st + 0.2, 'pop', { gain: 0.5 }); cue(st + m + 0.05, 'pop'); cue(st + r + 0.05, 'pop');
   }
@@ -80,7 +86,7 @@ export function buildShots() {
         fillAll(C.sky);
         const sig = clamp(lt / Math.max(0.3, sq));
         const P = K.skinCut(440, 420, 1.55, { pull: lt > sq ? 0.25 * eo(seg(lt, sq, sq + 0.4)) : 0, signal: sig < 1 ? sig : 0, t });
-        K.tag('NERVE', 820, 1120, P.nerveEnd[0] + 140, P.nerveEnd[1] + 100, 80, eob(seg(lt, 0.05, 0.35)));
+        K.tag('NERVE', 780, 1120, P.nerveEnd[0] + 140, P.nerveEnd[1] + 100, 104, eob(seg(lt, 0.05, 0.35)));
         if (lt > sq) { K.burst(P.muscle[0], P.muscle[1], 0.9, 1 - seg(lt, sq + 0.2, sq + 0.6)); bigText('SQUEEZE!', 540, 240, 100, C.yellow, -0.06, eob(seg(lt, sq, sq + 0.3))); }
       } });
     cue(st, 'whoosh', { gain: 0.6 }); cue(st + 0.05, 'zip', { gain: 0.35 }); cue(st + sq, 'thud', { gain: 0.6 });
@@ -107,7 +113,7 @@ export function buildShots() {
       draw(lt, d, t) {
         const order = (i) => rnd(i + 33) * 0.6;
         K.skinMacro(-60, -60, W + 120, H + 120, (i) => eo(seg(lt, b - 0.5 + order(i), b - 0.2 + order(i))), { n: 24, len: 140, thick: 14, bumpR: 56, t });
-        if (lt > b + 0.2) K.pill('GOOSEBUMP', 540, 330, 76, C.ink, C.white, eob(seg(lt, b + 0.2, b + 0.5)));
+        if (lt > b + 0.2) K.pill('GOOSEBUMP', 540, 330, 100, C.ink, C.white, eob(seg(lt, b + 0.2, b + 0.5)));
       } });
     cue(st, 'whoosh'); for (let k = 0; k < 5; k++) cue(st + Wd('bumps', 5) - st - 0.3 + k * 0.12, 'pop', { gain: 0.35 });
   }
@@ -122,7 +128,7 @@ export function buildShots() {
         K.skinMacro(-60, 420, W + 120, 800, up, { n: 28, len: 220, thick: 18, color: C3.catShade, base: C3.cat, shade: C3.catShade, t });
         if (lt > w) for (let i = 0; i < 12; i++) { const a = eob(seg(lt, w + i * 0.05, w + i * 0.05 + 0.3)); if (a > 0) { ctx.save(); ctx.globalAlpha = 0.75; K.burst(80 + (i % 4) * 300 + rnd(i) * 80, 560 + Math.floor(i / 4) * 230 + rnd(i + 2) * 60, 0.35 * a, 1); ctx.restore(); } }
         for (let i = 0; i < 3; i++) { const u = (lt * 0.9 + i * 0.33) % 1, bounce = up > 0.5 ? (u < 0.5 ? u : 1 - u) : u; K.snowflake(200 + i * 330, lerp(120, 460, bounce * 2), 30, t, 0.95, '#7FA7C9'); }
-        if (lt > w) K.pill('WARM AIR', 540, 300, 80, C.red, C.white, eob(seg(lt, w, w + 0.3)));
+        if (lt > w) K.pill('WARM AIR', 540, 300, 104, C.red, C.white, eob(seg(lt, w, w + 0.3)));
       } });
     cue(st, 'whoosh'); cue(st + r, 'slide', { dur: 0.5, gain: 0.5 }); cue(st + w, 'sparkle', { dur: 0.6, gain: 0.4 });
   }
@@ -135,7 +141,7 @@ export function buildShots() {
         fillAll(C.bg); ctx.fillStyle = C.floor; ctx.fillRect(-300, 1120, W + 600, 900);
         const pf = lt > p ? eob(seg(lt, p, p + 0.4)) : 0, sh = lt > p && lt < p + 0.5 ? Math.sin(lt * 80) * 6 : 0;
         K.cat(560 + sh, 970 - pf * 30, lerp(1.05, 1.2, pf), pf, t);
-        if (lt > bg) { ctx.save(); ctx.setLineDash([20, 16]); ctx.strokeStyle = C.ink; ctx.lineWidth = 6; ctx.globalAlpha = 0.5 * eo(seg(lt, bg, bg + 0.3)); ctx.beginPath(); ctx.ellipse(560, 900, 290, 150, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); K.pill('LOOKS BIGGER', 540, 330, 70, C.ink, C.white, eob(seg(lt, bg, bg + 0.3))); }
+        if (lt > bg) { ctx.save(); ctx.setLineDash([20, 16]); ctx.strokeStyle = C.ink; ctx.lineWidth = 6; ctx.globalAlpha = 0.5 * eo(seg(lt, bg, bg + 0.3)); ctx.beginPath(); ctx.ellipse(560, 900, 290, 150, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); K.pill('LOOKS BIGGER', 540, 330, 92, C.ink, C.white, eob(seg(lt, bg, bg + 0.3))); }
       } });
     cue(st, 'whoosh'); cue(st + p, 'boing', { gain: 0.6 }); cue(st + bg, 'pop');
   }
@@ -164,7 +170,7 @@ export function buildShots() {
         K.man({ x: HX, y: HY, s: HS, arm: a, mouth: 'flat', look: 1, brow: lt > b ? 0.5 : 0.2 });
         const ex = HX + 140 * HS, ey = HY - 170 * HS, hx = HX + (a.h[0]) * HS, hy = HY + a.h[1] * HS;
         for (let i = 0; i < 9; i++) { const u = 0.3 + (i / 8) * 0.65, px = lerp(ex, hx, u) + (rnd(i) - 0.5) * 34, py = lerp(ey, hy, u) + (rnd(i + 4) - 0.5) * 30, k = eob(seg(lt, b + i * 0.04, b + i * 0.04 + 0.25)); if (k > 0) { ctx.beginPath(); ctx.arc(px, py, 9 * k, 0, Math.PI * 2); ctx.fillStyle = C.skinShade; ctx.fill(); ctx.beginPath(); ctx.arc(px - 2, py - 3, 4 * k, 0, Math.PI * 2); ctx.fillStyle = '#F3CDB6'; ctx.fill(); } }
-        if (lt > b + 0.2) K.pill('JUST BUMPS', 790, 300, 64, C.ink, C.white, eob(seg(lt, b + 0.2, b + 0.5)));
+        if (lt > b + 0.2) K.pill('JUST BUMPS', 540, 300, 92, C.ink, C.white, eob(seg(lt, b + 0.2, b + 0.5)));
       } });
     cue(st, 'whoosh'); cue(st + b, 'pop', { gain: 0.4 }); cue(st + b + 0.15, 'pop', { gain: 0.3 });
   }
@@ -199,7 +205,7 @@ export function buildShots() {
         fillAll(C.bg);
         const wt = lt > w;
         K.man({ x: 540, y: 1220, s: 1.6, eyes: wt ? 'wide' : 'n', mouth: wt ? 'o' : 'smirk', smirk: !wt, brow: wt ? 1 : 0.3, arm: wt ? K.ARM.point : K.ARM.hip, armL: wt ? K.ARM.down : K.ARM.hip, finger: wt ? 0 : null });
-        K.pill('USELESS?', 540, 290, 84, C.ink, C.white, eob(seg(lt, 0.05, 0.35)));
+        K.pill('USELESS?', 540, 290, 104, C.ink, C.white, eob(seg(lt, 0.05, 0.35)));
         if (wt) { K.redX(540, 290, lerp(0.9, 0.5, eo(seg(lt, w, w + 0.2))), clamp(seg(lt, w, w + 0.15) * 3)); K.shockLines(540, 560, 230, 1 - seg(lt, w + 0.3, w + 0.8)); }
       } });
     cue(st, 'whoosh'); cue(st + 0.1, 'pop'); cue(st + w, 'slam', { gain: 0.6 });
@@ -211,12 +217,12 @@ export function buildShots() {
     add({ id: 'S14', at: st, cam: [540, 800], zoom: 0.1, note: 'lab: chalkboard "2020 · CELL STUDY"; HARVARD pill; mouse scurries onto the bench on "mice"',
       draw(lt, d, t) {
         fillAll(K.C2.wall);
-        K.board(120, 220, 840, 460);
-        ctx.fillStyle = C.white; ctx.textAlign = 'center'; ctx.font = '900 220px Inter'; ctx.globalAlpha = eo(seg(lt, 0.05, 0.35)); ctx.fillText('2020', 540, 500); ctx.font = '900 70px Inter'; ctx.fillText('NEW STUDY', 540, 620); ctx.globalAlpha = 1;
-        if (lt > h) K.pill('HARVARD', 540, 780, 70, C.red, C.white, eob(seg(lt, h, h + 0.3)));
+        K.board(100, 170, 880, 500);
+        ctx.fillStyle = C.white; ctx.textAlign = 'center'; ctx.font = '900 300px Inter'; ctx.globalAlpha = eo(seg(lt, 0.05, 0.35)); ctx.fillText('2020', 540, 470); ctx.font = '900 96px Inter'; ctx.fillText('NEW STUDY', 540, 610); ctx.globalAlpha = 1;
+        if (lt > h) K.pill('HARVARD', 540, 800, 100, C.red, C.white, eob(seg(lt, h, h + 0.3)));
         ctx.fillStyle = C.pot; ctx.fillRect(-300, 1120, W + 600, 60); ctx.fillStyle = K.C2.doorShade; ctx.fillRect(-300, 1180, W + 600, 900);
-        const mx = lt > m ? lerp(1300, 600, eo(seg(lt, m - 0.2, m + 0.3))) : 1400;
-        K.mouse(mx, 1010, 1.3, t);
+        const mx = lt > m ? lerp(1400, 600, eo(seg(lt, m - 0.2, m + 0.3))) : 1500;
+        K.mouse(mx, 1090, 1.5, t);
       } });
     cue(st, 'whoosh'); cue(st + h, 'pop'); cue(st + m - 0.2, 'zip', { gain: 0.4 });
   }
@@ -246,7 +252,7 @@ export function buildShots() {
         K.mouse(560, 1000, 1.6, t, fur, fur < 0.5 ? 1 : 0);
         const days = Math.min(30, Math.floor(clamp(seg(lt, c, g)) * 30) + 1);
         K.calendar(820, 360, 0.38, String(days), 'DAYS');
-        if (lt > g + 0.2) K.pill('NEW HAIR', 380, 380, 70, C.ink, C.white, eob(seg(lt, g + 0.2, g + 0.5)));
+        if (lt > g + 0.2) K.pill('NEW HAIR', 380, 380, 96, C.ink, C.white, eob(seg(lt, g + 0.2, g + 0.5)));
       } });
     cue(st, 'whoosh'); cue(st + c, 'tock', { gain: 0.4 }); cue(st + c + 0.3, 'tock', { gain: 0.35 }); cue(st + g, 'sparkle', { dur: 0.8, gain: 0.5 });
   }

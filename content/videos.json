@@ -921,7 +921,7 @@
       "experiment": null,
       "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-07-goosebumps.mp4",
       "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-07-goosebumps.jpg",
-      "status": "review",
+      "status": "ready",
       "slot": null,
       "scheduled_for": null,
       "posted": null,
@@ -934,7 +934,16 @@
         "Popular Science, 'Why you get goosebumps when you're scared or inspired', and Salimpoor et al., Nature Neuroscience 2011 (music chills linked to dopamine release): music and strong emotion can cause goosebumps. https://www.popsci.com/science/why-goosebumps-happen/ , https://www.zlab.mcgill.ca/publications/docs/salimpoor_2011_nn.pdf"
       ],
       "notes": "Hook 'Why do you get goosebumps? Your skin still thinks you have fur.' scored 60.8 (round 2; round 1 best 49.2). Voice: chatterbox (not kokoro-fallback), Michael, hook/twist/payoff lines high energy. Search phrase 'why do you get goosebumps' spoken, on the title card and in the caption's first line. Ending loops back to the hook (fur coat pops again). The hair-growth twist is stated as a mouse study ('in mice', 'might'). QA: 2 rounds (fixed tag sizes, tiny bumps, faint stem cells, WARM AIR pill near the caption zone, cut-off STEM CELLS tag duplicating the caption, small fear icon and mouse). framecheck PASS (avg luma 180, 0% dark). kit: added goosebumps set (skinCut cross-section with muscle/nerve/stem cells, skinMacro, cat, mouse, snowflake, note, headphones, furCoat) to inside-out kit.js + STYLE.md.",
-      "review_request": "Owner (2026-12-08): redo the weak opening (about 2.5 s of nearly still skin texture). Also check the tiny GOOSEBUMP / LOOKS BIGGER labels, the idle man on a blank background and the mostly empty 2020 shot. Keep the topic and facts."
+      "director": {
+        "verdict": "fixed",
+        "found": [
+          "opening: ~2.5 s of nearly still skin texture",
+          "labels (GOOSEBUMP, LOOKS BIGGER, MUSCLE/ROOT/NERVE, HARVARD) too small",
+          "hero idle on blank background before 'fur'",
+          "2020 shot mostly empty, mouse tiny"
+        ],
+        "date": "2026-12-08"
+      }
     }
   ]
 }
