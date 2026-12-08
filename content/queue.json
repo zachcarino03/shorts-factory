@@ -187,42 +187,42 @@
     {
       "id": "fantasy-buy-hours",
       "topic": "In this town, you can buy extra hours",
-      "style": "tall-tale",
+      "style": "block-town",
       "angle": "A shop sells 25th hours in jars; everyone gets busier, not happier; twist: the shopkeeper is buying hours from kids' boredom.",
       "kind": "fantasy",
       "priority": 2,
       "status": "queued",
       "added": "2026-12-04",
       "by": "owner-request",
-      "replanned": "2026-12-08: two-lane plan + topic test (owner video study)",
+      "replanned": "2026-12-08: two-lane plan + topic test (owner video study) | 2026-12-08: style tall-tale -> block-town; script must pass playbook \"Stories that don't bore\" (second person, want, 3 escalations, unguessable twist).",
       "why": "2026-12-08: lane 2: \"In this town\" structure, same shape as our only hit (shadow quit, IG 14x)",
       "hook_idea": "In this town, you can buy an extra hour in a jar."
     },
     {
       "id": "fantasy-lies-birds",
       "topic": "In this town, every lie turns into a bird",
-      "style": "tall-tale",
-      "angle": "Small lies = sparrows, big lies = pigeons; the mayor's office is a flock; twist ending.",
+      "style": "block-town",
+      "angle": "Second person: on a first date you tell one tiny lie and a sparrow flies out; each lie to cover it is a bigger bird; the whole restaurant fills with birds; twist: your date smiles and says 'I'm having a great time', and out comes an ostrich. Last line echoes line 1.",
       "kind": "fantasy",
       "priority": 4,
       "status": "queued",
       "added": "2026-12-04",
       "by": "owner-request",
-      "replanned": "2026-12-08: two-lane plan + topic test (owner video study)",
+      "replanned": "2026-12-08: two-lane plan + topic test (owner video study) | 2026-12-08: style tall-tale -> block-town; script must pass playbook \"Stories that don't bore\" (second person, want, 3 escalations, unguessable twist).",
       "why": "2026-12-08: lane 2: one strange rule, visible in frame 1 (a bird flying out of a mouth)",
       "hook_idea": "In this town, every lie you tell turns into a bird."
     },
     {
       "id": "fantasy-gravity-sundays",
       "topic": "In this town, gravity takes Sundays off",
-      "style": "tall-tale",
+      "style": "block-town",
       "angle": "How a town survives 24 hours without gravity: tie everything down, weekly rituals; twist: Monday morning landing.",
       "kind": "fantasy",
       "priority": 6,
       "status": "queued",
       "added": "2026-12-04",
       "by": "owner-request",
-      "replanned": "2026-12-08: two-lane plan + topic test (owner video study)",
+      "replanned": "2026-12-08: two-lane plan + topic test (owner video study) | 2026-12-08: style tall-tale -> block-town; script must pass playbook \"Stories that don't bore\" (second person, want, 3 escalations, unguessable twist).",
       "why": "2026-12-08: lane 2: moved from stick-story to tall-tale (two lanes); strange-rule world",
       "hook_idea": "In this town, gravity takes Sundays off."
     },
@@ -254,14 +254,14 @@
     {
       "id": "fantasy-clouds-rent",
       "topic": "In this town, you can rent a cloud",
-      "style": "tall-tale",
+      "style": "block-town",
       "angle": "A town where clouds are rented by the hour; twist: the renter who wanted sunshine discovers everyone else wanted rain.",
       "priority": 5,
       "status": "queued",
       "added": "2026-12-05",
       "by": "strategist",
       "kind": "fantasy",
-      "replanned": "2026-12-08: two-lane plan + topic test (owner video study)",
+      "replanned": "2026-12-08: two-lane plan + topic test (owner video study) | 2026-12-08: style tall-tale -> block-town; script must pass playbook \"Stories that don't bore\" (second person, want, 3 escalations, unguessable twist).",
       "why": "2026-12-08: lane 2: strange-rule world with a twist",
       "hook_idea": "In this town, you can rent your own cloud."
     },
@@ -305,7 +305,7 @@
     {
       "id": "fantasy-time-thief",
       "topic": "In this town, a thief steals only your Tuesdays",
-      "style": "tall-tale",
+      "style": "block-town",
       "kind": "fantasy",
       "angle": "A town where one Tuesday a week goes missing; the twist: the thief is the one person who never had a day off. Fantasy, framed as a story.",
       "priority": 25,
@@ -314,12 +314,12 @@
       "by": "strategist",
       "why": "2026-12-08: lane 2: strange-rule world",
       "hook_idea": "In this town, someone steals every Tuesday.",
-      "replanned": "2026-12-08: two-lane plan + topic test (owner video study)"
+      "replanned": "2026-12-08: two-lane plan + topic test (owner video study) | 2026-12-08: style tall-tale -> block-town; script must pass playbook \"Stories that don't bore\" (second person, want, 3 escalations, unguessable twist)."
     },
     {
       "id": "fantasy-echo-lag",
       "topic": "What if your echo answered a day late?",
-      "style": "tall-tale",
+      "style": "block-town",
       "kind": "fantasy",
       "angle": "You shout into a canyon and your echo replies tomorrow with your own words, now a different mood. Twist ending. Fantasy.",
       "priority": 25,
@@ -328,12 +328,12 @@
       "by": "strategist",
       "why": "2026-12-08: lane 2: strange-rule world",
       "hook_idea": "What if your echo answered a day late?",
-      "replanned": "2026-12-08: two-lane plan + topic test (owner video study)"
+      "replanned": "2026-12-08: two-lane plan + topic test (owner video study) | 2026-12-08: style tall-tale -> block-town; script must pass playbook \"Stories that don't bore\" (second person, want, 3 escalations, unguessable twist)."
     },
     {
       "id": "pudding-miles",
       "topic": "The man who bought 12,000 pudding cups to fly free for life",
-      "style": "tall-tale",
+      "style": "block-town",
       "kind": "story",
       "angle": "In 2000 engineer David Phillips spotted a Healthy Choice promo giving air miles per barcode; pudding cups were 25 cents, so he bought about 12,000 (~$3,000), got volunteers to peel labels in return for the pudding going to charity, and earned 1.25 million miles plus a tax write-off. Verify numbers with 2 sources.",
       "priority": 3,
@@ -341,7 +341,8 @@
       "added": "2026-12-08",
       "by": "owner-video-study",
       "why": "2026-12-08: lane 2(b): someone who outsmarted the system with an everyday thing, the strongest family in the study",
-      "hook_idea": "This man bought 12,000 pudding cups, and never ate one."
+      "hook_idea": "This man bought 12,000 pudding cups, and never ate one.",
+      "replanned": "2026-12-08: style tall-tale -> block-town; script must pass playbook \"Stories that don't bore\" (second person, want, 3 escalations, unguessable twist)."
     }
   ]
 }

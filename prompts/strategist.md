@@ -103,8 +103,11 @@ Why: one niche and one look per lane lets the platforms learn who to show us to 
 Every queued item is in one of these two lanes, about half each. Nothing else gets queued.
 - **Lane 1 "Why" (`deep-dive`):** the hidden reason behind an everyday thing people have felt, seen or used
   (body, home, food, devices). Our steadiest format. `kind: "fact"`.
-- **Lane 2 "Stories" (`tall-tale`):** (a) "In this town / What if" worlds with one strange rule, `kind: "fantasy"`,
-  twist ending; (b) true stories of someone who outsmarted a system or was laughed at and turned out right
-  (like the Pepsi jet kid), `kind: "story"`, fact-checked. Our one hit (shadow quit) is this lane.
+- **Lane 2 "Stories" (`block-town`, since 2026-12-08; was `tall-tale`):** (a) "In this town / What if" worlds with
+  one strange rule about something everyone does daily, `kind: "fantasy"`; (b) true stories of someone who
+  outsmarted a system or was laughed at and turned out right (like the Pepsi jet kid), `kind: "story"`,
+  fact-checked; aim for about half (b). Every item must pass the playbook's "Stories that don't bore": write the
+  hero's want, the 3 escalations and the twist into the item's `angle`; if you can't, the topic isn't ready. Our one
+  hit (shadow quit) is this lane. Queued `tall-tale` items: switch their style to `block-town`.
 - `night-file`, `paper-atlas`, `stick-story`, `inside-out`: don't queue them. Scoreboard verdicts now compare the
   two lanes (and kinds inside lane 2). Review the split after 2026-12-22: keep both lanes or drop the weaker.

@@ -1,7 +1,7 @@
 // The Why Show studio: one page, six views, all data from /api/state (the repo's content files).
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const STYLE_NAME = { 'deep-dive': 'Deep Dive', 'night-file': 'Night File', 'tall-tale': 'Tall Tale', 'inside-out': 'Inside Out', 'stick-story': 'Stick Story', 'paper-atlas': 'Paper Atlas' };
+const STYLE_NAME = { 'deep-dive': 'Deep Dive', 'night-file': 'Night File', 'tall-tale': 'Tall Tale', 'block-town': 'Block Town', 'inside-out': 'Inside Out', 'stick-story': 'Stick Story', 'paper-atlas': 'Paper Atlas' };
 const sw = (style) => `--sw: var(--${style}, #B4BFCC)`;
 const TZ = 'Asia/Saigon', SLOTS = [9, 18];
 let S = null, view = 'home';

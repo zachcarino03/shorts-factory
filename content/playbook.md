@@ -82,6 +82,26 @@ Optional: question → absurd funny answer → real answer. No "story, then less
 **"In this town / world" videos:** the rule is visible in the first second, gets bigger every beat, show what it does
 to people, end on a twist. Our own rule each time, never someone else's.
 
+## Stories that don't bore (2026-12-08, owner: "stories are kinda boring")
+Our first Block Town story ("every lie becomes a bird") was a narrator listing events: Bob lied, sparrow; Pat lied,
+sparrow. Nobody wanted anything, nothing was at risk, and the twist (the mayor lies) was easy to see coming. Every Stories-lane
+script now passes all five, and the Director fails a story that misses any:
+1. **Put the viewer in it.** Second person and present tense: "You tell one tiny lie on a first date…", not "Max
+   told a lie". For true stories, open from the hero's eyes at the crazy moment: "You're 21, and you just bought
+   12,000 cups of pudding."
+2. **A want and a cost.** By line 3 the hero wants something specific (the date to go well, a free trip, to not get
+   caught), and the rule or system is what stands in the way.
+3. **Escalate three times, each worse.** Every beat raises the price: a sparrow → the boss sees it → the whole
+   wedding is full of birds. No list of same-size examples; if two beats could swap places, cut one.
+4. **A twist the viewer didn't see coming,** but fair once you hear it: the rule backfires on the person who made it,
+   the "loser" was playing a different game, the cost turns out to be the prize. Test: could a friend guess the
+   ending from line 2? Then it's not a twist; rewrite.
+5. **Payoff + loop.** The last line lands the twist in under 6 words and echoes line 1, so a rewatch feels earned.
+Prefer **true outsmart-the-system stories** (the pudding guy, the kid who sued Pepsi for a jet) about 1 in 2: real
+events beat invented towns. Fantasy rules must hit something everyone does every day (lying, waiting, scrolling,
+being late), not a random magic idea.
+Show it in Block Town: dialogue in speech bubbles, faces react on every beat, the hero's face on the twist.
+
 ## Quality checklist (producer scores 1-5 each before rendering; log `quality` in videos.json)
 hook_first_second · voice_energy · frame_fill (close-ups fill >= 60%) · brightness (framecheck PASS) · angle_variety · title_card (frame 0 reads as a cover) · visual_change_rate · subject_clear (nothing blocking, no placeholders) · story_payoff ·
 caption_readability (big, outlined, 1-2 words) · background_calm (soft, low-contrast behind the subject) · sound_design · style_polish (lighting, materials, motion feel finished) · fact_confidence

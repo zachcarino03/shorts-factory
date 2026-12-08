@@ -1,0 +1,124 @@
+{
+  "title": "In This Town, Every Lie Turns Into a Bird",
+  "title_card": "EVERY LIE | BECOMES A *BIRD",
+  "kind": "fantasy",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.2,
+  "music": "bounce",
+  "sources": [],
+  "lines": [
+    {
+      "text": "In this town, every lie you tell turns into a bird.",
+      "caps": "In this town, | every *lie | you tell | turns into | a *bird.",
+      "emotion": "Wide-eyed and excited, letting you in on a crazy secret."
+    },
+    {
+      "text": "A tiny fib? A sparrow flies right out of your mouth.",
+      "caps": "A tiny *fib? | A *sparrow | flies right | out of | your *mouth.",
+      "emotion": "Playful and teasing."
+    },
+    {
+      "text": "A big lie? That's a pigeon.",
+      "caps": "A *big lie? | That's a | *pigeon.",
+      "emotion": "Deadpan, with a little laugh."
+    },
+    {
+      "text": "So everybody here tells the truth.",
+      "caps": "So everybody | here tells | the *truth.",
+      "emotion": "Calm and matter-of-fact."
+    },
+    {
+      "text": "Except Max.",
+      "caps": "Except *Max.",
+      "emotion": "Suspicious, slowing down, dramatic pause."
+    },
+    {
+      "text": "I did my homework!",
+      "caps": "I did | my *homework!",
+      "emotion": "Speaking as a kid lying, overly innocent and fake-confident."
+    },
+    {
+      "text": "Sparrow.",
+      "caps": "*Sparrow.",
+      "emotion": "Dry, deadpan, trying not to laugh."
+    },
+    {
+      "text": "I brushed my teeth!",
+      "caps": "I brushed | my *teeth!",
+      "emotion": "Kid lying, fake-confident and squeaky."
+    },
+    {
+      "text": "Two sparrows.",
+      "caps": "*Two sparrows.",
+      "emotion": "Deadpan, amused."
+    },
+    {
+      "text": "I love broccoli!",
+      "caps": "I love | *broccoli!",
+      "emotion": "Kid lying badly, way too enthusiastic."
+    },
+    {
+      "text": "Pigeon.",
+      "caps": "*Pigeon.",
+      "emotion": "Bursting out laughing."
+    },
+    {
+      "text": "By Friday, Max's whole house is buried in birds,",
+      "caps": "By *Friday, | Max's whole | house is | *buried | in birds,",
+      "emotion": "Exaggerated disbelief, building up."
+    },
+    {
+      "text": "and the whole street is laughing at him.",
+      "caps": "and the | whole street | is *laughing | at him.",
+      "emotion": "Laughing, mocking."
+    },
+    {
+      "text": "So Max does the scariest thing he can think of.",
+      "caps": "So Max | does the | *scariest | thing he | can think of.",
+      "emotion": "Serious and tense, almost whispering."
+    },
+    {
+      "text": "He tells the truth.",
+      "energy": "high",
+      "caps": "He tells | the *truth.",
+      "emotion": "Dramatic, like it's terrifying."
+    },
+    {
+      "text": "I lied. About everything.",
+      "caps": "I *lied. | About | everything.",
+      "emotion": "Nervous and ashamed, small voice, confessing."
+    },
+    {
+      "text": "And poof! Every bird is gone.",
+      "energy": "high",
+      "caps": "And *poof! | Every bird | is *gone.",
+      "emotion": "Shocked and amazed, joyful."
+    },
+    {
+      "text": "Well, almost every bird.",
+      "caps": "Well, | *almost | every bird.",
+      "emotion": "Sly and knowing, slowing down."
+    },
+    {
+      "text": "Because across the street, the mayor is giving a speech.",
+      "caps": "Because | across | the street, | the *mayor | is giving | a speech.",
+      "emotion": "Mischievous, building suspense."
+    },
+    {
+      "text": "Our town has no liars!",
+      "caps": "Our town | has no | *liars!",
+      "emotion": "Pompous and booming, like a proud politician."
+    },
+    {
+      "text": "And out comes the biggest bird anyone has ever seen.",
+      "energy": "high",
+      "caps": "And out | comes the | *biggest bird | anyone has | ever *seen.",
+      "emotion": "Totally shocked, then cracking up laughing."
+    }
+  ],
+  "engine": "qwen3",
+  "speaker": "Aiden"
+}

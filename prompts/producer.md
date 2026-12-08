@@ -25,11 +25,12 @@ For research, 2 good sources per fact is enough. Quality bar stays the same: nev
    one as line 1 if it scores 50+. If none reaches 50, rewrite (more concrete: a number, a name, something at stake, the
    payload up front) up to twice, then keep the best. The hook must still be a natural spoken sentence and 100% true.
    Note the winning score in the video's `notes`.
-6. **Script.** `bash bin/new-video.sh <style> <id>`, then write `videos/<id>/script.json` by the SKILL's script rules:
+6. **Script.** Stories lane (`block-town`): the script must pass the playbook's "Stories that don't bore" (second
+   person, the hero's want, 3 escalations each worse, a twist a friend couldn't guess, payoff that echoes line 1). `bash bin/new-video.sh <style> <id>`, then write `videos/<id>/script.json` by the SKILL's script rules:
    conversational, ~95-125 words (35-50 s), the six beats from the playbook's "Idea first" section in order (surprise
    first, stakes, problem, twist, answer only at the end, last line loops into the first);
    one line per cut with `caps` chunks (1-3 words, one `*`yellow word, words that are actually spoken). Voice: `channel.json` `voice_by_kind` (fantasy what-ifs and
-   tall-tale/stick-story stories → `fantasy`/`story` voice, everything else → `default`; this Kokoro voice is only the
+   tall-tale/block-town/stick-story stories → `fantasy`/`story` voice, everything else → `default`; this Kokoro voice is only the
    fallback). **Emotional voice (owner's pick 2026-12-08):** put `"engine": "qwen3"`, `"speaker": "Aiden"`, `"speed": 1.0`
    in script.json and give EVERY line an `"emotion"`: a short acting direction for how a real person would say it to a
    friend ("Wide-eyed and excited, letting you in on a secret", "Deadpan, trying not to laugh", "Speaking as a kid

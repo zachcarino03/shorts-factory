@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, '..');
 const PORT = +(process.env.PORT || 4747);
-const STYLES = ['deep-dive', 'night-file', 'tall-tale', 'inside-out', 'stick-story', 'paper-atlas'];
+const STYLES = ['deep-dive', 'night-file', 'tall-tale', 'block-town', 'inside-out', 'stick-story', 'paper-atlas'];
 const git = (...a) => new Promise((res) => execFile('git', a, { cwd: ROOT, maxBuffer: 8 << 20, timeout: 25000, env: { ...process.env, GIT_TERMINAL_PROMPT: '0', GIT_HTTP_LOW_SPEED_LIMIT: '1000', GIT_HTTP_LOW_SPEED_TIME: '15' } }, (e, out, err) => res({ ok: !e, out: String(out), err: String(err || (e && e.message) || '') })));
 const readJSON = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')); } catch { return d; } };
 const readText = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch { return ''; } };

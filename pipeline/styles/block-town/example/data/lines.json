@@ -1,0 +1,134 @@
+{
+ "duration": 49.33,
+ "voice": "am_fenrir",
+ "speed": 1.0,
+ "engine": "qwen3",
+ "lines": [
+  {
+   "i": 0,
+   "text": "In this town, every lie you tell turns into a bird.",
+   "start": 0.3,
+   "end": 4.601
+  },
+  {
+   "i": 1,
+   "text": "A tiny fib? A sparrow flies right out of your mouth.",
+   "start": 4.8,
+   "end": 8.488
+  },
+  {
+   "i": 2,
+   "text": "A big lie? That's a pigeon.",
+   "start": 8.688,
+   "end": 11.606
+  },
+  {
+   "i": 3,
+   "text": "So everybody here tells the truth.",
+   "start": 11.806,
+   "end": 13.875
+  },
+  {
+   "i": 4,
+   "text": "Except Max.",
+   "start": 14.075,
+   "end": 14.959
+  },
+  {
+   "i": 5,
+   "text": "I did my homework!",
+   "start": 15.159,
+   "end": 16.26
+  },
+  {
+   "i": 6,
+   "text": "Sparrow.",
+   "start": 16.46,
+   "end": 17.268
+  },
+  {
+   "i": 7,
+   "text": "I brushed my teeth!",
+   "start": 17.468,
+   "end": 18.59
+  },
+  {
+   "i": 8,
+   "text": "Two sparrows.",
+   "start": 18.79,
+   "end": 19.509
+  },
+  {
+   "i": 9,
+   "text": "I love broccoli!",
+   "start": 19.709,
+   "end": 21.476
+  },
+  {
+   "i": 10,
+   "text": "Pigeon.",
+   "start": 21.676,
+   "end": 22.312
+  },
+  {
+   "i": 11,
+   "text": "By Friday, Max's whole house is buried in birds,",
+   "start": 22.512,
+   "end": 25.982
+  },
+  {
+   "i": 12,
+   "text": "and the whole street is laughing at him.",
+   "start": 26.352,
+   "end": 28.5
+  },
+  {
+   "i": 13,
+   "text": "So Max does the scariest thing he can think of.",
+   "start": 28.7,
+   "end": 31.189
+  },
+  {
+   "i": 14,
+   "text": "He tells the truth.",
+   "start": 31.389,
+   "end": 32.473
+  },
+  {
+   "i": 15,
+   "text": "I lied. About everything.",
+   "start": 32.673,
+   "end": 35.155
+  },
+  {
+   "i": 16,
+   "text": "And poof! Every bird is gone.",
+   "start": 35.355,
+   "end": 37.337
+  },
+  {
+   "i": 17,
+   "text": "Well, almost every bird.",
+   "start": 37.537,
+   "end": 39.119
+  },
+  {
+   "i": 18,
+   "text": "Because across the street, the mayor is giving a speech.",
+   "start": 39.319,
+   "end": 42.641
+  },
+  {
+   "i": 19,
+   "text": "Our town has no liars!",
+   "start": 42.841,
+   "end": 44.882
+  },
+  {
+   "i": 20,
+   "text": "And out comes the biggest bird anyone has ever seen.",
+   "start": 45.082,
+   "end": 48.13
+  }
+ ]
+}

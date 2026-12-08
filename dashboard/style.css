@@ -1,6 +1,6 @@
 :root {
   --chalk: #EDF1F4; --paper: #FFFFFF; --ink: #16233A; --ink-2: #4A5A72; --line: #D4DCE4; --yellow: #FFD43B; --yellow-ink: #3A2E00;
-  --deep-dive: #4FD1E8; --night-file: #C8323C; --tall-tale: #6DBE45; --inside-out: #F07BA0; --stick-story: #E9B32A; --paper-atlas: #CDB58A;
+  --deep-dive: #4FD1E8; --night-file: #C8323C; --tall-tale: #6DBE45; --block-town: #F2C230; --inside-out: #F07BA0; --stick-story: #E9B32A; --paper-atlas: #CDB58A;
   --ok: #2E8B57; --bad: #C8323C;
   --display: 'Bricolage Grotesque', 'Avenir Next', system-ui, sans-serif; --body: 'Public Sans', system-ui, sans-serif;
 }

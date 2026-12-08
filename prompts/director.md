@@ -18,6 +18,8 @@ If a video has a `review_request`, do what it says as well as the checks below.
    - **Unreadable:** labels or on-screen text too small for a phone, text on top of other text or a face, anything cut
      off at the edge by accident.
    - **Empty:** the subject is small on a blank background (playbook "Clarity standard").
+   - **Stories lane:** fails any of the playbook's "Stories that don't bore" five (no want, same-size beats that
+     could swap places, a twist you could guess from line 2, told in third person as a list of events).
    - **Story:** the hook's promise isn't paid off, the first line wouldn't make a stranger wait for the answer, the
      answer is given away before the end, or the six beats (playbook "Idea first") are missing or out of order.
    - **Sound off:** from the pictures alone you can't follow what happens.
