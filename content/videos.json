@@ -921,7 +921,7 @@
       "experiment": null,
       "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-07-goosebumps.mp4",
       "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-07-goosebumps.jpg",
-      "status": "review",
+      "status": "ready",
       "slot": null,
       "scheduled_for": null,
       "posted": null,
@@ -933,18 +933,19 @@
         "Shwartz et al., 'Cell Types Promoting Goosebumps Form a Niche to Regulate Hair Follicle Stem Cells', Cell 2020 (Hsu lab, Harvard), as reported by Harvard Gazette/HSCI and NIH Research Matters: in mice the sympathetic nerve that drives goosebumps also connects to hair follicle stem cells, and prolonged cold makes them activate and grow new hair. https://www.hsci.harvard.edu/goosebumps-hair-follicle-stem-cells , https://www.nih.gov/news-events/nih-research-matters/what-goosebumps-are",
         "Popular Science, 'Why you get goosebumps when you're scared or inspired', and Salimpoor et al., Nature Neuroscience 2011 (music chills linked to dopamine release): music and strong emotion can cause goosebumps. https://www.popsci.com/science/why-goosebumps-happen/ , https://www.zlab.mcgill.ca/publications/docs/salimpoor_2011_nn.pdf"
       ],
-      "notes": "Hook 'Why do you get goosebumps? Your skin still thinks you have fur.' scored 60.8 (round 2; round 1 best 49.2). Voice: chatterbox (not kokoro-fallback), Michael, hook/twist/payoff lines high energy. Search phrase 'why do you get goosebumps' spoken, on the title card and in the caption's first line. Ending loops back to the hook (fur coat pops again). The hair-growth twist is stated as a mouse study ('in mice', 'might'). QA: 2 rounds (fixed tag sizes, tiny bumps, faint stem cells, WARM AIR pill near the caption zone, cut-off STEM CELLS tag duplicating the caption, small fear icon and mouse). framecheck PASS (avg luma 180, 0% dark). kit: added goosebumps set (skinCut cross-section with muscle/nerve/stem cells, skinMacro, cat, mouse, snowflake, note, headphones, furCoat) to inside-out kit.js + STYLE.md.",
+      "notes": "Hook 'Why do you get goosebumps? Your skin still thinks you have fur.' scored 60.8 (round 2; round 1 best 49.2). Voice: chatterbox (not kokoro-fallback), Michael, hook/twist/payoff lines high energy. Search phrase 'why do you get goosebumps' spoken, on the title card and in the caption's first line. Ending loops back to the hook (fur coat pops again). The hair-growth twist is stated as a mouse study ('in mice', 'might'). QA: 2 rounds (fixed tag sizes, tiny bumps, faint stem cells, WARM AIR pill near the caption zone, cut-off STEM CELLS tag duplicating the caption, small fear icon and mouse). framecheck PASS (avg luma 180, 0% dark). kit: added goosebumps set (skinCut cross-section with muscle/nerve/stem cells, skinMacro, cat, mouse, snowflake, note, headphones, furCoat) to inside-out kit.js + STYLE.md. Director 2nd pass 2026-12-08: owner's 4 notes fixed (see director.found); voice regenerated (chatterbox, same settings); -14.2 LUFS, framecheck PASS.",
       "director": {
         "verdict": "fixed",
         "found": [
-          "opening: ~2.5 s of nearly still skin texture",
-          "labels (GOOSEBUMP, LOOKS BIGGER, MUSCLE/ROOT/NERVE, HARVARD) too small",
-          "hero idle on blank background before 'fur'",
-          "2020 shot mostly empty, mouse tiny"
+          "opening (owner): skin texture + '?!' sticker, no clear subject; now a huge forearm close-up in an icy wind, hairs flatten and goosebumps pop up in a wave in the first second",
+          "GOOSEBUMP / LOOKS BIGGER pills (owner): only ~0.6 s on screen at 92-100 px; now GOOSEBUMPS! 118 px from when the bumps start, BIGGER! 150 px from 'puffs' (~1.3 s)",
+          "hero idle on blank background in shot 2 and the ending (owner): now a cold room with a snowy window, hero 1.85x, shivering, bumps popping on his arms; ending: arm up, bumps then hairs sprout, fur coat bursts with FLUFF!",
+          "2020 shot (owner): small board, empty bench, mouse cut off at the edge; now a full-width 2020 / CELL STUDY board, bubbling flasks, mouse fully in frame scurrying to centre on 'mice'",
+          "also: wide 'we lost our fur' hero enlarged; snow-mouse moved inside the frame",
+          "narration.wav was not in the repo, so the voice was regenerated with the same Chatterbox Michael settings; timings re-synced (40.2 s)"
         ],
         "date": "2026-12-08"
-      },
-      "review_request": "Owner (2026-12-08, 2nd pass): the first fix was too weak. All of these must be visibly solved: (1) 0-2.5 s: open on a clear subject doing something surprising (e.g. a close-up face or arm as the bumps pop up), not a skin texture with a '?!' sticker; (2) the LOOKS BIGGER and GOOSEBUMP labels must be readable on a phone; (3) the man just standing on a blank background (about 2-3 s, and the ending) needs action and a fuller frame; (4) the 2020 shot is mostly empty, with the mouse cut off at the edge. Keep the topic and facts."
+      }
     }
   ]
 }

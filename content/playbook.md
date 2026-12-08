@@ -112,6 +112,7 @@ Ideas queue: voice bm_george vs am_michael on a history topic · 30 s vs 45 s cu
 shocking-statement hook · cold open on the payoff image. The strategist reads results after 72 h and promotes winners.
 
 ## Known issues log (newest first)
+- 2026-12-08 goosebumps 2nd pass (Director): owner sent it back because the first fix only enlarged stickers on the same weak shots. Rule: when a shot fails, change the SHOT (subject, framing, action), not the sticker size. Pills must stay >= 1.2 s on screen (show them when the thing starts, not on the last word). Hero shots: >= 1.8x scale with a real setting (room/window/props) and an action every beat, never a man standing on the plain bg. Props sized so their full extent (tails!) stays inside x 40-1040. Also: data/narration.wav is not committed; a re-mix without it is silent (mix.py prints 'voice: NO'): regenerate with voice.py + words.py.
 - 2026-12-08 goosebumps (Director): opening was ~2.5 s of still texture, tags/pills were 64-80 px, hero idle before the first beat, 2020 board small. Fix: open on motion (wave + big ?!), pills/tags >= 92 px, keep tags out of the caption zone and inside the frame, shiver/foreshadow before a reveal, fill the board.
 - 2026-12-04 mary-celeste: avg luma 45, 70% near-black frames; same barrel set reused 4x; ship always tiny in frame. Owner: voice bland, animation below competitors.
 - 2026-12-03 all YouTube Shorts: auto-picked covers were weak (blank face; mid-sentence "much."). Fixed going forward by the title-card standard.

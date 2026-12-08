@@ -40,13 +40,13 @@
     "updated": "2026-12-08T08:36:00+07:00"
   },
   "director": {
-    "state": "working",
-    "step": 4,
+    "state": "idle",
+    "step": 8,
     "steps": 8,
-    "label": "Fixing the video",
-    "detail": "Goosebumps: new opening, fuller hero shots, lab shot, bigger labels",
+    "label": "Passed 1 video (fixed)",
+    "detail": "Why Do You Get Goosebumps? is ready for approval",
     "video_id": "2026-12-07-goosebumps",
     "started": "2026-12-08T02:15:05Z",
-    "updated": "2026-12-08T02:18:17Z"
+    "updated": "2026-12-08T02:23:55Z"
   }
 }
