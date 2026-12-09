@@ -1,0 +1,170 @@
+{
+ "duration": 46.166,
+ "cues": [
+  {
+   "t": 0.05,
+   "type": "growl",
+   "dur": 1.6
+  },
+  {
+   "t": 2.26,
+   "type": "pop",
+   "gain": 0.5
+  },
+  {
+   "t": 3.27,
+   "type": "whoosh"
+  },
+  {
+   "t": 4.34,
+   "type": "pop",
+   "gain": 0.5
+  },
+  {
+   "t": 5.359,
+   "type": "whoosh"
+  },
+  {
+   "t": 5.659,
+   "type": "boing",
+   "gain": 0.4
+  },
+  {
+   "t": 7.342,
+   "type": "whoosh"
+  },
+  {
+   "t": 7.592,
+   "type": "pop",
+   "gain": 0.5
+  },
+  {
+   "t": 10.36,
+   "type": "thud",
+   "gain": 0.4
+  },
+  {
+   "t": 11.749,
+   "type": "whoosh"
+  },
+  {
+   "t": 12.24,
+   "type": "sparkle",
+   "dur": 0.8,
+   "gain": 0.5
+  },
+  {
+   "t": 16.422,
+   "type": "whoosh"
+  },
+  {
+   "t": 18.5,
+   "type": "pop",
+   "gain": 0.5
+  },
+  {
+   "t": 19.822,
+   "type": "whoosh"
+  },
+  {
+   "t": 19.922,
+   "type": "slide",
+   "dur": 2.408999999999999,
+   "gain": 0.5
+  },
+  {
+   "t": 22.231,
+   "type": "whoosh"
+  },
+  {
+   "t": 22.281,
+   "type": "slide",
+   "dur": 1.841000000000001,
+   "gain": 0.5
+  },
+  {
+   "t": 24.072,
+   "type": "whoosh"
+  },
+  {
+   "t": 24.172,
+   "type": "slide",
+   "dur": 2.715999999999999,
+   "gain": 0.6
+  },
+  {
+   "t": 25.7,
+   "type": "pop",
+   "gain": 0.45
+  },
+  {
+   "t": 26.888,
+   "type": "whoosh"
+  },
+  {
+   "t": 27.24,
+   "type": "bubbles",
+   "dur": 2.9200000000000017
+  },
+  {
+   "t": 30.01,
+   "type": "growl",
+   "dur": 1.2
+  },
+  {
+   "t": 30.976,
+   "type": "whoosh"
+  },
+  {
+   "t": 33.98,
+   "type": "growl",
+   "dur": 1,
+   "gain": 0.45
+  },
+  {
+   "t": 34.941,
+   "type": "whoosh"
+  },
+  {
+   "t": 35.141,
+   "type": "growl",
+   "dur": 1,
+   "gain": 0.15
+  },
+  {
+   "t": 37.634,
+   "type": "whoosh"
+  },
+  {
+   "t": 39.96,
+   "type": "growl",
+   "dur": 1.4,
+   "gain": 1
+  },
+  {
+   "t": 40.793,
+   "type": "whoosh"
+  },
+  {
+   "t": 41.72,
+   "type": "pop",
+   "gain": 0.45
+  },
+  {
+   "t": 43.4,
+   "type": "whoosh"
+  },
+  {
+   "t": 43.5,
+   "type": "slide",
+   "dur": 1.2,
+   "gain": 0.5
+  },
+  {
+   "t": 44.44,
+   "type": "growl",
+   "dur": 1.2,
+   "gain": 0.8
+  }
+ ]
+}

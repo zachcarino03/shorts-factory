@@ -93,10 +93,19 @@ def heartbeat(**_):
     one = lambda d, f: np.sin(2 * np.pi * f * tt(d)) * env(int(d * SR), 0.004, 7)
     x = np.concatenate([one(0.16, 58), np.zeros(int(0.09 * SR)), one(0.2, 52) * 0.75]); return lp(x, 300) * 1.0
 
+def growl(d=1.4, **_):
+    """belly rumble (2026-12-09): low wobbling noise + a few low gurgles, soft attack and release"""
+    t = tt(d); n = lp(noise(d), 160, 3); wob = 0.55 + 0.45 * np.sin(2 * np.pi * (5 + 3 * np.sin(2 * np.pi * 0.7 * t)) * t)
+    x = n * wob * np.sin(np.pi * np.clip(t / d, 0, 1)) ** 0.8 * 6
+    for _ in range(int(d * 4)):
+        st = rng.integers(0, max(1, len(t) - int(0.14 * SR))); f = rng.uniform(90, 200); b = sweep(f, f * 1.8, 0.14) * env(int(0.14 * SR), 0.01, 4)
+        x[st:st + len(b)] += b * rng.uniform(0.25, 0.5)
+    return np.tanh(lp(x, 900) * 1.2) * 0.9
+
 FX = dict(inhale=inhale, heartbeat=heartbeat, whoosh=whoosh, slide=slide, pop=pop, plop=plop, gulp=gulp, boing=boing, bubbles=bubbles, sizzle=sizzle,
-          sparkle=sparkle, thud=thud, slam=slam, tock=tock, zip=zip_, alarm=alarm)
+          sparkle=sparkle, thud=thud, slam=slam, tock=tock, zip=zip_, alarm=alarm, growl=growl)
 LEVEL = dict(inhale=-15, heartbeat=-8, whoosh=-17, slide=-19, pop=-14, plop=-15, gulp=-11, boing=-15, bubbles=-21, sizzle=-18, sparkle=-17,
-             thud=-11, slam=-9, tock=-18, zip=-14, alarm=-17)
+             thud=-11, slam=-9, tock=-18, zip=-14, alarm=-17, growl=-12)
 
 
 # ---------- the music bed: soft pad + plucked arpeggio, 100 BPM, I–vi–IV–V ----------

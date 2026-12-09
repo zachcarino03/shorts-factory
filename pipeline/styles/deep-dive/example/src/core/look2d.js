@@ -31,3 +31,13 @@ export function warning(x, y, s) {
 }
 /** darken toward the edges (passing out); k 0..1 */
 export function blackout(k) { if (k <= 0) return; const g = ctx.createRadialGradient(540, 860, 200 * (1 - k), 540, 960, 1300 * (1 - k * 0.6)); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(0,0,0,${Math.min(1, k * 1.4)})`); ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1920); if (k > 0.75) { ctx.fillStyle = `rgba(0,0,0,${(k - 0.75) * 4})`; ctx.fillRect(0, 0, 1080, 1920); } }
+/** sound rings (added 2026-12-09, stomach-growl): wobbly arcs radiating from (x, y), e.g. a growling belly.
+ *  t = time (animates), amp 0..1 = loudness (size, count, opacity), col = ring colour */
+export function soundRings(x, y, t, amp = 1, col = '#FFD43B') {
+  if (amp <= 0.01) return; ctx.save(); ctx.lineCap = 'round';
+  for (let i = 0; i < 4; i++) { const k = (t * 1.6 + i / 4) % 1, r = 60 + k * 340 * (0.4 + 0.6 * amp);
+    ctx.globalAlpha = (1 - k) * Math.min(1, amp * 1.3); ctx.lineWidth = 14 * (1 - k * 0.6) * (0.5 + 0.5 * amp);
+    for (const side of [-1, 1]) { ctx.beginPath(); for (let a = -0.75; a <= 0.75; a += 0.05) { const rr = r * (1 + 0.05 * Math.sin(a * 9 + t * 20 + i)); const px = x + side * Math.cos(a) * rr, py = y + Math.sin(a) * rr; a <= -0.75 ? ctx.moveTo(px, py) : ctx.lineTo(px, py); }
+      ctx.strokeStyle = '#111111'; ctx.globalAlpha *= 1; const lw = ctx.lineWidth; ctx.lineWidth = lw + 8; ctx.stroke(); ctx.lineWidth = lw; ctx.strokeStyle = col; ctx.stroke(); } }
+  ctx.restore();
+}

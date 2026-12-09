@@ -1,0 +1,92 @@
+{
+  "title": "Why Does Your Stomach Growl?",
+  "title_card": "WHY DOES YOUR | STOMACH *GROWL?",
+  "kind": "fact",
+  "voice": "am_michael",
+  "engine": "qwen3",
+  "speaker": "Aiden",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.24,
+  "music": "bed",
+  "sources": [
+    "Wikipedia, 'Stomach rumble' (borborygmi: the rumbling is the movement of gas and fluid as the gut contents are pushed along by peristalsis, much of it in the small intestine)",
+    "Wikipedia / Colorado State University VIVO Pathophysiology, 'Migrating motor complex' (between meals a wave of contractions starts in the stomach and sweeps through the small intestine roughly every 1.5-2 hours, clearing leftover food and bacteria; eating interrupts it; it is behind the rumbling when hungry)",
+    "PubMed 10022632, 'Gastrointestinal sounds and migrating motor complex in fasted humans' (bowel sound amplitude rises and falls with the phases of the migrating motor complex)",
+    "Live Science, 'Why do our stomachs growl?' and Scientific American, 'Why does your stomach growl?' (the contractions happen all the time, including after eating; they are easier to hear when the gut is empty because nothing muffles the sound)",
+    "Patient.info, 'Why does your stomach rumble when you aren't hungry?' (rumbles are gas and fluid being shuffled along; the fasting cleanup wave is not itself a hunger signal)"
+  ],
+  "lines": [
+    {
+      "text": "Your stomach growls about every two hours,",
+      "caps": "Your *stomach | *growls about | every two *hours",
+      "emotion": "Wide-eyed and excited, letting a friend in on a secret"
+    },
+    {
+      "text": "and it's not asking for food.",
+      "caps": "and it's *not | asking for *food",
+      "emotion": "Wide-eyed and excited, letting a friend in on a secret"
+    },
+    {
+      "text": "So why does your stomach growl?",
+      "caps": "So *why | does your *stomach | *growl?",
+      "emotion": "Curious and playful, leaning in"
+    },
+    {
+      "text": "Well, a lot of that noise isn't even your stomach.",
+      "caps": "Well, a *lot | of that *noise | isn't *even | your *stomach",
+      "emotion": "Smug little grin, like revealing a magic trick"
+    },
+    {
+      "text": "It's your small intestine, a long tube coiled up right below it.",
+      "caps": "It's your *small | *intestine | a long *tube | coiled up *below",
+      "emotion": "Warm and clear, explaining to a friend"
+    },
+    {
+      "text": "When it's empty, your gut runs a cleanup crew.",
+      "caps": "When it's *empty | your *gut | runs a *cleanup | *crew",
+      "emotion": "Amused, like describing a tiny janitor"
+    },
+    {
+      "text": "A wave of squeezing starts in your stomach",
+      "caps": "A *wave | of *squeezing | *starts in | your *stomach",
+      "emotion": "Building, a little dramatic"
+    },
+    {
+      "text": "and sweeps all the way down,",
+      "caps": "and *sweeps | all the way *down",
+      "emotion": "Building, a little dramatic"
+    },
+    {
+      "text": "pushing out leftover crumbs and bacteria.",
+      "caps": "*pushing out | *leftover | *crumbs and | *bacteria",
+      "emotion": "Building, a little dramatic"
+    },
+    {
+      "text": "And the gas and fluid it shoves along? That's the growl.",
+      "caps": "And the *gas | and *fluid | it shoves *along? | That's the *growl",
+      "emotion": "Tension, then a big satisfied reveal"
+    },
+    {
+      "text": "But here's the weird part: your gut gurgles after a big meal, too.",
+      "caps": "But *here's | the *weird part | your gut *gurgles | after a *big meal | *too",
+      "emotion": "Genuinely surprised, eyebrows up"
+    },
+    {
+      "text": "Full of food, the sound gets muffled.",
+      "caps": "Full of *food | the *sound | gets *muffled",
+      "emotion": "Soft and quiet, almost whispering"
+    },
+    {
+      "text": "Empty, there's nothing to soak it up, so it echoes.",
+      "caps": "*Empty | there's *nothing | to soak it *up | so it *echoes",
+      "emotion": "Louder and playful, like hearing your own echo"
+    },
+    {
+      "text": "So that growl isn't hunger talking. It's your gut taking out the trash.",
+      "caps": "So that *growl | isn't *hunger | *talking | It's your *gut | *taking out | the *trash",
+      "emotion": "Grinning, a little deadpan punchline"
+    }
+  ]
+}

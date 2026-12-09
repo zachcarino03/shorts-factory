@@ -1041,6 +1041,75 @@
         "youtube": "6b18b08294ff6218562a1d36"
       },
       "approved": "approvals/2026-12-08-studio-mxevys1v.txt, approvals/2026-12-08-studio-mxey2qnm.txt (owner button)"
+    },
+    {
+      "id": "2026-12-09-stomach-growl",
+      "title": "Why Does Your Stomach Growl?",
+      "style": "deep-dive",
+      "topic": "Why does your stomach growl?",
+      "kind": "fact",
+      "created": "2026-12-09",
+      "duration_s": 46.2,
+      "file": "out/2026-12-09-stomach-growl.mp4",
+      "caption": "Why does your stomach growl? Stomach growling between meals is your gut's cleanup wave, and it's not asking for food.\n\nBetween meals, a squeeze starts in your stomach every 90 to 120 minutes and sweeps through your small intestine. It shoves gas and fluid along, and that's the rumble you hear.\n\nYou gurgle after a big dinner too. Food just muffles it. Doctors even have a name for it: borborygmi.\n\nFollow for more everyday body science.",
+      "hashtags": [
+        "thewhyshow",
+        "explained",
+        "didyouknow",
+        "learnontiktok",
+        "stomachgrowling",
+        "humanbody",
+        "digestion"
+      ],
+      "hashtags_ig": [
+        "stomachgrowling",
+        "digestion",
+        "guthealth",
+        "humanbody",
+        "bodyfacts"
+      ],
+      "youtube_title": "Why Does Your Stomach Growl? It's Not Asking for Food",
+      "youtube_description": "Why does your stomach growl? Between meals your gut sends a cleanup wave through your small intestine about every two hours, pushing gas and fluid along. That's the growl.",
+      "hashtags_yt": [
+        "shorts",
+        "stomachgrowling",
+        "digestion"
+      ],
+      "youtube_url": null,
+      "hook_score": 59.4,
+      "quality": {
+        "hook_first_second": 4,
+        "voice_energy": 4,
+        "frame_fill": 4,
+        "brightness": 5,
+        "angle_variety": 4,
+        "title_card": 5,
+        "visual_change_rate": 4,
+        "subject_clear": 4,
+        "story_payoff": 4,
+        "caption_readability": 5,
+        "background_calm": 4,
+        "sound_design": 4,
+        "style_polish": 3,
+        "fact_confidence": 5
+      },
+      "experiment": null,
+      "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-09-stomach-growl.mp4",
+      "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-09-stomach-growl.jpg",
+      "status": "review",
+      "slot": null,
+      "scheduled_for": null,
+      "posted": null,
+      "tiktok_url": null,
+      "instagram_url": null,
+      "sources": [
+        "Wikipedia, 'Stomach rumble' (borborygmi: the rumbling is the movement of gas and fluid as the gut contents are pushed along by peristalsis, much of it in the small intestine)",
+        "Wikipedia / Colorado State University VIVO Pathophysiology, 'Migrating motor complex' (between meals a wave of contractions starts in the stomach and sweeps through the small intestine roughly every 1.5-2 hours, clearing leftover food and bacteria; eating interrupts it; it is behind the rumbling when hungry)",
+        "PubMed 10022632, 'Gastrointestinal sounds and migrating motor complex in fasted humans' (bowel sound amplitude rises and falls with the phases of the migrating motor complex)",
+        "Live Science, 'Why do our stomachs growl?' and Scientific American, 'Why does your stomach growl?' (the contractions happen all the time, including after eating; they are easier to hear when the gut is empty because nothing muffles the sound)",
+        "Patient.info, 'Why does your stomach rumble when you aren't hungry?' (rumbles are gas and fluid being shuffled along; the fasting cleanup wave is not itself a hunger signal)"
+      ],
+      "notes": "Hook score 59.4 (top of 9 candidates over 2 rounds): 'Your stomach growls about every two hours, and it's not asking for food.' Voice: qwen3 Aiden with per-line emotion (no fallback). Search phrase 'why does your stomach growl' spoken (line 3), on the title card and caption line 1. QA: 2 rounds (S05 camera too close, squeeze-wave glow blew out, crumb macro glare, 'full' shot cropped face and pill over eyes; all fixed). framecheck PASS (luma 129, 0% dark). Kit: added gutWave(G) to sets.js (glowing squeeze ring + gas bubbles travelling along gut()), soundRings() to look2d.js, and a 'growl' belly-rumble effect to tools/mix.py."
     }
   ]
 }

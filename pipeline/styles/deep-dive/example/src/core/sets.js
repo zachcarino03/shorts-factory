@@ -247,7 +247,7 @@ export function skinSlab(o = {}) {
 /** glowing light beam from a to b (a thin emissive cylinder + soft halo). .set(a, b, k) draws k (0..1) of it. */
 export function beam(color, r = 0.012) {
   const g = new THREE.Group(), core = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 1, 12).translate(0, 0.5, 0), new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(2.2) }));
-  const halo = new THREE.Mesh(new THREE.CylinderGeometry(r * 3, r * 3, 1, 12).translate(0, 0.5, 0), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.25, depthWrite: false, blending: THREE.AdditiveBlending }));
+  const halo = new THREE.Mesh(new THREE.CylinderGeometry(r * 3, r * 3, 1, 12).translate(0, 0.5, 0), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.12, depthWrite: false, blending: THREE.AdditiveBlending }));
   g.add(core, halo); const up = new THREE.Vector3(0, 1, 0), dir = new THREE.Vector3();
   return { group: g, set(a, b, k = 1) { dir.subVectors(b, a); const L = dir.length() * k; g.visible = L > 1e-4; g.position.copy(a); g.quaternion.setFromUnitVectors(up, dir.normalize()); g.scale.set(1, Math.max(1e-4, L), 1); } };
 }
@@ -306,4 +306,26 @@ export function underwater(E) {
     for (let i = 0; i < NP; i++) { const x = ((Math.sin(i * 91.7) * 1e4) % 1) * 3, y = (((Math.sin(i * 13.1) * 1e4) % 1 + 1) % 1) * 2.4 + 0.05, z = ((Math.sin(i * 47.3) * 1e4) % 1) * 2 - 0.3;
       M.makeTranslation(x + 0.05 * Math.sin(t + i), (y + t * 0.05) % 2.5, z); parts.setMatrixAt(i, M); }
     parts.instanceMatrix.needsUpdate = true; } };
+}
+
+// ═════════════════════════ GUT WAVE (added 2026-12-09, stomach-growl) ═════════════════════════
+/** a glowing squeeze ring that travels along a gut() path (the gut's "housekeeping" wave), pushing glowing gas
+ *  bubbles ahead of it. Add .group to the same parent as the gut mesh (human.spine).
+ *  .set(u, on, t): ring at path position u (0..1), on 0..1 fades it, t animates the bubbles. */
+export function gutWave(G, color = '#FFE27A') {
+  const group = new THREE.Group();
+  const ringM = new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 1.1, roughness: 0.4, transparent: true });
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.019, 0.0055, 12, 40), ringM); group.add(ring);
+  const glow = new THREE.Mesh(new THREE.SphereGeometry(0.03, 20, 14), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.12, depthWrite: false, blending: THREE.AdditiveBlending })); group.add(glow);
+  const NB = 9, bub = new THREE.InstancedMesh(new THREE.SphereGeometry(0.0075, 14, 10), new THREE.MeshStandardMaterial({ color: '#CFF6FF', emissive: '#8FE8FF', emissiveIntensity: 1.4, transparent: true, opacity: 0.9 }), NB); group.add(bub);
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), Z = new THREE.Vector3(0, 0, 1);
+  return { group, ring, set(u, on = 1, t = 0) {
+    group.visible = on > 0.01; if (!group.visible) return;
+    const p = G.path.getPointAt(Math.min(0.999, Math.max(0, u))), tan = G.path.getTangentAt(Math.min(0.999, Math.max(0, u)));
+    ring.position.copy(p); ring.quaternion.setFromUnitVectors(Z, tan); glow.position.copy(p);
+    const pulse = 1 + 0.18 * Math.sin(t * 14); ring.scale.setScalar(on * pulse); glow.scale.setScalar(on * pulse); ringM.opacity = on;
+    for (let i = 0; i < NB; i++) { const uu = Math.min(0.999, u + 0.006 + i * 0.0045 + 0.002 * Math.sin(t * 6 + i)); const bp = G.path.getPointAt(uu); bp.x += 0.004 * Math.sin(i * 2.1 + t * 5); bp.y += 0.004 * Math.cos(i * 1.7 + t * 4);
+      s.setScalar(on * (0.6 + 0.5 * ((i * 0.37) % 1))); m.compose(bp, q.identity(), s); bub.setMatrixAt(i, m); }
+    bub.instanceMatrix.needsUpdate = true;
+  } };
 }

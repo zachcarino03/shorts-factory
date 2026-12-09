@@ -1,0 +1,92 @@
+{
+ "duration": 46.166,
+ "voice": "am_michael",
+ "speed": 1.0,
+ "engine": "qwen3",
+ "lines": [
+  {
+   "i": 0,
+   "text": "Your stomach growls about every two hours,",
+   "start": 0.35,
+   "end": 3.07
+  },
+  {
+   "i": 1,
+   "text": "and it's not asking for food.",
+   "start": 3.35,
+   "end": 5.199
+  },
+  {
+   "i": 2,
+   "text": "So why does your stomach growl?",
+   "start": 5.439,
+   "end": 7.182
+  },
+  {
+   "i": 3,
+   "text": "Well, a lot of that noise isn't even your stomach.",
+   "start": 7.422,
+   "end": 11.589
+  },
+  {
+   "i": 4,
+   "text": "It's your small intestine, a long tube coiled up right below it.",
+   "start": 11.829,
+   "end": 16.262
+  },
+  {
+   "i": 5,
+   "text": "When it's empty, your gut runs a cleanup crew.",
+   "start": 16.502,
+   "end": 19.662
+  },
+  {
+   "i": 6,
+   "text": "A wave of squeezing starts in your stomach",
+   "start": 19.902,
+   "end": 22.311
+  },
+  {
+   "i": 7,
+   "text": "and sweeps all the way down,",
+   "start": 22.311,
+   "end": 23.662
+  },
+  {
+   "i": 8,
+   "text": "pushing out leftover crumbs and bacteria.",
+   "start": 24.152,
+   "end": 26.728
+  },
+  {
+   "i": 9,
+   "text": "And the gas and fluid it shoves along? That's the growl.",
+   "start": 26.968,
+   "end": 30.816
+  },
+  {
+   "i": 10,
+   "text": "But here's the weird part: your gut gurgles after a big meal, too.",
+   "start": 31.056,
+   "end": 34.781
+  },
+  {
+   "i": 11,
+   "text": "Full of food, the sound gets muffled.",
+   "start": 35.021,
+   "end": 37.474
+  },
+  {
+   "i": 12,
+   "text": "Empty, there's nothing to soak it up, so it echoes.",
+   "start": 37.714,
+   "end": 40.633
+  },
+  {
+   "i": 13,
+   "text": "So that growl isn't hunger talking. It's your gut taking out the trash.",
+   "start": 40.873,
+   "end": 44.926
+  }
+ ]
+}
