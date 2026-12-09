@@ -41,12 +41,12 @@
   },
   "director": {
     "state": "working",
-    "step": 1,
+    "step": 4,
     "steps": 8,
-    "label": "Screening new videos",
-    "detail": "In This Town, You Can Buy an Extra Hour",
+    "label": "Rendering the fixed video",
+    "detail": "Buy an Extra Hour: 2 shots rebuilt",
     "video_id": "2026-12-09-fantasy-buy-hours",
     "started": "2026-12-09T11:10:33+00:00",
-    "updated": "2026-12-09T11:10:33+00:00"
+    "updated": "2026-12-09T11:17:25+00:00"
   }
 }
