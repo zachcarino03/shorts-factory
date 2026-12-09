@@ -64,7 +64,7 @@ export function buildShots(E) {
       reset(); const k = eo(seg(lt, 0, 0.5)); hero.pose({ head: [22 * k, -6, 0], spine: [4 * k, 0, 0], look: [0, 10 * k], shR: [30 * k, 0, 14], elR: 60 * k, shL: [30 * k, 0, 14], elL: 60 * k });
       const a = lerp(-0.5, -0.25, eio(lt / d)); cam.position.set(0.1 + Math.sin(a) * 1.9, 1.35, -0.6 + Math.cos(a) * 1.9); cam.lookAt(0.1, 1.3, -0.6); kitchenRender(1.9); blit();
       const [bx, by] = screen(BELLY, cam); soundRings(bx, by, t, 0.5 * (1 - seg(lt, 0.8, 1.6)));
-      pill('NOT HUNGER', 540, 330, lt > fo - 0.4 ? eob(seg(lt, fo - 0.4, fo - 0.1)) : 0, REDP, 'rgba(12,14,20,0.8)', 74);
+      pill('NOT HUNGER', 540, 820, lt > fo - 0.4 ? eob(seg(lt, fo - 0.4, fo - 0.1)) : 0, REDP, 'rgba(12,14,20,0.8)', 74);
     } });
     cue(st, 'whoosh'); cue(st + fo - 0.4, 'pop', { gain: 0.5 }); }
 
@@ -87,12 +87,14 @@ export function buildShots(E) {
     cue(st, 'whoosh'); cue(st + 0.25, 'pop', { gain: 0.5 }); cue(st + ev, 'thud', { gain: 0.4 }); }
 
   // 5 · it's your small intestine (camera tilts down to the coils; they light up)
-  { const st = cut(4), sm = Wd('small', 4) - st;
+  { const st = cut(4), sm = Wd('small', 4) - st, lo = Wd('long', 4) - st, co = Wd('coiled', 4) - st;
     add({ id: 'S05', at: st, note: 'x-ray: tilt down to the coiled small intestine, it lights up, label', draw(lt, d, t, blit) {
       reset(); gutGlow(eo(seg(lt, sm - 0.1, sm + 0.4)), t);
       const tgt = lerpV(V3(0.03, 1.18, 0.05), V3(0.0, 1.03, 0.07), eio(seg(lt, 0, d * 0.7)));
-      cam.position.copy(lerpV(V3(0.15, 1.3, 0.85), V3(0.12, 1.1, 0.72), eio(lt / d))); cam.lookAt(tgt); xr(tgt, { aperture: 0.003 }); blit();
-      const [gx, gy] = screen(sw(V3(0.1, 0.07, 0.065)), cam); label('SMALL INTESTINE', 540, 360, gx, gy, lt > sm ? eob(seg(lt, sm, sm + 0.3)) : 0);
+      const pk = eo(seg(lt, lo - 0.1, lo + 0.25)); if (lt > lo - 0.1) gutGlow(1 + 0.6 * Math.sin(seg(lt, co, co + 0.5) * Math.PI), t);
+      cam.position.copy(lerpV(lerpV(V3(0.15, 1.3, 0.85), V3(0.12, 1.1, 0.72), eio(lt / d)), V3(-0.12, 1.02, 0.5), pk)); cam.lookAt(tgt); xr(tgt, { aperture: 0.003 }); blit();
+      const [gx, gy] = screen(sw(V3(0.1, 0.07, 0.065)), cam); if (pk < 0.5) label('SMALL INTESTINE', 540, 360, gx, gy, lt > sm ? eob(seg(lt, sm, sm + 0.3)) : 0);
+      else pill(lt < co ? 'LONG TUBE' : 'COILED UP ↻', 540, 330, eob(seg(lt, lt < co ? lo : co, (lt < co ? lo : co) + 0.25)), YEL, 'rgba(12,14,20,0.8)', 74);
     } });
     cue(st, 'whoosh'); cue(st + sm, 'sparkle', { dur: 0.8, gain: 0.5 }); }
 
@@ -146,7 +148,7 @@ export function buildShots(E) {
   { const st = cut(10), me = Wd('meal', 10) - st;
     add({ id: 'S11', at: st, note: 'kitchen low angle: full belly, satisfied lean back, small rings', draw(lt, d, t, blit) {
       reset(); const k = eo(seg(lt, 0.1, 0.7)); hero.parts[0].scale.set(1 + 0.04 * k, 1, 1 + 0.12 * k);
-      const pat = Math.max(0, Math.sin(lt * 7)) * k; hero.pose({ spine: [-4 * k, 0, 0], head: [-4 * k, 10, 0], lid: 0.35 * k, shR: [4 + 3 * pat, 0, 16], elR: 80 + 6 * pat, shL: [4, 0, 16], elL: 78 });
+      const pat = Math.max(0, Math.sin(lt * 7)) * k; hero.pose({ spine: [-4 * k, 0, 0], head: [-4 * k, 10, 0], lid: 0.08 * k, shR: [4 + 3 * pat, 0, 16], elR: 80 + 6 * pat, shL: [4, 0, 16], elL: 78 });
       plate.children.slice(1).forEach((f) => (f.visible = false));
       cam.position.copy(lerpV(V3(0.9, 1.05, 1.0), V3(0.65, 1.15, 0.8), eio(lt / d))); cam.lookAt(0.1, 1.35, -0.6); kitchenRender(cam.position.distanceTo(BELLY), { aperture: 0.0035 }); blit();
       const [bx, by] = screen(BELLY, cam); soundRings(bx, by, t, lt > me ? 0.45 : 0);
@@ -178,7 +180,7 @@ export function buildShots(E) {
   // 14 · so that growl isn't hunger talking (face, smirk) … it's your gut taking out the trash (x-ray wave, loop)
   { const st = cut(13), gt = Wd('gut', 13) - 0.08, hu = Wd('hunger', 13) - st;
     add({ id: 'S14', at: st, note: 'face close-up, knowing half-smile, NOT HUNGER pill', draw(lt, d, t, blit) {
-      reset(); const k = eo(seg(lt, 0.1, 0.6)); hero.pose({ head: [-4, -10 * k, -5 * k], lid: 0.3 * k, look: [6 * k, 0] });
+      reset(); const k = eo(seg(lt, 0.1, 0.6)); hero.pose({ head: [-4, -10 * k, -5 * k], lid: 0.12 * k, look: [6 * k, 0] });
       cam.position.copy(lerpV(V3(0.35, 1.66, 0.2), V3(0.2, 1.68, 0.02), eio(lt / d))); cam.lookAt(FACE); kitchenRender(cam.position.distanceTo(FACE), { aperture: 0.004 }); blit();
       pill('NOT HUNGER', 540, 330, lt > hu - 0.3 ? eob(seg(lt, hu - 0.3, hu)) : 0, REDP, 'rgba(12,14,20,0.8)', 74);
     } });
