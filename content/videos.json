@@ -1096,7 +1096,7 @@
       "experiment": null,
       "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-09-stomach-growl.mp4",
       "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-09-stomach-growl.jpg",
-      "status": "review",
+      "status": "ready",
       "slot": null,
       "scheduled_for": null,
       "posted": null,
@@ -1109,7 +1109,16 @@
         "Live Science, 'Why do our stomachs growl?' and Scientific American, 'Why does your stomach growl?' (the contractions happen all the time, including after eating; they are easier to hear when the gut is empty because nothing muffles the sound)",
         "Patient.info, 'Why does your stomach rumble when you aren't hungry?' (rumbles are gas and fluid being shuffled along; the fasting cleanup wave is not itself a hunger signal)"
       ],
-      "notes": "Hook score 59.4 (top of 9 candidates over 2 rounds): 'Your stomach growls about every two hours, and it's not asking for food.' Voice: qwen3 Aiden with per-line emotion (no fallback). Search phrase 'why does your stomach growl' spoken (line 3), on the title card and caption line 1. QA: 2 rounds (S05 camera too close, squeeze-wave glow blew out, crumb macro glare, 'full' shot cropped face and pill over eyes; all fixed). framecheck PASS (luma 129, 0% dark). Kit: added gutWave(G) to sets.js (glowing squeeze ring + gas bubbles travelling along gut()), soundRings() to look2d.js, and a 'growl' belly-rumble effect to tools/mix.py."
+      "notes": "Hook score 59.4 (top of 9 candidates over 2 rounds): 'Your stomach growls about every two hours, and it's not asking for food.' Voice: qwen3 Aiden with per-line emotion (no fallback). Search phrase 'why does your stomach growl' spoken (line 3), on the title card and caption line 1. QA: 2 rounds (S05 camera too close, squeeze-wave glow blew out, crumb macro glare, 'full' shot cropped face and pill over eyes; all fixed). framecheck PASS (luma 129, 0% dark). Kit: added gutWave(G) to sets.js (glowing squeeze ring + gas bubbles travelling along gut()), soundRings() to look2d.js, and a 'growl' belly-rumble effect to tools/mix.py. Director 2026-12-09: re-rendered with fixes; audio is the producer's original mix (narration.wav not in git), same timing.",
+      "director": {
+        "verdict": "fixed",
+        "found": [
+          "'NOT HUNGER' pill sat on the hero's forehead at ~4.6 s (text on face): moved to the chest",
+          "x-ray small-intestine shot held ~3.8 s of slow drift after its only reveal (12.6-16.4 s): added a punch-in on 'long' with LONG TUBE pill and a COILED UP pill + glow pulse on 'coiled'",
+          "half-closed lids made the hero's eyes read blank/grey in the full-belly and final face shots: lids opened"
+        ],
+        "date": "2026-12-09"
+      }
     }
   ]
 }

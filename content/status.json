@@ -40,13 +40,13 @@
     "updated": "2026-12-09T08:35:00+07:00"
   },
   "director": {
-    "state": "working",
-    "step": 4,
+    "state": "idle",
+    "step": 8,
     "steps": 8,
-    "label": "Re-rendering the fixed video",
-    "detail": "Stomach growl: 3 fixes, ~8 min render",
+    "label": "Passed 1 video (fixed)",
+    "detail": "Stomach growl ready for approval",
     "video_id": "2026-12-09-stomach-growl",
     "started": "2026-12-09T05:10:26+00:00",
-    "updated": "2026-12-09T05:20:04+00:00"
+    "updated": "2026-12-09T05:31:42+00:00"
   }
 }
