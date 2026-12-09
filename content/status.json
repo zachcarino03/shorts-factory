@@ -33,11 +33,11 @@
     "state": "idle",
     "step": 3,
     "steps": 3,
-    "label": "Scheduled Somerton Man at 18:00 today",
-    "detail": "2026-12-08-somerton-man, 3 channels",
-    "video_id": "2026-12-08-somerton-man",
-    "started": "2026-12-09T08:35:00+07:00",
-    "updated": "2026-12-09T08:35:00+07:00"
+    "label": "Emailed approval link for 1 video",
+    "detail": "2026-12-09-stomach-growl, offered tomorrow 09:00",
+    "video_id": "2026-12-09-stomach-growl",
+    "started": "2026-12-09T05:36:02.008172+00:00",
+    "updated": "2026-12-09T05:36:02.008172+00:00"
   },
   "director": {
     "state": "idle",
