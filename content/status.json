@@ -1,13 +1,13 @@
 {
   "producer": {
-    "state": "idle",
-    "step": 12,
+    "state": "working",
+    "step": 2,
     "steps": 12,
-    "label": "Made a video: Why Does Your Stomach Growl?",
-    "detail": "deep-dive, 46 s, review",
-    "video_id": "2026-12-09-stomach-growl",
+    "label": "Picked the topic",
+    "detail": "In this town, you can buy extra hours (block-town)",
+    "video_id": "2026-12-09-fantasy-buy-hours",
     "started": "2026-12-09T02:07:54Z",
-    "updated": "2026-12-09T02:30:36Z"
+    "updated": "2026-12-09T08:07:54Z"
   },
   "strategist": {
     "state": "idle",
