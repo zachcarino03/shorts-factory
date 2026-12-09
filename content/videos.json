@@ -1119,6 +1119,67 @@
         ],
         "date": "2026-12-09"
       }
+    },
+    {
+      "id": "2026-12-09-fantasy-buy-hours",
+      "title": "In This Town, You Can Buy an Extra Hour",
+      "style": "block-town",
+      "topic": "In this town, you can buy extra hours",
+      "kind": "fantasy",
+      "created": "2026-12-09",
+      "duration_s": 46.4,
+      "file": "out/2026-12-09-fantasy-buy-hours.mp4",
+      "caption": "What if you could buy an extra hour? In this town, 1 hour costs $5 in a jar.\nIt's a what if story about a busy parent, a sold out shop, and a twist I didn't see coming either.\n\nYou'd buy one, right? Follow for more stories like this.",
+      "hashtags": [
+        "thewhyshow",
+        "inthistown",
+        "whatif",
+        "animatedstory",
+        "storytime",
+        "explained"
+      ],
+      "hashtags_ig": [
+        "inthistown",
+        "whatifstory",
+        "animatedstory",
+        "shortstory",
+        "thewhyshow"
+      ],
+      "youtube_title": "What If You Could Buy an Extra Hour in a Jar?",
+      "hashtags_yt": [
+        "shorts",
+        "inthistown",
+        "whatif"
+      ],
+      "youtube_url": null,
+      "hook_score": 62.4,
+      "quality": {
+        "hook_first_second": 4,
+        "voice_energy": 4,
+        "frame_fill": 4,
+        "brightness": 5,
+        "angle_variety": 4,
+        "title_card": 4,
+        "visual_change_rate": 4,
+        "subject_clear": 4,
+        "story_payoff": 4,
+        "caption_readability": 4,
+        "background_calm": 3,
+        "sound_design": 4,
+        "style_polish": 3,
+        "fact_confidence": 5
+      },
+      "experiment": null,
+      "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-09-fantasy-buy-hours.mp4",
+      "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-09-fantasy-buy-hours.jpg",
+      "status": "review",
+      "slot": null,
+      "scheduled_for": null,
+      "posted": null,
+      "tiktok_url": null,
+      "instagram_url": null,
+      "sources": [],
+      "notes": "Fantasy what-if (framed as a story, no sources needed). Hook score 62.4 ('In this town, one extra hour costs you five dollars, in a jar.'; 6 candidates, best alt 'One extra hour costs five dollars in this town, and you just bought three' 78.7 was dropped because it spoils the escalation order). Voice: qwen3 Aiden with per-line emotion (engine qwen3, not fallback), 46.4 s. Stories checklist: second person; want = make your daughter's 6:00 party; escalations = boss doubles the work, whole town busier, shop sells out at 5:59; twist = the hours come from bored kids and the first in line is your daughter selling the hour she spent waiting for you; last line echoes 'hour' from line 1. Search phrase 'buy an extra hour' in title card, script and caption. QA: 3 rounds (jar not visible in hook, oversized paper stacks, a black frame from a runner passing through the camera, fence blocking the sneak shot, daughter's face never shown; all fixed). framecheck PASS (luma 127, 0% dark). kit: added hourJar, streetClock, paperStack, lollipop, room, shopFront to block-town core/blocky.js."
     }
   ]
 }

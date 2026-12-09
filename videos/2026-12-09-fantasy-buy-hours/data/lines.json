@@ -1,0 +1,104 @@
+{
+ "duration": 46.387,
+ "voice": "am_fenrir",
+ "speed": 1.0,
+ "engine": "qwen3",
+ "lines": [
+  {
+   "i": 0,
+   "text": "In this town, one extra hour costs you five dollars, in a jar.",
+   "start": 0.3,
+   "end": 4.536
+  },
+  {
+   "i": 1,
+   "text": "And today, you need one,",
+   "start": 4.736,
+   "end": 6.349
+  },
+  {
+   "i": 2,
+   "text": "because your daughter's party starts at six, and you're buried in work.",
+   "start": 6.349,
+   "end": 11.283
+  },
+  {
+   "i": 3,
+   "text": "So you pop the lid, and the whole town freezes.",
+   "start": 11.483,
+   "end": 15.172
+  },
+  {
+   "i": 4,
+   "text": "Except you.",
+   "start": 15.372,
+   "end": 16.893
+  },
+  {
+   "i": 5,
+   "text": "You finish everything!",
+   "start": 17.093,
+   "end": 18.295
+  },
+  {
+   "i": 6,
+   "text": "So your boss gives you double.",
+   "start": 18.495,
+   "end": 19.818
+  },
+  {
+   "i": 7,
+   "text": "Fine. Three jars.",
+   "start": 20.018,
+   "end": 21.745
+  },
+  {
+   "i": 8,
+   "text": "Now the whole town is buying hours,",
+   "start": 21.945,
+   "end": 24.055
+  },
+  {
+   "i": 9,
+   "text": "and somehow, everyone's busier than ever.",
+   "start": 24.285,
+   "end": 26.584
+  },
+  {
+   "i": 10,
+   "text": "Then, at five fifty-nine, the shop sells out.",
+   "start": 26.785,
+   "end": 30.068
+  },
+  {
+   "i": 11,
+   "text": "So you sneak into the back for one more,",
+   "start": 30.268,
+   "end": 33.038
+  },
+  {
+   "i": 12,
+   "text": "and find out where the hours come from.",
+   "start": 33.588,
+   "end": 36.037
+  },
+  {
+   "i": 13,
+   "text": "Bored kids, selling every hour that drags, for a lollipop.",
+   "start": 36.237,
+   "end": 40.894
+  },
+  {
+   "i": 14,
+   "text": "And first in line?",
+   "start": 41.094,
+   "end": 42.127
+  },
+  {
+   "i": 15,
+   "text": "Your daughter. Selling the hour she spent waiting for you.",
+   "start": 42.327,
+   "end": 45.187
+  }
+ ]
+}

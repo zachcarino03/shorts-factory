@@ -233,3 +233,67 @@ export function town(E) {
   const clouds = [[-20, 26, -70, 2.4], [14, 30, -80, 3], [40, 24, -60, 2], [-45, 34, -90, 3], [0, 22, -55, 1.6], [-8, 20, 40, 2], [20, 24, 45, 2.4]].map(([x, y, z, s]) => { const c = cloud(s); c.position.set(x, y, z); scene.add(c); return c; });
   return { scene, sun, houses, hall, podium, clouds };
 }
+
+// ---------- props for time / shop stories (added 2026-12-09, "buy an extra hour") ----------
+const glassM = new THREE.MeshStandardMaterial({ color: '#D8F0FF', transparent: true, opacity: 0.38, roughness: 0.08, metalness: 0.1, depthWrite: false });
+/** a glass jar with a glowing hour inside (a little clock face on the front). Origin = bottom centre.
+ *  returns group with .lid (pop it), .core (glow), .hands; jar.set({ glow 0..1, spin (rad), lid 0..1 open }) */
+export function hourJar(s = 1, glow = '#FFC93B') {
+  const g = new THREE.Group();
+  const coreM = new THREE.MeshStandardMaterial({ color: '#FFE27A', emissive: glow, emissiveIntensity: 1.2, roughness: 0.4 });
+  const core = new THREE.Mesh(new THREE.BoxGeometry(0.22 * s, 0.26 * s, 0.22 * s), coreM); core.position.y = 0.17 * s; g.add(core);
+  const jar = new THREE.Mesh(new THREE.BoxGeometry(0.3 * s, 0.38 * s, 0.3 * s), glassM); jar.position.y = 0.19 * s; g.add(jar);
+  const eg = new THREE.EdgesGeometry(jar.geometry); const edges = new THREE.LineSegments(eg, new THREE.LineBasicMaterial({ color: '#141418' })); jar.add(edges);
+  const lid = new THREE.Group(); lid.position.set(0, 0.38 * s, 0); g.add(lid);
+  bx(0.34 * s, 0.08 * s, 0.34 * s, '#D8343F', 0, 0.04 * s, 0, lid, 0.012 * s); bx(0.18 * s, 0.04 * s, 0.18 * s, '#F2C230', 0, 0.1 * s, 0, lid, 0.008 * s);
+  const face = new THREE.Mesh(new THREE.CylinderGeometry(0.085 * s, 0.085 * s, 0.01 * s, 20), pm('#FFFFFF')); face.rotation.x = Math.PI / 2; face.position.set(0, 0.19 * s, 0.155 * s); g.add(outline(face, 1.12));
+  const hands = new THREE.Group(); hands.position.set(0, 0.19 * s, 0.163 * s); g.add(hands);
+  bx(0.012 * s, 0.07 * s, 0.005 * s, '#141418', 0, 0.03 * s, 0, hands, 0); const h2 = bx(0.012 * s, 0.05 * s, 0.005 * s, '#141418', 0.0, 0.0, 0, hands, 0); h2.geometry.translate(0, 0.025 * s, 0); h2.rotation.z = -1.6;
+  g.userData = { core, coreM, lid, hands, s };
+  g.set = ({ glow: k = 1, spin = 0, lid: o = 0 } = {}) => { coreM.emissiveIntensity = 0.3 + 1.4 * k; core.visible = k > 0.02; core.scale.setScalar(0.5 + 0.5 * Math.min(1, k)); hands.rotation.z = -spin; lid.position.set(0.12 * s * o, 0.38 * s + 0.35 * s * o, 0); lid.rotation.z = -1.2 * o; return g; };
+  return g;
+}
+/** a street clock on a pole (front faces +z). .set(hours, minutes) moves the hands. */
+export function streetClock(h = 3.2) {
+  const g = new THREE.Group();
+  bx(0.2, h, 0.2, '#2E4E3F', 0, h / 2, 0, g, 0.03); bx(0.5, 0.3, 0.5, '#2E4E3F', 0, 0.15, 0, g, 0.03);
+  bx(1.3, 1.3, 0.4, '#2E4E3F', 0, h + 0.55, 0, g, 0.04);
+  const face = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.56, 0.05, 32), pm('#FFF8E6')); face.rotation.x = Math.PI / 2; face.position.set(0, h + 0.55, 0.21); g.add(face);
+  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2, t = bx(i % 3 ? 0.04 : 0.07, i % 3 ? 0.1 : 0.16, 0.02, '#141418', Math.sin(a) * 0.46, h + 0.55 + Math.cos(a) * 0.46, 0.24, g, 0); t.rotation.z = -a; }
+  const mk = (len, wid) => { const p = new THREE.Group(); p.position.set(0, h + 0.55, 0.255); const m = bx(wid, len, 0.02, '#141418', 0, len / 2 - 0.05, 0, p, 0); g.add(p); return p; };
+  const hr = mk(0.3, 0.07), mn = mk(0.46, 0.045); bx(0.08, 0.08, 0.03, '#D8343F', 0, h + 0.55, 0.27, g, 0);
+  g.set = (H, M) => { mn.rotation.z = -M / 60 * Math.PI * 2; hr.rotation.z = -((H % 12) + M / 60) / 12 * Math.PI * 2; return g; };
+  return g;
+}
+/** a messy stack of paper, n sheets-bundles high (origin bottom centre) */
+export function paperStack(n = 8, seed = 1, w = 0.5) {
+  const g = new THREE.Group();
+  for (let i = 0; i < n; i++) { const r = Math.sin(i * 12.9898 + seed * 78.233) * 0.5; const b = bx(w, 0.07, w * 0.72, i % 4 === 2 ? '#F2E6CF' : '#FFFFFF', r * 0.08, 0.035 + i * 0.072, r * 0.05, g, 0.008); b.rotation.y = r * 0.25; }
+  return g;
+}
+/** a swirl lollipop (origin = bottom of the stick) */
+export function lollipop(col = '#FF5A7A', s = 1) {
+  const g = new THREE.Group(); bx(0.025 * s, 0.26 * s, 0.025 * s, '#FFFFFF', 0, 0.13 * s, 0, g, 0.006 * s);
+  const d = new THREE.Mesh(new THREE.CylinderGeometry(0.1 * s, 0.1 * s, 0.04 * s, 20), pm(col)); d.rotation.x = Math.PI / 2; d.position.y = 0.33 * s; g.add(outline(d, 1.1));
+  const d2 = new THREE.Mesh(new THREE.CylinderGeometry(0.055 * s, 0.055 * s, 0.045 * s, 16), pm('#FFFFFF')); d2.rotation.x = Math.PI / 2; d2.position.y = 0.33 * s; g.add(d2);
+  return g;
+}
+/** an open-front room (floor + 3 walls, no ceiling); front = +z. Origin = floor centre. */
+export function room({ w = 7, d = 6, h = 3.4, wall = '#F2E6CF', floor = '#B5553C', trim = '#FFFFFF', side = '#E8DCC2' } = {}) {
+  const g = new THREE.Group();
+  bx(w, 0.1, d, floor, 0, -0.05, 0, g, 0); bx(w, h, 0.2, wall, 0, h / 2, -d / 2, g, 0.04);
+  [-1, 1].forEach((sx) => bx(0.2, h, d, side, sx * w / 2, h / 2, 0, g, 0.04));
+  bx(w, 0.22, 0.1, trim, 0, 0.11, -d / 2 + 0.14, g, 0.02);
+  return g;
+}
+/** a shop front: a house with a big sign, a price board, a striped awning and jars in the windows. Front = +z. */
+export function shopFront({ name = 'EXTRA HOURS', price = '1 HOUR = $5', wall = '#8A5FB3', roof = '#F2C230', door = '#2E4E8A' } = {}) {
+  const g = house({ wall, roof, door });
+  const s1 = sign(name, 4.4, 0.9, '#FFD43B', '#141418'); s1.position.set(0, 2.85, 2.12); g.add(s1);
+  for (let i = 0; i < 6; i++) { const a = bx(0.86, 0.1, 0.9, i % 2 ? '#FFFFFF' : '#D8343F', -2.15 + i * 0.86, 2.48, 2.45, g, 0.015); a.rotation.x = 0.35; }
+  const pb = sign(price, 1.7, 0.75, '#FFFFFF', '#D8343F'); pb.position.set(1.6, 0.55, 2.3); pb.rotation.x = -0.15; g.add(pb);
+  bx(0.1, 0.5, 0.1, '#3A3A44', 1.6, 0.25, 2.3, g, 0.01);
+  [-1.6].forEach((x) => { for (let j = 0; j < 3; j++) { const jr = hourJar(0.9); jr.position.set(x - 0.35 + j * 0.35, 1.45, 2.1); g.add(jr); } });
+  const sold = sign('SOLD OUT', 1.25, 0.5, '#D8343F', '#FFFFFF'); sold.position.set(-1.6, 1.95, 2.14); sold.visible = false; g.add(sold);
+  g.userData.sold = sold; return g;
+}

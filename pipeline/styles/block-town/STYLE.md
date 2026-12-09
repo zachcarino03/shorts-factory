@@ -24,6 +24,7 @@ Same engine, captions, timing and tools as Tall Tale (`core/engine.js`, `caption
 | file | gives you |
 |---|---|
 | `core/blocky.js` | `bx(w,h,d,color,x,y,z,parent,line)` outlined box; `new Blocky(look, { u })` (`.at(x,y,z)`, `.yaw(a)`, `.face2(x,z)`, `.set(st)`, `.mouth()`, `.headPos()`, `.hand` prop slot); `new Bird('sparrow'│'pigeon'│'giant', s)` (`.set({ phase, amp, peck, tilt })`); `puffs(scene, n).draw(list, k)` poof cloud; `sign(text,w,h,bg,fg)`; `house({ wall, roof, door })`; `tree, lampPost, fence, flowerBed, bench, cloud`; `town(E)` = street, houses at x ±9 every 9 m, town hall at (13,0,-17) + podium |
+| `core/blocky.js` (2026-12-09) | `hourJar(s, glow)` glowing glass jar with a clock face (`.set({ glow, spin, lid })`, lid pops); `streetClock(h)` (`.set(H, M)` moves the hands; `streetClock(0)` = wall clock); `paperStack(n, seed, w)`; `lollipop(col, s)`; `room({ w, d, h, wall, floor })` open-front interior set (place it far off the street, e.g. x -40); `shopFront({ name, price })` a house with a sign, awning, price board, jars in the window and a hidden `userData.sold` SOLD OUT sign |
 
 **Blocky look**: `{ shirt, pants, skin, hair: short│long│bun, hairCol, hat: cap│tophat, hatCol, tie, sash, belt, glasses }`.
 **Blocky state**: `{ mood: happy│grin│smug│shock│worried│sad│determined│angry│laugh, talk 0..1, blink, walk 0..1, phase,

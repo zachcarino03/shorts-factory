@@ -1,0 +1,96 @@
+{
+  "title": "In This Town, You Can Buy an Extra Hour",
+  "title_card": "BUY AN EXTRA | *HOUR?",
+  "kind": "fantasy",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.2,
+  "music": "bounce",
+  "sources": [],
+  "lines": [
+    {
+      "text": "In this town, one extra hour costs you five dollars, in a jar.",
+      "caps": "In this town, | one extra | *hour | costs you | *five dollars, | in a *jar.",
+      "emotion": "Wide-eyed and excited, letting you in on a crazy secret."
+    },
+    {
+      "text": "And today, you need one,",
+      "caps": "And *today, | you need one,",
+      "emotion": "Leaning in, a little urgent."
+    },
+    {
+      "text": "because your daughter's party starts at six, and you're buried in work.",
+      "caps": "because your | *daughter's | party | starts at *six, | and you're | *buried | in work.",
+      "emotion": "Stressed and rushing, talking fast."
+    },
+    {
+      "text": "So you pop the lid, and the whole town freezes.",
+      "caps": "So you | pop the *lid, | and the | whole town | *freezes.",
+      "emotion": "Hushed amazement, like watching magic happen."
+    },
+    {
+      "text": "Except you.",
+      "caps": "Except *you.",
+      "emotion": "Sly, slow grin."
+    },
+    {
+      "text": "You finish everything!",
+      "caps": "You *finish | everything!",
+      "emotion": "Triumphant, cheering."
+    },
+    {
+      "text": "So your boss gives you double.",
+      "caps": "So your *boss | gives you | *double.",
+      "emotion": "Deadpan, trying not to laugh."
+    },
+    {
+      "text": "Fine. Three jars.",
+      "caps": "*Fine. | Three *jars.",
+      "emotion": "Gritted teeth, stubborn and determined."
+    },
+    {
+      "text": "Now the whole town is buying hours,",
+      "caps": "Now the | whole *town | is buying | hours,",
+      "emotion": "Building up, getting faster."
+    },
+    {
+      "text": "and somehow, everyone's busier than ever.",
+      "caps": "and *somehow, | everyone's | *busier | than ever.",
+      "emotion": "Exasperated, half laughing."
+    },
+    {
+      "text": "Then, at five fifty-nine, the shop sells out.",
+      "caps": "Then, at | five *fifty-nine, | the shop | sells *out.",
+      "emotion": "Panicked, voice rising."
+    },
+    {
+      "text": "So you sneak into the back for one more,",
+      "caps": "So you | *sneak | into the back | for one more,",
+      "emotion": "Sneaky whisper, tiptoeing."
+    },
+    {
+      "text": "and find out where the hours come from.",
+      "caps": "and find out | *where | the hours | come from.",
+      "emotion": "Slowing down, tense and curious."
+    },
+    {
+      "text": "Bored kids, selling every hour that drags, for a lollipop.",
+      "caps": "*Bored kids, | selling every | *hour | that *drags, | for a | *lollipop.",
+      "emotion": "Surprised, then amused and a bit sad."
+    },
+    {
+      "text": "And first in line?",
+      "caps": "And *first | in line?",
+      "emotion": "Quiet suspense, holding your breath."
+    },
+    {
+      "text": "Your daughter. Selling the hour she spent waiting for you.",
+      "caps": "Your *daughter. | Selling the *hour | she spent | *waiting for you.",
+      "emotion": "Soft and stunned, a real lump in the throat."
+    }
+  ],
+  "engine": "qwen3",
+  "speaker": "Aiden"
+}
