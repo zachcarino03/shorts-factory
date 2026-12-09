@@ -1172,14 +1172,24 @@
       "experiment": null,
       "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-09-fantasy-buy-hours.mp4",
       "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-09-fantasy-buy-hours.jpg",
-      "status": "review",
+      "status": "ready",
       "slot": null,
       "scheduled_for": null,
       "posted": null,
       "tiktok_url": null,
       "instagram_url": null,
       "sources": [],
-      "notes": "Fantasy what-if (framed as a story, no sources needed). Hook score 62.4 ('In this town, one extra hour costs you five dollars, in a jar.'; 6 candidates, best alt 'One extra hour costs five dollars in this town, and you just bought three' 78.7 was dropped because it spoils the escalation order). Voice: qwen3 Aiden with per-line emotion (engine qwen3, not fallback), 46.4 s. Stories checklist: second person; want = make your daughter's 6:00 party; escalations = boss doubles the work, whole town busier, shop sells out at 5:59; twist = the hours come from bored kids and the first in line is your daughter selling the hour she spent waiting for you; last line echoes 'hour' from line 1. Search phrase 'buy an extra hour' in title card, script and caption. QA: 3 rounds (jar not visible in hook, oversized paper stacks, a black frame from a runner passing through the camera, fence blocking the sneak shot, daughter's face never shown; all fixed). framecheck PASS (luma 127, 0% dark). kit: added hourJar, streetClock, paperStack, lollipop, room, shopFront to block-town core/blocky.js."
+      "notes": "Fantasy what-if (framed as a story, no sources needed). Hook score 62.4 ('In this town, one extra hour costs you five dollars, in a jar.'; 6 candidates, best alt 'One extra hour costs five dollars in this town, and you just bought three' 78.7 was dropped because it spoils the escalation order). Voice: qwen3 Aiden with per-line emotion (engine qwen3, not fallback), 46.4 s. Stories checklist: second person; want = make your daughter's 6:00 party; escalations = boss doubles the work, whole town busier, shop sells out at 5:59; twist = the hours come from bored kids and the first in line is your daughter selling the hour she spent waiting for you; last line echoes 'hour' from line 1. Search phrase 'buy an extra hour' in title card, script and caption. QA: 3 rounds (jar not visible in hook, oversized paper stacks, a black frame from a runner passing through the camera, fence blocking the sneak shot, daughter's face never shown; all fixed). framecheck PASS (luma 127, 0% dark). kit: added hourJar, streetClock, paperStack, lollipop, room, shopFront to block-town core/blocky.js.",
+      "director": {
+        "verdict": "fixed",
+        "found": [
+          "31-33.5 s 'So you sneak into the back for one more': tracking camera kept the hero at a fixed distance against a purple wall, so he looked parked for ~3 s (dead time, sneak not readable sound-off). Fixed: static camera, he tiptoes in from the distance, peeking around, with a SHHH... pill.",
+          "36.5-40 s 'Bored kids, selling every hour that drags': one wide static shot of the line for ~3.5 s, no selling shown (dead time + mismatch). Fixed: at 'selling' cut close to the first kid as glowing bits stream from their head into the jar, '+1 HOUR' pill on 'drags', then the lollipop shot.",
+          "Opening (0-3 s): hero beside the glowing clock jar, title card on; rule visible from frame 0, faces react, '$5 AN HOUR' at 3 s. Passes, but it is the weakest part; a hero who grabs the jar in the first second would be stronger.",
+          "Soundtrack reused from the producer's cut (narration.wav is not in git); timing unchanged. Loudness -13.6 LUFS, framecheck PASS, no frozen stretches."
+        ],
+        "date": "2026-12-09"
+      }
     }
   ]
 }

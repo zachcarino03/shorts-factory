@@ -242,9 +242,19 @@
    "gain": 0.6
   },
   {
+   "t": 38.02,
+   "type": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "t": 38.22,
+   "type": "sparkle",
+   "gain": 0.6
+  },
+  {
    "t": 39.16,
-   "type": "tock",
-   "gain": 0.4
+   "type": "ding",
+   "gain": 0.5
   },
   {
    "t": 40,

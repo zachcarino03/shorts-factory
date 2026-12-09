@@ -299,10 +299,12 @@ export function buildShots(E) {
   // ── S12 · "So you sneak into the back for one more," ──
   { const st = cut(11);
     add({ id: 'S12', at: st, note: 'low tracking shot: you tiptoe along the side of the shop toward the back door', draw(lt, d, t, blit) {
-      base(); only(P.you); const k = eio(clamp(lt / d)), x = lerp(-6.6, -9.4, k);
-      P.you.at(x, 0, -2.95).yaw(-Math.PI / 2).set({ walk: 0.6, phase: t * 6, lean: 0.28, mood: 'smug', armL: [40, 20], armR: [40, 20], blink: blink(t) });
-      const cx = x - 2.6; shoot(V3(cx, 0.9, -4.3), V3(cx, 0.9, -4.3), V3(x, 1.25, -2.95), null, 0, { fov: 46 }, V3(x, 1.2, -2.95));
-      blit();
+      // director fix: fixed camera so the tiptoe actually crosses the frame (the old tracking cam made him look parked)
+      base(); only(P.you); const k = eio(clamp(lt / d)), x = lerp(-6.4, -9.2, k);
+      const peek = Math.sin(lt * 5.5) * 0.45;
+      P.you.at(x, 0.06 + Math.abs(Math.sin(t * 6)) * 0.06, -2.95).yaw(-Math.PI / 2 + peek * 0.6).set({ walk: 0.8, phase: t * 6, lean: 0.32, mood: 'smug', armL: [70, 30], armR: [70, 30], blink: blink(t) });
+      shoot(V3(-12.0, 0.95, -4.3), V3(-12.0, 0.95, -4.3), V3(x, 1.15, -2.95), null, 0, { fov: 46 }, V3(x, 1.2, -2.95));
+      blit(); pill('SHHH...', (lt - 0.15) / 0.15, 300);
     } });
     cue(st, 'whoosh', { gain: 0.3 }); [0.3, 0.8, 1.3, 1.8].forEach((o) => cue(st + o, 'tock', { gain: 0.25 })); }
 
@@ -331,7 +333,18 @@ export function buildShots(E) {
       shoot(V3(BR.x + 1.9, 1.2, BR.z - 1.5), V3(BR.x + 1.6, 1.25, BR.z - 1.25), V3(BR.x, 1.0, BR.z + 0.3), V3(BR.x - 0.1, 1.0, BR.z + 0.6), k, { fov: 50, bloom: 0.3 });
       blit(); pill('BORED KIDS', (lt - 0.1) / 0.15, 300);
     } });
-    cue(st, 'whoosh', { gain: 0.4 }); cue(st + 0.3, 'sparkle', { gain: 0.6 }); cue(tDr, 'tock', { gain: 0.4 });
+    // director fix: at "selling" cut close so you SEE the hour leave the kid's head and fill the jar (the wide line sat still for 3.5 s)
+    const tSl = W('selling', 13, 0.3) - 0.06;
+    add({ id: 'S14a', at: tSl, note: 'close: the first kid yawns, glowing bits stream out of their head into the big jar, it lights up; "+1 HOUR"', draw(lt, d, t, blit) {
+      base(); only(P.keeper, ...kids); const k = eio(clamp(lt / d));
+      lineKids(t, false); kids[0].set({ mood: 'sad', nod: 0.15 + 0.25 * k, tilt: -0.3, lean: 0.2 + 0.1 * Math.sin(t * 3) });
+      keeperAt(t, { armR: [60, 0], armL: [60, 0] });
+      fillJar.set({ glow: 0.5 + 0.7 * k, spin: t * (4 + 6 * k) });
+      wisp(kids[0].headPos().add(V3(0, 0.15, 0)), V3(BR.x - 0.3, 1.35, BR.z - 1.75), t * 2.2); wisps.forEach((m) => m.scale.multiplyScalar(1.5));
+      shoot(V3(BR.x + 2.7, 1.75, BR.z - 1.5), V3(BR.x + 2.25, 1.7, BR.z - 1.5), V3(BR.x - 0.15, 1.2, BR.z - 1.35), null, k, { fov: 44, bloom: 0.22 }, V3(BR.x - 0.1, 1.2, BR.z - 1.3));
+      blit(); pill('+1 HOUR', (t - tDr) / 0.15, 300);
+    } });
+    cue(st, 'whoosh', { gain: 0.4 }); cue(st + 0.3, 'sparkle', { gain: 0.6 }); cue(tSl, 'whoosh', { gain: 0.3 }); cue(tSl + 0.2, 'sparkle', { gain: 0.6 }); cue(tDr, 'ding', { gain: 0.5 });
     add({ id: 'S14b', at: tLo - 0.35, note: 'close-up: the shopkeeper hands the kid a lollipop, the jar is full and glowing', draw(lt, d, t, blit) {
       base(); only(P.keeper, ...kids); const k = eo(clamp(lt / d));
       lineKids(t, false); kids[0].set({ mood: 'happy', lean: 0, nod: 0, armR: [80, 0] });
