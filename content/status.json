@@ -41,12 +41,12 @@
   },
   "director": {
     "state": "working",
-    "step": 1,
+    "step": 4,
     "steps": 8,
-    "label": "Screening the new video",
-    "detail": "Why Does Your Stomach Growl?",
+    "label": "Re-rendering the fixed video",
+    "detail": "Stomach growl: 3 fixes, ~8 min render",
     "video_id": "2026-12-09-stomach-growl",
     "started": "2026-12-09T05:10:26+00:00",
-    "updated": "2026-12-09T05:10:26+00:00"
+    "updated": "2026-12-09T05:20:04+00:00"
   }
 }
