@@ -1,13 +1,13 @@
 {
   "producer": {
-    "state": "idle",
-    "step": 12,
+    "state": "working",
+    "step": 2,
     "steps": 12,
-    "label": "Made a video: What Was in the Somerton Man's Secret Pocket?",
-    "detail": "night-file, 43 s, review",
-    "video_id": "2026-12-08-somerton-man",
-    "started": "2026-12-08T02:07:51Z",
-    "updated": "2026-12-08T02:25:55Z"
+    "label": "Picked the topic",
+    "detail": "Why does your stomach growl?",
+    "video_id": "2026-12-09-stomach-growl",
+    "started": "2026-12-09T02:07:54Z",
+    "updated": "2026-12-09T02:07:54Z"
   },
   "strategist": {
     "state": "idle",
