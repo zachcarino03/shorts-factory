@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-09",
   "network_medians": {
-    "instagram": 141,
-    "youtube": 1162
+    "instagram": 141.0,
+    "youtube": 1131.5
   },
   "blocked_networks": [
     "tiktok"
@@ -10,12 +10,12 @@
   "styles": {
     "deep-dive": {
       "videos": 4,
-      "median_score": 1.04,
+      "median_score": 1.05,
       "verdict": "KEEP"
     },
     "inside-out": {
       "videos": 1,
-      "median_score": 1.02,
+      "median_score": 1.03,
       "verdict": "TEST"
     },
     "night-file": {
@@ -24,30 +24,30 @@
       "verdict": "TEST"
     },
     "paper-atlas": {
-      "videos": 1,
-      "median_score": 1.0,
+      "videos": 2,
+      "median_score": 0.77,
       "verdict": "TEST"
     },
     "stick-story": {
       "videos": 1,
-      "median_score": 1.09,
+      "median_score": 1.11,
       "verdict": "TEST"
     },
     "tall-tale": {
       "videos": 3,
-      "median_score": 1.19,
+      "median_score": 1.22,
       "verdict": "KEEP"
     }
   },
   "kinds": {
     "fact": {
-      "videos": 10,
+      "videos": 11,
       "median_score": 1.03,
       "verdict": "KEEP"
     },
     "fantasy": {
       "videos": 1,
-      "median_score": 7.66,
+      "median_score": 7.67,
       "verdict": "TEST"
     }
   },
@@ -57,7 +57,7 @@
       "title": "What If Your Shadow Quit?",
       "style": "tall-tale",
       "kind": "fantasy",
-      "score": 7.66,
+      "score": 7.67,
       "best": {
         "instagram": 14.3,
         "youtube": 1.1
@@ -70,10 +70,10 @@
       "title": "The Man Who Sold The Eiffel Tower",
       "style": "tall-tale",
       "kind": "fact",
-      "score": 0.47,
+      "score": 0.49,
       "best": {
         "instagram": 0.0,
-        "youtube": 0.9
+        "youtube": 1.0
       }
     },
     {
@@ -94,7 +94,7 @@
       "title": "What If Your Shadow Quit?",
       "style": "tall-tale",
       "kind": "fantasy",
-      "score": 7.66,
+      "score": 7.67,
       "best": {
         "instagram": 14.3,
         "youtube": 1.1
@@ -105,10 +105,10 @@
       "title": "What Happens If You Never Sleep?",
       "style": "deep-dive",
       "kind": "fact",
-      "score": 1.21,
+      "score": 1.23,
       "best": {
         "instagram": 1.0,
-        "youtube": 1.4
+        "youtube": 1.5
       }
     },
     {
@@ -116,7 +116,7 @@
       "title": "The Kid Who Tried to Buy a Fighter Jet With Pepsi Points",
       "style": "tall-tale",
       "kind": "fact",
-      "score": 1.19,
+      "score": 1.22,
       "best": {
         "instagram": 1.5,
         "youtube": 0.9
@@ -127,10 +127,10 @@
       "title": "Stop Fighting a Rip Current",
       "style": "stick-story",
       "kind": "fact",
-      "score": 1.09,
+      "score": 1.11,
       "best": {
         "instagram": 1.1,
-        "youtube": 1.0
+        "youtube": 1.1
       }
     },
     {
@@ -138,7 +138,7 @@
       "title": "Why Does Ice Cream Give You Brain Freeze?",
       "style": "deep-dive",
       "kind": "fact",
-      "score": 1.04,
+      "score": 1.05,
       "best": {
         "instagram": 1.0,
         "youtube": 1.1
@@ -149,7 +149,7 @@
       "title": "Why Do Veins Look Blue If Blood Is Red?",
       "style": "deep-dive",
       "kind": "fact",
-      "score": 1.04,
+      "score": 1.05,
       "best": {
         "instagram": 1.2,
         "youtube": 0.9
@@ -160,7 +160,7 @@
       "title": "Why Do Doorknobs Zap You in Winter?",
       "style": "inside-out",
       "kind": "fact",
-      "score": 1.02,
+      "score": 1.03,
       "best": {
         "instagram": 1.2,
         "youtube": 0.9
@@ -171,7 +171,7 @@
       "title": "How 20,000 Emus Beat the Australian Army",
       "style": "paper-atlas",
       "kind": "fact",
-      "score": 1.0,
+      "score": 1.01,
       "best": {
         "instagram": 1.0,
         "youtube": 1.0
@@ -182,10 +182,21 @@
       "title": "What Happens If You Swallow Gum?",
       "style": "deep-dive",
       "kind": "fact",
-      "score": 0.99,
+      "score": 1.0,
       "best": {
         "instagram": 0.9,
-        "youtube": 1.0
+        "youtube": 1.1
+      }
+    },
+    {
+      "id": "2026-12-06-shortest-war",
+      "title": "The Shortest War in History Lasted 38 Minutes",
+      "style": "paper-atlas",
+      "kind": "fact",
+      "score": 0.53,
+      "best": {
+        "instagram": 0.9,
+        "youtube": 0.2
       }
     },
     {
@@ -193,10 +204,10 @@
       "title": "The Man Who Sold The Eiffel Tower",
       "style": "tall-tale",
       "kind": "fact",
-      "score": 0.47,
+      "score": 0.49,
       "best": {
         "instagram": 0.0,
-        "youtube": 0.9
+        "youtube": 1.0
       }
     },
     {
