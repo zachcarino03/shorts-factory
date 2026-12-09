@@ -40,13 +40,13 @@
     "updated": "2026-12-09T17:35:00+07:00"
   },
   "director": {
-    "state": "working",
-    "step": 4,
+    "state": "idle",
+    "step": 8,
     "steps": 8,
-    "label": "Rendering the fixed video",
-    "detail": "Buy an Extra Hour: 2 shots rebuilt",
+    "label": "Passed 1 video after fixes",
+    "detail": "Buy an Extra Hour: 2 shots rebuilt, now ready",
     "video_id": "2026-12-09-fantasy-buy-hours",
     "started": "2026-12-09T11:10:33+00:00",
-    "updated": "2026-12-09T11:17:25+00:00"
+    "updated": "2026-12-09T11:37:05+00:00"
   }
 }
