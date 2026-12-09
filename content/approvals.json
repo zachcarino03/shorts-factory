@@ -26,6 +26,16 @@
       "file": "approvals/2026-12-08.txt",
       "at": "2026-12-08T12:36:00+07:00",
       "result": "OK: 2026-12-07-lost-in-woods, 2026-12-07-goosebumps"
+    },
+    {
+      "file": "approvals/2026-12-08-studio-mxevys1v.txt",
+      "at": "2026-12-09T08:35:00+07:00",
+      "result": "OK: 2026-12-08-somerton-man"
+    },
+    {
+      "file": "approvals/2026-12-08-studio-mxey2qnm.txt",
+      "at": "2026-12-09T08:35:00+07:00",
+      "result": "OK: 2026-12-08-somerton-man"
     }
   ],
   "rejected": [],
@@ -64,6 +74,11 @@
     {
       "id": "2026-12-07-goosebumps",
       "slot": "2026-12-09T09:00:00+07:00"
+    },
+    {
+      "id": "2026-12-08-somerton-man",
+      "slot": "2026-12-09T18:00:00+07:00",
+      "note": "all 3 channels at the same time; 18:00 today was free"
     }
   ]
 }

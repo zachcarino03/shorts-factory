@@ -8,7 +8,7 @@
       "created": "2026-12-01",
       "duration_s": 38.0,
       "file": "out/2026-12-01-swallow-gum.mp4",
-      "caption": "What really happens if you swallow gum? Everyone says it sits in your stomach for 7 years. It doesn't. The real trip takes a day or two, and honestly it's a weirder story than the myth.\n\nSend this to the friend who still believes it \ud83d\ude05\n\nChewing gum myths, busted.",
+      "caption": "What really happens if you swallow gum? Everyone says it sits in your stomach for 7 years. It doesn't. The real trip takes a day or two, and honestly it's a weirder story than the myth.\n\nSend this to the friend who still believes it 😅\n\nChewing gum myths, busted.",
       "hashtags": [
         "thewhyshow",
         "whathappensif",
@@ -71,7 +71,7 @@
       "created": "2026-12-01",
       "duration_s": 40.9,
       "file": "out/2026-12-01-brain-freeze.mp4",
-      "caption": "Your brain isn't actually cold... so why does brain freeze hurt so much? \ud83e\udde0 Here's what really happens (and the 5-second fix). Follow for more.",
+      "caption": "Your brain isn't actually cold... so why does brain freeze hurt so much? 🧠 Here's what really happens (and the 5-second fix). Follow for more.",
       "hashtags": [
         "thewhyshow",
         "explained",
@@ -1013,9 +1013,9 @@
       "experiment": null,
       "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-08-somerton-man.mp4",
       "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-08-somerton-man.jpg",
-      "status": "ready",
-      "slot": null,
-      "scheduled_for": null,
+      "status": "scheduled",
+      "slot": "2026-12-09T18:00:00+07:00",
+      "scheduled_for": "2026-12-09T18:00:00+07:00",
       "posted": null,
       "tiktok_url": null,
       "instagram_url": null,
@@ -1034,7 +1034,13 @@
           "Minor, left as is: 1.6 s still on the hair microscope at 33 s (under the 3 s limit); bent-knee foot bump"
         ],
         "date": "2026-12-08"
-      }
+      },
+      "buffer_post_ids": {
+        "tiktok": "6b18b07f9deff8d778d43c4a",
+        "instagram": "6b18b08103621d50715522a5",
+        "youtube": "6b18b08294ff6218562a1d36"
+      },
+      "approved": "approvals/2026-12-08-studio-mxevys1v.txt, approvals/2026-12-08-studio-mxey2qnm.txt (owner button)"
     }
   ]
 }
