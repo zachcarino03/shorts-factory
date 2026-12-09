@@ -343,6 +343,32 @@
       "why": "2026-12-08: lane 2(b): someone who outsmarted the system with an everyday thing, the strongest family in the study",
       "hook_idea": "This man bought 12,000 pudding cups, and never ate one.",
       "replanned": "2026-12-08: style tall-tale -> block-town; script must pass playbook \"Stories that don't bore\" (second person, want, 3 escalations, unguessable twist)."
+    },
+    {
+      "id": "hedy-lamarr-torpedo",
+      "topic": "Hedy Lamarr invented the idea behind Wi-Fi's frequency hopping",
+      "style": "block-town",
+      "kind": "story",
+      "angle": "Want: help win the war. Escalations: Hollywood star builds a radio-hopping torpedo guidance idea with a composer, the Navy files the patent away, she's told to sell kisses for war bonds instead. Twist: the idea resurfaces in later spread-spectrum tech. Verify patent US 2,292,387 (1942), Lamarr+George Antheil; say 'idea behind', not 'invented Wi-Fi'.",
+      "priority": 4,
+      "status": "queued",
+      "added": "2026-12-09",
+      "by": "strategist",
+      "why": "Lane 2 needs ~half true stories (only pudding-miles queued); 'laughed at, turned out right' shape like pepsi-jet (YT 1,025, IG 215, 20 s watch).",
+      "hook_idea": "A movie star was told to stay in her lane. Her lane became your Wi-Fi."
+    },
+    {
+      "id": "hans-island-whisky-war",
+      "topic": "The Whisky War: Canada and Denmark fought over an island with booze",
+      "style": "block-town",
+      "kind": "story",
+      "angle": "Want: claim a tiny island. Escalations: soldiers plant a flag and leave a bottle of Canadian whisky, Denmark replies with schnapps and a note 'Welcome to the Danish island', repeat for decades. Twist: in 2022 they split it in half. Verify Hans Island/Tartupaluk 2022 agreement.",
+      "priority": 5,
+      "status": "queued",
+      "added": "2026-12-09",
+      "by": "strategist",
+      "why": "Funny true-story shape that fits the block-town lane; story kind has 1 video so far (pepsi-jet, IG 215 vs median 141).",
+      "hook_idea": "Two countries fought a war for 50 years using only alcohol."
     }
   ]
 }

@@ -13,11 +13,11 @@
     "state": "idle",
     "step": 7,
     "steps": 7,
-    "label": "Pulled Buffer + YouTube subs (13); queue healthy",
-    "detail": "YT ~1,000-1,650, IG fantasy 2,011, TikTok ~0",
+    "label": "Pulled Buffer numbers; queue refilled (13 queued)",
+    "detail": "shortest-war flopped (YT 237); fantasy lane unchanged",
     "video_id": null,
-    "started": "2026-12-08T00:06:00Z",
-    "updated": "2026-12-08T00:20:00Z"
+    "started": "2026-12-09T00:06:55Z",
+    "updated": "2026-12-09T00:06:55Z"
   },
   "reporter": {
     "state": "idle",

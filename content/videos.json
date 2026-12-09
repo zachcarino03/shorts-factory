@@ -8,7 +8,7 @@
       "created": "2026-12-01",
       "duration_s": 38.0,
       "file": "out/2026-12-01-swallow-gum.mp4",
-      "caption": "What really happens if you swallow gum? Everyone says it sits in your stomach for 7 years. It doesn't. The real trip takes a day or two, and honestly it's a weirder story than the myth.\n\nSend this to the friend who still believes it 😅\n\nChewing gum myths, busted.",
+      "caption": "What really happens if you swallow gum? Everyone says it sits in your stomach for 7 years. It doesn't. The real trip takes a day or two, and honestly it's a weirder story than the myth.\n\nSend this to the friend who still believes it \ud83d\ude05\n\nChewing gum myths, busted.",
       "hashtags": [
         "thewhyshow",
         "whathappensif",
@@ -71,7 +71,7 @@
       "created": "2026-12-01",
       "duration_s": 40.9,
       "file": "out/2026-12-01-brain-freeze.mp4",
-      "caption": "Your brain isn't actually cold... so why does brain freeze hurt so much? 🧠 Here's what really happens (and the 5-second fix). Follow for more.",
+      "caption": "Your brain isn't actually cold... so why does brain freeze hurt so much? \ud83e\udde0 Here's what really happens (and the 5-second fix). Follow for more.",
       "hashtags": [
         "thewhyshow",
         "explained",
@@ -779,10 +779,10 @@
       "experiment": null,
       "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-06-shortest-war.mp4",
       "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-06-shortest-war.jpg",
-      "status": "scheduled",
+      "status": "posted",
       "slot": "2026-12-08T09:00:00+07:00",
       "scheduled_for": "2026-12-08T09:00:00+07:00",
-      "posted": null,
+      "posted": "2026-12-08T09:00:00+07:00",
       "tiktok_url": null,
       "instagram_url": null,
       "sources": [
@@ -860,10 +860,10 @@
         "Be Ready Utah (beready.utah.gov, Emergency Signaling): three of anything in a repeating sequence is an international sign of distress; three blasts of a whistle is a universal distress signal; a whistle carries further than a voice; use bright colours to be seen",
         "Field & Stream, 'What is the international emergency signal for distress': three blasts/shots/fires = distress"
       ],
-      "status": "scheduled",
+      "status": "posted",
       "slot": "2026-12-08T18:00:00+07:00",
       "scheduled_for": "2026-12-08T18:00:00+07:00",
-      "posted": null,
+      "posted": "2026-12-08T18:00:00+07:00",
       "tiktok_url": null,
       "instagram_url": null,
       "notes": "Hook 'Lost in the woods? The worst thing you can do is keep wandering.' scored 84.2 (hookscore; 5 candidates + 2 rewrites; 'keep wandering' chosen over 'keep walking' to match USFS 'do not walk aimlessly'). Voice: chatterbox, am_fenrir (story voice), not kokoro-fallback. Narration came out 47.7 s; sped up 6% with ffmpeg atempo (pitch kept) and re-aligned with Whisper to 45.0 s. Search phrase 'lost in the woods' spoken (lines 1 and 15), on screen (title card), caption line 1, YouTube title. Last line 'So next time you're lost in the woods? Stop.' loops to the cover. QA: 2 rounds (STOP sign peeking in before its word, seated hiker floating above the log x2, whistle on the forehead instead of the mouth, trail blaze floating with no tree, small map pills/hiker; all fixed). framecheck PASS (luma 128, 0% dark). kit: added forest set (src/core/forest.js: parallax forest day/cloudy/dusk, top-down forestMap, dashed/circle paths, footprints, stop sign, whistle, sound arcs, log, trail sign, blaze, campfire, fern, mushroom, cloud), title-card overlay for stick-story (script.json title_card), and a caption-matcher fix (exact word before prefix, so 'three' no longer grabs 'threes'). Frame fill only 3: 3 close-ups of 16 shots; next stick-story should push in more.",

@@ -979,6 +979,304 @@
           "source": "buffer"
         }
       ]
+    },
+    {
+      "date": "2026-12-09",
+      "source": "Buffer per-post metrics (YouTube refreshed 12-08 22:09 UTC, Instagram 12-08 13:19 UTC, TikTok 12-08 22:24 UTC); Metricool for YouTube subscribers.",
+      "followers": {
+        "youtube": 13,
+        "instagram": null,
+        "tiktok": null
+      },
+      "note": "New: shortest-war YT 237 / IG 120 (low), lost-in-woods YT 1,053 / IG 182 / TikTok 0. YouTube subs 13 (flat since 12-07). Metricool per-video not queried (Buffer is fresher).",
+      "videos": [
+        {
+          "id": "2026-12-01-swallow-gum",
+          "network": "youtube",
+          "views": 1202,
+          "likes": 14,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-01-brain-freeze",
+          "network": "youtube",
+          "views": 1250,
+          "likes": 26,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-02-eiffel-tower-sold",
+          "network": "youtube",
+          "views": 1101,
+          "likes": 10,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-02-mary-celeste",
+          "network": "youtube",
+          "views": 109,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-03-rip-current",
+          "network": "youtube",
+          "views": 1223,
+          "likes": 19,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-03-emu-war",
+          "network": "youtube",
+          "views": 1162,
+          "likes": 22,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-05-no-sleep",
+          "network": "youtube",
+          "views": 1652,
+          "likes": 25,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-04-fantasy-shadow-quit",
+          "network": "youtube",
+          "views": 1229,
+          "likes": 15,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-04-static-shock",
+          "network": "youtube",
+          "views": 1012,
+          "likes": 14,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-05-blood-color",
+          "network": "youtube",
+          "views": 1053,
+          "likes": 9,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-06-pepsi-jet",
+          "network": "youtube",
+          "views": 1025,
+          "likes": 20,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-06-shortest-war",
+          "network": "youtube",
+          "views": 237,
+          "likes": 2,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-07-lost-in-woods",
+          "network": "youtube",
+          "views": 1053,
+          "likes": 13,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-01-swallow-gum",
+          "network": "instagram",
+          "views": 133,
+          "likes": 0,
+          "avg_watch_s": 40.14,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-01-brain-freeze",
+          "network": "instagram",
+          "views": 141,
+          "likes": 0,
+          "avg_watch_s": 8.49,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-02-eiffel-tower-sold",
+          "network": "instagram",
+          "views": 0,
+          "likes": 0,
+          "avg_watch_s": 5.73,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-02-mary-celeste",
+          "network": "instagram",
+          "views": 0,
+          "likes": 0,
+          "avg_watch_s": 4.44,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-03-rip-current",
+          "network": "instagram",
+          "views": 160,
+          "likes": 0,
+          "avg_watch_s": 15.43,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-03-emu-war",
+          "network": "instagram",
+          "views": 140,
+          "likes": 3,
+          "avg_watch_s": 11.93,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-05-no-sleep",
+          "network": "instagram",
+          "views": 141,
+          "likes": 0,
+          "avg_watch_s": 15.44,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-04-fantasy-shadow-quit",
+          "network": "instagram",
+          "views": 2011,
+          "likes": 44,
+          "avg_watch_s": 20.3,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-04-static-shock",
+          "network": "instagram",
+          "views": 164,
+          "likes": 4,
+          "avg_watch_s": 17.32,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-05-blood-color",
+          "network": "instagram",
+          "views": 165,
+          "likes": 1,
+          "avg_watch_s": 20.89,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-06-pepsi-jet",
+          "network": "instagram",
+          "views": 215,
+          "likes": 1,
+          "avg_watch_s": 19.87,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-06-shortest-war",
+          "network": "instagram",
+          "views": 120,
+          "likes": 0,
+          "avg_watch_s": 12.86,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-07-lost-in-woods",
+          "network": "instagram",
+          "views": 182,
+          "likes": 3,
+          "avg_watch_s": 17.45,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-01-swallow-gum",
+          "network": "tiktok",
+          "views": 0,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-01-brain-freeze",
+          "network": "tiktok",
+          "views": 1,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-02-eiffel-tower-sold",
+          "network": "tiktok",
+          "views": 0,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-02-mary-celeste",
+          "network": "tiktok",
+          "views": 3,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-03-rip-current",
+          "network": "tiktok",
+          "views": 0,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-03-emu-war",
+          "network": "tiktok",
+          "views": 0,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-05-no-sleep",
+          "network": "tiktok",
+          "views": 0,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-04-fantasy-shadow-quit",
+          "network": "tiktok",
+          "views": 0,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-04-static-shock",
+          "network": "tiktok",
+          "views": 0,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-05-blood-color",
+          "network": "tiktok",
+          "views": 1,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-06-pepsi-jet",
+          "network": "tiktok",
+          "views": 0,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-06-shortest-war",
+          "network": "tiktok",
+          "views": 0,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-07-lost-in-woods",
+          "network": "tiktok",
+          "views": 0,
+          "likes": 0,
+          "source": "buffer"
+        }
+      ]
     }
   ]
 }

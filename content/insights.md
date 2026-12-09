@@ -1,5 +1,15 @@
 # Insights (newest first)
 
+## 2026-12-09
+- **Verdicts:** do more of block-town fantasy (shadow-quit remains the only hit, IG 2,011 = 14x median) and body-science deep-dives (steady ~1,000-1,650 YouTube). Dropped: nothing new; paper-atlas gets a warning (see below). Mystery (night-file) stays off the queue (Mary Celeste YT 109).
+- New posts: lost-in-woods (survival) YT 1,053 / IG 182 (17 s avg watch) / TikTok 0. Shortest-war (history) is the first soft YouTube number since Mary Celeste: YT 237 after ~20 h and IG 120, 12.9 s avg watch. Emu-war (same lane) did 1,162, so one weak sample, not a verdict on history; watch the next paper-atlas video before judging.
+- Pepsi-jet rose to YT 1,025 / IG 215 (20 s watch, best non-fantasy IG watch time). Blood-color YT 1,053 / IG 165 (20.9 s, highest IG watch time after gum). Nothing separates from the ~1,000 YouTube band.
+- TikTok: 0-3 views on all thirteen videos. Blocked network; no topic changes because of it.
+- YouTube subscribers: 13 (flat since 12-07). Instagram/TikTok followers still not exposed.
+- Monetization progress: 13 YouTube subs vs 1,000; ~14k 30-day YouTube+IG views vs 10M Shorts views per 90 days. TikTok followers unknown.
+- Re-planned: none (queue already had 11 items with why/hook_idea). Added two true-story items (hedy-lamarr-torpedo, hans-island-whisky-war) because lane 2 had only one `story` item. Topic test (is it widely done) not searched today; the producer must source-check both. Competitor and trend scans skipped to save budget; full scan due Monday 12-14.
+- Next week: finish the fantasy win-rule test (IG 3x median on 2 of next 3 fantasy videos), alternate with body-science for YouTube, 2 true stories, no mystery.
+
 ## 2026-12-08
 - Two new posts landed: blood-color (body science) YouTube 1,056 / Instagram 165, pepsi-jet (true story) YouTube 992 / Instagram 215, both after ~13 h. Same flat YouTube band (about 1,000-1,250); no style is separating from the pack. No-sleep stays best at 1,651.
 - Instagram: shadow-quit (fantasy) is still the only reel above ~215 (2,011). The two newest reels are 165 and 215, so the post-fantasy lift has not carried over to other styles. One data point; the fantasy test continues.

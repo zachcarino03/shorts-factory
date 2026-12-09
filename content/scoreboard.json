@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "network_medians": {
-    "instagram": 141.0,
-    "youtube": 1182.0
+    "instagram": 141,
+    "youtube": 1162
   },
   "blocked_networks": [
     "tiktok"
@@ -10,12 +10,12 @@
   "styles": {
     "deep-dive": {
       "videos": 4,
-      "median_score": 1.03,
+      "median_score": 1.04,
       "verdict": "KEEP"
     },
     "inside-out": {
       "videos": 1,
-      "median_score": 1.01,
+      "median_score": 1.02,
       "verdict": "TEST"
     },
     "night-file": {
@@ -25,29 +25,29 @@
     },
     "paper-atlas": {
       "videos": 1,
-      "median_score": 0.99,
+      "median_score": 1.0,
       "verdict": "TEST"
     },
     "stick-story": {
       "videos": 1,
-      "median_score": 1.08,
+      "median_score": 1.09,
       "verdict": "TEST"
     },
     "tall-tale": {
-      "videos": 2,
-      "median_score": 4.06,
-      "verdict": "TEST"
+      "videos": 3,
+      "median_score": 1.19,
+      "verdict": "KEEP"
     }
   },
   "kinds": {
     "fact": {
-      "videos": 9,
-      "median_score": 1.01,
+      "videos": 10,
+      "median_score": 1.03,
       "verdict": "KEEP"
     },
     "fantasy": {
       "videos": 1,
-      "median_score": 7.65,
+      "median_score": 7.66,
       "verdict": "TEST"
     }
   },
@@ -57,10 +57,10 @@
       "title": "What If Your Shadow Quit?",
       "style": "tall-tale",
       "kind": "fantasy",
-      "score": 7.65,
+      "score": 7.66,
       "best": {
         "instagram": 14.3,
-        "youtube": 1.0
+        "youtube": 1.1
       }
     }
   ],
@@ -94,10 +94,10 @@
       "title": "What If Your Shadow Quit?",
       "style": "tall-tale",
       "kind": "fantasy",
-      "score": 7.65,
+      "score": 7.66,
       "best": {
         "instagram": 14.3,
-        "youtube": 1.0
+        "youtube": 1.1
       }
     },
     {
@@ -105,10 +105,21 @@
       "title": "What Happens If You Never Sleep?",
       "style": "deep-dive",
       "kind": "fact",
-      "score": 1.2,
+      "score": 1.21,
       "best": {
         "instagram": 1.0,
         "youtube": 1.4
+      }
+    },
+    {
+      "id": "2026-12-06-pepsi-jet",
+      "title": "The Kid Who Tried to Buy a Fighter Jet With Pepsi Points",
+      "style": "tall-tale",
+      "kind": "fact",
+      "score": 1.19,
+      "best": {
+        "instagram": 1.5,
+        "youtube": 0.9
       }
     },
     {
@@ -116,7 +127,7 @@
       "title": "Stop Fighting a Rip Current",
       "style": "stick-story",
       "kind": "fact",
-      "score": 1.08,
+      "score": 1.09,
       "best": {
         "instagram": 1.1,
         "youtube": 1.0
@@ -127,7 +138,7 @@
       "title": "Why Does Ice Cream Give You Brain Freeze?",
       "style": "deep-dive",
       "kind": "fact",
-      "score": 1.03,
+      "score": 1.04,
       "best": {
         "instagram": 1.0,
         "youtube": 1.1
@@ -138,7 +149,7 @@
       "title": "Why Do Veins Look Blue If Blood Is Red?",
       "style": "deep-dive",
       "kind": "fact",
-      "score": 1.03,
+      "score": 1.04,
       "best": {
         "instagram": 1.2,
         "youtube": 0.9
@@ -149,7 +160,7 @@
       "title": "Why Do Doorknobs Zap You in Winter?",
       "style": "inside-out",
       "kind": "fact",
-      "score": 1.01,
+      "score": 1.02,
       "best": {
         "instagram": 1.2,
         "youtube": 0.9
@@ -160,7 +171,7 @@
       "title": "How 20,000 Emus Beat the Australian Army",
       "style": "paper-atlas",
       "kind": "fact",
-      "score": 0.99,
+      "score": 1.0,
       "best": {
         "instagram": 1.0,
         "youtube": 1.0
@@ -171,7 +182,7 @@
       "title": "What Happens If You Swallow Gum?",
       "style": "deep-dive",
       "kind": "fact",
-      "score": 0.98,
+      "score": 0.99,
       "best": {
         "instagram": 0.9,
         "youtube": 1.0
