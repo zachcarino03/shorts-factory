@@ -1,13 +1,13 @@
 {
   "producer": {
     "state": "working",
-    "step": 2,
+    "step": 10,
     "steps": 12,
-    "label": "Picked the topic",
-    "detail": "Why does your stomach growl?",
+    "label": "Rendering the video",
+    "detail": "Why does your stomach growl? 46 s, 1108 frames",
     "video_id": "2026-12-09-stomach-growl",
     "started": "2026-12-09T02:07:54Z",
-    "updated": "2026-12-09T02:07:54Z"
+    "updated": "2026-12-09T02:20:25Z"
   },
   "strategist": {
     "state": "idle",
