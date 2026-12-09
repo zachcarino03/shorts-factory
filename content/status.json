@@ -40,13 +40,13 @@
     "updated": "2026-12-09T08:35:00+07:00"
   },
   "director": {
-    "state": "idle",
+    "state": "working",
     "step": 1,
-    "steps": 1,
-    "label": "Nothing to review",
-    "detail": "No videos waiting for review",
-    "video_id": null,
-    "started": "2026-12-08T11:10:23Z",
-    "updated": "2026-12-08T11:10:23Z"
+    "steps": 8,
+    "label": "Screening the new video",
+    "detail": "Why Does Your Stomach Growl?",
+    "video_id": "2026-12-09-stomach-growl",
+    "started": "2026-12-09T05:10:26+00:00",
+    "updated": "2026-12-09T05:10:26+00:00"
   }
 }
