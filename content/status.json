@@ -1,13 +1,13 @@
 {
   "producer": {
     "state": "working",
-    "step": 2,
+    "step": 5,
     "steps": 12,
-    "label": "Picked the topic",
-    "detail": "In this town, you can buy extra hours (block-town)",
+    "label": "Writing the script",
+    "detail": "Hook scored 62; In this town, buy an extra hour",
     "video_id": "2026-12-09-fantasy-buy-hours",
     "started": "2026-12-09T02:07:54Z",
-    "updated": "2026-12-09T08:07:54Z"
+    "updated": "2026-12-09T08:09:38Z"
   },
   "strategist": {
     "state": "idle",
