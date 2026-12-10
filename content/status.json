@@ -40,13 +40,13 @@
     "updated": "2026-12-10T12:35:00+07:00"
   },
   "director": {
-    "state": "working",
-    "step": 4,
+    "state": "idle",
+    "step": 8,
     "steps": 8,
-    "label": "Re-rendering a fixed video",
-    "detail": "hiccups: opening jolt, womb shots, caption timing",
+    "label": "Fixed and passed 1 video",
+    "detail": "Why Do We Hiccup? is ready for approval",
     "video_id": "2026-12-10-hiccups",
     "started": "2026-12-10T11:10:30Z",
-    "updated": "2026-12-10T11:17:55Z"
+    "updated": "2026-12-10T11:30:37Z"
   }
 }

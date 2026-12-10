@@ -1340,13 +1340,23 @@
         "Straus C. et al. (2003), 'A phylogenetic hypothesis for the origin of hiccough', BioEssays 25(2): hiccups may be a leftover of the gill-ventilation motor pattern of amphibian tadpoles, which pump water over their gills while the glottis closes to keep it out of the lungs; Live Science, 'Why Do We Hiccup?' (same hypothesis, hard to prove)",
         "Whitehead K. et al. (2019), Clinical Neurophysiology, UCL press release 'Newborn baby hiccups could be key to brain development': hiccups start in the womb from about nine weeks; each hiccup triggers a burst of brain activity in newborns that may help them learn to control their breathing muscles (13 infants; a hypothesis, not proof)"
       ],
-      "status": "review",
+      "status": "ready",
       "slot": null,
       "scheduled_for": null,
       "posted": null,
       "tiktok_url": null,
       "instagram_url": null,
-      "notes": "Hook score 79.4 (top of 10 candidates over 2 rounds; round 1 best 52.2): 'This farmer hiccupped 430 million times, and nobody knows why we hiccup.' Spoken with 'about' (430 million is the published estimate). Voice: qwen3 Aiden with per-line emotion (engine qwen3, not fallback); first take ran 55 s, trimmed to 115 words / 48.2 s. Search phrase 'what causes hiccups' spoken (line 4), on screen and caption line 1. Theories stated as ideas ('one idea', 'may'), not facts. QA: 1 round + targeted fixes (counter moved off face, washed-out throat macro relit, kitchen glass shots reframed, diaphragm shot dimmed with a second camera move, womb close-up widened, payoff tadpole moved above captions). framecheck PASS (luma 125, 0% dark). kit: added core/breath.js (diaphragm dome, glottis/vocal-fold macro set, tadpole with gills, womb with curled baby, sodaGlass) + STYLE.md row."
+      "notes": "Hook score 79.4 (top of 10 candidates over 2 rounds; round 1 best 52.2): 'This farmer hiccupped 430 million times, and nobody knows why we hiccup.' Spoken with 'about' (430 million is the published estimate). Voice: qwen3 Aiden with per-line emotion (engine qwen3, not fallback); first take ran 55 s, trimmed to 115 words / 48.2 s. Search phrase 'what causes hiccups' spoken (line 4), on screen and caption line 1. Theories stated as ideas ('one idea', 'may'), not facts. QA: 1 round + targeted fixes (counter moved off face, washed-out throat macro relit, kitchen glass shots reframed, diaphragm shot dimmed with a second camera move, womb close-up widened, payoff tadpole moved above captions). framecheck PASS (luma 125, 0% dark). kit: added core/breath.js (diaphragm dome, glottis/vocal-fold macro set, tadpole with gills, womb with curled baby, sodaGlass) + STYLE.md row. Director 2026-12-10: fixed caption timing (25-31 s), womb shots and opening jolt; re-rendered with the original soundtrack.",
+      "director": {
+        "verdict": "fixed",
+        "found": [
+          "Caption timing broken 25.5-30 s: words.json had 'you were even born, in the womb, before you'd ever' collapsed to ~0 s, so 'in the womb' never showed; re-ran Whisper on that stretch and patched the times",
+          "Dead time 23-31 s: two near-identical womb shots (same baby, same slow orbit) for 7.7 s; now a push-in from the whole sac to the baby (BEFORE BIRTH pill) then a front close-up with camera kicks on each hic, IN THE WOMB and NO AIR YET on their words",
+          "Opening: a face staring at the camera with tiny jolts, 72 px HIC! hidden under the title card, counter only from 1.0 s; now big head/shoulder jolts with a camera kick on every hic, counter racing from 0.3 s, 96 px HIC! after the title card",
+          "Soundtrack reused from the producer's mp4 (sound cues unchanged, verified identical)"
+        ],
+        "date": "2026-12-10"
+      }
     }
   ]
 }
