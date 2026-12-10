@@ -61,9 +61,9 @@ export function buildShots(E) {
   { const st = cut(0), d0 = cut(1), beats = every(0.0, d0, 0.62);
     add({ id: 'S01', at: st, note: 'farmer close: hiccup jolts, counter to 430,000,000', draw(lt, d, t, blit) {
       kset('none'); const j = hicAt(lt, beats); heroHic(Math.min(1, j * 1.8), { look: [0, 2], spine: [-10 * j, 0, 0], head: [-24 * j, 6 * j, 0], shL: [0, 0, 6 + 22 * j], shR: [0, 0, 6 + 22 * j] });
-      cam.position.copy(lerpV(V3(0.5, 1.55, 0.75), V3(0.26, 1.62, 0.22), eio(lt / d))).add(V3(0.012 * j, 0.03 * j, -0.05 * j)); cam.lookAt(0.1, lerp(1.8, 1.57, eio(seg(lt, 0.3, 1.4))) + 0.04 * j, -0.6); kr(cam.position.distanceTo(FACE), { aperture: 0.0025 }); blit();
+      cam.position.copy(lerpV(V3(0.5, 1.55, 0.75), V3(0.26, 1.62, 0.22), eio(lt / d))).add(V3(0.012 * j, 0.03 * j, -0.05 * j)); cam.lookAt(0.1, lerp(1.7, 1.57, eio(seg(lt, 0.3, 1.4))) + 0.02 * j, -0.6); kr(cam.position.distanceTo(FACE), { aperture: 0.0025 }); blit();
       const n = Math.round(430e6 * eo(seg(lt, 0.3, d * 0.95))); pill(n.toLocaleString('en-US'), 540, 1170, eob(seg(lt, 0.3, 0.55)), '#FFD43B', 'rgba(12,14,20,0.82)', 84);
-      pill('HIC!', 820 + 30 * Math.sin(lt * 9), 640 - 40 * j, 0.55 + 0.75 * j, '#FFFFFF', 'rgba(181,72,58,0.9)', 96);
+      if (lt > 0.7) pill('HIC!', 820 + 30 * Math.sin(lt * 9), 640 - 40 * j, eob(seg(lt, 0.7, 0.85)) * (0.55 + 0.75 * j), '#FFFFFF', 'rgba(181,72,58,0.9)', 96);
     } });
     beats.forEach((b) => hicCue(st + b)); }
 
@@ -139,9 +139,9 @@ export function buildShots(E) {
   { const st = cut(8), br = W_('breathed', 8, 1.3) - st, wm = W_('womb', 8, 0.3) - st, beats = every(0.35, cut(9) - st, 0.75);
     add({ id: 'S09', at: st, note: 'womb close on baby face, NO AIR YET', draw(lt, d, t, blit) {
       const j = hicAt(lt, beats); WB.update(t, j); WB.baby.updateMatrixWorld(true); const P = WB.baby.localToWorld(V3(0, 0.06, 0.08));
-      const off = lerpV(V3(0.05, 0.08, 0.95), V3(-0.08, 0.02, 0.62), eio(lt / d)).applyAxisAngle(V3(0, 1, 0), WB.baby.rotation.y);
-      cam.position.copy(P.clone().add(off)).add(V3(0, 0.025 * j, 0)); cam.lookAt(P.clone().add(V3(0, -0.02 * j, 0))); E.render(WB.scene, cam, { aperture: 0.003, maxblur: 0.01, bloom: 0.4, bloomThreshold: 0.6, focus: cam.position.distanceTo(P), exposure: 1.2 }); blit();
-      if (j > 0.05) pill('HIC!', 790, 560, 0.6 + 0.6 * j, '#FFD43B', 'rgba(12,14,20,0.82)', 80);
+      const off = lerpV(V3(0.35, 0.12, 1.7), V3(0.1, 0.05, 1.2), eio(lt / d)).applyAxisAngle(V3(0, 1, 0), WB.baby.rotation.y);
+      cam.position.copy(P.clone().add(off)).add(V3(0, 0.025 * j, 0)); cam.lookAt(P.clone().add(V3(0, -0.02 * j, 0))); E.render(WB.scene, cam, { aperture: 0.0012, maxblur: 0.006, bloom: 0.35, bloomThreshold: 0.7, focus: cam.position.distanceTo(P), exposure: 1.1 }); blit();
+      if (j > 0.05) pill('HIC!', 800, 560, 0.6 + 0.6 * j, '#FFD43B', 'rgba(12,14,20,0.82)', 80);
       pill('IN THE WOMB', 540, 330, eob(seg(lt, wm - 0.1, wm + 0.2)), '#FFFFFF', 'rgba(181,72,58,0.9)', 80);
       pill('NO AIR YET', 540, 1150, eob(seg(lt, br - 0.1, br + 0.2)), '#7FE8FF', 'rgba(12,14,20,0.82)', 88);
     } });

@@ -89,6 +89,11 @@ def main():
     (P / 'data/words.json').write_text(json.dumps(words, indent=1))
     (P / 'data/words.txt').write_text('\n'.join(f"{w['s']:7.2f} {w['e']:7.2f}  L{w['line']:<2d} {w['w']}" for w in words))
     print(f'data/words.json: {len(words)} words (Whisper heard {len(heard)})')
+    # Alignment can collapse a stretch of words onto one instant (2026-12-10 hiccups): the captions then skip them.
+    bad = [w for w in words if w['e'] - w['s'] < 0.03]
+    if len(bad) >= 2:
+        print(f"WARNING: {len(bad)} words have ~0 s length (e.g. {', '.join(repr(w['w']) + '@' + format(w['s'], '.2f') for w in bad[:6])}). "
+              'Captions will skip them: re-run Whisper on that stretch and fix data/words.json by hand before cues/render.')
 
 
 if __name__ == '__main__':
