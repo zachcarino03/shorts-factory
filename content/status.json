@@ -1,13 +1,13 @@
 {
   "producer": {
     "state": "working",
-    "step": 7,
+    "step": 10,
     "steps": 12,
-    "label": "Recording the voice",
-    "detail": "What causes hiccups? 13 lines, 131 words",
+    "label": "Rendering the video",
+    "detail": "What causes hiccups? 48.2 s, 1158 frames",
     "video_id": "2026-12-10-hiccups",
     "started": "2026-12-10T08:07:59Z",
-    "updated": "2026-12-10T08:14:07Z"
+    "updated": "2026-12-10T08:28:00Z"
   },
   "strategist": {
     "state": "idle",
