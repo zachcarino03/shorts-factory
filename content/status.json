@@ -41,12 +41,12 @@
   },
   "director": {
     "state": "working",
-    "step": 1,
+    "step": 4,
     "steps": 8,
-    "label": "Screening new videos",
-    "detail": "2026-12-10-hiccups",
+    "label": "Re-rendering a fixed video",
+    "detail": "hiccups: opening jolt, womb shots, caption timing",
     "video_id": "2026-12-10-hiccups",
     "started": "2026-12-10T11:10:30Z",
-    "updated": "2026-12-10T11:10:30Z"
+    "updated": "2026-12-10T11:17:55Z"
   }
 }
