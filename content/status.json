@@ -1,13 +1,13 @@
 {
   "producer": {
     "state": "working",
-    "step": 2,
+    "step": 6,
     "steps": 12,
-    "label": "Picked the topic",
+    "label": "Writing the script",
     "detail": "Why the earliest sunset comes before the shortest day",
     "video_id": "2026-12-10-earliest-sunset-december",
     "started": "2026-12-09T02:07:54Z",
-    "updated": "2026-12-10T02:07:58Z"
+    "updated": "2026-12-10T02:10:23Z"
   },
   "strategist": {
     "state": "idle",
