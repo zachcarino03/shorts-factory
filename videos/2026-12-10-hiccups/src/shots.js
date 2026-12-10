@@ -60,10 +60,10 @@ export function buildShots(E) {
   // 1 · HOOK: the farmer mid-hiccup, counter racing to 430 million
   { const st = cut(0), d0 = cut(1), beats = every(0.0, d0, 0.62);
     add({ id: 'S01', at: st, note: 'farmer close: hiccup jolts, counter to 430,000,000', draw(lt, d, t, blit) {
-      kset('none'); const j = hicAt(lt, beats); heroHic(j, { look: [0, 2] });
-      cam.position.copy(lerpV(V3(0.5, 1.55, 0.75), V3(0.26, 1.62, 0.22), eio(lt / d))); cam.lookAt(0.1, lerp(1.8, 1.57, eio(seg(lt, 0.5, 1.6))), -0.6); kr(cam.position.distanceTo(FACE), { aperture: 0.004 }); blit();
-      const n = Math.round(430e6 * eo(seg(lt, 1.0, d * 0.95))); pill(n.toLocaleString('en-US'), 540, 1170, eob(seg(lt, 1.0, 1.25)), '#FFD43B', 'rgba(12,14,20,0.82)', 84);
-      if (lt > 0.6) pill('HIC!', 830 + 30 * Math.sin(lt * 9), 660, j > 0.05 ? 0.6 + 0.6 * j : 0, '#FFFFFF', 'rgba(181,72,58,0.9)', 72);
+      kset('none'); const j = hicAt(lt, beats); heroHic(Math.min(1, j * 1.8), { look: [0, 2], spine: [-10 * j, 0, 0], head: [-24 * j, 6 * j, 0], shL: [0, 0, 6 + 22 * j], shR: [0, 0, 6 + 22 * j] });
+      cam.position.copy(lerpV(V3(0.5, 1.55, 0.75), V3(0.26, 1.62, 0.22), eio(lt / d))).add(V3(0.012 * j, 0.03 * j, -0.05 * j)); cam.lookAt(0.1, lerp(1.8, 1.57, eio(seg(lt, 0.3, 1.4))) + 0.04 * j, -0.6); kr(cam.position.distanceTo(FACE), { aperture: 0.0025 }); blit();
+      const n = Math.round(430e6 * eo(seg(lt, 0.3, d * 0.95))); pill(n.toLocaleString('en-US'), 540, 1170, eob(seg(lt, 0.3, 0.55)), '#FFD43B', 'rgba(12,14,20,0.82)', 84);
+      pill('HIC!', 820 + 30 * Math.sin(lt * 9), 640 - 40 * j, 0.55 + 0.75 * j, '#FFFFFF', 'rgba(181,72,58,0.9)', 96);
     } });
     beats.forEach((b) => hicCue(st + b)); }
 
@@ -126,20 +126,24 @@ export function buildShots(E) {
     cue(st, 'whoosh'); cue(st + 0.1, 'bubbles', { dur: off, gain: 0.5 }); hicCue(st + off); hicCue(st + off + 0.6); }
 
   // 8 · before you were born (womb, wide, baby hiccups)
-  { const st = cut(7), born = W_('born', 7, 2.0) - st, beats = [born, born + 0.7, born + 1.4];
+  { const st = cut(7), born = 26.77 - st, hcp = W_('hiccupping', 7, 1.4) - st, beats = [born, born + 0.7, born + 1.4];
     add({ id: 'S08', at: st, note: 'womb wide: glowing sac, curled baby hiccups', draw(lt, d, t, blit) {
-      WB.update(t, hicAt(lt, beats)); const a = lerp(-0.6, 0.2, eio(lt / d));
-      cam.position.set(Math.sin(a) * 2.2, 0.25, Math.cos(a) * 2.2); cam.lookAt(0, 0, 0); E.render(WB.scene, cam, { aperture: 0.002, bloom: 0.4, bloomThreshold: 0.6, focus: 2.2, exposure: 1.2 }); blit();
+      WB.update(t, hicAt(lt, beats)); const a = lerp(-0.7, 0.1, eio(lt / d)), r = lerp(3.4, 1.35, eio(seg(lt, 0, born))) - 0.06 * hicAt(lt, beats);
+      cam.position.set(Math.sin(a) * r, lerp(0.5, 0.18, eio(lt / d)), Math.cos(a) * r); cam.lookAt(0, 0.03, 0); E.render(WB.scene, cam, { aperture: 0.002, bloom: 0.4, bloomThreshold: 0.6, focus: r, exposure: 1.2 }); blit();
+      pill('BEFORE BIRTH', 540, 1150, eob(seg(lt, hcp, hcp + 0.3)), '#FFD43B', 'rgba(12,14,20,0.82)', 80);
       if (lt > born) pill('HIC!', 790, 640, eob(seg(lt, born, born + 0.2)) * (0.8 + 0.4 * hicAt(lt, beats)), '#FFD43B', 'rgba(12,14,20,0.82)', 80);
     } });
     cue(st, 'whoosh'); cue(st + 0.1, 'heartbeat'); cue(st + 0.9, 'heartbeat'); beats.forEach((b) => cue(st + b, 'pop', { gain: 0.45 })); }
 
   // 9 · in the womb, before you ever breathed air (close on the baby's face, other side)
-  { const st = cut(8), br = W_('breathed', 8, 1.3) - st, beats = every(0.35, cut(9) - st, 0.75);
+  { const st = cut(8), br = W_('breathed', 8, 1.3) - st, wm = W_('womb', 8, 0.3) - st, beats = every(0.35, cut(9) - st, 0.75);
     add({ id: 'S09', at: st, note: 'womb close on baby face, NO AIR YET', draw(lt, d, t, blit) {
-      WB.update(t, hicAt(lt, beats)); const P = V3(0.0, 0.02, 0.0);
-      cam.position.copy(lerpV(V3(-1.45, -0.12, 1.25), V3(-1.2, -0.05, 1.0), eio(lt / d))); cam.lookAt(P); E.render(WB.scene, cam, { aperture: 0.004, maxblur: 0.01, bloom: 0.4, bloomThreshold: 0.6, focus: cam.position.distanceTo(P), exposure: 1.2 }); blit();
-      pill('NO AIR YET', 540, 1150, eob(seg(lt, br - 0.1, br + 0.2)), '#7FE8FF', 'rgba(12,14,20,0.82)', 80);
+      const j = hicAt(lt, beats); WB.update(t, j); WB.baby.updateMatrixWorld(true); const P = WB.baby.localToWorld(V3(0, 0.06, 0.08));
+      const off = lerpV(V3(0.05, 0.08, 0.95), V3(-0.08, 0.02, 0.62), eio(lt / d)).applyAxisAngle(V3(0, 1, 0), WB.baby.rotation.y);
+      cam.position.copy(P.clone().add(off)).add(V3(0, 0.025 * j, 0)); cam.lookAt(P.clone().add(V3(0, -0.02 * j, 0))); E.render(WB.scene, cam, { aperture: 0.003, maxblur: 0.01, bloom: 0.4, bloomThreshold: 0.6, focus: cam.position.distanceTo(P), exposure: 1.2 }); blit();
+      if (j > 0.05) pill('HIC!', 790, 560, 0.6 + 0.6 * j, '#FFD43B', 'rgba(12,14,20,0.82)', 80);
+      pill('IN THE WOMB', 540, 330, eob(seg(lt, wm - 0.1, wm + 0.2)), '#FFFFFF', 'rgba(181,72,58,0.9)', 80);
+      pill('NO AIR YET', 540, 1150, eob(seg(lt, br - 0.1, br + 0.2)), '#7FE8FF', 'rgba(12,14,20,0.82)', 88);
     } });
     beats.forEach((b) => cue(st + b, 'pop', { gain: 0.4 })); }
 
