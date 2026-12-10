@@ -1,13 +1,13 @@
 {
   "producer": {
     "state": "working",
-    "step": 7,
+    "step": 9,
     "steps": 12,
-    "label": "Recording the voice",
-    "detail": "Qwen3 Aiden, 12 lines",
+    "label": "Checking every frame",
+    "detail": "contact sheet, round 1",
     "video_id": "2026-12-10-earliest-sunset-december",
     "started": "2026-12-09T02:07:54Z",
-    "updated": "2026-12-10T02:13:57Z"
+    "updated": "2026-12-10T02:24:10Z"
   },
   "strategist": {
     "state": "idle",
