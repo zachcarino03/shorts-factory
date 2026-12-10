@@ -1,13 +1,13 @@
 {
   "producer": {
     "state": "working",
-    "step": 6,
+    "step": 7,
     "steps": 12,
-    "label": "Writing the script",
-    "detail": "Why the earliest sunset comes before the shortest day",
+    "label": "Recording the voice",
+    "detail": "Qwen3 Aiden, 12 lines",
     "video_id": "2026-12-10-earliest-sunset-december",
     "started": "2026-12-09T02:07:54Z",
-    "updated": "2026-12-10T02:10:23Z"
+    "updated": "2026-12-10T02:13:57Z"
   },
   "strategist": {
     "state": "idle",
