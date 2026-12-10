@@ -31,13 +31,13 @@
   },
   "approver": {
     "state": "idle",
-    "step": 2,
-    "steps": 2,
-    "label": "Emailed 2 videos for approval",
-    "detail": "2 ready, no new approvals to schedule",
+    "step": 3,
+    "steps": 3,
+    "label": "Scheduled 2 approved videos on Buffer",
+    "detail": "stomach-growl (today 18:00), fantasy-buy-hours (tomorrow 09:00)",
     "video_id": null,
-    "started": "2026-12-10T08:35:00+07:00",
-    "updated": "2026-12-10T08:35:00+07:00"
+    "started": "2026-12-10T12:35:00+07:00",
+    "updated": "2026-12-10T12:35:00+07:00"
   },
   "director": {
     "state": "idle",

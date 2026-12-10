@@ -1,17 +1,6 @@
 {
   "mailed": "2026-12-10",
-  "pending": [
-    {
-      "id": "2026-12-09-stomach-growl",
-      "slot": "2026-12-10T18:00:00+07:00",
-      "offered_at": "2026-12-10T08:35:00+07:00"
-    },
-    {
-      "id": "2026-12-09-fantasy-buy-hours",
-      "slot": "2026-12-11T09:00:00+07:00",
-      "offered_at": "2026-12-10T08:35:00+07:00"
-    }
-  ],
+  "pending": [],
   "processed": [
     {
       "file": "approvals/2026-12-04.txt",
@@ -47,6 +36,11 @@
       "file": "approvals/2026-12-08-studio-mxey2qnm.txt",
       "at": "2026-12-09T08:35:00+07:00",
       "result": "OK: 2026-12-08-somerton-man"
+    },
+    {
+      "file": "approvals/2026-12-10.txt",
+      "at": "2026-12-10T12:35:00+07:00",
+      "result": "OK: 2026-12-09-stomach-growl, 2026-12-09-fantasy-buy-hours (scheduled on Buffer, all 3 channels)"
     }
   ],
   "rejected": [
@@ -111,6 +105,16 @@
       "id": "2026-12-08-somerton-man",
       "slot": "2026-12-09T18:00:00+07:00",
       "note": "all 3 channels at the same time; 18:00 today was free"
+    },
+    {
+      "id": "2026-12-09-stomach-growl",
+      "slot": "2026-12-10T18:00:00+07:00",
+      "note": "all 3 channels at the same time"
+    },
+    {
+      "id": "2026-12-09-fantasy-buy-hours",
+      "slot": "2026-12-11T09:00:00+07:00",
+      "note": "all 3 channels at the same time"
     }
   ]
 }
