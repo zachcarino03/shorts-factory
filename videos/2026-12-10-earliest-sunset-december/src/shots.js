@@ -38,10 +38,12 @@ export function buildShots(E) {
 
   // 1a · HOOK: over the shoulder down the snowy street, the sun sinking at the far end, lamps flick on
   const dec = Wd('your', 0) - 0.12, dday = Wd('december', 0) - 0.1;
-  add({ id: 'S01', at: cut(0), note: 'OTS hero, sun sinking at end of street, lamps on', draw(lt, d, t, blit) {
-    heroPose({ head: [-6 + 3 * eio(seg(lt, 0.3, 2)), 10 * eio(seg(lt, 0.8, 2.2)), 0], lid: -0.2 });
-    at(cam, lerpV(V3(3.62, 1.7, 2.2), V3(3.5, 1.82, 1.3), eio(lt / d)), V3(1.6, 1.6, -30), 30);
-    street({ sun: lerp(0.1, 0.035, eio(lt / d)), lamps: eo(seg(lt, 0.9, 1.5)) }, { focus: 22, aperture: 0.0025 }); blit();
+  const sol = Wd('solstice', 0) - 0.05;
+  add({ id: 'S01', at: cut(0), note: 'low road-centre view, big sun sinking fast at the end of the street, lamps flick on, NOT THE SOLSTICE stamp (director fix: was the back of a head)', draw(lt, d, t, blit) {
+    heroPose({});
+    at(cam, lerpV(V3(0.2, 0.55, -4), V3(0.1, 0.75, -9), eio(lt / d)), V3(0, 2.9 - 0.9 * eio(lt / d), -45), 15);
+    street({ sun: lerp(0.13, 0.04, eio(lt / d)), lamps: eo(seg(lt, 0.9, 1.5)) }, { aperture: 0, bloom: 0.3, bloomThreshold: 0.9, exposure: 0.9, vignette: 0.55 }); blit();
+    pill('✗  NOT THE SOLSTICE', 540, 400, eob(seg(lt, sol, sol + 0.25)), '#FF6B6B', 'rgba(12,14,20,0.85)', 72);
   } });
   cue(0.02, 'whoosh', { gain: 0.5 }); cue(0.95, 'tock', { gain: 0.45 });
 
@@ -116,8 +118,8 @@ export function buildShots(E) {
   // 7 · the sun disagrees: slam into the sun close-up
   add({ id: 'S08', at: cut(6), note: 'sun close-up, NOPE pill', draw(lt, d, t, blit) {
     SP.update(t); SP.orbit.visible = false; SP.earthAt(2.5);
-    at(cam, lerpV(V3(1.5, 1.2, 9.5), V3(1.1, 0.9, 7.6), eo(lt / d)), V3(0, 0, 0), 30);
-    E.render(SP.scene, cam, { ...SPACE, bloom: 1.1, focus: 8 }); blit();
+    at(cam, lerpV(V3(3.5, 2.4, 27), V3(2.6, 1.8, 20), eo(lt / d)), V3(0, 0, 0), 30);
+    E.render(SP.scene, cam, { ...SPACE, bloom: 0.55, focus: 20 }); blit();
     pill('✗  NOT 24 H', 540, 330, eob(seg(lt, 0.1, 0.35)), '#FF6B6B', 'rgba(12,14,20,0.85)', 84);
   } });
   cue(cut(6), 'slam', { gain: 0.6 });
