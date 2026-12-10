@@ -28,12 +28,12 @@ export function buildShots(E) {
   const K = SETS.kitchen(E), hero = new Human({ shirt: '#B5483A', pants: '#3B5A85', hair: '#5A3A22' }); hero.group.position.set(0.1, 0, -0.6); K.scene.add(hero.group);
   const FACE = V3(0.1, 1.68, -0.6);
   const table = new THREE.Group(); { const tm = new THREE.MeshStandardMaterial({ color: '#8A5A3A', roughness: 0.5 });
-    const top = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.03, 40), tm); top.position.y = 0.96; top.castShadow = top.receiveShadow = true; table.add(top);
-    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.04, 0.95, 16), tm); leg.position.y = 0.475; table.add(leg); }
-  table.position.set(-0.32, 0, -0.08); K.scene.add(table);
-  const soda = BR.sodaGlass(); soda.group.position.set(-0.3, 0.975, -0.05); K.scene.add(soda.group);
-  const water = BR.sodaGlass({ color: '#8FD3EE', r: 0.06, h: 0.17 }); water.group.position.set(-0.3, 0.975, -0.05); K.scene.add(water.group);
-  const tadG = BR.tadpole(); tadG.group.scale.setScalar(0.17); tadG.group.position.set(-0.3, 1.04, -0.05); tadG.group.rotation.y = 0.9; K.scene.add(tadG.group);
+    const top = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.03, 40), tm); top.position.y = 1.25; top.castShadow = top.receiveShadow = true; table.add(top);
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.04, 1.24, 16), tm); leg.position.y = 0.62; table.add(leg); }
+  table.position.set(0.05, 0, -0.1); K.scene.add(table);
+  const soda = BR.sodaGlass(); soda.group.position.set(0.05, 1.265, -0.08); K.scene.add(soda.group);
+  const water = BR.sodaGlass({ color: '#8FD3EE', r: 0.065, h: 0.18, foam: false, opacity: 0.15, bubbles: 10 }); water.group.position.set(0.05, 1.265, -0.08); K.scene.add(water.group);
+  const tadG = BR.tadpole(); tadG.group.scale.setScalar(0.22); tadG.group.position.set(0.05, 1.34, -0.08); tadG.group.rotation.y = 0.7; K.scene.add(tadG.group);
   const kset = (mode) => { soda.group.visible = mode === 'soda'; water.group.visible = tadG.group.visible = mode === 'tad'; table.visible = mode !== 'none'; };
   const heroHic = (j, extra = {}) => { hero.pose({ spine: [-5 * j, 0, 0], head: [-12 * j, 0, 0], lid: lerp(0, -0.35, j), shL: [0, 0, 6 + 10 * j], shR: [0, 0, 6 + 10 * j], ...extra }); hero.parts[0].scale.set(1 + 0.03 * j, 1 + 0.02 * j, 1 + 0.07 * j); };
   const kr = (focus, extra = {}) => E.render(K.scene, cam, { ...KLOOK, focus, ...extra });
@@ -49,19 +49,19 @@ export function buildShots(E) {
   // ── macro sets ──
   const G = BR.glottis(E), WB = BR.womb(E), UW = SETS.underwater(E);
   const tads = [0, 1, 2].map((i) => { const t = BR.tadpole({ color: ['#6E6238', '#5E5A34', '#776A40'][i] }); UW.scene.add(t.group); return t; });
-  const big = BR.tadpole(); big.group.scale.setScalar(2.2); big.group.position.set(0, 0.7, 0); UW.scene.add(big.group);
-  const NF = 60, flowM = new THREE.InstancedMesh(new THREE.SphereGeometry(0.01, 6, 4), new THREE.MeshBasicMaterial({ color: '#E8FBFF', transparent: true, opacity: 0.8 }), NF); UW.scene.add(flowM);
+  const big = BR.tadpole(); big.group.scale.setScalar(1.4); big.group.position.set(0, 0.7, 0); UW.scene.add(big.group);
+  const NF = 60, flowM = new THREE.InstancedMesh(new THREE.SphereGeometry(0.01, 6, 4), new THREE.MeshBasicMaterial({ color: '#BFEFFF', transparent: true, opacity: 0.55 }), NF); UW.scene.add(flowM);
   const MM = new THREE.Matrix4();
   const flow = (t, on) => { for (let i = 0; i < NF; i++) { const s = i % 2 ? 1 : -1, u = (t * 0.55 + i * 0.137) % 1, y = 0.68 + 0.12 * ((i * 0.618) % 1) - 0.06;
-    const z = 0.55 - u * 1.3, x = s * (0.2 + 0.05 * Math.sin(i) + (z < 0.05 && z > -0.25 ? 0.03 : 0)); const k = on * Math.sin(Math.PI * u); MM.makeScale(k, k, k * 3).setPosition(x, y, z); flowM.setMatrixAt(i, MM); } flowM.instanceMatrix.needsUpdate = true; };
+    const z = 0.7 - u * 1.6, x = s * (0.24 + 0.04 * Math.sin(i)); const k = on * Math.sin(Math.PI * u) * 0.45; MM.makeScale(k, k, k * 4).setPosition(x, y, z); flowM.setMatrixAt(i, MM); } flowM.instanceMatrix.needsUpdate = true; };
   const uwr = (focus, extra = {}) => E.render(UW.scene, cam, { aperture: 0.004, maxblur: 0.012, bloom: 0.25, bloomThreshold: 0.8, focus, ...extra });
   const KX = SETS.xrayStage(E), kid = new Human({ scale: 0.62 }), kmat = SETS.xrayMaterial(); kid.setBodyMaterial(kmat); const GH = SETS.glassHead(kid, kmat, { color: '#F2A3B8' }); KX.scene.add(kid.group);
 
   // 1 · HOOK: the farmer mid-hiccup, counter racing to 430 million
-  { const st = cut(0), d0 = cut(1), beats = every(0.25, d0, 0.62);
+  { const st = cut(0), d0 = cut(1), beats = every(0.0, d0, 0.62);
     add({ id: 'S01', at: st, note: 'farmer close: hiccup jolts, counter to 430,000,000', draw(lt, d, t, blit) {
       kset('none'); const j = hicAt(lt, beats); heroHic(j, { look: [0, 2] });
-      cam.position.copy(lerpV(V3(0.42, 1.6, 0.5), V3(0.24, 1.66, 0.12), eio(lt / d))); cam.lookAt(0.1, 1.74, -0.6); kr(cam.position.distanceTo(FACE), { aperture: 0.004 }); blit();
+      cam.position.copy(lerpV(V3(0.5, 1.55, 0.75), V3(0.26, 1.62, 0.22), eio(lt / d))); cam.lookAt(0.1, lerp(1.8, 1.57, eio(seg(lt, 0.5, 1.6))), -0.6); kr(cam.position.distanceTo(FACE), { aperture: 0.004 }); blit();
       const n = Math.round(430e6 * eo(seg(lt, 0.4, d * 0.95))); pill(n.toLocaleString('en-US'), 540, 1170, eob(seg(lt, 0.45, 0.7)), '#FFD43B', 'rgba(12,14,20,0.82)', 84);
       if (lt > 0.6) pill('HIC!', 830 + 30 * Math.sin(lt * 9), 660, j > 0.05 ? 0.6 + 0.6 * j : 0, '#FFFFFF', 'rgba(181,72,58,0.9)', 72);
     } });
@@ -109,8 +109,8 @@ export function buildShots(E) {
     add({ id: 'S06', at: st, note: 'throat macro: air rushes in, folds slam shut, HIC', draw(lt, d, t, blit) {
       const open = 1 - eo(seg(lt, sh - 0.12, sh + 0.05)), fl = lt < sh ? eo(seg(lt, 0, 0.3)) : Math.max(0, 1 - (lt - sh) * 4), burst = lt > hc ? Math.exp(-(lt - hc) * 4) : 0;
       G.update(t, open, fl, burst); const sk = lt > sh ? 0.01 * Math.exp(-(lt - sh) * 10) * Math.sin(lt * 80) : 0;
-      cam.up.set(0, 0, -1); cam.position.copy(lerpV(V3(0.05, 1.35, 0.45), V3(0.0, 0.95, 0.3), eio(lt / d))).add(V3(sk, 0, 0)); cam.lookAt(0, -0.1, 0);
-      E.render(G.scene, cam, { aperture: 0.003, maxblur: 0.01, bloom: 0.35, bloomThreshold: 0.7, focus: cam.position.distanceTo(V3(0, 0, 0)), exposure: 1.15 }); cam.up.set(0, 1, 0); blit();
+      cam.up.set(0, 0, -1); cam.position.copy(lerpV(V3(0.05, 2.1, 0.5), V3(0.0, 1.6, 0.35), eio(lt / d))).add(V3(sk, 0, 0)); cam.lookAt(0, -0.1, 0);
+      E.render(G.scene, cam, { aperture: 0.003, maxblur: 0.01, bloom: 0.2, bloomThreshold: 0.9, focus: cam.position.distanceTo(V3(0, 0, 0)), exposure: 0.85 }); cam.up.set(0, 1, 0); blit();
       label('VOCAL CORDS', 300, 420, ...screen(V3(-0.1, 0.03, 0.0), cam), eob(seg(lt, 0.4, 0.7)));
       if (lt > hc) { soundRings(540, 900, lt - hc, 1); pill('HIC!', 540, 900, eob(seg(lt, hc, hc + 0.2)) * 1.4, '#FFD43B', 'rgba(12,14,20,0.85)', 110); }
     } });
@@ -120,8 +120,8 @@ export function buildShots(E) {
   { const st = cut(6), fz = W_('fizzy', 6, 0.8) - st, off = W_('off', 6, 1.8) - st;
     add({ id: 'S07', at: st, note: 'fizzy glass close, focus pull to farmer who hics on off', draw(lt, d, t, blit) {
       kset('soda'); soda.update(t); const j = hicAt(lt, [off, off + 0.6]); heroHic(j, { look: [-10, -6], head: [-12 * j, -8, 0] });
-      cam.position.copy(lerpV(V3(-0.42, 1.12, 0.32), V3(-0.33, 1.15, 0.2), eio(lt / d))); cam.lookAt(lerpV(V3(-0.3, 1.04, -0.05), V3(-0.05, 1.3, -0.5), eio(seg(lt, fz, off))));
-      const f = lerp(cam.position.distanceTo(V3(-0.3, 1.05, -0.05)), cam.position.distanceTo(FACE), eio(seg(lt, fz, off))); kr(f, { aperture: 0.005 }); blit();
+      cam.position.copy(lerpV(V3(-0.2, 1.36, 0.45), V3(-0.12, 1.42, 0.62), eio(lt / d))); cam.lookAt(lerpV(V3(0.05, 1.34, -0.08), V3(0.08, 1.5, -0.4), eio(seg(lt, fz, off))));
+      const f = lerp(cam.position.distanceTo(V3(0.05, 1.34, -0.08)), cam.position.distanceTo(FACE), eio(seg(lt, fz, off))); kr(f, { aperture: 0.005 }); blit();
     } });
     cue(st, 'whoosh'); cue(st + 0.1, 'bubbles', { dur: off, gain: 0.5 }); hicCue(st + off); hicCue(st + off + 0.6); }
 
@@ -157,8 +157,8 @@ export function buildShots(E) {
   { const st = cut(10), mv = W_('move', 10, 1.2) - st, sh = W_('shut', 10, 2.2) - st, gl = W_('gills', 10, 3.5) - st, beats = [mv, sh, sh + 0.8, sh + 1.6];
     add({ id: 'S11', at: st, note: 'tadpole macro: gills glow, water streams past, airway shut', draw(lt, d, t, blit) {
       UW.update(t); tads.forEach((tp) => (tp.group.visible = false)); big.group.visible = true; const j = hicAt(lt, beats); big.update(t, 0.35, j); big.group.rotation.y = -0.15; flow(t, eo(seg(lt, 0, 0.4)));
-      const P = V3(0, 0.7, 0.05); cam.position.copy(lerpV(V3(0.95, 0.85, 0.75), V3(0.72, 0.78, 0.45), eio(lt / d))); cam.lookAt(P); uwr(cam.position.distanceTo(P), { aperture: 0.003 }); blit();
-      label('GILLS', 820, 470, ...screen(V3(0.25, 0.72, -0.05), cam), eob(seg(lt, gl - 0.6, gl - 0.3)));
+      const P = V3(0, 0.7, 0.05); cam.position.copy(lerpV(V3(1.5, 1.0, 1.9), V3(1.15, 0.88, 1.45), eio(lt / d))); cam.lookAt(P); uwr(cam.position.distanceTo(P), { aperture: 0.003 }); blit();
+      label('GILLS', 820, 470, ...screen(V3(0.17, 0.72, -0.04), cam), eob(seg(lt, gl - 0.6, gl - 0.3)));
       pill('AIRWAY: SHUT', 540, 1160, eob(seg(lt, sh - 0.1, sh + 0.2)), '#FFD43B', 'rgba(12,14,20,0.82)', 78);
     } });
     cue(st, 'whoosh'); beats.forEach((b) => cue(st + b, 'plop', { gain: 0.5 })); }
@@ -178,10 +178,10 @@ export function buildShots(E) {
   // 13 · payoff: your inner tadpole (farmer hics, a tadpole in his glass hics with him)
   { const st = cut(12), tp = W_('tadpole', 12, 2.0) - st, beats = every(0.3, 20, 0.85);
     add({ id: 'S13', at: st, note: 'farmer + tadpole in a glass, hiccup in sync', draw(lt, d, t, blit) {
-      kset('tad'); water.update(t * 0.3); const j = hicAt(lt, beats); heroHic(j, { look: [-12, -8], head: [-12 * j, -10, 0] }); tadG.update(t, 0.6, j); tadG.group.position.y = 1.04 + 0.012 * j;
-      const k = eio(clamp(lt / d)); cam.position.copy(lerpV(V3(-0.65, 1.28, 0.55), V3(-0.5, 1.22, 0.3), k)); cam.lookAt(lerpV(V3(-0.15, 1.3, -0.35), V3(-0.28, 1.12, -0.12), eio(seg(lt, tp - 0.8, tp))));
-      kr(lerp(cam.position.distanceTo(FACE), cam.position.distanceTo(V3(-0.3, 1.05, -0.05)), eio(seg(lt, tp - 0.8, tp))), { aperture: 0.004 }); blit();
-      if (j > 0.05) pill('HIC!', 820, 560, 0.6 + 0.5 * j, '#FFFFFF', 'rgba(181,72,58,0.9)', 70);
+      kset('tad'); water.update(t * 0.3); const j = hicAt(lt, beats); heroHic(j, { look: [-12, -8], head: [-12 * j, -10, 0] }); tadG.update(t, 0.6, j); tadG.group.position.y = 1.33 + 0.012 * j;
+      const k = eio(seg(lt, tp - 0.9, tp)), dr = lt * 0.03; cam.position.copy(lerpV(V3(0.2, 1.52, 0.95), V3(0.05, 1.42, 0.24), k)).add(V3(dr, 0, -dr)); cam.lookAt(lerpV(V3(0.1, 1.56, -0.45), V3(0.05, 1.355, -0.08), k));
+      kr(lerp(cam.position.distanceTo(FACE), cam.position.distanceTo(V3(0.05, 1.34, -0.08)), k), { aperture: 0.004 }); blit();
+      if (j > 0.05) pill('HIC!', 820, 520, 0.6 + 0.5 * j, '#FFFFFF', 'rgba(181,72,58,0.9)', 70);
     } });
     cue(st, 'whoosh'); beats.filter((b) => st + b < T.dur).forEach((b) => hicCue(st + b)); }
 

@@ -28,18 +28,18 @@ export function glottis(E) {
   const scene = new THREE.Scene(); scene.environment = E.envMap; scene.environmentIntensity = 0.35;
   scene.background = gradBg('#5A1A2A', '#1E0610'); scene.fog = new THREE.Fog('#3A0F1C', 1.6, 4.5);
   const wallM = new THREE.MeshPhysicalMaterial({ color: '#D86A80', roughness: 0.35, clearcoat: 0.7, clearcoatRoughness: 0.35, side: THREE.BackSide, emissive: '#4A0E1E', emissiveIntensity: 0.3 });
-  const wall = new THREE.Mesh(mesh((p) => { const r = Math.hypot(p[0], p[2] * 0.85); return 0.62 - r + 0.02 * noise3(p[0] * 6, p[1] * 6, p[2] * 6); }, [[-0.8, -1.8, -0.8], [0.8, 0.6, 0.8]], 0.03), wallM);
+  const wall = new THREE.Mesh(mesh((p) => { const r = Math.hypot(p[0], p[2] * 0.85); return 0.62 - r + 0.02 * noise3(p[0] * 6, p[1] * 6, p[2] * 6); }, [[-0.8, -1.8, -0.8], [0.8, 2.4, 0.8]], 0.03), wallM);
   scene.add(wall);
   // rings of the windpipe below the folds
   const ringM = new THREE.MeshPhysicalMaterial({ color: '#F2B7C2', roughness: 0.4, clearcoat: 0.5, emissive: '#5A1A28', emissiveIntensity: 0.25 });
   for (let i = 0; i < 7; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.035, 12, 48), ringM); r.rotation.x = Math.PI / 2; r.position.y = -0.45 - i * 0.2; scene.add(r); }
-  const foldM = new THREE.MeshPhysicalMaterial({ color: '#F7E3D6', roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.15, emissive: '#6A3A30', emissiveIntensity: 0.25 });
+  const foldM = new THREE.MeshPhysicalMaterial({ color: '#EEB8B0', roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.2, emissive: '#3A1410', emissiveIntensity: 0.2 });
   const foldGeo = mesh((p) => ellipsoid(p, [0, 0, -0.27], [0.075, 0.06, 0.29]) + 0.004 * noise3(p[0] * 30, p[1] * 30, p[2] * 30), [[-0.1, -0.08, -0.6], [0.1, 0.08, 0.04]], 0.008);
   const folds = [-1, 1].map((s) => { const piv = new THREE.Group(); piv.position.set(0, 0, 0.3); const f = shadowed(new THREE.Mesh(foldGeo, foldM)); f.position.x = s * 0.06; piv.add(f); scene.add(piv); return { piv, s }; });
-  const NP = 90, air = new THREE.InstancedMesh(new THREE.SphereGeometry(0.012, 8, 6), new THREE.MeshBasicMaterial({ color: '#DDF6FF', transparent: true, opacity: 0.75 }), NP); scene.add(air);
+  const NP = 90, air = new THREE.InstancedMesh(new THREE.SphereGeometry(0.008, 8, 6), new THREE.MeshBasicMaterial({ color: '#DDF6FF', transparent: true, opacity: 0.6 }), NP); scene.add(air);
   const flash = new THREE.Mesh(new THREE.RingGeometry(0.05, 0.4, 48), new THREE.MeshBasicMaterial({ color: '#FFE27A', transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false })); flash.rotation.x = -Math.PI / 2; flash.position.y = 0.05; scene.add(flash);
-  const L = lightRig(scene, { key: '#FFE8DA', keyI: 2.6, keyPos: [0.4, 2.5, 0.8], target: [0, 0, 0], rimCol: '#FF9FB0', rimI: 1.0, hemiI: 0.7, shadowBox: 1 });
-  const lamp = new THREE.PointLight('#FFF0E4', 2.2, 4, 1.5); lamp.position.set(0, 1.0, 0.2); scene.add(lamp);
+  const L = lightRig(scene, { key: '#FFE8DA', keyI: 1.5, keyPos: [0.6, 2.5, 1.0], target: [0, 0, 0], rimCol: '#FF9FB0', rimI: 0.8, hemiI: 0.45, shadowBox: 1 });
+  const lamp = new THREE.PointLight('#FFF0E4', 0.9, 3, 1.5); lamp.position.set(0.25, 0.7, 0.35); scene.add(lamp);
   const M = new THREE.Matrix4();
   return { scene, update(t, open = 1, flow = 0, burst = 0) {
     folds.forEach(({ piv, s }) => (piv.rotation.y = s * -0.34 * open));        // V-shape, hinged at the front
@@ -135,13 +135,14 @@ export function sodaGlass(o = {}) {
   const g = new THREE.Group(), h = o.h || 0.16, r = o.r || 0.045;
   const glass = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 0.88, h, 40, 1, true), new THREE.MeshPhysicalMaterial({ color: '#FFFFFF', roughness: 0.05, transparent: true, opacity: 0.22, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false }));
   glass.position.y = h / 2; g.add(glass);
-  const liq = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.94, r * 0.84, h * 0.8, 40), new THREE.MeshPhysicalMaterial({ color: o.color || '#B8501E', roughness: 0.1, transparent: true, opacity: 0.82, emissive: o.color || '#B8501E', emissiveIntensity: 0.25, clearcoat: 1 }));
+  const liq = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.94, r * 0.84, h * 0.8, 40), new THREE.MeshPhysicalMaterial({ color: o.color || '#B8501E', roughness: 0.1, transparent: true, opacity: o.opacity ?? 0.82, emissive: o.color || '#B8501E', emissiveIntensity: 0.25, clearcoat: 1 }));
   liq.position.y = h * 0.41; g.add(liq);
-  const foam = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.95, r * 0.95, 0.008, 40), std('#F6E6CC', 0.6)); foam.position.y = h * 0.81; g.add(foam);
-  const NB = 40, bub = new THREE.InstancedMesh(new THREE.SphereGeometry(0.0035, 8, 6), new THREE.MeshStandardMaterial({ color: '#FFF4DE', emissive: '#FFE8C0', emissiveIntensity: 0.6 }), NB); g.add(bub);
+  const foam = o.foam === false ? new THREE.Group() : new THREE.Mesh(new THREE.CylinderGeometry(r * 0.95, r * 0.95, 0.008, 40), std('#F6E6CC', 0.6)); foam.position.y = h * 0.81; g.add(foam);
+  const NB = o.bubbles ?? 40, bub = new THREE.InstancedMesh(new THREE.SphereGeometry(0.0035, 8, 6), new THREE.MeshStandardMaterial({ color: '#FFF4DE', emissive: '#FFE8C0', emissiveIntensity: 0.6 }), NB); g.add(bub);
   const M = new THREE.Matrix4();
   return { group: g, update(t) {
-    for (let i = 0; i < NB; i++) { const a = i * 2.4, rr = r * 0.75 * ((i * 0.618) % 1), y = 0.01 + (((t * (0.08 + 0.06 * ((i * 0.37) % 1)) + i * 0.137) % 1)) * h * 0.78;
+    const hs = (k) => { const x = Math.sin(k * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+    for (let i = 0; i < NB; i++) { const a = hs(i) * 6.283, rr = r * 0.8 * Math.sqrt(hs(i + 50)), y = 0.01 + ((t * (0.06 + 0.07 * hs(i + 90)) + hs(i + 130)) % 1) * h * 0.78;
       M.makeTranslation(Math.cos(a) * rr, y, Math.sin(a) * rr); bub.setMatrixAt(i, M); }
     bub.instanceMatrix.needsUpdate = true;
   } };

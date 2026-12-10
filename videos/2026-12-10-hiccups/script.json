@@ -25,13 +25,13 @@
       "emotion": "Wide-eyed and amazed, letting a friend in on something wild"
     },
     {
-      "text": "and nobody can tell you why we hiccup at all.",
-      "caps": "and *nobody | can tell you *why",
+      "text": "and nobody knows why we hiccup.",
+      "caps": "and *nobody knows | why we *hiccup",
       "emotion": "Lowering voice, conspiratorial, a little baffled"
     },
     {
-      "text": "Charles Osborne started in nineteen twenty-two, and didn't stop for sixty-eight years!",
-      "caps": "Charles *Osborne | *1922 | didn't *stop | *68 years!",
+      "text": "Charles Osborne didn't stop for sixty-eight years!",
+      "caps": "Charles *Osborne | didn't *stop | *68 years!",
       "emotion": "Laughing in disbelief, building up to the number"
     },
     {
@@ -65,18 +65,18 @@
       "emotion": "Soft and wondering, slowing down"
     },
     {
-      "text": "One idea? It's left over from ancestors that breathed with gills.",
-      "caps": "One *idea? | left *over | breathed with *gills",
+      "text": "One idea? It's left over from ancestors with gills.",
+      "caps": "One *idea? | left *over | ancestors with *gills",
       "emotion": "Excited, half-smiling at how weird it is"
     },
     {
-      "text": "Tadpoles still do almost the same move: airway shut, water pumping over their gills.",
-      "caps": "*Tadpoles | the same *move | airway *shut | over their *gills",
+      "text": "Tadpoles still do the same move: airway shut, water over the gills.",
+      "caps": "*Tadpoles | the same *move | airway *shut | over the *gills",
       "emotion": "Building, delighted, like revealing a magic trick"
     },
     {
-      "text": "Or, each hic lights up a baby's brain, maybe teaching it to breathe.",
-      "caps": "Or each *hic | lights up | a baby's *brain | teaching it to *breathe",
+      "text": "Or, each hic may teach a baby's brain to breathe.",
+      "caps": "Or each *hic | may *teach | a baby's *brain | to *breathe",
       "emotion": "Warm and thoughtful, a little tender"
     },
     {
