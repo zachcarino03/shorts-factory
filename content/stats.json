@@ -1277,6 +1277,17 @@
           "source": "buffer"
         }
       ]
+    },
+    {
+      "date": "2026-12-10",
+      "source": "Buffer per-post metrics unchanged since 12-08 22:09 UTC refresh (next refresh pending); newest posts goosebumps and somerton-man show 0 views (metrics not yet refreshed). Metricool not queried.",
+      "followers": {
+        "youtube": 13,
+        "instagram": null,
+        "tiktok": null
+      },
+      "note": "No new numbers today; no values invented.",
+      "videos": []
     }
   ]
 }

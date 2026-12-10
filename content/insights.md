@@ -1,5 +1,13 @@
 # Insights (newest first)
 
+## 2026-12-10
+- **Verdicts:** unchanged. More block-town fantasy (shadow-quit still our only hit) and deep-dive body/home science (~1,000-1,650 YouTube). Nothing newly cut; night-file and paper-atlas stay off the queue (weak samples: Mary Celeste 109, shortest-war 237).
+- No new numbers: Buffer's per-post metrics were last refreshed 12-08 22:09 UTC, and the two newest posts (goosebumps, somerton-man) still read 0 because they haven't been measured yet. Nothing was invented; a fresh snapshot is expected tomorrow.
+- Reconciled: goosebumps (12-09 09:00) and somerton-man (12-09 18:00) both went out on YouTube, so both are now `posted`.
+- TikTok still blocked (0-3 views on all videos); no topic changes because of it. YouTube subs last known 13; Instagram/TikTok followers not exposed.
+- Re-planned: added `earliest-sunset-december` (priority 2): the earliest sunset comes before the Dec 21 solstice, a timely everyday "why" for posting ~Dec 15-16. Competitor and trend scans skipped to save budget; full scan due Monday 12-14.
+- Next week: finish the fantasy win-rule test, alternate with deep-dive science, 2 true stories, no mystery.
+
 ## 2026-12-09
 - **Verdicts:** do more of block-town fantasy (shadow-quit remains the only hit, IG 2,011 = 14x median) and body-science deep-dives (steady ~1,000-1,650 YouTube). Dropped: nothing new; paper-atlas gets a warning (see below). Mystery (night-file) stays off the queue (Mary Celeste YT 109).
 - New posts: lost-in-woods (survival) YT 1,053 / IG 182 (17 s avg watch) / TikTok 0. Shortest-war (history) is the first soft YouTube number since Mary Celeste: YT 237 after ~20 h and IG 120, 12.9 s avg watch. Emu-war (same lane) did 1,162, so one weak sample, not a verdict on history; watch the next paper-atlas video before judging.
