@@ -1,13 +1,13 @@
 {
   "producer": {
     "state": "working",
-    "step": 9,
+    "step": 10,
     "steps": 12,
-    "label": "Checking every frame",
-    "detail": "contact sheet, round 1",
+    "label": "Rendering the video",
+    "detail": "46.7 s, 1121 frames",
     "video_id": "2026-12-10-earliest-sunset-december",
     "started": "2026-12-09T02:07:54Z",
-    "updated": "2026-12-10T02:24:10Z"
+    "updated": "2026-12-10T02:31:32Z"
   },
   "strategist": {
     "state": "idle",
