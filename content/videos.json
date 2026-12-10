@@ -1277,6 +1277,76 @@
         ],
         "date": "2026-12-10"
       }
+    },
+    {
+      "id": "2026-12-10-hiccups",
+      "title": "Why Do We Hiccup? Nobody Knows",
+      "style": "deep-dive",
+      "topic": "What causes hiccups?",
+      "kind": "fact",
+      "created": "2026-12-10",
+      "duration_s": 48.3,
+      "file": "out/2026-12-10-hiccups.mp4",
+      "caption": "What causes hiccups? One farmer hiccupped about 430 million times, and scientists still can't say why we hiccup at all.\n\nCharles Osborne, an Iowa farmer, started in 1922 and didn't stop for 68 years, at 20 to 40 hics a minute. A hiccup is your diaphragm twitching, pulling in air, and then your vocal cords snapping shut. That snap is the \"hic\". Eating fast or fizzy drinks can set one off.\n\nSo why do we hiccup? Babies already do it in the womb, before they ever breathe air. One idea says it's left over from ancestors with gills, since tadpoles shut their airway while they pump water over their gills. A 2019 study of 13 newborns found each hic sends a burst through the brain, which may help a baby learn to breathe.\n\nFollow for more everyday whys.\n\n#hiccups #humanbody #tadpole",
+      "hashtags": [
+        "thewhyshow",
+        "explained",
+        "didyouknow",
+        "learnontiktok",
+        "hiccups",
+        "humanbody",
+        "tadpole"
+      ],
+      "hashtags_ig": [
+        "hiccups",
+        "humanbody",
+        "tadpole",
+        "biology",
+        "sciencefacts"
+      ],
+      "youtube_title": "What Causes Hiccups? Why Do We Hiccup at All?",
+      "youtube_description": "What causes hiccups, and why do we hiccup at all? One Iowa farmer hiccupped for 68 years. Your diaphragm twitches, your vocal cords snap shut, and nobody is sure why the reflex exists: maybe a leftover from gill-breathing ancestors, maybe practice for a baby's brain.",
+      "hashtags_yt": [
+        "shorts",
+        "hiccups",
+        "humanbody"
+      ],
+      "youtube_url": null,
+      "hook_score": 79.4,
+      "quality": {
+        "hook_first_second": 4,
+        "voice_energy": 4,
+        "frame_fill": 4,
+        "brightness": 5,
+        "angle_variety": 5,
+        "title_card": 4,
+        "visual_change_rate": 4,
+        "subject_clear": 4,
+        "story_payoff": 4,
+        "caption_readability": 5,
+        "background_calm": 4,
+        "sound_design": 4,
+        "style_polish": 4,
+        "fact_confidence": 5
+      },
+      "experiment": null,
+      "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-10-hiccups.mp4",
+      "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-10-hiccups.jpg",
+      "sources": [
+        "Guinness World Records, 'Longest attack of hiccups': Charles Osborne (USA, 1894-1991) started hiccupping in 1922 while weighing a hog and continued until 1990 (68 years)",
+        "Smithsonian Magazine, 'The Curious Case of Charles Osborne, Who Hiccupped for 68 Years Straight' (2024): nonstop from June 1922 to 1990, an estimated 430 million hiccups at 20-40 per minute",
+        "Cleveland Clinic, 'Hiccups' (my.clevelandclinic.org/health/symptoms/17672-hiccups): repeated involuntary spasms of the diaphragm, with the 'hic' made by the vocal cords snapping shut; caused by irritation of the nerves that make the diaphragm contract",
+        "Mayo Clinic, 'Hiccups: symptoms and causes': a large meal, carbonated or alcoholic drinks and sudden excitement can trigger hiccups; diaphragm contraction followed by closure of the vocal cords",
+        "Straus C. et al. (2003), 'A phylogenetic hypothesis for the origin of hiccough', BioEssays 25(2): hiccups may be a leftover of the gill-ventilation motor pattern of amphibian tadpoles, which pump water over their gills while the glottis closes to keep it out of the lungs; Live Science, 'Why Do We Hiccup?' (same hypothesis, hard to prove)",
+        "Whitehead K. et al. (2019), Clinical Neurophysiology, UCL press release 'Newborn baby hiccups could be key to brain development': hiccups start in the womb from about nine weeks; each hiccup triggers a burst of brain activity in newborns that may help them learn to control their breathing muscles (13 infants; a hypothesis, not proof)"
+      ],
+      "status": "review",
+      "slot": null,
+      "scheduled_for": null,
+      "posted": null,
+      "tiktok_url": null,
+      "instagram_url": null,
+      "notes": "Hook score 79.4 (top of 10 candidates over 2 rounds; round 1 best 52.2): 'This farmer hiccupped 430 million times, and nobody knows why we hiccup.' Spoken with 'about' (430 million is the published estimate). Voice: qwen3 Aiden with per-line emotion (engine qwen3, not fallback); first take ran 55 s, trimmed to 115 words / 48.2 s. Search phrase 'what causes hiccups' spoken (line 4), on screen and caption line 1. Theories stated as ideas ('one idea', 'may'), not facts. QA: 1 round + targeted fixes (counter moved off face, washed-out throat macro relit, kitchen glass shots reframed, diaphragm shot dimmed with a second camera move, womb close-up widened, payoff tadpole moved above captions). framecheck PASS (luma 125, 0% dark). kit: added core/breath.js (diaphragm dome, glottis/vocal-fold macro set, tadpole with gills, womb with curled baby, sodaGlass) + STYLE.md row."
     }
   ]
 }

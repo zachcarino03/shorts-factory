@@ -1,13 +1,13 @@
 {
   "producer": {
-    "state": "working",
-    "step": 10,
+    "state": "idle",
+    "step": 12,
     "steps": 12,
-    "label": "Rendering the video",
-    "detail": "What causes hiccups? 48.2 s, 1158 frames",
+    "label": "Made a video: Why Do We Hiccup? Nobody Knows",
+    "detail": "deep-dive, 48.3 s, review",
     "video_id": "2026-12-10-hiccups",
     "started": "2026-12-10T08:07:59Z",
-    "updated": "2026-12-10T08:28:00Z"
+    "updated": "2026-12-10T08:40:49Z"
   },
   "strategist": {
     "state": "idle",
