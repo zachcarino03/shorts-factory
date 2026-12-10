@@ -1,0 +1,81 @@
+{
+  "title": "Why Is the Earliest Sunset Before the Shortest Day?",
+  "title_card": "EARLIEST SUNSET | ALREADY *HAPPENED?",
+  "kind": "fact",
+  "voice": "am_michael",
+  "engine": "qwen3",
+  "speaker": "Aiden",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.24,
+  "music": "bed",
+  "sources": [
+    "US Naval Observatory, 'Sunrise and Sunset Times Near the Solstices' (aa.usno.navy.mil/faq/rs_solstices): at 40 N earliest sunset ~Dec 8, latest sunrise ~Jan 5, shortest daylight at the solstice ~Dec 21; clocks keep 24 h days but solar days from mid-Nov to early Feb are longer by a few seconds up to half a minute, from Earth's elliptical orbit and axial tilt; by mid-December daylight shrinks only ~1/2 min a day while the clock effect shifts sunrise and sunset ~1/2 min later, so sunsets are already getting later",
+    "NOAA National Weather Service Central Illinois, 'Why Isn't the Earliest Sunset on the Winter Solstice?' (weather.gov/ilx/earliest-sunset): solar day up to 30 s longer than 24 h; at ~40 N earliest sunset in early December, latest sunrise around New Year",
+    "EarthSky, 'Your earliest sunset comes before the winter solstice' (B. McClure, 2026-12-08): around 40 N (e.g. New York) earliest sunsets ~Dec 7-8; axial tilt and the elliptical orbit (Earth nearing perihelion in January) lengthen solar days"
+  ],
+  "lines": [
+    {
+      "text": "Stop blaming the solstice. Your earliest sunset already happened, on December eighth.",
+      "caps": "Stop *blaming | the *solstice | earliest *sunset | already *happened | December *eighth",
+      "emotion": "Wide-eyed and excited, letting a friend in on a secret"
+    },
+    {
+      "text": "Well, around New York it did, two weeks before the shortest day,",
+      "caps": "Around New *York | two *weeks | *before the | *shortest day",
+      "emotion": "Playful, a little smug, like you know something they don't"
+    },
+    {
+      "text": "and sunsets have been getting later ever since.",
+      "caps": "Sunsets *getting | *later | ever *since",
+      "emotion": "Light and surprised, raising your eyebrows"
+    },
+    {
+      "text": "But your mornings? Still getting darker until January.",
+      "caps": "Your *mornings? | *Still getting | *darker | until *January",
+      "emotion": "Confused and teasing, like pointing out a plot hole"
+    },
+    {
+      "text": "So why is the earliest sunset before the shortest day?",
+      "caps": "So *why | is the *earliest | *sunset | *before the | *shortest day?",
+      "emotion": "Curious, leaning in, building suspense"
+    },
+    {
+      "text": "Because your clock says every day is exactly twenty-four hours.",
+      "caps": "Your *clock says | every *day is | *exactly | *24 hours",
+      "emotion": "Calm and confident, setting up a trick"
+    },
+    {
+      "text": "The sun disagrees.",
+      "caps": "The *sun | *disagrees",
+      "emotion": "Deadpan, trying not to laugh"
+    },
+    {
+      "text": "Right now, the sun's day runs up to thirty seconds longer,",
+      "caps": "Right *now | the sun's *day | up to *30 | *seconds longer",
+      "emotion": "Amazed, letting the number land"
+    },
+    {
+      "text": "thanks to Earth's tilt and its oval orbit.",
+      "caps": "Earth's *tilt | and its *oval | *orbit",
+      "emotion": "Quick and clear, like explaining a magic trick"
+    },
+    {
+      "text": "So the whole day slides later, sunrise and sunset together.",
+      "caps": "The *whole day | *slides later | *sunrise and | *sunset together",
+      "emotion": "Building excitement, the pieces clicking together"
+    },
+    {
+      "text": "Daylight is barely shrinking now, so in the evening, the slide wins.",
+      "caps": "Daylight is *barely | *shrinking now | in the *evening | the slide *wins",
+      "emotion": "Triumphant reveal, grinning"
+    },
+    {
+      "text": "That early dark already peaked. Your sunsets are coming back.",
+      "caps": "Early *dark | already *peaked | your *sunsets | are coming *back",
+      "emotion": "Warm grin, cozy and happy, like good news on a cold night",
+      "gap": 0.2
+    }
+  ]
+}

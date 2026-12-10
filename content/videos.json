@@ -1190,6 +1190,73 @@
         ],
         "date": "2026-12-09"
       }
+    },
+    {
+      "id": "2026-12-10-earliest-sunset-december",
+      "title": "Why Is the Earliest Sunset Before the Shortest Day?",
+      "style": "deep-dive",
+      "topic": "Why does the earliest sunset come before the shortest day?",
+      "kind": "fact",
+      "created": "2026-12-10",
+      "duration_s": 46.7,
+      "file": "out/2026-12-10-earliest-sunset-december.mp4",
+      "caption": "Your earliest sunset already happened, and it wasn't on the shortest day. Around New York it was about December 8.\n\nWhy is the earliest sunset before the shortest day, the winter solstice? Your clock says every day is 24 hours. But in December the sun's day, noon to noon, runs up to 30 seconds longer, thanks to Earth's tilt and its oval orbit. So sunrise and sunset both slide later, and in the evening that slide beats the shrinking daylight. Your mornings keep getting darker until early January.\n\nFollow for more everyday whys.\n\n#earliestsunset #wintersolstice #astronomy",
+      "hashtags": [
+        "thewhyshow",
+        "explained",
+        "didyouknow",
+        "learnontiktok",
+        "earliestsunset",
+        "wintersolstice",
+        "astronomy"
+      ],
+      "hashtags_ig": [
+        "earliestsunset",
+        "wintersolstice",
+        "sunset",
+        "astronomy",
+        "sciencefacts"
+      ],
+      "youtube_title": "Why Is the Earliest Sunset Before the Shortest Day?",
+      "youtube_description": "Why is the earliest sunset before the shortest day? Around New York it was about December 8, two weeks before the winter solstice, because the sun's day runs up to 30 seconds longer than your clock's 24 hours in December.",
+      "hashtags_yt": [
+        "shorts",
+        "earliestsunset",
+        "wintersolstice"
+      ],
+      "youtube_url": null,
+      "hook_score": 93.8,
+      "quality": {
+        "hook_first_second": 4,
+        "voice_energy": 4,
+        "frame_fill": 4,
+        "brightness": 4,
+        "angle_variety": 5,
+        "title_card": 4,
+        "visual_change_rate": 4,
+        "subject_clear": 4,
+        "story_payoff": 4,
+        "caption_readability": 5,
+        "background_calm": 4,
+        "sound_design": 4,
+        "style_polish": 3,
+        "fact_confidence": 5
+      },
+      "experiment": null,
+      "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-10-earliest-sunset-december.mp4",
+      "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-10-earliest-sunset-december.jpg",
+      "sources": [
+        "US Naval Observatory, 'Sunrise and Sunset Times Near the Solstices' (aa.usno.navy.mil/faq/rs_solstices): at 40 N earliest sunset ~Dec 8, latest sunrise ~Jan 5, shortest daylight at the solstice ~Dec 21; clocks keep 24 h days but solar days from mid-Nov to early Feb are longer by a few seconds up to half a minute, from Earth's elliptical orbit and axial tilt; by mid-December daylight shrinks only ~1/2 min a day while the clock effect shifts sunrise and sunset ~1/2 min later, so sunsets are already getting later",
+        "NOAA National Weather Service Central Illinois, 'Why Isn't the Earliest Sunset on the Winter Solstice?' (weather.gov/ilx/earliest-sunset): solar day up to 30 s longer than 24 h; at ~40 N earliest sunset in early December, latest sunrise around New Year",
+        "EarthSky, 'Your earliest sunset comes before the winter solstice' (B. McClure, 2026-12-08): around 40 N (e.g. New York) earliest sunsets ~Dec 7-8; axial tilt and the elliptical orbit (Earth nearing perihelion in January) lengthen solar days"
+      ],
+      "status": "review",
+      "slot": null,
+      "scheduled_for": null,
+      "posted": null,
+      "tiktok_url": null,
+      "instagram_url": null,
+      "notes": "Hook score 93.8 (top of 6 candidates): 'Stop blaming the solstice. Your earliest sunset already happened, on December eighth.' (claim qualified in line 2: 'around New York'; USNO gives ~Dec 8 at 40 N). Timely: meant to post ~Dec 15-16, before the Dec 21 solstice. Voice: qwen3 Aiden with per-line emotion (no fallback). Search phrase 'why is the earliest sunset before the shortest day' spoken (line 5), on screen (captions) and in caption + YouTube title. QA: 3 rounds (round 1: milky bloom veil over the snowy street, hook shot missed the hero, sun close-ups blown white, Earth shots on the night side, payoff head turned away, day-bar labels tiny; round 2: Earth macro too close/pin off-frame, 1-px orbit line invisible; round 3: tilt didn't read, orbit tube through the foreground; all fixed). framecheck PASS (luma 118, 9% dark: the space shots). Dawn shot (mornings darker) is a cool blue-grey street, not very dark, to keep brightness. Kit: added core/sky.js to deep-dive (duskStreet, space with sun/tilted Earth/oval orbit, clock3d, 2D dayBar + calendar). data/narration.wav is gitignored: a fix round should reuse the mp4 soundtrack."
     }
   ]
 }

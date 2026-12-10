@@ -1,0 +1,80 @@
+{
+ "duration": 46.687,
+ "voice": "am_michael",
+ "speed": 1.0,
+ "engine": "qwen3",
+ "lines": [
+  {
+   "i": 0,
+   "text": "Stop blaming the solstice. Your earliest sunset already happened, on December eighth.",
+   "start": 0.35,
+   "end": 6.093
+  },
+  {
+   "i": 1,
+   "text": "Well, around New York it did, two weeks before the shortest day,",
+   "start": 6.333,
+   "end": 10.153
+  },
+  {
+   "i": 2,
+   "text": "and sunsets have been getting later ever since.",
+   "start": 10.523,
+   "end": 13.183
+  },
+  {
+   "i": 3,
+   "text": "But your mornings? Still getting darker until January.",
+   "start": 13.423,
+   "end": 16.846
+  },
+  {
+   "i": 4,
+   "text": "So why is the earliest sunset before the shortest day?",
+   "start": 17.086,
+   "end": 20.641
+  },
+  {
+   "i": 5,
+   "text": "Because your clock says every day is exactly twenty-four hours.",
+   "start": 20.881,
+   "end": 24.784
+  },
+  {
+   "i": 6,
+   "text": "The sun disagrees.",
+   "start": 25.024,
+   "end": 26.373
+  },
+  {
+   "i": 7,
+   "text": "Right now, the sun's day runs up to thirty seconds longer,",
+   "start": 26.613,
+   "end": 30.293
+  },
+  {
+   "i": 8,
+   "text": "thanks to Earth's tilt and its oval orbit.",
+   "start": 30.693,
+   "end": 32.81
+  },
+  {
+   "i": 9,
+   "text": "So the whole day slides later, sunrise and sunset together.",
+   "start": 33.05,
+   "end": 36.951
+  },
+  {
+   "i": 10,
+   "text": "Daylight is barely shrinking now, so in the evening, the slide wins.",
+   "start": 37.191,
+   "end": 41.425
+  },
+  {
+   "i": 11,
+   "text": "That early dark already peaked. Your sunsets are coming back.",
+   "start": 41.665,
+   "end": 45.487
+  }
+ ]
+}
