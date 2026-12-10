@@ -1,13 +1,13 @@
 {
   "producer": {
-    "state": "idle",
-    "step": 12,
+    "state": "working",
+    "step": 2,
     "steps": 12,
-    "label": "Made a video: Why Is the Earliest Sunset Before the Shortest Day?",
-    "detail": "deep-dive, 46.7 s, review",
-    "video_id": "2026-12-10-earliest-sunset-december",
-    "started": "2026-12-09T02:07:54Z",
-    "updated": "2026-12-10T02:40:01Z"
+    "label": "Picked the topic",
+    "detail": "What causes hiccups? (deep-dive)",
+    "video_id": "2026-12-10-hiccups",
+    "started": "2026-12-10T08:07:59Z",
+    "updated": "2026-12-10T08:07:59Z"
   },
   "strategist": {
     "state": "idle",
