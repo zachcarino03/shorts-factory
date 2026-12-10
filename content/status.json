@@ -31,13 +31,13 @@
   },
   "approver": {
     "state": "idle",
-    "step": 3,
-    "steps": 3,
-    "label": "Checked approvals: nothing new to schedule",
-    "detail": "4 unverified old approval files recorded as rejected",
+    "step": 2,
+    "steps": 2,
+    "label": "Emailed 2 videos for approval",
+    "detail": "2 ready, no new approvals to schedule",
     "video_id": null,
-    "started": "2026-12-09T17:35:00+07:00",
-    "updated": "2026-12-09T17:35:00+07:00"
+    "started": "2026-12-10T08:35:00+07:00",
+    "updated": "2026-12-10T08:35:00+07:00"
   },
   "director": {
     "state": "idle",
