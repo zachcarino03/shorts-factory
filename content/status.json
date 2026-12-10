@@ -41,12 +41,12 @@
   },
   "director": {
     "state": "working",
-    "step": 1,
+    "step": 4,
     "steps": 8,
-    "label": "Screening a new video",
-    "detail": "Why Is the Earliest Sunset Before the Shortest Day?",
+    "label": "Rendering the fixed video",
+    "detail": "fixed the opening and the sun close-up",
     "video_id": "2026-12-10-earliest-sunset-december",
     "started": "2026-12-10T05:10:30Z",
-    "updated": "2026-12-10T05:10:30Z"
+    "updated": "2026-12-10T05:14:39Z"
   }
 }
