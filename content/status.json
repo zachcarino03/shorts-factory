@@ -40,13 +40,13 @@
     "updated": "2026-12-10T12:35:00+07:00"
   },
   "director": {
-    "state": "idle",
-    "step": 8,
+    "state": "working",
+    "step": 1,
     "steps": 8,
-    "label": "Passed 1 video after fixing it",
-    "detail": "Earliest sunset: fixed opening + sun shot, ready",
-    "video_id": "2026-12-10-earliest-sunset-december",
-    "started": "2026-12-10T05:10:30Z",
-    "updated": "2026-12-10T05:21:24Z"
+    "label": "Screening new videos",
+    "detail": "2026-12-10-hiccups",
+    "video_id": "2026-12-10-hiccups",
+    "started": "2026-12-10T11:10:30Z",
+    "updated": "2026-12-10T11:10:30Z"
   }
 }
