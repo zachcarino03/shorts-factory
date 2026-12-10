@@ -42,7 +42,7 @@ export function buildShots(E) {
   const X = SETS.xrayStage(E), xh = new Human({}), xmat = SETS.xrayMaterial(); xh.setBodyMaterial(xmat);
   const I = SETS.insides(); xh.spine.add(I.group); const D = BR.diaphragm(); xh.spine.add(D.group); X.scene.add(xh.group);
   const CYAN = new THREE.Color('#4FD1E8');
-  const xHic = (j) => { xh.pose({ spine: [-5 * j, 0, 0], head: [-10 * j, 0, 0] }); xh.parts[0].scale.set(1 + 0.03 * j, 1 + 0.02 * j, 1 + 0.08 * j); I.lungs.forEach((l) => l.scale.set(1 + 0.15 * j, 1 + 0.12 * j, 1 + 0.15 * j)); D.set(j, j * 0.9); };
+  const xHic = (j) => { xmat.uniforms.uS.value = 1; xh.pose({ spine: [-5 * j, 0, 0], head: [-10 * j, 0, 0] }); xh.parts[0].scale.set(1 + 0.03 * j, 1 + 0.02 * j, 1 + 0.08 * j); I.lungs.forEach((l) => l.scale.set(1 + 0.15 * j, 1 + 0.12 * j, 1 + 0.15 * j)); D.set(j, j * 0.9); };
   const xr = (p, extra = {}) => E.render(X.scene, cam, { ...XLOOK, focus: cam.position.distanceTo(p), ...extra });
   const DIA = V3(0, 0.97 + 0.04 + 0.215 + 0.02, 0.03);
 
@@ -62,7 +62,7 @@ export function buildShots(E) {
     add({ id: 'S01', at: st, note: 'farmer close: hiccup jolts, counter to 430,000,000', draw(lt, d, t, blit) {
       kset('none'); const j = hicAt(lt, beats); heroHic(j, { look: [0, 2] });
       cam.position.copy(lerpV(V3(0.5, 1.55, 0.75), V3(0.26, 1.62, 0.22), eio(lt / d))); cam.lookAt(0.1, lerp(1.8, 1.57, eio(seg(lt, 0.5, 1.6))), -0.6); kr(cam.position.distanceTo(FACE), { aperture: 0.004 }); blit();
-      const n = Math.round(430e6 * eo(seg(lt, 0.4, d * 0.95))); pill(n.toLocaleString('en-US'), 540, 1170, eob(seg(lt, 0.45, 0.7)), '#FFD43B', 'rgba(12,14,20,0.82)', 84);
+      const n = Math.round(430e6 * eo(seg(lt, 1.0, d * 0.95))); pill(n.toLocaleString('en-US'), 540, 1170, eob(seg(lt, 1.0, 1.25)), '#FFD43B', 'rgba(12,14,20,0.82)', 84);
       if (lt > 0.6) pill('HIC!', 830 + 30 * Math.sin(lt * 9), 660, j > 0.05 ? 0.6 + 0.6 * j : 0, '#FFFFFF', 'rgba(181,72,58,0.9)', 72);
     } });
     beats.forEach((b) => hicCue(st + b)); }
@@ -97,8 +97,8 @@ export function buildShots(E) {
   // 5 · the diaphragm twitches (3/4 close-up, dome flattens and flares)
   { const st = cut(4), tw = W_('twitches', 4, 2.2) - st, lab = W_('diaphragm', 4, 0.3) - st;
     add({ id: 'S05', at: st, note: 'diaphragm dome glows, flattens on twitches', draw(lt, d, t, blit) {
-      const j = hicAt(lt, [tw, tw + 0.75]); xHic(j); D.set(j, 0.15 + j); xmat.uniforms.uCol.value.copy(CYAN);
-      cam.position.copy(lerpV(V3(0.95, 1.42, 0.85), V3(0.62, 1.32, 0.62), eio(lt / d))); cam.lookAt(DIA); xr(DIA, { bloom: 0.6 }); blit();
+      const j = hicAt(lt, [tw, tw + 0.75]); xHic(j); D.set(j, 0.15 + j); xmat.uniforms.uCol.value.copy(CYAN); xmat.uniforms.uS.value = 0.55; const lu = W_('lungs', 4, 1.4) - st, k2 = eio(seg(lt, lu - 0.3, lu + 0.6));
+      cam.position.copy(lerpV(lerpV(V3(1.15, 1.5, 1.15), V3(0.85, 1.42, 0.9), eio(seg(lt, 0, lu))), lerpV(V3(-0.35, 1.12, 1.05), V3(-0.25, 1.1, 0.85), eio(seg(lt, lu, d))), k2)); cam.lookAt(DIA); xr(DIA, { bloom: 0.35, bloomThreshold: 0.6 }); blit();
       const [lx, ly] = screen(V3(-0.1, DIA.y + 0.03, 0.08), cam); label('DIAPHRAGM', 330, 1120, lx, ly, eob(seg(lt, lab, lab + 0.3)));
       if (lt > tw) pill('TWITCH!', 760, 420, eob(seg(lt, tw, tw + 0.25)), '#FFD43B', 'rgba(12,14,20,0.82)', 74);
     } });
@@ -137,8 +137,8 @@ export function buildShots(E) {
   // 9 · in the womb, before you ever breathed air (close on the baby's face, other side)
   { const st = cut(8), br = W_('breathed', 8, 1.3) - st, beats = every(0.35, cut(9) - st, 0.75);
     add({ id: 'S09', at: st, note: 'womb close on baby face, NO AIR YET', draw(lt, d, t, blit) {
-      WB.update(t, hicAt(lt, beats)); const P = V3(0.02, 0.17, 0.12);
-      cam.position.copy(lerpV(V3(-0.55, 0.35, 0.95), V3(-0.38, 0.28, 0.7), eio(lt / d))); cam.lookAt(P); E.render(WB.scene, cam, { aperture: 0.004, maxblur: 0.01, bloom: 0.4, bloomThreshold: 0.6, focus: cam.position.distanceTo(P), exposure: 1.2 }); blit();
+      WB.update(t, hicAt(lt, beats)); const P = V3(0.0, 0.02, 0.0);
+      cam.position.copy(lerpV(V3(-1.45, -0.12, 1.25), V3(-1.2, -0.05, 1.0), eio(lt / d))); cam.lookAt(P); E.render(WB.scene, cam, { aperture: 0.004, maxblur: 0.01, bloom: 0.4, bloomThreshold: 0.6, focus: cam.position.distanceTo(P), exposure: 1.2 }); blit();
       pill('NO AIR YET', 540, 1150, eob(seg(lt, br - 0.1, br + 0.2)), '#7FE8FF', 'rgba(12,14,20,0.82)', 80);
     } });
     beats.forEach((b) => cue(st + b, 'pop', { gain: 0.4 })); }
@@ -179,9 +179,9 @@ export function buildShots(E) {
   { const st = cut(12), tp = W_('tadpole', 12, 2.0) - st, beats = every(0.3, 20, 0.85);
     add({ id: 'S13', at: st, note: 'farmer + tadpole in a glass, hiccup in sync', draw(lt, d, t, blit) {
       kset('tad'); water.update(t * 0.3); const j = hicAt(lt, beats); heroHic(j, { look: [-12, -8], head: [-12 * j, -10, 0] }); tadG.update(t, 0.6, j); tadG.group.position.y = 1.33 + 0.012 * j;
-      const k = eio(seg(lt, tp - 0.9, tp)), dr = lt * 0.03; cam.position.copy(lerpV(V3(0.2, 1.52, 0.95), V3(0.05, 1.42, 0.24), k)).add(V3(dr, 0, -dr)); cam.lookAt(lerpV(V3(0.1, 1.56, -0.45), V3(0.05, 1.355, -0.08), k));
+      const k = eio(seg(lt, tp - 0.9, tp)), dr = lt * 0.03; cam.position.copy(lerpV(V3(0.2, 1.52, 0.95), V3(0.05, 1.42, 0.26), k)).add(V3(dr, 0, -dr)); cam.lookAt(lerpV(V3(0.1, 1.56, -0.45), V3(0.05, 1.3, -0.08), k));
       kr(lerp(cam.position.distanceTo(FACE), cam.position.distanceTo(V3(0.05, 1.34, -0.08)), k), { aperture: 0.004 }); blit();
-      if (j > 0.05) pill('HIC!', 820, 520, 0.6 + 0.5 * j, '#FFFFFF', 'rgba(181,72,58,0.9)', 70);
+      if (j > 0.05) pill('HIC!', k > 0.5 ? 760 : 820, k > 0.5 ? 700 : 520, 0.6 + 0.5 * j, '#FFFFFF', 'rgba(181,72,58,0.9)', 70);
     } });
     cue(st, 'whoosh'); beats.filter((b) => st + b < T.dur).forEach((b) => hicCue(st + b)); }
 
