@@ -40,13 +40,13 @@
     "updated": "2026-12-10T08:35:00+07:00"
   },
   "director": {
-    "state": "working",
-    "step": 4,
+    "state": "idle",
+    "step": 8,
     "steps": 8,
-    "label": "Rendering the fixed video",
-    "detail": "fixed the opening and the sun close-up",
+    "label": "Passed 1 video after fixing it",
+    "detail": "Earliest sunset: fixed opening + sun shot, ready",
     "video_id": "2026-12-10-earliest-sunset-december",
     "started": "2026-12-10T05:10:30Z",
-    "updated": "2026-12-10T05:14:39Z"
+    "updated": "2026-12-10T05:21:24Z"
   }
 }

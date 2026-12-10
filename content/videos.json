@@ -1250,13 +1250,21 @@
         "NOAA National Weather Service Central Illinois, 'Why Isn't the Earliest Sunset on the Winter Solstice?' (weather.gov/ilx/earliest-sunset): solar day up to 30 s longer than 24 h; at ~40 N earliest sunset in early December, latest sunrise around New Year",
         "EarthSky, 'Your earliest sunset comes before the winter solstice' (B. McClure, 2026-12-08): around 40 N (e.g. New York) earliest sunsets ~Dec 7-8; axial tilt and the elliptical orbit (Earth nearing perihelion in January) lengthen solar days"
       ],
-      "status": "review",
+      "status": "ready",
       "slot": null,
       "scheduled_for": null,
       "posted": null,
       "tiktok_url": null,
       "instagram_url": null,
-      "notes": "Hook score 93.8 (top of 6 candidates): 'Stop blaming the solstice. Your earliest sunset already happened, on December eighth.' (claim qualified in line 2: 'around New York'; USNO gives ~Dec 8 at 40 N). Timely: meant to post ~Dec 15-16, before the Dec 21 solstice. Voice: qwen3 Aiden with per-line emotion (no fallback). Search phrase 'why is the earliest sunset before the shortest day' spoken (line 5), on screen (captions) and in caption + YouTube title. QA: 3 rounds (round 1: milky bloom veil over the snowy street, hook shot missed the hero, sun close-ups blown white, Earth shots on the night side, payoff head turned away, day-bar labels tiny; round 2: Earth macro too close/pin off-frame, 1-px orbit line invisible; round 3: tilt didn't read, orbit tube through the foreground; all fixed). framecheck PASS (luma 118, 9% dark: the space shots). Dawn shot (mornings darker) is a cool blue-grey street, not very dark, to keep brightness. Kit: added core/sky.js to deep-dive (duskStreet, space with sun/tilted Earth/oval orbit, clock3d, 2D dayBar + calendar). data/narration.wav is gitignored: a fix round should reuse the mp4 soundtrack."
+      "notes": "Hook score 93.8 (top of 6 candidates): 'Stop blaming the solstice. Your earliest sunset already happened, on December eighth.' (claim qualified in line 2: 'around New York'; USNO gives ~Dec 8 at 40 N). Timely: meant to post ~Dec 15-16, before the Dec 21 solstice. Voice: qwen3 Aiden with per-line emotion (no fallback). Search phrase 'why is the earliest sunset before the shortest day' spoken (line 5), on screen (captions) and in caption + YouTube title. QA: 3 rounds (round 1: milky bloom veil over the snowy street, hook shot missed the hero, sun close-ups blown white, Earth shots on the night side, payoff head turned away, day-bar labels tiny; round 2: Earth macro too close/pin off-frame, 1-px orbit line invisible; round 3: tilt didn't read, orbit tube through the foreground; all fixed). framecheck PASS (luma 118, 9% dark: the space shots). Dawn shot (mornings darker) is a cool blue-grey street, not very dark, to keep brightness. Kit: added core/sky.js to deep-dive (duskStreet, space with sun/tilted Earth/oval orbit, clock3d, 2D dayBar + calendar). data/narration.wav is gitignored: a fix round should reuse the mp4 soundtrack.",
+      "director": {
+        "verdict": "fixed",
+        "found": [
+          "Opening 0-2.5 s was the back of the hero's head filling half the frame with a small sun behind: a person just standing. Fixed: low road-centre view, big sun visibly sinking, lamps flick on, 'NOT THE SOLSTICE' stamp on 'solstice'.",
+          "'The sun disagrees' (25-26.5 s) was a frame-filling washed-out orange mottle with no edge (camera inside the sun's glow, bloom 1.1). Fixed: pulled back to show the whole sun disc on dark space, bloom 0.55."
+        ],
+        "date": "2026-12-10"
+      }
     }
   ]
 }
