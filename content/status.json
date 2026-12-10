@@ -1,13 +1,13 @@
 {
   "producer": {
-    "state": "idle",
-    "step": 12,
+    "state": "working",
+    "step": 2,
     "steps": 12,
-    "label": "Made a video: In This Town, You Can Buy an Extra Hour",
-    "detail": "block-town, 46 s, review",
-    "video_id": "2026-12-09-fantasy-buy-hours",
+    "label": "Picked the topic",
+    "detail": "Why the earliest sunset comes before the shortest day",
+    "video_id": "2026-12-10-earliest-sunset-december",
     "started": "2026-12-09T02:07:54Z",
-    "updated": "2026-12-09T08:37:10Z"
+    "updated": "2026-12-10T02:07:58Z"
   },
   "strategist": {
     "state": "idle",
