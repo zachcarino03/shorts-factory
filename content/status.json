@@ -1,13 +1,13 @@
 {
   "producer": {
-    "state": "idle",
-    "step": 12,
+    "state": "working",
+    "step": 2,
     "steps": 12,
-    "label": "Made a video: Why Do We Hiccup? Nobody Knows",
-    "detail": "deep-dive, 48.3 s, review",
-    "video_id": "2026-12-10-hiccups",
-    "started": "2026-12-10T08:07:59Z",
-    "updated": "2026-12-10T08:40:49Z"
+    "label": "Picking the topic",
+    "detail": "pudding cups for air miles",
+    "video_id": "2026-12-11-pudding-miles",
+    "started": "2026-12-11T02:07:51Z",
+    "updated": "2026-12-11T02:07:51Z"
   },
   "strategist": {
     "state": "idle",
