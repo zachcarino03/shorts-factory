@@ -1,5 +1,14 @@
 # Insights (newest first)
 
+## 2026-12-11
+- **Verdicts:** unchanged. More block-town fantasy (shadow-quit still the only hit) and deep-dive body/home science (YouTube band ~1,000-1,260). Nothing cut; night-file and paper-atlas stay off the queue.
+- New numbers (Buffer): goosebumps YouTube 1,261 (best since no-sleep) / IG 159 with 10 shares (first shares on a non-fantasy reel); somerton-man YT 1,134 / IG 130 (16.4 s watch), a mystery that matches the ~1,100 YouTube median, so no verdict against it from one sample. Stomach-growl (posted 12-10 18:00) is too fresh: YT 0, IG 133 / 11.7 s watch.
+- Shortest-war stays the weak one (YT 262, IG 120); second history sample soft, paper-atlas stays off the queue.
+- Instagram median 141, YouTube median 1,101; every video sits within 0.8-1.4x, nothing new separates. TikTok still 0-3 views (blocked); no topic changes for it. YouTube subs last known 13.
+- Reconciled: stomach-growl is posted. fantasy-buy-hours goes out 12-11 09:00.
+- Re-planned: none. Queue has 10 queued items, all with why/hook_idea (lane 2 fantasy 5, story 3, deep-dive 2). Trend and competitor scans skipped to save budget; the full scan is due Monday 12-14.
+- Next week: finish the fantasy win-rule test, alternate with deep-dive science, 2 true stories, no mystery.
+
 ## 2026-12-10
 - **Verdicts:** unchanged. More block-town fantasy (shadow-quit still our only hit) and deep-dive body/home science (~1,000-1,650 YouTube). Nothing newly cut; night-file and paper-atlas stay off the queue (weak samples: Mary Celeste 109, shortest-war 237).
 - No new numbers: Buffer's per-post metrics were last refreshed 12-08 22:09 UTC, and the two newest posts (goosebumps, somerton-man) still read 0 because they haven't been measured yet. Nothing was invented; a fresh snapshot is expected tomorrow.

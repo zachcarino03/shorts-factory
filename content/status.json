@@ -13,11 +13,11 @@
     "state": "idle",
     "step": 7,
     "steps": 7,
-    "label": "Light pass: no new numbers; queue 12 queued",
-    "detail": "Buffer metrics not refreshed since 12-08; added solstice topic",
+    "label": "Light pass: Buffer numbers refreshed; queue 10 queued",
+    "detail": "stomach-growl posted; no new hit",
     "video_id": null,
     "started": "2026-12-10T00:06:00Z",
-    "updated": "2026-12-10T00:20:00Z"
+    "updated": "2026-12-11T00:20:00Z"
   },
   "reporter": {
     "state": "idle",

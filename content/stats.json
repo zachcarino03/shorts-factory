@@ -1288,6 +1288,137 @@
       },
       "note": "No new numbers today; no values invented.",
       "videos": []
+    },
+    {
+      "date": "2026-12-11",
+      "source": "Buffer per-post metrics (YouTube refreshed 12-10 00:09 UTC, Instagram 12-10 13:19 UTC). TikTok and Metricool not queried (TikTok blocked, 0-3 views).",
+      "followers": {
+        "youtube": 13,
+        "instagram": null,
+        "tiktok": null
+      },
+      "videos": [
+        {
+          "id": "2026-12-09-stomach-growl",
+          "network": "youtube",
+          "views": 0,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-08-somerton-man",
+          "network": "youtube",
+          "views": 1134,
+          "likes": 26,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-07-goosebumps",
+          "network": "youtube",
+          "views": 1261,
+          "likes": 25,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-07-lost-in-woods",
+          "network": "youtube",
+          "views": 1082,
+          "likes": 13,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-06-shortest-war",
+          "network": "youtube",
+          "views": 262,
+          "likes": 2,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-06-pepsi-jet",
+          "network": "youtube",
+          "views": 1024,
+          "likes": 20,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-05-blood-color",
+          "network": "youtube",
+          "views": 1055,
+          "likes": 9,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-04-static-shock",
+          "network": "youtube",
+          "views": 1012,
+          "likes": 14,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-09-stomach-growl",
+          "network": "instagram",
+          "views": 133,
+          "likes": 1,
+          "avg_watch_s": 11.7,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-08-somerton-man",
+          "network": "instagram",
+          "views": 130,
+          "likes": 0,
+          "avg_watch_s": 16.4,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-07-goosebumps",
+          "network": "instagram",
+          "views": 159,
+          "likes": 0,
+          "avg_watch_s": 12.6,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-07-lost-in-woods",
+          "network": "instagram",
+          "views": 199,
+          "likes": 4,
+          "avg_watch_s": 17.56,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-06-shortest-war",
+          "network": "instagram",
+          "views": 120,
+          "likes": 0,
+          "avg_watch_s": 12.86,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-06-pepsi-jet",
+          "network": "instagram",
+          "views": 215,
+          "likes": 1,
+          "avg_watch_s": 19.87,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-05-blood-color",
+          "network": "instagram",
+          "views": 165,
+          "likes": 1,
+          "avg_watch_s": 20.89,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-04-static-shock",
+          "network": "instagram",
+          "views": 164,
+          "likes": 4,
+          "avg_watch_s": 17.32,
+          "source": "buffer"
+        }
+      ]
     }
   ]
 }
