@@ -1,0 +1,111 @@
+{
+  "title": "The Man Who Turned Pudding Into Free Flights",
+  "title_card": "WHY 12,000 | *PUDDING | CUPS?",
+  "kind": "story",
+  "voice": "am_fenrir",
+  "engine": "qwen3",
+  "speaker": "Aiden",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.2,
+  "music": "bounce",
+  "sources": [
+    "https://www.ucdavis.edu/news/engineer-finds-sweet-travel-deal-cups-pudding (UC Davis News, 2000-02-04: 25-cent cups, $3,140, 1.25M miles, 1,000 miles per 10 bar codes by May 31, Salvation Army volunteers removed labels, tax deduction)",
+    "https://en.wikipedia.org/wiki/David_Phillips_(entrepreneur) (12,150 cups, $3,140, 1,253,000 miles, May 1999 early-bird, told stores it was for Y2K, clerks called him Pudding Guy, Salvation Army cut UPCs in exchange for the pudding, $815 write-off, lifetime AAdvantage Gold)",
+    "https://www.snopes.com/fact-check/pudding-on-the-ritz/ (12,150 cups, ~1.25M miles, 500 miles per 10 products / 1,000 early, pudding donated to Salvation Army and food banks)",
+    "https://nowiknow.com/pudding-one-over/ (Y2K cover story, ~$3,000, 1.2M miles, $815 write-off, lifetime Gold)"
+  ],
+  "lines": [
+    {
+      "text": "You just bought twelve thousand cups of pudding,",
+      "caps": "You just | bought *twelve | thousand | cups of *pudding,",
+      "emotion": "Wide-eyed and excited, letting a friend in on a crazy secret."
+    },
+    {
+      "text": "and it's not for eating.",
+      "caps": "and it's | *not | for eating.",
+      "emotion": "Sly and amused, slowing down with a little grin."
+    },
+    {
+      "text": "You want to fly for free,",
+      "caps": "You want | to fly | for *free,",
+      "emotion": "Dreamy and hopeful, like you can already see the beach."
+    },
+    {
+      "text": "and the pudding box has a deal:",
+      "caps": "and the | pudding box | has a *deal:",
+      "emotion": "Leaning in, conspiratorial, building curiosity."
+    },
+    {
+      "text": "ten barcodes get you a thousand frequent flyer miles.",
+      "caps": "ten *barcodes | get you | a *thousand | frequent flyer | miles.",
+      "emotion": "Excited, speeding up, like you just cracked a code."
+    },
+    {
+      "text": "One cup costs twenty-five cents.",
+      "caps": "One cup | costs | *twenty-five | cents.",
+      "emotion": "Deadpan, letting the math sink in."
+    },
+    {
+      "text": "So you buy every case you can find.",
+      "caps": "So you | buy *every | case you | can find.",
+      "emotion": "Hyped up and a little unhinged, gleeful."
+    },
+    {
+      "text": "The cashier asks why.",
+      "caps": "The cashier | asks *why.",
+      "emotion": "Suspicious, slowing down, dramatic pause."
+    },
+    {
+      "text": "It's for Y2K!",
+      "caps": "It's for | *Y2K!",
+      "emotion": "Speaking as a nervous liar, way too fake-confident and squeaky."
+    },
+    {
+      "text": "The clerks start calling you Pudding Guy.",
+      "caps": "The clerks | start calling | you *Pudding | Guy.",
+      "emotion": "Cracking up laughing."
+    },
+    {
+      "text": "But the double miles end in May,",
+      "caps": "But the | *double miles | end in | May,",
+      "emotion": "Serious and tense, the fun stops."
+    },
+    {
+      "text": "and that's twelve thousand labels to peel.",
+      "caps": "and that's | twelve thousand | *labels | to peel.",
+      "emotion": "Overwhelmed, a little panicked."
+    },
+    {
+      "text": "Your fingers hurt. Your house is full of pudding.",
+      "caps": "Your fingers | *hurt. | Your house | is full | of *pudding.",
+      "emotion": "Exhausted and whiny, then deadpan."
+    },
+    {
+      "text": "So you call the Salvation Army.",
+      "caps": "So you | call the | *Salvation | Army.",
+      "emotion": "A lightbulb moment, sly and clever."
+    },
+    {
+      "text": "Their volunteers help peel the labels, and they keep the pudding for charity.",
+      "caps": "Their | *volunteers | help peel | the labels, | and they | keep the | pudding for | *charity.",
+      "emotion": "Warm and delighted, everyone wins."
+    },
+    {
+      "text": "Which even gets you a tax write-off.",
+      "caps": "Which even | gets you | a tax | *write-off.",
+      "emotion": "Totally shocked, then grinning."
+    },
+    {
+      "text": "Final count: one point two five million miles.",
+      "caps": "Final count: | one point | two five | *million | miles.",
+      "emotion": "Big, proud announcer reveal, savoring every word."
+    },
+    {
+      "text": "For about three thousand dollars of pudding.",
+      "caps": "For about | three thousand | dollars | of *pudding.",
+      "emotion": "Grinning, cracking up a little, short and punchy."
+    }
+  ]
+}

@@ -8,7 +8,7 @@
       "created": "2026-12-01",
       "duration_s": 38.0,
       "file": "out/2026-12-01-swallow-gum.mp4",
-      "caption": "What really happens if you swallow gum? Everyone says it sits in your stomach for 7 years. It doesn't. The real trip takes a day or two, and honestly it's a weirder story than the myth.\n\nSend this to the friend who still believes it \ud83d\ude05\n\nChewing gum myths, busted.",
+      "caption": "What really happens if you swallow gum? Everyone says it sits in your stomach for 7 years. It doesn't. The real trip takes a day or two, and honestly it's a weirder story than the myth.\n\nSend this to the friend who still believes it 😅\n\nChewing gum myths, busted.",
       "hashtags": [
         "thewhyshow",
         "whathappensif",
@@ -71,7 +71,7 @@
       "created": "2026-12-01",
       "duration_s": 40.9,
       "file": "out/2026-12-01-brain-freeze.mp4",
-      "caption": "Your brain isn't actually cold... so why does brain freeze hurt so much? \ud83e\udde0 Here's what really happens (and the 5-second fix). Follow for more.",
+      "caption": "Your brain isn't actually cold... so why does brain freeze hurt so much? 🧠 Here's what really happens (and the 5-second fix). Follow for more.",
       "hashtags": [
         "thewhyshow",
         "explained",
@@ -1357,6 +1357,73 @@
         ],
         "date": "2026-12-10"
       }
+    },
+    {
+      "id": "2026-12-13-pudding-miles",
+      "title": "The Man Who Turned Pudding Into Free Flights",
+      "style": "block-town",
+      "topic": "The man who bought 12,000 pudding cups to fly free for life",
+      "kind": "story",
+      "created": "2026-12-13",
+      "duration_s": 46.2,
+      "file": "out/2026-12-13-pudding-miles.mp4",
+      "caption": "He bought 12,000 pudding cups for frequent flyer miles, and it worked: 1.25 million air miles for about $3,000.\n\nIt's the true story of the Pudding Guy. 1999. A pudding deal gave you 1,000 miles for every 10 barcodes, and each cup cost 25 cents, so he did the math. Short on time, he got volunteers to help peel the labels. They kept the pudding for charity.\n\nWould you have done it? Follow for more true stories that sound made up.",
+      "hashtags": [
+        "thewhyshow",
+        "puddingguy",
+        "frequentflyermiles",
+        "truestory",
+        "storytime",
+        "explained"
+      ],
+      "hashtags_ig": [
+        "puddingguy",
+        "frequentflyermiles",
+        "travelhacks",
+        "truestory",
+        "thewhyshow"
+      ],
+      "youtube_title": "How Did 12,000 Pudding Cups Get Him Frequent Flyer Miles?",
+      "youtube_description": "The Pudding Guy story: in 1999 one man turned about $3,000 of pudding into 1.25 million frequent flyer miles. Here's how the deal worked.",
+      "hashtags_yt": [
+        "shorts",
+        "puddingguy",
+        "frequentflyermiles"
+      ],
+      "youtube_url": null,
+      "hook_score": 78.0,
+      "quality": {
+        "hook_first_second": 4,
+        "voice_energy": 4,
+        "frame_fill": 4,
+        "brightness": 5,
+        "angle_variety": 4,
+        "title_card": 4,
+        "visual_change_rate": 4,
+        "subject_clear": 4,
+        "story_payoff": 4,
+        "caption_readability": 4,
+        "background_calm": 3,
+        "sound_design": 4,
+        "style_polish": 4,
+        "fact_confidence": 5
+      },
+      "experiment": null,
+      "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-13-pudding-miles.mp4",
+      "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-13-pudding-miles.jpg",
+      "status": "review",
+      "slot": null,
+      "scheduled_for": null,
+      "posted": null,
+      "tiktok_url": null,
+      "instagram_url": null,
+      "sources": [
+        "https://www.ucdavis.edu/news/engineer-finds-sweet-travel-deal-cups-pudding (UC Davis News, 2000-02-04: 25-cent cups, $3,140, 1.25M miles, 1,000 miles per 10 bar codes by May 31, Salvation Army volunteers removed labels, tax deduction)",
+        "https://en.wikipedia.org/wiki/David_Phillips_(entrepreneur) (12,150 cups, $3,140, 1,253,000 miles, May 1999 early-bird, told stores it was for Y2K, clerks called him Pudding Guy, Salvation Army cut UPCs in exchange for the pudding, $815 write-off, lifetime AAdvantage Gold)",
+        "https://www.snopes.com/fact-check/pudding-on-the-ritz/ (12,150 cups, ~1.25M miles, 500 miles per 10 products / 1,000 early, pudding donated to Salvation Army and food banks)",
+        "https://nowiknow.com/pudding-one-over/ (Y2K cover story, ~$3,000, 1.2M miles, $815 write-off, lifetime Gold)"
+      ],
+      "notes": "True story, second person (Stories lane). Hook score 78.0 STRONG ('You just bought twelve thousand cups of pudding, and it's not for eating.'; 8 candidates, best alt 'Twelve thousand pudding cups got one man free flights for life' 61.2). Voice: qwen3 Aiden with per-line emotion (no kokoro fallback). Search phrase 'frequent flyer miles' spoken (L4), on screen (caption chunk) and in caption line 1 + youtube_title. Facts kept to what 2+ sources agree on: cup count said as 'twelve thousand' (sources give 12,150-12,500), 'about three thousand dollars' ($3,140), 1.25M miles, double miles if mailed by end of May, Y2K cover story, clerks' nickname, Salvation Army volunteers helped peel (he and his wife peeled most, so script says 'help peel'), pudding donated, tax write-off. Avoided the unverified 'never ate one' hook idea and 'free for life'. Took over from the 2026-12-11 run that stalled after 'start' with no files. QA: 2 rounds (fixed cropped faces in S02/S05b/S09/S14/S18, oversized sticker S04, register hiding cashier S08, foreground blocker S07, tax form, weak S17b). framecheck PASS (luma 150, dark 1%). kit: added puddingPack, puddingCase, puddingShelf, barcode, airliner, calendarPage, deskPhone to block-town blocky.js."
     }
   ]
 }

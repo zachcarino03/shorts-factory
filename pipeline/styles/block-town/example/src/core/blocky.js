@@ -297,3 +297,84 @@ export function shopFront({ name = 'EXTRA HOURS', price = '1 HOUR = $5', wall = 
   const sold = sign('SOLD OUT', 1.25, 0.5, '#D8343F', '#FFFFFF'); sold.position.set(-1.6, 1.95, 2.14); sold.visible = false; g.add(sold);
   g.userData.sold = sold; return g;
 }
+
+// ---------- props for grocery / travel stories (added 2026-12-13, "pudding for air miles") ----------
+/** barcode label texture (white, black bars, small digits) */
+function barcodeTex(seed = 1) {
+  return canvasTex('bc' + seed, 256, 160, (g, W, H) => {
+    g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, W, H); g.fillStyle = '#141418'; let x = 22;
+    for (let i = 0; x < W - 22; i++) { const r = Math.sin(i * 12.9898 + seed * 4.1) * 43758.5453, f = r - Math.floor(r), w = 3 + Math.floor(f * 4) * 3; if (i % 2 === 0) g.fillRect(x, 16, w, H - 56); x += w; }
+    g.font = '700 28px Inter'; g.textAlign = 'center'; g.fillText('0 12345 67890 ' + (seed % 10), W / 2, H - 14);
+    g.strokeStyle = '#141418'; g.lineWidth = 6; g.strokeRect(3, 3, W - 6, H - 6);
+  });
+}
+/** a loose barcode label (thin card, origin = centre, front = +z). s = scale */
+export function barcode(s = 1, seed = 1) {
+  const k = pm('#FFFFFF');
+  const m = new THREE.Mesh(new THREE.BoxGeometry(0.32 * s, 0.2 * s, 0.012 * s), [k, k, k, k, new THREE.MeshStandardMaterial({ map: barcodeTex(seed), roughness: 0.5 }), k]);
+  m.castShadow = true; return m;
+}
+/** a 4-cup chocolate pudding pack: 2x2 cups in a cardboard sleeve with a barcode on the front. Origin = bottom centre,
+ *  front = +z. g.code = the barcode mesh (hide it when it's peeled), g.cups. Plain made-up label, no brand. */
+export function puddingPack(s = 1, seed = 1) {
+  const g = new THREE.Group(); g.cups = [];
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([x, z]) => {
+    const c = new THREE.Group(); bx(0.15 * s, 0.17 * s, 0.15 * s, '#F7F2E6', 0, 0.085 * s, 0, c, 0.008 * s);
+    bx(0.16 * s, 0.02 * s, 0.16 * s, '#E9E4DA', 0, 0.175 * s, 0, c, 0.006 * s); bx(0.12 * s, 0.012 * s, 0.12 * s, '#6B3E1E', 0, 0.19 * s, 0, c, 0);
+    c.position.set(x * 0.085 * s, 0, z * 0.085 * s); g.add(c); g.cups.push(c);
+  });
+  const sleeveT = canvasTex('pudsleeve', 512, 256, (c, W, H) => {
+    c.fillStyle = '#6B3E1E'; c.fillRect(0, 0, W, H); c.fillStyle = '#F2C230'; c.fillRect(0, H * 0.66, W, H * 0.34);
+    c.fillStyle = '#FFFFFF'; c.font = '900 92px Inter'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('PUDDING', W / 2, H * 0.36);
+    c.fillStyle = '#6B3E1E'; c.font = '900 52px Inter'; c.fillText('CHOCOLATE', W / 2, H * 0.83);
+  });
+  const sm = new THREE.MeshStandardMaterial({ map: sleeveT, roughness: 0.6 }), sk = pm('#6B3E1E');
+  const sleeve = new THREE.Mesh(new THREE.BoxGeometry(0.36 * s, 0.13 * s, 0.36 * s), [sk, sk, sk, sk, sm, sm]); sleeve.position.y = 0.075 * s; sleeve.castShadow = true; g.add(outline(sleeve, 1.03));
+  const code = barcode(0.55 * s, seed); code.position.set(0.09 * s, 0.075 * s, 0.186 * s); g.add(code); g.code = code;
+  return g;
+}
+/** a cardboard case of pudding (origin bottom centre, front +z) */
+export function puddingCase(s = 1) {
+  const g = new THREE.Group(); bx(0.8 * s, 0.5 * s, 0.6 * s, '#C9925A', 0, 0.25 * s, 0, g, 0.02 * s); bx(0.82 * s, 0.04 * s, 0.1 * s, '#B5824C', 0, 0.5 * s, 0, g, 0);
+  const l = sign('PUDDING', 0.6 * s, 0.2 * s, '#6B3E1E', '#FFFFFF'); l.position.set(0, 0.28 * s, 0.31 * s); g.add(l); return g;
+}
+/** a grocery shelf unit (front +z) with rows of pudding packs. g.packs[row][i]; g.fill(k) hides packs left-to-right */
+export function puddingShelf(w = 3, rows = 4, s = 1) {
+  const g = new THREE.Group(); g.packs = []; const h = 0.55 * rows + 0.3;
+  bx(w, h, 0.08, '#E5E7EE', 0, h / 2, -0.32, g, 0.02); [-1, 1].forEach((sx) => bx(0.08, h, 0.7, '#B8BCC8', sx * w / 2, h / 2, 0, g, 0.02));
+  for (let r = 0; r < rows; r++) {
+    const y = 0.15 + r * 0.55; bx(w, 0.06, 0.7, '#C9CCD3', 0, y, 0, g, 0.015); bx(w, 0.09, 0.03, '#D8343F', 0, y - 0.02, 0.36, g, 0.006);
+    const row = []; const n = Math.floor(w / 0.4);
+    for (let i = 0; i < n; i++) { const p = puddingPack(1.0, r * 20 + i); p.position.set(-w / 2 + 0.22 + i * (w - 0.44) / (n - 1), y + 0.03, 0.02); p.rotation.y = (Math.sin(i * 7 + r) * 0.08); g.add(p); row.push(p); }
+    g.packs.push(row);
+  }
+  g.fill = (k) => { const all = g.packs.flat(); all.forEach((p, i) => (p.visible = i >= Math.floor((1 - k) * all.length))); };
+  return g;
+}
+/** a blocky passenger plane, nose = +x, length ~9. Windows down both sides; g.prop spins. */
+export function airliner({ body = '#FFFFFF', stripe = '#2E7BE0', tail = '#D8343F' } = {}) {
+  const g = new THREE.Group();
+  bx(7.2, 1.3, 1.3, body, 0, 0, 0, g, 0.05); bx(1.0, 1.0, 1.0, body, 4.0, -0.05, 0, g, 0.05); bx(0.5, 0.6, 0.7, body, 4.65, -0.12, 0, g, 0.04);
+  bx(0.4, 0.3, 1.05, '#2A3A55', 4.3, 0.18, 0, g, 0.02); bx(7.24, 0.18, 1.34, stripe, 0, -0.18, 0, g, 0);
+  for (let i = 0; i < 11; i++) [-1, 1].forEach((sz) => bx(0.22, 0.26, 0.04, '#9FD8F2', -2.8 + i * 0.58, 0.18, sz * 0.66, g, 0.012));
+  bx(1.0, 0.9, 0.9, body, -4.1, 0.1, 0, g, 0.04);
+  const fin = bx(1.2, 1.6, 0.16, tail, -4.2, 1.2, 0, g, 0.03); fin.rotation.z = 0.3;
+  bx(1.0, 0.12, 2.8, body, -4.2, 0.2, 0, g, 0.03);
+  [-1, 1].forEach((sz) => { const w = bx(1.6, 0.16, 4.2, body, 0.2, -0.3, sz * 2.6, g, 0.04); w.rotation.y = sz * -0.35; bx(0.9, 0.55, 0.55, '#B8BCC8', 0.6, -0.65, sz * 2.0, g, 0.03); bx(0.06, 0.5, 0.5, '#2A2A30', 1.08, -0.65, sz * 2.0, g, 0.0); bx(0.2, 0.18, 0.22, stripe, -0.5, -0.24, sz * 4.6, g, 0.02); });
+  return g;
+}
+/** a wall calendar page: big month + a grid of days, one day ringed in red. Front = +z */
+export function calendarPage(month = 'MAY', ring = 31, w = 1.2) {
+  const t = canvasTex('cal' + month + ring, 400, 480, (c, W, H) => {
+    c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, W, H); c.fillStyle = '#D8343F'; c.fillRect(0, 0, W, 110); c.fillStyle = '#FFFFFF'; c.font = '900 84px Inter'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(month, W / 2, 60);
+    c.fillStyle = '#141418'; c.font = '800 34px Inter';
+    for (let d = 1; d <= 31; d++) { const i = d + 5, x = 30 + (i % 7) * 57, y = 140 + Math.floor(i / 7) * 58; c.fillText(String(d), x + 0, y); if (d === ring) { c.strokeStyle = '#D8343F'; c.lineWidth = 7; c.beginPath(); c.arc(x, y, 28, 0, 7); c.stroke(); } }
+    c.strokeStyle = '#141418'; c.lineWidth = 10; c.strokeRect(5, 5, W - 10, H - 10);
+  });
+  const k = pm('#FFFFFF'); const m = new THREE.Mesh(new THREE.BoxGeometry(w, w * 1.2, 0.04), [k, k, k, k, new THREE.MeshStandardMaterial({ map: t, roughness: 0.7 }), k]); m.castShadow = true; return m;
+}
+/** an old desk phone (handset = g.handset). Origin bottom centre, front +z */
+export function deskPhone(col = '#D8343F') {
+  const g = new THREE.Group(); bx(0.36, 0.14, 0.3, col, 0, 0.07, 0, g, 0.015); bx(0.2, 0.02, 0.14, '#F2E6CF', 0, 0.15, 0.05, g, 0.005);
+  const h = new THREE.Group(); bx(0.42, 0.07, 0.09, col, 0, 0, 0, h, 0.012); [-1, 1].forEach((s) => bx(0.1, 0.08, 0.13, col, s * 0.18, -0.04, 0, h, 0.012)); h.position.set(0, 0.2, -0.06); g.add(h); g.handset = h; return g;
+}

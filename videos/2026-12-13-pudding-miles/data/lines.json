@@ -1,0 +1,116 @@
+{
+ "duration": 46.209,
+ "voice": "am_fenrir",
+ "speed": 1.0,
+ "engine": "qwen3",
+ "lines": [
+  {
+   "i": 0,
+   "text": "You just bought twelve thousand cups of pudding,",
+   "start": 0.3,
+   "end": 3.63
+  },
+  {
+   "i": 1,
+   "text": "and it's not for eating.",
+   "start": 4.05,
+   "end": 5.428
+  },
+  {
+   "i": 2,
+   "text": "You want to fly for free,",
+   "start": 5.628,
+   "end": 6.608
+  },
+  {
+   "i": 3,
+   "text": "and the pudding box has a deal:",
+   "start": 6.988,
+   "end": 8.308
+  },
+  {
+   "i": 4,
+   "text": "ten barcodes get you a thousand frequent flyer miles.",
+   "start": 8.678,
+   "end": 12.083
+  },
+  {
+   "i": 5,
+   "text": "One cup costs twenty-five cents.",
+   "start": 12.283,
+   "end": 14.099
+  },
+  {
+   "i": 6,
+   "text": "So you buy every case you can find.",
+   "start": 14.299,
+   "end": 16.621
+  },
+  {
+   "i": 7,
+   "text": "The cashier asks why.",
+   "start": 16.821,
+   "end": 18.257
+  },
+  {
+   "i": 8,
+   "text": "It's for Y2K!",
+   "start": 18.457,
+   "end": 19.497
+  },
+  {
+   "i": 9,
+   "text": "The clerks start calling you Pudding Guy.",
+   "start": 19.697,
+   "end": 21.606
+  },
+  {
+   "i": 10,
+   "text": "But the double miles end in May,",
+   "start": 21.806,
+   "end": 23.426
+  },
+  {
+   "i": 11,
+   "text": "and that's twelve thousand labels to peel.",
+   "start": 23.826,
+   "end": 26.106
+  },
+  {
+   "i": 12,
+   "text": "Your fingers hurt. Your house is full of pudding.",
+   "start": 26.306,
+   "end": 29.753
+  },
+  {
+   "i": 13,
+   "text": "So you call the Salvation Army.",
+   "start": 29.953,
+   "end": 32.842
+  },
+  {
+   "i": 14,
+   "text": "Their volunteers help peel the labels, and they keep the pudding for charity.",
+   "start": 33.042,
+   "end": 36.909
+  },
+  {
+   "i": 15,
+   "text": "Which even gets you a tax write-off.",
+   "start": 37.109,
+   "end": 38.832
+  },
+  {
+   "i": 16,
+   "text": "Final count: one point two five million miles.",
+   "start": 39.032,
+   "end": 42.8
+  },
+  {
+   "i": 17,
+   "text": "For about three thousand dollars of pudding.",
+   "start": 43.0,
+   "end": 45.009
+  }
+ ]
+}
