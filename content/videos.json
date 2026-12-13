@@ -1423,7 +1423,7 @@
       "experiment": null,
       "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-13-pudding-miles.mp4",
       "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-13-pudding-miles.jpg",
-      "status": "review",
+      "status": "ready",
       "slot": null,
       "scheduled_for": null,
       "posted": null,
@@ -1435,7 +1435,16 @@
         "https://www.snopes.com/fact-check/pudding-on-the-ritz/ (12,150 cups, ~1.25M miles, 500 miles per 10 products / 1,000 early, pudding donated to Salvation Army and food banks)",
         "https://nowiknow.com/pudding-one-over/ (Y2K cover story, ~$3,000, 1.2M miles, $815 write-off, lifetime Gold)"
       ],
-      "notes": "True story, second person (Stories lane). Hook score 78.0 STRONG ('You just bought twelve thousand cups of pudding, and it's not for eating.'; 8 candidates, best alt 'Twelve thousand pudding cups got one man free flights for life' 61.2). Voice: qwen3 Aiden with per-line emotion (no kokoro fallback). Search phrase 'frequent flyer miles' spoken (L4), on screen (caption chunk) and in caption line 1 + youtube_title. Facts kept to what 2+ sources agree on: cup count said as 'twelve thousand' (sources give 12,150-12,500), 'about three thousand dollars' ($3,140), 1.25M miles, double miles if mailed by end of May, Y2K cover story, clerks' nickname, Salvation Army volunteers helped peel (he and his wife peeled most, so script says 'help peel'), pudding donated, tax write-off. Avoided the unverified 'never ate one' hook idea and 'free for life'. Took over from the 2026-12-11 run that stalled after 'start' with no files. QA: 2 rounds (fixed cropped faces in S02/S05b/S09/S14/S18, oversized sticker S04, register hiding cashier S08, foreground blocker S07, tax form, weak S17b). framecheck PASS (luma 150, dark 1%). kit: added puddingPack, puddingCase, puddingShelf, barcode, airliner, calendarPage, deskPhone to block-town blocky.js."
+      "notes": "True story, second person (Stories lane). Hook score 78.0 STRONG ('You just bought twelve thousand cups of pudding, and it's not for eating.'; 8 candidates, best alt 'Twelve thousand pudding cups got one man free flights for life' 61.2). Voice: qwen3 Aiden with per-line emotion (no kokoro fallback). Search phrase 'frequent flyer miles' spoken (L4), on screen (caption chunk) and in caption line 1 + youtube_title. Facts kept to what 2+ sources agree on: cup count said as 'twelve thousand' (sources give 12,150-12,500), 'about three thousand dollars' ($3,140), 1.25M miles, double miles if mailed by end of May, Y2K cover story, clerks' nickname, Salvation Army volunteers helped peel (he and his wife peeled most, so script says 'help peel'), pudding donated, tax write-off. Avoided the unverified 'never ate one' hook idea and 'free for life'. Took over from the 2026-12-11 run that stalled after 'start' with no files. QA: 2 rounds (fixed cropped faces in S02/S05b/S09/S14/S18, oversized sticker S04, register hiding cashier S08, foreground blocker S07, tax form, weak S17b). framecheck PASS (luma 150, dark 1%). kit: added puddingPack, puddingCase, puddingShelf, barcode, airliner, calendarPage, deskPhone to block-town blocky.js.",
+      "director": {
+        "verdict": "fixed",
+        "found": [
+          "Room floors z-fought with the town grass: living room and charity hall floors flickered red/green frame to frame (kit room() floor at y 0)",
+          "S12 '12,000 labels to peel' (24-27 s): high crane down on the hero's hair, face hidden, no peeling shown, just a counter; now a front shot with face visible, hands peeling and labels flying off",
+          "S14 'call the Salvation Army' (30-33 s): handset on the far ear, hidden behind the head, so sound-off you couldn't tell it was a call; camera moved to show the red handset"
+        ],
+        "date": "2026-12-13"
+      }
     }
   ]
 }

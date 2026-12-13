@@ -281,7 +281,7 @@ export function lollipop(col = '#FF5A7A', s = 1) {
 /** an open-front room (floor + 3 walls, no ceiling); front = +z. Origin = floor centre. */
 export function room({ w = 7, d = 6, h = 3.4, wall = '#F2E6CF', floor = '#B5553C', trim = '#FFFFFF', side = '#E8DCC2' } = {}) {
   const g = new THREE.Group();
-  bx(w, 0.1, d, floor, 0, -0.05, 0, g, 0); bx(w, h, 0.2, wall, 0, h / 2, -d / 2, g, 0.04);
+  bx(w, 0.1, d, floor, 0, -0.035, 0, g, 0); bx(w, h, 0.2, wall, 0, h / 2, -d / 2, g, 0.04); // floor top at y 0.015, above the town grass (y 0): no z-fighting flicker
   [-1, 1].forEach((sx) => bx(0.2, h, d, side, sx * w / 2, h / 2, 0, g, 0.04));
   bx(w, 0.22, 0.1, trim, 0, 0.11, -d / 2 + 0.14, g, 0.02);
   return g;

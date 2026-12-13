@@ -304,10 +304,14 @@ export function buildShots(E) {
 
   // ── S12 · "twelve thousand labels to peel": crane up over you sitting among the towers, counter runs to 12,000 ──
   { const tL = W('labels', 11), t12 = W('twelve', 11);
-    add({ id: 'S12', at: cut(11), note: 'high angle crane-up: you on the floor in the middle of the pudding towers, label counter climbs to 12,000', draw(lt, d, t, blit) {
-      base(); only(P.you); const k = eio(clamp(lt / d));
-      P.you.at(YOU.x - 1.0, 0, YOU.z + 0.4).yaw(0.3).set({ mood: 'shock', armL: [60, 20], armR: [60, -20], blink: blink(t) }); sit(P.you, -0.45);
-      shoot(V3(HS.x + 0.6, 2.4, HS.z + 2.7), V3(HS.x + 0.2, 4.1, HS.z + 3.2), V3(HS.x - 1.0, 0.5, YOU.z + 0.2), V3(HS.x - 0.9, 0.3, YOU.z - 0.6), k, { fov: 52 }, P.you.headPos());
+    add({ id: 'S12', at: cut(11), note: 'front, face height: you sit on the floor between pudding towers, both hands peeling packs fast, barcodes fly onto the growing pile; counter climbs to 12,000; punch-in on "peel"', draw(lt, d, t, blit) {
+      base(); only(P.you); const tPe = W('peel', 11); const pk = clamp((t - tPe) / 0.3), k = eio(clamp(lt / d)) * 0.55 + eo(pk) * 0.45;
+      P.you.at(YOU.x - 1.0, 0, YOU.z + 0.4).yaw(0.15).set({ mood: t > tPe ? 'shock' : 'determined', armL: [50 + 12 * Math.sin(t * 16), 22], armR: [50 + 12 * Math.sin(t * 16 + 1.6), -22], nod: 0.15, blink: blink(t) }); sit(P.you, -0.45);
+      const hp = handPos(P.you); loosePack.visible = true; loosePack.position.copy(hp).add(V3(-0.15, -0.12, 0.1)); loosePack.rotation.set(0.9, 0.2, 0);
+      flyCodes.forEach((b, i) => { const ph = ((lt * 3.2 + i / flyCodes.length * 3) % 3) / 3; b.visible = ph < 0.9; const s = hp.clone().add(V3(0, 0, 0.1)); const sd = i % 2 ? 1 : -1; const e = V3(HS.x - 1.0 + sd * (0.9 + rnd(i * 13) * 0.6), 0.05, HS.z + 0.3 + (rnd(i * 5) - 0.5) * 0.8);
+        b.position.copy(mix(s, e, ph)); b.position.y += Math.sin(ph * Math.PI) * 0.55; b.rotation.set(-0.3 + ph * 2, sd * 0.8 + ph * 3, ph * 4); b.scale.setScalar(0.8); });
+      const hd = P.you.headPos();
+      shoot(V3(hd.x + 0.6, hd.y + 0.55, hd.z + 3.6), V3(hd.x + 0.3, hd.y + 0.35, hd.z + 2.5), V3(hd.x, hd.y - 0.3, hd.z), null, k, { fov: 46 }, hd);
       blit(); const n = 12000 * eo(clamp((t - t12) / (tL - t12 + 0.3))); pill(fmt(n) + ' LABELS', clamp((t - t12) / 0.2), 300);
     } });
     cue(cut(11), 'whoosh', { gain: 0.35 }); cue(t12, 'slide', { gain: 0.5 }); cue(tL + 0.2, 'stamp', { gain: 0.6 }); }
@@ -341,7 +345,7 @@ export function buildShots(E) {
       const pp = phone.position;
       P.you.at(pp.x - 0.15, 0, pp.z + 0.75).face2(pp.x + 1.5, pp.z + 3).set({ mood: t < tCa ? 'determined' : 'grin', talk: talk(t, t > tS - 0.3), armR: [t > tCa - 0.3 ? 150 : 40, -20], tilt: -0.12, blink: blink(t) });
       if (t > tCa - 0.3) { P.you.group.updateMatrixWorld(true); phone.updateMatrixWorld(true); const ear = P.you.head.localToWorld(V3(0.27, -0.05, 0.04)); phone.handset.position.copy(phone.worldToLocal(ear)); const q = P.you.head.getWorldQuaternion(new THREE.Quaternion()); const pq = phone.getWorldQuaternion(new THREE.Quaternion()).invert(); phone.handset.quaternion.copy(pq.multiply(q)).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, 1.45))); }
-      shoot(V3(pp.x - 0.9, 1.75, pp.z + 3.0), V3(pp.x - 0.55, 1.7, pp.z + 2.3), V3(pp.x - 0.1, 1.5, pp.z + 0.75), null, k, { fov: 46 }, P.you.headPos());
+      shoot(V3(pp.x + 1.4, 1.75, pp.z + 3.2), V3(pp.x + 0.9, 1.7, pp.z + 2.5), V3(pp.x - 0.1, 1.5, pp.z + 0.75), null, k, { fov: 46 }, P.you.headPos());
       blit(); bubble('HI! WANT SOME|PUDDING?', P.you, (t - tS + 0.15) / 0.2, 0.35);
     } });
     cue(cut(13), 'whoosh', { gain: 0.35 }); cue(tCa - 0.3, 'ding', { gain: 0.6 }); cue(tS, 'pop'); }

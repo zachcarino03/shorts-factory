@@ -40,13 +40,13 @@
     "updated": "2026-12-13T17:37:00+07:00"
   },
   "director": {
-    "state": "working",
-    "step": 4,
+    "state": "idle",
+    "step": 8,
     "steps": 8,
-    "label": "Fixing a video",
-    "detail": "pudding-miles: floor flicker, labels shot, phone shot; re-rendering",
+    "label": "Screened 1 video: fixed and ready",
+    "detail": "pudding-miles: fixed floor flicker, labels shot, phone shot",
     "video_id": "2026-12-13-pudding-miles",
     "started": "2026-12-13T11:10:41Z",
-    "updated": "2026-12-13T11:15:47Z"
+    "updated": "2026-12-13T11:27:29Z"
   }
 }
