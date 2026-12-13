@@ -1,13 +1,13 @@
 {
   "producer": {
     "state": "working",
-    "step": 7,
+    "step": 9,
     "steps": 12,
-    "label": "Recording the voice",
-    "detail": "Pudding cups for 1.25 million air miles",
+    "label": "Checking every frame",
+    "detail": "Pudding cups for 1.25 million air miles, 46 s",
     "video_id": "2026-12-13-pudding-miles",
     "started": "2026-12-13T08:08:02Z",
-    "updated": "2026-12-13T08:11:23Z"
+    "updated": "2026-12-13T08:28:12Z"
   },
   "strategist": {
     "state": "idle",
