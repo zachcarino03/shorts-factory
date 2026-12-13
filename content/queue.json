@@ -342,7 +342,8 @@
       "by": "owner-video-study",
       "why": "2026-12-08: lane 2(b): someone who outsmarted the system with an everyday thing, the strongest family in the study",
       "hook_idea": "This man bought 12,000 pudding cups, and never ate one.",
-      "replanned": "2026-12-08: style tall-tale -> block-town; script must pass playbook \"Stories that don't bore\" (second person, want, 3 escalations, unguessable twist)."
+      "replanned": "2026-12-08: style tall-tale -> block-town; script must pass playbook \"Stories that don't bore\" (second person, want, 3 escalations, unguessable twist).",
+      "note_producer": "2026-12-13: previous run (2026-12-11) stalled after start with no files; restarted as 2026-12-13-pudding-miles"
     },
     {
       "id": "hedy-lamarr-torpedo",
