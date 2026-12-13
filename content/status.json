@@ -41,12 +41,12 @@
   },
   "director": {
     "state": "working",
-    "step": 1,
+    "step": 4,
     "steps": 8,
-    "label": "Screening new videos",
-    "detail": "1 waiting: pudding-miles",
+    "label": "Fixing a video",
+    "detail": "pudding-miles: floor flicker, labels shot, phone shot; re-rendering",
     "video_id": "2026-12-13-pudding-miles",
     "started": "2026-12-13T11:10:41Z",
-    "updated": "2026-12-13T11:10:41Z"
+    "updated": "2026-12-13T11:15:47Z"
   }
 }
