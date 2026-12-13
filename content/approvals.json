@@ -1,17 +1,6 @@
 {
   "mailed": "2026-12-11",
-  "pending": [
-    {
-      "id": "2026-12-10-earliest-sunset-december",
-      "slot": "2026-12-11T18:00:00+07:00",
-      "offered_at": "2026-12-11T08:35:00+07:00"
-    },
-    {
-      "id": "2026-12-10-hiccups",
-      "slot": "2026-12-12T09:00:00+07:00",
-      "offered_at": "2026-12-11T08:35:00+07:00"
-    }
-  ],
+  "pending": [],
   "processed": [
     {
       "file": "approvals/2026-12-04.txt",
@@ -52,6 +41,16 @@
       "file": "approvals/2026-12-10.txt",
       "at": "2026-12-10T12:35:00+07:00",
       "result": "OK: 2026-12-09-stomach-growl, 2026-12-09-fantasy-buy-hours (scheduled on Buffer, all 3 channels)"
+    },
+    {
+      "file": "approvals/2026-12-11.txt",
+      "at": "2026-12-13T17:37:00+07:00",
+      "result": "OK: 2026-12-10-earliest-sunset-december, 2026-12-10-hiccups (scheduled on Buffer, all 3 channels, 2026-12-14 09:00 and 18:00)"
+    },
+    {
+      "file": "approvals/2026-12-09.txt",
+      "at": "2026-12-13T17:37:00+07:00",
+      "result": "OK: 2026-12-09-stomach-growl (already posted 2026-12-10 18:00 from approvals/2026-12-10.txt; not re-created)"
     }
   ],
   "rejected": [
@@ -125,6 +124,16 @@
     {
       "id": "2026-12-09-fantasy-buy-hours",
       "slot": "2026-12-11T09:00:00+07:00",
+      "note": "all 3 channels at the same time"
+    },
+    {
+      "id": "2026-12-10-earliest-sunset-december",
+      "slot": "2026-12-14T09:00:00+07:00",
+      "note": "all 3 channels at the same time; 12-13 18:00 was under 30 min away"
+    },
+    {
+      "id": "2026-12-10-hiccups",
+      "slot": "2026-12-14T18:00:00+07:00",
       "note": "all 3 channels at the same time"
     }
   ]

@@ -1262,9 +1262,9 @@
         "NOAA National Weather Service Central Illinois, 'Why Isn't the Earliest Sunset on the Winter Solstice?' (weather.gov/ilx/earliest-sunset): solar day up to 30 s longer than 24 h; at ~40 N earliest sunset in early December, latest sunrise around New Year",
         "EarthSky, 'Your earliest sunset comes before the winter solstice' (B. McClure, 2026-12-08): around 40 N (e.g. New York) earliest sunsets ~Dec 7-8; axial tilt and the elliptical orbit (Earth nearing perihelion in January) lengthen solar days"
       ],
-      "status": "ready",
-      "slot": null,
-      "scheduled_for": null,
+      "status": "scheduled",
+      "slot": "2026-12-14T09:00:00+07:00",
+      "scheduled_for": "2026-12-14T09:00:00+07:00",
       "posted": null,
       "tiktok_url": null,
       "instagram_url": null,
@@ -1276,7 +1276,13 @@
           "'The sun disagrees' (25-26.5 s) was a frame-filling washed-out orange mottle with no edge (camera inside the sun's glow, bloom 1.1). Fixed: pulled back to show the whole sun disc on dark space, bloom 0.55."
         ],
         "date": "2026-12-10"
-      }
+      },
+      "buffer_post_ids": {
+        "tiktok": "6b1e751e57640054286f0f4d",
+        "instagram": "6b1e751f2efac0defc0e04a6",
+        "youtube": "6b1e7521cc218f1d979afdc9"
+      },
+      "approved": "approvals/2026-12-11.txt (owner button)"
     },
     {
       "id": "2026-12-10-hiccups",
@@ -1340,9 +1346,9 @@
         "Straus C. et al. (2003), 'A phylogenetic hypothesis for the origin of hiccough', BioEssays 25(2): hiccups may be a leftover of the gill-ventilation motor pattern of amphibian tadpoles, which pump water over their gills while the glottis closes to keep it out of the lungs; Live Science, 'Why Do We Hiccup?' (same hypothesis, hard to prove)",
         "Whitehead K. et al. (2019), Clinical Neurophysiology, UCL press release 'Newborn baby hiccups could be key to brain development': hiccups start in the womb from about nine weeks; each hiccup triggers a burst of brain activity in newborns that may help them learn to control their breathing muscles (13 infants; a hypothesis, not proof)"
       ],
-      "status": "ready",
-      "slot": null,
-      "scheduled_for": null,
+      "status": "scheduled",
+      "slot": "2026-12-14T18:00:00+07:00",
+      "scheduled_for": "2026-12-14T18:00:00+07:00",
       "posted": null,
       "tiktok_url": null,
       "instagram_url": null,
@@ -1356,7 +1362,13 @@
           "Soundtrack reused from the producer's mp4 (sound cues unchanged, verified identical)"
         ],
         "date": "2026-12-10"
-      }
+      },
+      "buffer_post_ids": {
+        "tiktok": "6b1e752a2efac0defc0e07a5",
+        "instagram": "6b1e752b2efac0defc0e07a6",
+        "youtube": "6b1e752dbee0e9daaed40d3f"
+      },
+      "approved": "approvals/2026-12-11.txt (owner button)"
     },
     {
       "id": "2026-12-13-pudding-miles",
