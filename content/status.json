@@ -11,13 +11,13 @@
   },
   "strategist": {
     "state": "idle",
-    "step": 7,
-    "steps": 7,
-    "label": "Light pass: Buffer numbers refreshed; queue 10 queued",
-    "detail": "stomach-growl posted; no new hit",
+    "step": 8,
+    "steps": 8,
+    "label": "Monday review: numbers, playbook, queue",
+    "detail": "13 posted, no new hit; 10 queued",
     "video_id": null,
-    "started": "2026-12-10T00:06:00Z",
-    "updated": "2026-12-11T00:20:00Z"
+    "started": "2026-12-14T00:06:00Z",
+    "updated": "2026-12-14T00:25:00Z"
   },
   "reporter": {
     "state": "idle",

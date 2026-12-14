@@ -4,8 +4,24 @@ The producer reads this before every video and applies it. The strategist rewrit
 every Monday from our numbers + competitor research, and moves proven rules into "Standards". Goal: every week a little
 better than the last, measured by views, average watch time and completion, not by opinion.
 
-## This week's upgrades (2026-12-04, owner request: "up the quality of animation", from a frame-by-frame study of
-Zack D. Films' top Shorts, 4.5M-5.7M views, vs ours)
+## This week's upgrades (2026-12-14, from our own numbers; the 2026-12-04 visual upgrades below are still in force)
+Evidence: YouTube sits at ~1,000-1,300 views for almost every video regardless of topic (median 1,101), so it is a
+seeding floor and cannot rank ideas yet. Instagram median is 141 and average watch time is the real signal:
+fantasy buy-hours held 28.7 s of 46 s (62%, best we have), shadow quit 20.3 s (and 2,011 views), best fact video
+20.9 s, worst: stomach-growl 11.6 s, goosebumps 12.6 s, shortest-war 12.9 s. Fantasy-kind median score 4.4x vs fact 1.05x.
+1. **Hold past second 10.** Fact videos lose half the viewers by 12 s (goosebumps, growl, shortest-war ~12 s watch of ~42 s).
+   Rule: every 3 s something changes in the frame AND in the script (new fact, number, or reversal); never spend more than
+   one sentence on a definition before the first surprise. The second beat of the script must be the strange detail, not the setup.
+2. **Open the loop in the last line.** The last sentence must set up the first one (so replays continue the video) instead of
+   "Follow for more"; keep the follow line to the caption.
+3. **Stories: want, 3 escalations, twist** (see "Stories that don't bore"): buy-hours' retention is proof the shape works; copy
+   the structure (a visible want in frame 1, a price/number in the hook), not the content.
+4. **One experiment live:** cold open on the payoff, on hedy-lamarr-torpedo (win rule in the queue item).
+Growth notes check (judge on 3+ videos): "retention beats likes" CONFIRMED by our data (watch time separates videos, likes do not);
+"one niche/one look per lane" still UNPROVEN (needs the 12-22 lane review); "shares are the top signal" still UNPROVEN
+(only goosebumps, 10 shares, and shadow quit, 1).
+
+### Earlier upgrades (2026-12-04, owner request: "up the quality of animation"; Zack D. Films study 4.5M-5.7M views, vs ours)
 1. **Fill the frame (biggest gap).** Theirs: the subject fills 60-90% of the frame (macro shots of tongue spines, a
    door bolt, a hand on a button). Ours: wide shots with small subjects (tiny ship, small stick figure). Rule: at least
    half the shots are close-ups or macros where the subject fills >= 60% of the frame; open wide only to set the scene,

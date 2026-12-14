@@ -1419,6 +1419,276 @@
           "source": "buffer"
         }
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "source": "Buffer per-post metrics (YouTube refreshed 12-13 06:42 UTC, Instagram 12-13 13:20 UTC, TikTok 12-13 02:30 UTC). Metricool not queried (Buffer is fresher; TikTok blocked, 0-3 views).",
+      "followers": {
+        "youtube": 13,
+        "instagram": null,
+        "tiktok": null
+      },
+      "videos": [
+        {
+          "id": "2026-12-09-fantasy-buy-hours",
+          "network": "youtube",
+          "views": 1008,
+          "likes": 14,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-09-stomach-growl",
+          "network": "youtube",
+          "views": 1005,
+          "likes": 14,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-08-somerton-man",
+          "network": "youtube",
+          "views": 1172,
+          "likes": 27,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-07-goosebumps",
+          "network": "youtube",
+          "views": 1279,
+          "likes": 25,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-07-lost-in-woods",
+          "network": "youtube",
+          "views": 1089,
+          "likes": 13,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-06-shortest-war",
+          "network": "youtube",
+          "views": 267,
+          "likes": 2,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-06-pepsi-jet",
+          "network": "youtube",
+          "views": 1029,
+          "likes": 20,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-05-blood-color",
+          "network": "youtube",
+          "views": 1056,
+          "likes": 9,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-04-static-shock",
+          "network": "youtube",
+          "views": 1012,
+          "likes": 14,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-04-fantasy-shadow-quit",
+          "network": "youtube",
+          "views": 1345,
+          "likes": 15,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-05-no-sleep",
+          "network": "youtube",
+          "views": 1655,
+          "likes": 25,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-03-emu-war",
+          "network": "youtube",
+          "views": 1162,
+          "likes": 22,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-03-rip-current",
+          "network": "youtube",
+          "views": 1223,
+          "likes": 19,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-02-mary-celeste",
+          "network": "youtube",
+          "views": 109,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-09-fantasy-buy-hours",
+          "network": "instagram",
+          "views": 175,
+          "likes": 1,
+          "avg_watch_s": 28.69,
+          "shares": 1,
+          "saves": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-09-stomach-growl",
+          "network": "instagram",
+          "views": 133,
+          "likes": 1,
+          "avg_watch_s": 11.61,
+          "shares": 0,
+          "saves": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-08-somerton-man",
+          "network": "instagram",
+          "views": 130,
+          "likes": 0,
+          "avg_watch_s": 16.4,
+          "shares": 0,
+          "saves": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-07-goosebumps",
+          "network": "instagram",
+          "views": 159,
+          "likes": 0,
+          "avg_watch_s": 12.6,
+          "shares": 10,
+          "saves": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-07-lost-in-woods",
+          "network": "instagram",
+          "views": 199,
+          "likes": 4,
+          "avg_watch_s": 17.56,
+          "shares": 0,
+          "saves": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-06-shortest-war",
+          "network": "instagram",
+          "views": 120,
+          "likes": 0,
+          "avg_watch_s": 12.86,
+          "shares": 0,
+          "saves": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-06-pepsi-jet",
+          "network": "instagram",
+          "views": 215,
+          "likes": 1,
+          "avg_watch_s": 19.87,
+          "shares": 0,
+          "saves": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-05-blood-color",
+          "network": "instagram",
+          "views": 165,
+          "likes": 1,
+          "avg_watch_s": 20.89,
+          "shares": 0,
+          "saves": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-04-static-shock",
+          "network": "instagram",
+          "views": 164,
+          "likes": 4,
+          "avg_watch_s": 17.32,
+          "shares": 0,
+          "saves": 1,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-04-fantasy-shadow-quit",
+          "network": "instagram",
+          "views": 2011,
+          "likes": 44,
+          "avg_watch_s": 20.3,
+          "shares": 1,
+          "saves": 1,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-05-no-sleep",
+          "network": "instagram",
+          "views": 141,
+          "likes": 0,
+          "avg_watch_s": 15.44,
+          "shares": 0,
+          "saves": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-03-emu-war",
+          "network": "instagram",
+          "views": 140,
+          "likes": 3,
+          "avg_watch_s": 11.93,
+          "shares": 0,
+          "saves": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-03-rip-current",
+          "network": "instagram",
+          "views": 160,
+          "likes": 0,
+          "avg_watch_s": 15.43,
+          "shares": 0,
+          "saves": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-02-mary-celeste",
+          "network": "instagram",
+          "views": 0,
+          "likes": 0,
+          "avg_watch_s": 4.44,
+          "shares": 0,
+          "saves": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-09-fantasy-buy-hours",
+          "network": "tiktok",
+          "views": 2,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-05-blood-color",
+          "network": "tiktok",
+          "views": 1,
+          "likes": 0,
+          "source": "buffer"
+        },
+        {
+          "id": "2026-12-02-mary-celeste",
+          "network": "tiktok",
+          "views": 3,
+          "likes": 0,
+          "source": "buffer"
+        }
+      ]
     }
   ]
 }

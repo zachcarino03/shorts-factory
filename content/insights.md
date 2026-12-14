@@ -1,5 +1,16 @@
 # Insights (newest first)
 
+## 2026-12-14 (Monday)
+- **Verdicts:** do more of block-town fantasy (2 videos, median 4.4x; buy-hours has the best IG retention we have, 28.7 s of 46 s) and keep deep-dive body/home science (14 facts, median 1.05x). Dropped: nothing new; night-file (Mary Celeste YT 109) and paper-atlas (shortest-war YT 267) stay off the queue.
+- New numbers (Buffer): buy-hours YT 1,008 / IG 175 / 28.7 s avg watch (1.24x IG median, so the shadow-quit win rule is NOT met: IG 3x median on 0 of the 1 fantasy video since). Stomach-growl YT 1,005 / IG 133 / 11.6 s watch (weakest retention of the deep-dives). Goosebumps rose to YT 1,279. Median YT 1,101, IG 141.
+- **Key read:** YouTube is flat at ~1,000-1,300 for every non-broken video, so it is a distribution floor, not a ranking. Use IG average watch time to judge ideas. Stories hold viewers (28.7 s, 20 s); facts lose them near 12 s. Playbook upgrade #1 targets that.
+- Top 3 vs bottom 3 (IG watch time): top = buy-hours, blood-color, shadow-quit; bottom = stomach-growl, goosebumps, shortest-war. Clearest difference: top ones open on a visible want or a surprising image; bottom ones open on a definition ("Why does X...") and explain before the first surprise.
+- TikTok still blocked: 0-3 views on every video (Buffer). No topic changes for it. YouTube subs 13 (last known), IG/TikTok followers not exposed. Monetization progress: 13 of 1,000 YouTube subs; ~16k combined 30-day YT+IG views vs 10M Shorts views / 90 days; TikTok followers unknown.
+- Reconciled: buy-hours is posted (12-11 09:00 +07). Scheduled and not yet due: earliest-sunset (12-14 09:00), hiccups (12-14 18:00). Pudding-miles is ready, not yet scheduled.
+- Re-planned: attached the cold-open-on-payoff experiment to hedy-lamarr-torpedo (win rule in the item); added why-nose-runs-cold (priority 2), a winter everyday-body "why" for ~Dec 17-19. Queue is 10 queued, all with why and hook_idea.
+- Competitor/outlier scan: one trend search returned only how-to posts about "what if" 3D formats (no usable view numbers), so research.json and instagram/swipe.md were not refreshed; the full outlier pass is skipped this week to save budget, not invented. Weekly IG audit needs 5+ posted videos with real spread; we have 13 and no spread beyond one outlier, folded into the key read above.
+- Next week: 2 fantasy (one-rule worlds), 2 true stories (one carrying the experiment), 2-3 deep-dives rewritten to hit a surprise inside 8 s, no mystery or history.
+
 ## 2026-12-11
 - **Verdicts:** unchanged. More block-town fantasy (shadow-quit still the only hit) and deep-dive body/home science (YouTube band ~1,000-1,260). Nothing cut; night-file and paper-atlas stay off the queue.
 - New numbers (Buffer): goosebumps YouTube 1,261 (best since no-sleep) / IG 159 with 10 shares (first shares on a non-fantasy reel); somerton-man YT 1,134 / IG 130 (16.4 s watch), a mystery that matches the ~1,100 YouTube median, so no verdict against it from one sample. Stomach-growl (posted 12-10 18:00) is too fresh: YT 0, IG 133 / 11.7 s watch.
