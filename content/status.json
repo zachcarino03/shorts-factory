@@ -1,13 +1,13 @@
 {
   "producer": {
     "state": "working",
-    "step": 2,
+    "step": 6,
     "steps": 12,
-    "label": "Picked the topic",
-    "detail": "In this town, every lie turns into a bird",
+    "label": "Writing the script",
+    "detail": "Hook \"In this town, every lie is a bird...\" scored 62.1",
     "video_id": "2026-12-14-fantasy-lies-birds",
     "started": "2026-12-14T08:07:59Z",
-    "updated": "2026-12-14T08:07:59Z"
+    "updated": "2026-12-14T08:09:09Z"
   },
   "strategist": {
     "state": "idle",
