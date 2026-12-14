@@ -195,10 +195,10 @@ export function buildShots(E) {
     add({ id: 'S05', at: st, note: 'macro: the tiny sparrow pecks the bread basket; rack back to her, nose in the menu', draw(lt, d, t, blit) {
       base(t); only(P.you, P.her); const k = eio(clamp((t - tSh + 0.3) / 1.1));
       youAt({ mood: 'worried', blink: blink(t) }); herAt({ mood: 'happy', nod: 0.25, blink: blink(t, 1.2) }, true);
-      sparrowPet.group.visible = true; sparrowPet.group.position.copy(RV(-0.02, 1.08, TZ + 0.3)); sparrowPet.group.scale.setScalar(0.28); sparrowPet.group.rotation.y = 0.25 + Math.sin(t * 1.3) * 0.3;
+      sparrowPet.group.visible = true; sparrowPet.group.position.copy(RV(-0.02, 1.08, TZ + 0.3)); sparrowPet.group.scale.setScalar(0.17); sparrowPet.group.rotation.y = 0.25 + Math.sin(t * 1.3) * 0.3;
       sparrowPet.set({ amp: 0, peck: Math.max(0, Math.sin(t * 7)) * 0.7 });
       const bird = RV(-0.02, 1.12, TZ + 0.3);
-      shoot(bird.clone().add(V3(0.45, 0.4, 1.55)), RV(-0.9, 1.75, 3.2), bird, HH().add(V3(0, -0.05, 0)), k, { fov: 40, aperture: 0.0022, maxblur: 0.012 }, k < 0.5 ? bird : HH());
+      shoot(bird.clone().add(V3(0.5, 0.55, 2.1)), RV(-0.9, 1.75, 3.2), bird.clone().add(V3(0, -0.1, 0)), HH().add(V3(0, -0.05, 0)), k, { fov: 40, aperture: 0.0012, maxblur: 0.008 }, k < 0.5 ? bird : HH());
       blit();
     } });
     cue(st, 'chirp', { gain: 0.6 }); cue(st + 0.6, 'chirp', { gain: 0.4 }); cue(tSh, 'whoosh', { gain: 0.3 }); }
@@ -227,8 +227,8 @@ export function buildShots(E) {
       } else { pigInBowl(t); noodle.visible = noodle2.visible = t > tLand + 0.1; }
       splash(t - tLand);
       const from = RV(-1.0, 2.45, 3.1), to = RV(-0.6, 2.15, 2.6);
-      cam.fov = 44; const p0 = mix(from, to, kk), p1 = BOWL.clone().add(V3(-0.55, 0.45, 0.95));
-      shoot(p0.clone().lerp(p1, k2), p0.clone().lerp(p1, k2), RV(0.1, 1.05, TZ).lerp(BOWL, k2), null, 1, { fov: 44 }, BOWL);
+      cam.fov = 44; const p0 = mix(from, to, kk), p1 = BOWL.clone().add(V3(-0.15, 1.45, 1.0));
+      shoot(p0.clone().lerp(p1, k2), p0.clone().lerp(p1, k2), RV(0.1, 1.05, TZ).lerp(BOWL.clone().add(V3(0, -0.12, 0)), k2), null, 1, { fov: 44 }, BOWL);
       blit();
     } });
     cue(st, 'whoosh', { gain: 0.4 }); cue(tLand, 'slam', { gain: 0.6 }); cue(tLand + 0.02, 'pop', { gain: 0.6 }); cue(tSp, 'boing', { gain: 0.5 }); }
