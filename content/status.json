@@ -40,13 +40,13 @@
     "updated": "2026-12-14T17:36:17+07:00"
   },
   "director": {
-    "state": "working",
-    "step": 1,
+    "state": "idle",
+    "step": 8,
     "steps": 8,
-    "label": "Screening a new video",
-    "detail": "In This Town, Every Lie Is a Bird",
+    "label": "Fixed and passed 1 video",
+    "detail": "In This Town, Every Lie Is a Bird: 2 shots fixed, ready",
     "video_id": "2026-12-14-fantasy-lies-birds",
     "started": "2026-12-14T11:10:42Z",
-    "updated": "2026-12-14T11:10:42Z"
+    "updated": "2026-12-14T11:25:21Z"
   }
 }
