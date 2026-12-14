@@ -1,0 +1,34 @@
+{
+  "title": "Why Your Nose Runs When It's Cold",
+  "title_card": "RUNNY NOSE? | IT'S A *HEATER",
+  "kind": "fact",
+  "voice": "am_michael",
+  "engine": "qwen3",
+  "speaker": "Aiden",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.24,
+  "music": "bed",
+  "sources": [
+    "NPR, 'Why Does Cold Weather Cause Runny Noses?' (2009): Johns Hopkins sinus specialist Dr. Andrew Lane: the nose warms and humidifies cold, dry air and has reflexes that raise its fluid output; exhaled warm moist air recondenses at the cold tip of the nose and runs out",
+    "Smithsonian Magazine, 'Ask Smithsonian: Why Does My Nose Run When It's Cold?': air inside the nose is kept near 96 F; when warm, moist air meets cold, moisture condenses; cold dry air stimulates the nose to make extra fluid",
+    "Naftali S. et al., 'Observations on the ability of the nose to warm and humidify inspired air', PubMed 17708456: the major function of the nose is to warm and humidify air before it reaches the lungs",
+    "Northwestern Medicine HealthBeat, 'Why does the cold weather make my nose run?' and Mental Floss: cold-induced rhinorrhea (skier's nose) is a normal, harmless response, not an infection; clear and thin, stops when you warm up"
+  ],
+  "lines": [
+    { "text": "You're not sick.", "caps": "You're not *sick", "emotion": "Leaning in, wide-eyed, letting you in on a secret" },
+    { "text": "Your nose is running because it's working as a heater.", "caps": "Your *nose | is *running | because it's | *working | as a *heater", "emotion": "Excited and a little amazed, like this is the best news" },
+    { "text": "So why does your nose run in the cold?", "caps": "So *why | does your *nose | *run | in the *cold?", "emotion": "Curious, playful question to a friend" },
+    { "text": "Well, your lungs hate cold, dry air,", "caps": "Well, your *lungs | hate *cold, | dry *air", "emotion": "Matter-of-fact, a little dramatic about the lungs" },
+    { "text": "so every breath gets warmed and soaked with water inside your nose first.", "caps": "Every *breath | gets *warmed | and *soaked | inside your *nose", "emotion": "Warm and impressed, explaining something clever" },
+    { "text": "Winter air is so dry that your nose sounds the alarm,", "caps": "Winter *air | is so *dry | your nose | sounds the *alarm", "emotion": "Building tension, urgent" },
+    { "text": "and floods itself with so much fluid that some drips out.", "caps": "and *floods itself | so much *fluid | some *drips out", "emotion": "Half laughing, a bit grossed out" },
+    { "text": "But here's the weird part.", "caps": "But here's | the *weird part", "emotion": "Dropping the voice, conspiratorial, slowing down" },
+    { "text": "When you breathe out, that warm, wet air hits the tip of your nose,", "caps": "You breathe *out | warm, *wet air | hits the *tip | of your *nose", "emotion": "Slow and vivid, painting a picture" },
+    { "text": "which is freezing,", "caps": "which is *freezing", "emotion": "Shivering, playful" },
+    { "text": "and the water in your breath turns back into drops, like fog on a window.", "caps": "the *water | turns *back | into *drops | like *fog | on a *window", "emotion": "Real surprise, like it just clicked" },
+    { "text": "So that drip isn't a cold.", "caps": "So that *drip | isn't a *cold", "emotion": "Grinning, reassuring" },
+    { "text": "It's partly your own breath, raining back out.", "caps": "It's *partly | your own *breath | *raining | back *out", "emotion": "Delighted, cracking up a little at the image", "gap": 0.2 }
+  ]
+}

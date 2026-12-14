@@ -8,7 +8,7 @@
       "created": "2026-12-01",
       "duration_s": 38.0,
       "file": "out/2026-12-01-swallow-gum.mp4",
-      "caption": "What really happens if you swallow gum? Everyone says it sits in your stomach for 7 years. It doesn't. The real trip takes a day or two, and honestly it's a weirder story than the myth.\n\nSend this to the friend who still believes it \ud83d\ude05\n\nChewing gum myths, busted.",
+      "caption": "What really happens if you swallow gum? Everyone says it sits in your stomach for 7 years. It doesn't. The real trip takes a day or two, and honestly it's a weirder story than the myth.\n\nSend this to the friend who still believes it 😅\n\nChewing gum myths, busted.",
       "hashtags": [
         "thewhyshow",
         "whathappensif",
@@ -71,7 +71,7 @@
       "created": "2026-12-01",
       "duration_s": 40.9,
       "file": "out/2026-12-01-brain-freeze.mp4",
-      "caption": "Your brain isn't actually cold... so why does brain freeze hurt so much? \ud83e\udde0 Here's what really happens (and the 5-second fix). Follow for more.",
+      "caption": "Your brain isn't actually cold... so why does brain freeze hurt so much? 🧠 Here's what really happens (and the 5-second fix). Follow for more.",
       "hashtags": [
         "thewhyshow",
         "explained",
@@ -1445,6 +1445,74 @@
         ],
         "date": "2026-12-13"
       }
+    },
+    {
+      "id": "2026-12-14-why-nose-runs-cold",
+      "title": "Why Your Nose Runs When It's Cold",
+      "style": "deep-dive",
+      "topic": "Why your nose runs when it's cold outside",
+      "kind": "fact",
+      "created": "2026-12-14",
+      "duration_s": 42.3,
+      "file": "out/2026-12-14-why-nose-runs-cold.mp4",
+      "caption": "Why your nose runs when it's cold: you're not sick. Your nose is heating every breath, and some of it drips back out.\n\nWinter air is dry. So your nose pumps out extra fluid and warms each breath to around 96°F before it reaches your lungs. Then you breathe out, and that warm, wet air meets the icy tip of your nose and turns back into drops, like fog on a car window in January. Johns Hopkins sinus doctor Andrew Lane explains it the same way. Doctors call a runny nose in the cold \"skier's nose.\" Totally harmless.\n\nFollow for more if your nose is dripping right now.",
+      "hashtags": [
+        "thewhyshow",
+        "runnynose",
+        "skiersnose",
+        "winterhealth",
+        "bodyfacts",
+        "explained",
+        "didyouknow"
+      ],
+      "hashtags_ig": [
+        "runnynose",
+        "skiersnose",
+        "winterhealth",
+        "bodyfacts",
+        "thewhyshow"
+      ],
+      "youtube_title": "Why Does Your Nose Run When It's Cold? You're Not Sick",
+      "youtube_description": "Why your nose runs when it's cold: your nose warms and wets every breath, and the warm, wet air you breathe out turns back into drops at the cold tip of your nose.",
+      "hashtags_yt": [
+        "shorts",
+        "runnynose",
+        "skiersnose"
+      ],
+      "youtube_url": null,
+      "hook_score": 75.0,
+      "quality": {
+        "hook_first_second": 4,
+        "voice_energy": 4,
+        "frame_fill": 4,
+        "brightness": 5,
+        "angle_variety": 4,
+        "title_card": 4,
+        "visual_change_rate": 4,
+        "subject_clear": 4,
+        "story_payoff": 4,
+        "caption_readability": 4,
+        "background_calm": 4,
+        "sound_design": 4,
+        "style_polish": 3,
+        "fact_confidence": 5
+      },
+      "experiment": null,
+      "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-14-why-nose-runs-cold.mp4",
+      "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-14-why-nose-runs-cold.jpg",
+      "status": "review",
+      "slot": null,
+      "scheduled_for": null,
+      "posted": null,
+      "tiktok_url": null,
+      "instagram_url": null,
+      "sources": [
+        "NPR, 'Why Does Cold Weather Cause Runny Noses?' (2009): Johns Hopkins sinus specialist Dr. Andrew Lane: the nose warms and humidifies cold, dry air and has reflexes that raise its fluid output; exhaled warm moist air recondenses at the cold tip of the nose and runs out",
+        "Smithsonian Magazine, 'Ask Smithsonian: Why Does My Nose Run When It's Cold?': air inside the nose is kept near 96 F; when warm, moist air meets cold, moisture condenses; cold dry air stimulates the nose to make extra fluid",
+        "Naftali S. et al., 'Observations on the ability of the nose to warm and humidify inspired air', PubMed 17708456: the major function of the nose is to warm and humidify air before it reaches the lungs",
+        "Northwestern Medicine HealthBeat, 'Why does the cold weather make my nose run?' and Mental Floss: cold-induced rhinorrhea (skier's nose) is a normal, harmless response, not an infection; clear and thin, stops when you warm up"
+      ],
+      "notes": "Deep-dive 'Why' lane, winter timing (post ~Dec 17-19). Hook score 75.0 STRONG ('You're not sick. Your nose is running because it's working as a heater.'; 5 candidates, alt 'Stop blaming the weather for your runny nose...' 70.0). Voice: qwen3 Aiden with per-line emotion (no kokoro fallback). Search phrase 'why does your nose run in the cold' spoken (L2), on screen (captions) and in caption line 1 + youtube_title. Playbook 12-14: strange detail by second 2 (heater), a new beat every ~3 s, last line ('your own breath, raining back out') loops to 'You're not sick.' Facts kept to what 2+ sources agree on: nose warms + humidifies air (PubMed, Smithsonian, NPR/Johns Hopkins); cold dry air triggers extra fluid (NPR, Smithsonian, Mental Floss); exhaled warm moist air condenses at the cold nose tip (NPR/Johns Hopkins, Smithsonian); harmless (Northwestern Medicine). Said 'partly your own breath' because the drip is both overflow and condensation. QA: 2 rounds (x-ray head framed too tight, drip hidden in the nostril, window shot washed white by fog, tunnel bloom; all fixed). kit: added core/nose.js (snowfall, breathPuff, drip, noseCavity glowing airway with turbinates, airFlow cold-to-warm specks, foggyPane window that fogs and beads)."
     }
   ]
 }
