@@ -1,13 +1,13 @@
 {
   "producer": {
-    "state": "idle",
-    "step": 12,
+    "state": "working",
+    "step": 2,
     "steps": 12,
-    "label": "Made a new video for review",
-    "detail": "Why Your Nose Runs When It's Cold (42 s)",
-    "video_id": "2026-12-14-why-nose-runs-cold",
-    "started": "2026-12-14T02:07:53Z",
-    "updated": "2026-12-14T02:30:26Z"
+    "label": "Picked the topic",
+    "detail": "In this town, every lie turns into a bird",
+    "video_id": "2026-12-14-fantasy-lies-birds",
+    "started": "2026-12-14T08:07:59Z",
+    "updated": "2026-12-14T08:07:59Z"
   },
   "strategist": {
     "state": "idle",
