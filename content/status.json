@@ -1,13 +1,13 @@
 {
   "producer": {
     "state": "working",
-    "step": 1,
+    "step": 7,
     "steps": 12,
-    "label": "Setting up",
-    "detail": "Why your nose runs when it's cold",
+    "label": "Recording the voice",
+    "detail": "Why Your Nose Runs When It's Cold",
     "video_id": "2026-12-14-why-nose-runs-cold",
     "started": "2026-12-14T02:07:53Z",
-    "updated": "2026-12-14T02:07:53Z"
+    "updated": "2026-12-14T02:09:40Z"
   },
   "strategist": {
     "state": "idle",
