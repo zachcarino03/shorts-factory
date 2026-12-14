@@ -40,13 +40,13 @@
     "updated": "2026-12-14T08:37:00+07:00"
   },
   "director": {
-    "state": "idle",
-    "step": 8,
+    "state": "working",
+    "step": 1,
     "steps": 8,
-    "label": "Screened 1 video: fixed and ready",
-    "detail": "pudding-miles: fixed floor flicker, labels shot, phone shot",
-    "video_id": "2026-12-13-pudding-miles",
-    "started": "2026-12-13T11:10:41Z",
-    "updated": "2026-12-13T11:27:29Z"
+    "label": "Screening new videos",
+    "detail": "2026-12-14-why-nose-runs-cold",
+    "video_id": "2026-12-14-why-nose-runs-cold",
+    "started": "2026-12-14T05:10:39Z",
+    "updated": "2026-12-14T05:10:39Z"
   }
 }
