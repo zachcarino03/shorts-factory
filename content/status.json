@@ -33,11 +33,11 @@
     "state": "idle",
     "step": 3,
     "steps": 3,
-    "label": "Scheduled 2 approved videos on Buffer (Dec 14)",
-    "detail": "2026-12-10-earliest-sunset-december 09:00, 2026-12-10-hiccups 18:00; no approval email (no unapproved ready videos)",
-    "video_id": null,
-    "started": "2026-12-13T17:35:00+07:00",
-    "updated": "2026-12-13T17:37:00+07:00"
+    "label": "Emailed 1 approval link (pudding-miles)",
+    "detail": "2026-12-13-pudding-miles offered for Dec 15 09:00; 18:00 today already taken",
+    "video_id": "2026-12-13-pudding-miles",
+    "started": "2026-12-14T08:35:00+07:00",
+    "updated": "2026-12-14T08:37:00+07:00"
   },
   "director": {
     "state": "idle",
