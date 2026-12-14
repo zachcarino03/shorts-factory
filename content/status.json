@@ -40,13 +40,13 @@
     "updated": "2026-12-14T17:36:17+07:00"
   },
   "director": {
-    "state": "idle",
-    "step": 8,
+    "state": "working",
+    "step": 1,
     "steps": 8,
-    "label": "Passed 1 video",
-    "detail": "Why Your Nose Runs When It's Cold: ready",
-    "video_id": "2026-12-14-why-nose-runs-cold",
-    "started": "2026-12-14T05:10:39Z",
-    "updated": "2026-12-14T05:11:57Z"
+    "label": "Screening a new video",
+    "detail": "In This Town, Every Lie Is a Bird",
+    "video_id": "2026-12-14-fantasy-lies-birds",
+    "started": "2026-12-14T11:10:42Z",
+    "updated": "2026-12-14T11:10:42Z"
   }
 }
