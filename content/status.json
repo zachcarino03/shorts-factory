@@ -30,14 +30,14 @@
     "updated": "2026-12-14T01:13:12Z"
   },
   "approver": {
-    "state": "idle",
+    "state": "failed",
     "step": 3,
     "steps": 3,
-    "label": "Could not schedule 2026-12-13-pudding-miles: Buffer upload refused (permissions)",
-    "detail": "Approved 2026-12-14 file verified OK; Buffer upload_asset needs reconnect. Video left ready; retry next run.",
+    "label": "Could not schedule 2026-12-13-pudding-miles",
+    "detail": "Buffer upload_asset refused: connector needs reconnecting. Video stays ready; retries next run.",
     "video_id": "2026-12-13-pudding-miles",
     "started": "2026-12-14T12:36:21+07:00",
-    "updated": "2026-12-14T12:36:21+07:00"
+    "updated": "2026-12-14T17:36:17+07:00"
   },
   "director": {
     "state": "idle",
