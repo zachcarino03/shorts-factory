@@ -1,13 +1,13 @@
 {
   "producer": {
-    "state": "idle",
-    "step": 12,
+    "state": "working",
+    "step": 1,
     "steps": 12,
-    "label": "Made a new video for review",
-    "detail": "The Man Who Turned Pudding Into Free Flights (46 s)",
-    "video_id": "2026-12-13-pudding-miles",
-    "started": "2026-12-13T08:08:02Z",
-    "updated": "2026-12-13T08:46:15Z"
+    "label": "Setting up",
+    "detail": "Why your nose runs when it's cold",
+    "video_id": "2026-12-14-why-nose-runs-cold",
+    "started": "2026-12-14T02:07:53Z",
+    "updated": "2026-12-14T02:07:53Z"
   },
   "strategist": {
     "state": "idle",
