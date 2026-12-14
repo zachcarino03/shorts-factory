@@ -1,13 +1,13 @@
 {
   "producer": {
     "state": "working",
-    "step": 6,
+    "step": 10,
     "steps": 12,
-    "label": "Writing the script",
-    "detail": "Hook \"In this town, every lie is a bird...\" scored 62.1",
+    "label": "Rendering the video",
+    "detail": "43.6 s, 1046 frames, QA passed (2 rounds)",
     "video_id": "2026-12-14-fantasy-lies-birds",
     "started": "2026-12-14T08:07:59Z",
-    "updated": "2026-12-14T08:09:09Z"
+    "updated": "2026-12-14T08:26:12Z"
   },
   "strategist": {
     "state": "idle",
