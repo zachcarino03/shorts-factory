@@ -1,0 +1,92 @@
+{
+ "duration": 43.556,
+ "voice": "am_fenrir",
+ "speed": 1.0,
+ "engine": "qwen3",
+ "lines": [
+  {
+   "i": 0,
+   "text": "In this town, every lie is a bird.",
+   "start": 0.3,
+   "end": 3.147
+  },
+  {
+   "i": 1,
+   "text": "And you just told three on a first date.",
+   "start": 3.347,
+   "end": 5.435
+  },
+  {
+   "i": 2,
+   "text": "You really like her, so you try to impress her.",
+   "start": 5.635,
+   "end": 9.644
+  },
+  {
+   "i": 3,
+   "text": "\"I'm not nervous at all!\"",
+   "start": 9.844,
+   "end": 11.612
+  },
+  {
+   "i": 4,
+   "text": "A sparrow. Tiny. She doesn't notice.",
+   "start": 11.812,
+   "end": 15.649
+  },
+  {
+   "i": 5,
+   "text": "\"I'm actually a doctor.\"",
+   "start": 15.849,
+   "end": 17.048
+  },
+  {
+   "i": 6,
+   "text": "A pigeon flaps out and lands right in her spaghetti.",
+   "start": 17.248,
+   "end": 20.131
+  },
+  {
+   "i": 7,
+   "text": "So you panic: \"That's my pet pigeon!\"",
+   "start": 20.331,
+   "end": 22.866
+  },
+  {
+   "i": 8,
+   "text": "And now a whole flock pours out of your mouth,",
+   "start": 23.066,
+   "end": 25.496
+  },
+  {
+   "i": 9,
+   "text": "and the entire restaurant is full of birds.",
+   "start": 25.816,
+   "end": 28.392
+  },
+  {
+   "i": 10,
+   "text": "It's over. You've ruined everything.",
+   "start": 28.592,
+   "end": 31.136
+  },
+  {
+   "i": 11,
+   "text": "Then she smiles and says, \"I'm having a great time!\"",
+   "start": 31.336,
+   "end": 35.102
+  },
+  {
+   "i": 12,
+   "text": "And out of her mouth comes... an ostrich.",
+   "start": 35.302,
+   "end": 38.63
+  },
+  {
+   "i": 13,
+   "text": "Every lie is a bird. Even hers.",
+   "start": 38.83,
+   "end": 42.356
+  }
+ ]
+}

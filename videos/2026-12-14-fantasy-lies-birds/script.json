@@ -1,0 +1,86 @@
+{
+  "title": "In This Town, Every Lie Is a Bird (First Date)",
+  "title_card": "WHAT IF LIES | WERE *BIRDS?",
+  "kind": "fantasy",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.2,
+  "music": "bounce",
+  "sources": [],
+  "lines": [
+    {
+      "text": "In this town, every lie is a bird.",
+      "caps": "In this town, | every *lie | is a *bird.",
+      "emotion": "Wide-eyed and excited, letting a friend in on a crazy secret."
+    },
+    {
+      "text": "And you just told three on a first date.",
+      "caps": "And you | just told *three | on a | first *date.",
+      "emotion": "Wincing, half laughing, like you already know it went badly."
+    },
+    {
+      "text": "You really like her, so you try to impress her.",
+      "caps": "You really | *like her, | so you | try to | *impress her.",
+      "emotion": "Warm and a little nervous, hopeful."
+    },
+    {
+      "text": "\"I'm not nervous at all!\"",
+      "caps": "I'm not | *nervous | at all!",
+      "emotion": "Speaking as a sweaty guy lying, fake-confident with a shaky laugh."
+    },
+    {
+      "text": "A sparrow. Tiny. She doesn't notice.",
+      "caps": "A *sparrow. | *Tiny. | She doesn't | *notice.",
+      "emotion": "Whispering, relieved, sneaky."
+    },
+    {
+      "text": "\"I'm actually a doctor.\"",
+      "caps": "I'm *actually | a *doctor.",
+      "emotion": "Speaking as the guy lying, puffed up and smooth, trying to sound impressive."
+    },
+    {
+      "text": "A pigeon flaps out and lands right in her spaghetti.",
+      "caps": "A *pigeon | flaps out | and *lands | right in | her *spaghetti.",
+      "emotion": "Getting worried, speeding up, then horrified on spaghetti."
+    },
+    {
+      "text": "So you panic: \"That's my pet pigeon!\"",
+      "caps": "So you *panic: | That's my | *pet pigeon!",
+      "emotion": "Rushed and panicky, then a desperate squeaky lie."
+    },
+    {
+      "text": "And now a whole flock pours out of your mouth,",
+      "caps": "And now | a whole *flock | pours out | of your *mouth,",
+      "emotion": "Building, louder and faster, total chaos."
+    },
+    {
+      "text": "and the entire restaurant is full of birds.",
+      "caps": "and the | entire *restaurant | is full | of *birds.",
+      "emotion": "Shouting over the chaos, half laughing."
+    },
+    {
+      "text": "It's over. You've ruined everything.",
+      "caps": "It's *over. | You've *ruined | everything.",
+      "emotion": "Defeated and quiet, a sad little sigh."
+    },
+    {
+      "text": "Then she smiles and says, \"I'm having a great time!\"",
+      "caps": "Then she | *smiles | and says, | I'm having | a great *time!",
+      "emotion": "Slowing down, suspicious, then speaking as her, sweet and polite."
+    },
+    {
+      "text": "And out of her mouth comes... an ostrich.",
+      "caps": "And out | of her *mouth | comes... | an *ostrich.",
+      "emotion": "Tension, a dramatic pause, then totally shocked."
+    },
+    {
+      "text": "Every lie is a bird. Even hers.",
+      "caps": "Every lie | is a *bird. | Even *hers.",
+      "emotion": "Cracking up laughing, with a big grin."
+    }
+  ],
+  "engine": "qwen3",
+  "speaker": "Aiden"
+}

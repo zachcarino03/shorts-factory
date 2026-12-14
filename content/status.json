@@ -1,13 +1,13 @@
 {
   "producer": {
-    "state": "working",
-    "step": 10,
+    "state": "idle",
+    "step": 12,
     "steps": 12,
-    "label": "Rendering the video",
-    "detail": "43.6 s, 1046 frames, QA passed (2 rounds)",
+    "label": "Made a new video for review",
+    "detail": "In This Town, Every Lie Is a Bird (First Date) (44 s)",
     "video_id": "2026-12-14-fantasy-lies-birds",
     "started": "2026-12-14T08:07:59Z",
-    "updated": "2026-12-14T08:26:12Z"
+    "updated": "2026-12-14T08:33:06Z"
   },
   "strategist": {
     "state": "idle",

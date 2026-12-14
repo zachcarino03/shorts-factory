@@ -378,3 +378,85 @@ export function deskPhone(col = '#D8343F') {
   const g = new THREE.Group(); bx(0.36, 0.14, 0.3, col, 0, 0.07, 0, g, 0.015); bx(0.2, 0.02, 0.14, '#F2E6CF', 0, 0.15, 0.05, g, 0.005);
   const h = new THREE.Group(); bx(0.42, 0.07, 0.09, col, 0, 0, 0, h, 0.012); [-1, 1].forEach((s) => bx(0.1, 0.08, 0.13, col, s * 0.18, -0.04, 0, h, 0.012)); h.position.set(0, 0.2, -0.06); g.add(h); g.handset = h; return g;
 }
+
+// ── added 2026-12-14 (fantasy-lies-birds): sitting pose, a date-night restaurant, spaghetti, an ostrich ──
+/** sit a Blocky on a seat whose top is at seatY: legs straight forward (the toy-game sit). Call AFTER b.set(). */
+export function sitDown(b, seatY = 0.48) { b.legL.rotation.x = b.legR.rotation.x = -Math.PI / 2; b.group.position.y = seatY + b.u * 0.5 - 2 * b.u; return b; }
+/** a blocky chair facing +z (seat top at y 0.48) */
+export function blockChair(col = '#B5553C') {
+  const g = new THREE.Group(); bx(0.62, 0.08, 0.6, col, 0, 0.44, 0, g, 0.025); bx(0.62, 0.8, 0.08, col, 0, 0.84, -0.28, g, 0.025);
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, c]) => bx(0.07, 0.42, 0.07, '#5A3A22', a * 0.26, 0.2, c * 0.25, g, 0.015)); return g;
+}
+/** a bowl of spaghetti with sauce and meatballs (bowl rim at y ~0.12) */
+export function spaghetti(s = 1) {
+  const g = new THREE.Group(); bx(0.42 * s, 0.1 * s, 0.42 * s, '#FFFFFF', 0, 0.05 * s, 0, g, 0.02);
+  for (let i = 0; i < 14; i++) { const a = i * 2.4, r = (i % 4) * 0.04 * s; const n = bx(0.2 * s, 0.03 * s, 0.03 * s, '#F2D37A', Math.cos(a) * r, (0.12 + (i % 3) * 0.02) * s, Math.sin(a) * r, g, 0); n.rotation.y = a; }
+  bx(0.2 * s, 0.05 * s, 0.2 * s, '#D8343F', 0, 0.17 * s, 0, g, 0.01);
+  [[0.05, 0.02], [-0.05, -0.03], [0.0, -0.07]].forEach(([x, z]) => bx(0.07 * s, 0.07 * s, 0.07 * s, '#7A3A22', x * s, 0.21 * s, z * s, g, 0.012));
+  return g;
+}
+/** a candle in a little holder with a glowing flame (g.flame to flicker) */
+export function candle() {
+  const g = new THREE.Group(); bx(0.14, 0.04, 0.14, '#C9A13B', 0, 0.02, 0, g, 0.01); bx(0.07, 0.22, 0.07, '#FFFDF4', 0, 0.15, 0, g, 0.01);
+  g.flame = bx(0.05, 0.08, 0.05, new THREE.MeshBasicMaterial({ color: '#FFC93B', toneMapped: false }), 0, 0.3, 0, g, 0); return g;
+}
+/** a table for two with a red checked cloth that hangs to the floor (top at y 0.9), long side along x */
+export function dinerTable({ w = 1.3, d = 0.9, cloth = '#D8343F' } = {}) {
+  const g = new THREE.Group();
+  const ct = canvasTex('dcloth' + cloth, 128, 128, (c) => { for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { c.fillStyle = (i + j) % 2 ? cloth : '#FFFDF4'; c.fillRect(i * 16, j * 16, 16, 16); } }, [2, 2]);
+  const cm = new THREE.MeshStandardMaterial({ map: ct, roughness: 0.8 });
+  bx(w, 0.06, d, cm, 0, 0.87, 0, g, 0.025); bx(w * 0.96, 0.32, d * 0.96, cm, 0, 0.7, 0, g, 0.02); bx(0.12, 0.6, 0.12, '#5A3A22', 0, 0.3, 0, g, 0.02);
+  return g;
+}
+/** a little blocky pixel heart (for crush/love beats) */
+export function heart(col = '#FF5A7A', s = 0.06) {
+  const g = new THREE.Group(), rows = [' XX XX ', 'XXXXXXX', 'XXXXXXX', ' XXXXX ', '  XXX  ', '   X   '];
+  rows.forEach((r, j) => [...r].forEach((ch, i) => { if (ch === 'X') bx(s, s, s, col, (i - 3) * s, (2 - j) * s, 0, g, 0); })); return g;
+}
+/** an ostrich (stands ~2.3 m tall at s = 1; feet at y 0, faces +z). set({ phase (walk), walk 0..1, bob, blink, flap 0..1, look }) */
+export class Ostrich {
+  constructor(s = 1) {
+    const g = (this.group = new THREE.Group()), b = (this.body = new THREE.Group()); g.add(b); g.scale.setScalar(s);
+    const BK = '#26232B', WH = '#FFFDF4', SK = '#E8A3A0', LG = '#D98C86', BE = '#F2B880';
+    b.position.y = 1.15;
+    bx(0.95, 0.75, 1.15, BK, 0, 0, 0, b, 0.04);
+    bx(0.75, 0.5, 0.35, WH, 0, 0.12, -0.7, b, 0.03).rotation.x = -0.5; bx(0.55, 0.4, 0.3, WH, 0, 0.3, -0.82, b, 0.03).rotation.x = -0.8;
+    this.wings = [-1, 1].map((s2) => { const p = new THREE.Group(); p.position.set(s2 * 0.48, 0.15, 0); bx(0.12, 0.55, 0.85, BK, s2 * 0.05, -0.1, -0.05, p, 0.03); bx(0.12, 0.2, 0.5, WH, s2 * 0.06, -0.42, -0.25, p, 0.02); b.add(p); return { p, s2 }; });
+    this.neck = new THREE.Group(); this.neck.position.set(0, 0.3, 0.45); b.add(this.neck);
+    bx(0.18, 0.5, 0.18, SK, 0, 0.25, 0, this.neck, 0.025);
+    this.neck2 = new THREE.Group(); this.neck2.position.set(0, 0.5, 0); this.neck.add(this.neck2);
+    bx(0.16, 0.5, 0.16, SK, 0, 0.25, 0, this.neck2, 0.025);
+    this.head = new THREE.Group(); this.head.position.set(0, 0.55, 0.05); this.neck2.add(this.head);
+    bx(0.3, 0.26, 0.36, SK, 0, 0, 0, this.head, 0.03); bx(0.2, 0.07, 0.26, BE, 0, -0.06, 0.26, this.head, 0.02); bx(0.18, 0.05, 0.22, '#D98A50', 0, -0.11, 0.24, this.head, 0.015);
+    this.eyes = [-1, 1].map((s2) => { const e = new THREE.Group(); e.position.set(s2 * 0.155, 0.04, 0.04); bx(0.03, 0.16, 0.16, '#FFFFFF', 0, 0, 0, e, 0.012); bx(0.035, 0.09, 0.08, '#141418', s2 * 0.005, -0.01, 0.03, e, 0); [0, 1, 2].forEach((k) => bx(0.02, 0.07, 0.02, '#141418', 0, 0.11, -0.05 + k * 0.05, e, 0)); this.head.add(e); return e; });
+    bx(0.22, 0.12, 0.2, BK, 0, 0.16, -0.04, this.head, 0.015);
+    this.legs = [-1, 1].map((s2) => { const p = new THREE.Group(); p.position.set(s2 * 0.22, -0.25, 0.05); bx(0.22, 0.45, 0.24, LG, 0, -0.2, 0, p, 0.025); const sh = new THREE.Group(); sh.position.y = -0.42; p.add(sh); bx(0.09, 0.5, 0.09, LG, 0, -0.25, 0, sh, 0.02); bx(0.16, 0.06, 0.3, LG, 0, -0.5, 0.08, sh, 0.015); b.add(p); return { p, sh }; });
+    this.set({});
+  }
+  set({ phase = 0, walk = 0, bob = 0, blink = 0, flap = 0, look = 0 } = {}) {
+    const sw = Math.sin(phase) * 0.6 * walk;
+    this.legs[0].p.rotation.x = sw; this.legs[1].p.rotation.x = -sw; this.legs.forEach((l) => (l.sh.rotation.x = Math.abs(sw) * 0.6));
+    this.neck.rotation.x = 0.25 + bob * 0.3; this.neck2.rotation.x = -0.35 - bob * 0.2; this.head.rotation.x = 0.1 + bob * 0.1; this.neck.rotation.y = look;
+    this.wings.forEach(({ p, s2 }) => (p.rotation.z = s2 * (0.1 + flap * (0.6 + 0.4 * Math.sin(phase * 2)))));
+    this.eyes.forEach((e) => (e.scale.y = blink ? 0.15 : 1));
+    this.body.position.y = 1.15 + Math.abs(Math.sin(phase)) * 0.04 * walk; return this;
+  }
+}
+/** a cosy date-night restaurant (open front = +z, origin = floor centre): checked floor, a name sign, string lights,
+ *  framed pictures, a window, a menu board, plants, two background tables. Returns { g, light, tables: [Vector3...] } */
+export function restaurant({ name = 'BELLA BLOCK', menu = 'TODAY: SPAGHETTI', w = 10, d = 8, h = 4.4 } = {}) {
+  const g = room({ w, d, h, wall: '#E9C9A8', side: '#DDB894', floor: '#7A4A2E', trim: '#8A2E2E' });
+  const ft = canvasTex('rfloor', 256, 256, (c) => { for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { c.fillStyle = (i + j) % 2 ? '#2A2638' : '#F4EFE4'; c.fillRect(i * 32, j * 32, 32, 32); } }, [w / 2, d / 2]);
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.2, d - 0.2), new THREE.MeshStandardMaterial({ map: ft, roughness: 0.5 })); fl.rotation.x = -Math.PI / 2; fl.position.y = 0.03; fl.receiveShadow = true; g.add(fl);
+  bx(w - 0.2, 1.1, 0.08, '#8A2E2E', 0, 0.55, -d / 2 + 0.12, g, 0.02); // wainscot
+  const s = sign(name, 4.2, 0.9, '#8A2E2E', '#FFD43B'); s.position.set(0, h - 0.75, -d / 2 + 0.16); g.add(s);
+  for (let i = 0; i < 17; i++) { const x = -w / 2 + 0.5 + i * (w - 1) / 16; bx(0.12, 0.16, 0.12, new THREE.MeshBasicMaterial({ color: ['#FFD43B', '#FF8C42', '#FF5A7A', '#7FC8E8'][i % 4], toneMapped: false }), x, h - 0.15 - Math.sin(i / 16 * Math.PI * 4) ** 2 * 0.25, -d / 2 + 0.2, g, 0.01); }
+  const win = new THREE.Group(); bx(1.8, 1.4, 0.06, '#9FD8F2', 0, 0, 0, win, 0.03); bx(1.9, 0.1, 0.12, '#FFFFFF', 0, 0, 0.02, win, 0.01); bx(0.1, 1.4, 0.12, '#FFFFFF', 0, 0, 0.02, win, 0.01); bx(2.1, 0.12, 0.25, '#FFFFFF', 0, -0.75, 0.08, win, 0.01); win.position.set(-2.9, 2.15, -d / 2 + 0.14); g.add(win);
+  const mb = sign(menu.replace(': ', ':  '), 2.0, 0.9, '#2A2638', '#FFFDF4'); mb.position.set(2.9, 2.2, -d / 2 + 0.16); g.add(mb);
+  [[-1.2, 2.4, '#3C7BE0'], [1.2, 2.4, '#2E9A6A']].forEach(([x, y, c]) => { const f = new THREE.Group(); bx(0.8, 0.6, 0.05, '#C9A13B', 0, 0, 0, f, 0.015); bx(0.64, 0.44, 0.04, c, 0, 0, 0.02, f, 0); bx(0.3, 0.18, 0.03, '#F2C230', 0.08, -0.06, 0.04, f, 0); f.position.set(x, y, -d / 2 + 0.14); g.add(f); });
+  [[-w / 2 + 0.6, -d / 2 + 0.6], [w / 2 - 0.6, -d / 2 + 0.6]].forEach(([x, z]) => { const p = new THREE.Group(); bx(0.5, 0.5, 0.5, '#B5553C', 0, 0.25, 0, p, 0.02); [[0, 0.8, 0, 0.7], [0.15, 1.2, 0.05, 0.5], [-0.12, 1.35, -0.05, 0.4]].forEach(([a, y, c, k]) => bx(k, k, k, '#4FB04A', a, y, c, p, 0.02)); p.position.set(x, 0, z); g.add(p); });
+  const tables = [];
+  [[-3.0, -1.9, '#3C7BE0'], [3.0, -1.9, '#2E9A6A']].forEach(([x, z, c]) => { const t = dinerTable({ cloth: c }); t.position.set(x, 0, z); g.add(t); const cd = candle(); cd.position.set(x, 0.9, z); g.add(cd); [-1, 1].forEach((sx) => { const ch = blockChair('#8A5A36'); ch.position.set(x + sx * 0.85, 0, z); ch.rotation.y = -sx * Math.PI / 2; g.add(ch); }); tables.push(new THREE.Vector3(x, 0, z)); });
+  const light = new THREE.PointLight('#FFC88A', 6, 9, 1.6); light.position.set(0, h - 0.6, 0.5); g.add(light);
+  return { g, light, tables };
+}

@@ -25,6 +25,7 @@ Same engine, captions, timing and tools as Tall Tale (`core/engine.js`, `caption
 |---|---|
 | `core/blocky.js` | `bx(w,h,d,color,x,y,z,parent,line)` outlined box; `new Blocky(look, { u })` (`.at(x,y,z)`, `.yaw(a)`, `.face2(x,z)`, `.set(st)`, `.mouth()`, `.headPos()`, `.hand` prop slot); `new Bird('sparrow'│'pigeon'│'giant', s)` (`.set({ phase, amp, peck, tilt })`); `puffs(scene, n).draw(list, k)` poof cloud; `sign(text,w,h,bg,fg)`; `house({ wall, roof, door })`; `tree, lampPost, fence, flowerBed, bench, cloud`; `town(E)` = street, houses at x ±9 every 9 m, town hall at (13,0,-17) + podium |
 | `core/blocky.js` (2026-12-09) | `hourJar(s, glow)` glowing glass jar with a clock face (`.set({ glow, spin, lid })`, lid pops); `streetClock(h)` (`.set(H, M)` moves the hands; `streetClock(0)` = wall clock); `paperStack(n, seed, w)`; `lollipop(col, s)`; `room({ w, d, h, wall, floor })` open-front interior set (place it far off the street, e.g. x -40); `shopFront({ name, price })` a house with a sign, awning, price board, jars in the window and a hidden `userData.sold` SOLD OUT sign |
+| `core/blocky.js` (2026-12-14) | `sitDown(b)` toy-game sit (call after `.set()`); `restaurant({ name, menu })` dressed date-night interior (checked floor, sign, string lights, window, menu board, plants, 2 background tables; returns `{ g, light, tables }`); `dinerTable({ cloth })`, `blockChair(col)`, `spaghetti(s)`, `candle()` (`.flame`), `heart(col, s)` pixel heart; `new Ostrich(s)` (`.set({ phase, walk, bob, look, flap, blink })`, `.neck/.neck2` to bend) |
 
 **Blocky look**: `{ shirt, pants, skin, hair: short│long│bun, hairCol, hat: cap│tophat, hatCol, tie, sash, belt, glasses }`.
 **Blocky state**: `{ mood: happy│grin│smug│shock│worried│sad│determined│angry│laugh, talk 0..1, blink, walk 0..1, phase,
@@ -41,4 +42,5 @@ Helpers in `example/src/shots.js` worth copying: `shoot(from, to, at, at2, k, { 
 - Over-the-shoulder shots: keep the listener's back under a third of the frame.
 - Lamp posts and trees on the near side can block a house: skip ones within ±12 m of the action.
 - Big creatures: scale ≤ ~4 and keep them in front of the building, or you only see a belly.
+- **Close-ups at ~1.7 m, two-shots at ~4.5 m (fov 48-50).** 9:16 at fov 40 shows only ~0.4 m across per metre of distance: a camera 1 m from a seated pair shows giant arm blocks, not people. Keep seated arms low (`[22, 4]`); forward arms point at the lens.
 - Rendering speed: like Tall Tale (`SOFTWARE_GL=1 QS='&res=0.6&aa=0&shadow=1024' FPS=24`, ≈2-3 s/frame on CPU).

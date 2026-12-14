@@ -1522,6 +1522,67 @@
         ],
         "date": "2026-12-14"
       }
+    },
+    {
+      "id": "2026-12-14-fantasy-lies-birds",
+      "title": "In This Town, Every Lie Is a Bird (First Date)",
+      "style": "block-town",
+      "topic": "In this town, every lie turns into a bird",
+      "created": "2026-12-14",
+      "duration_s": 43.5,
+      "file": "out/2026-12-14-fantasy-lies-birds.mp4",
+      "caption": "What if lies were birds? I told 3 on a first date. One first date lie, one sparrow. You can guess how dinner went.\nTable for two at Bella Block, 8pm. I said I'm not nervous and a sparrow flew out. I said I'm a doctor and a pigeon landed in her spaghetti. I panicked, and 30 birds later the waiter had both arms in the air.\n\nShe smiled and said she's having a great time. That one came out as an ostrich.\n\nComment the lie you'd have told first.",
+      "hashtags": [
+        "thewhyshow",
+        "inthistown",
+        "whatif",
+        "firstdate",
+        "animatedstory",
+        "storytime"
+      ],
+      "hashtags_ig": [
+        "inthistown",
+        "firstdate",
+        "whatifstory",
+        "animatedstory",
+        "thewhyshow"
+      ],
+      "youtube_title": "What If Every Lie You Told on a First Date Became a Bird?",
+      "hashtags_yt": [
+        "shorts",
+        "inthistown",
+        "whatif"
+      ],
+      "youtube_url": null,
+      "hook_score": 62.1,
+      "quality": {
+        "hook_first_second": 4,
+        "voice_energy": 4,
+        "frame_fill": 4,
+        "brightness": 5,
+        "angle_variety": 4,
+        "title_card": 4,
+        "visual_change_rate": 4,
+        "subject_clear": 3,
+        "story_payoff": 4,
+        "caption_readability": 4,
+        "background_calm": 3,
+        "sound_design": 4,
+        "style_polish": 4,
+        "fact_confidence": 5
+      },
+      "experiment": null,
+      "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-14-fantasy-lies-birds.mp4",
+      "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-14-fantasy-lies-birds.jpg",
+      "status": "review",
+      "slot": null,
+      "scheduled_for": null,
+      "posted": null,
+      "tiktok_url": null,
+      "instagram_url": null,
+      "sources": [],
+      "kind": "fantasy",
+      "notes": "Fantasy what-if (story, no sources needed). Rebuilt the style example's topic to pass 'Stories that don't bore': second person, want (impress the date), 3 escalating lies (sparrow she doesn't notice -> pigeon in her spaghetti -> a flock fills the restaurant), twist (her 'I'm having a great time!' is an ostrich), last line 'Every lie is a bird. Even hers.' echoes line 1. Hook 'In this town, every lie is a bird. You just told three on a first date.' scored 62.1 (2 rounds; first-round best 49.2). Voice qwen3 Aiden with per-line emotion (engine qwen3, not fallback), 43.6 s. Search phrase 'first date' spoken (line 2), on screen (FIRST DATE pill) and in the caption's first line. Title card 'WHAT IF LIES WERE BIRDS?'. QA: 2 rounds (round 1: every camera too close for 9:16, so seated arms filled frames and faces were cropped, a camera inside the hero at 16.5 s, back-of-head in the spaghetti shot; round 2: unreadable sparrow macro, her menu arm in the foreground, ostrich enlarged and moved behind the table). Known minor: in a few two-shots the near character's shoulder/arm takes ~1/4 of the frame edge. Caption lint READY, humanizer 56.2. framecheck PASS avg luma 126, 0% dark. Render 1045 frames in 343 s. kit: added sitDown (toy sit pose), restaurant() date-night set, dinerTable, blockChair, spaghetti, candle, pixel heart, Ostrich to block-town blocky.js, plus a camera-distance rule in STYLE.md."
     }
   ]
 }
