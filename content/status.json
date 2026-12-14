@@ -33,11 +33,11 @@
     "state": "idle",
     "step": 3,
     "steps": 3,
-    "label": "Emailed 1 approval link (pudding-miles)",
-    "detail": "2026-12-13-pudding-miles offered for Dec 15 09:00; 18:00 today already taken",
+    "label": "Could not schedule 2026-12-13-pudding-miles: Buffer upload refused (permissions)",
+    "detail": "Approved 2026-12-14 file verified OK; Buffer upload_asset needs reconnect. Video left ready; retry next run.",
     "video_id": "2026-12-13-pudding-miles",
-    "started": "2026-12-14T08:35:00+07:00",
-    "updated": "2026-12-14T08:37:00+07:00"
+    "started": "2026-12-14T12:36:21+07:00",
+    "updated": "2026-12-14T12:36:21+07:00"
   },
   "director": {
     "state": "idle",
