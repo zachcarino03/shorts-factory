@@ -40,13 +40,13 @@
     "updated": "2026-12-15T01:37:30Z"
   },
   "director": {
-    "state": "idle",
-    "step": 8,
+    "state": "working",
+    "step": 1,
     "steps": 8,
-    "label": "Fixed and passed 1 video",
-    "detail": "In This Town, Every Lie Is a Bird: 2 shots fixed, ready",
-    "video_id": "2026-12-14-fantasy-lies-birds",
-    "started": "2026-12-14T11:10:42Z",
-    "updated": "2026-12-14T11:25:21Z"
+    "label": "Screening new videos",
+    "detail": "2026-12-15-fantasy-gravity-sundays",
+    "video_id": "2026-12-15-fantasy-gravity-sundays",
+    "started": "2026-12-15T05:10:40Z",
+    "updated": "2026-12-15T05:10:40Z"
   }
 }
