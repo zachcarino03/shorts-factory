@@ -1,5 +1,16 @@
 # Insights (newest first)
 
+## 2026-12-15
+- **Verdicts:** MORE fantasy 'In this town' what-ifs (shadow quit: 2,011 Instagram views = 14x the IG median of 141, YouTube 1,345). KEEP deep-dive (YouTube 1,000-1,650 each). Dropped fantasy-echo-lag (too close to other time-shift worlds). TikTok stays blocked (0-3 views on all 17 videos, a distribution problem; topics unchanged).
+- Numbers (Buffer for YouTube, Metricool for TikTok/Instagram): YouTube median ~1,100 views, 13 subs; Instagram median 141, but only the shadow-quit reel broke out (44 likes vs 0-4 on the rest). Watch time on IG is flat at roughly 11-20 s raw.
+- YouTube: no-sleep 1,655 and shadow quit 1,345 lead; goosebumps 1,279, Somerton 1,172. Flops: shortest-war 267 (history, Dec 8), Mary Celeste 109. Both are history/mystery with a question or flat ending, so keep skipping those styles.
+- Newest: earliest-sunset 385 views at ~7 h (on pace), hiccups just posted (0 at 2 min).
+- Now linked: Instagram and TikTok URLs for every video 12-01 to 12-11 + 12-14; earliest-sunset and hiccups marked posted. YouTube links still blank (Buffer doesn't return them; Metricool lags).
+- Trend check: thin (generic 'faceless channel' listicles); one useful signal: Google surfaces short explainers for practical 'why' questions, and the 12-21 solstice is trending, already covered by earliest-sunset.
+- Re-planned: gravity-sundays 6->1, clouds-rent 5->2, moldy-food 4->3, echo-lag skipped. Added three winter/NYE deep-dives (hands-hurt-warming, tongue-frozen, fireworks-colors, post ~Dec 26) and one fantasy (sleep-lender).
+- Competitor scan: skipped today (light pass only); full scan next Monday.
+- Next week: about half 'Why' deep-dives, half block-town, leading with fantasy; 10 queued.
+
 ## 2026-12-14 (Monday)
 - **Verdicts:** do more of block-town fantasy (2 videos, median 4.4x; buy-hours has the best IG retention we have, 28.7 s of 46 s) and keep deep-dive body/home science (14 facts, median 1.05x). Dropped: nothing new; night-file (Mary Celeste YT 109) and paper-atlas (shortest-war YT 267) stay off the queue.
 - New numbers (Buffer): buy-hours YT 1,008 / IG 175 / 28.7 s avg watch (1.24x IG median, so the shadow-quit win rule is NOT met: IG 3x median on 0 of the 1 fantasy video since). Stomach-growl YT 1,005 / IG 133 / 11.6 s watch (weakest retention of the deep-dives). Goosebumps rose to YT 1,279. Median YT 1,101, IG 141.

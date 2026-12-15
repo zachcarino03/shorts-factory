@@ -218,12 +218,12 @@
       "style": "block-town",
       "angle": "How a town survives 24 hours without gravity: tie everything down, weekly rituals; twist: Monday morning landing.",
       "kind": "fantasy",
-      "priority": 6,
+      "priority": 1,
       "status": "queued",
       "added": "2026-12-04",
       "by": "owner-request",
-      "replanned": "2026-12-08: two-lane plan + topic test (owner video study) | 2026-12-08: style tall-tale -> block-town; script must pass playbook \"Stories that don't bore\" (second person, want, 3 escalations, unguessable twist).",
-      "why": "2026-12-08: lane 2: moved from stick-story to tall-tale (two lanes); strange-rule world",
+      "replanned": "2026-12-15: priority 6->1; fantasy scored 4.4x median, the best kind so far",
+      "why": "Fantasy what-if is our only hit: shadow quit got 2,011 IG views (14x the IG median of 141) and top YouTube tier; same 'In this town' strange-rule shape.",
       "hook_idea": "In this town, gravity takes Sundays off."
     },
     {
@@ -256,13 +256,13 @@
       "topic": "In this town, you can rent a cloud",
       "style": "block-town",
       "angle": "A town where clouds are rented by the hour; twist: the renter who wanted sunshine discovers everyone else wanted rain.",
-      "priority": 5,
+      "priority": 2,
       "status": "queued",
       "added": "2026-12-05",
       "by": "strategist",
       "kind": "fantasy",
-      "replanned": "2026-12-08: two-lane plan + topic test (owner video study) | 2026-12-08: style tall-tale -> block-town; script must pass playbook \"Stories that don't bore\" (second person, want, 3 escalations, unguessable twist).",
-      "why": "2026-12-08: lane 2: strange-rule world with a twist",
+      "replanned": "2026-12-15: priority 5->2; follow-up to the fantasy hit",
+      "why": "Same strange-rule 'In this town' shape as the shadow-quit hit (14x IG median); weather topic fits winter.",
       "hook_idea": "In this town, you can rent your own cloud."
     },
     {
@@ -293,13 +293,13 @@
       "topic": "What happens if you accidentally eat moldy food?",
       "style": "deep-dive",
       "angle": "most of the time your stomach acid and gut handle it; the real risk is mycotoxins and people with allergies; why you can't just cut off the fuzzy part on soft foods (check USDA moldy-food guidance)",
-      "priority": 4,
+      "priority": 3,
       "status": "queued",
       "added": "2026-12-06",
       "by": "strategist",
-      "replanned": "2026-12-08: two-lane plan + topic test (owner video study)",
+      "replanned": "2026-12-15: priority 4->3; keeps lane 1 at one deep-dive per day",
       "kind": "fact",
-      "why": "2026-12-08: lane 1: everyone has done it by accident; moved from inside-out to deep-dive",
+      "why": "Deep-dive is KEEP (median 1.06x, steady ~1,000-1,650 YouTube views); everyday 'have you done this' question with a safety payoff.",
       "hook_idea": "You just ate a bite of moldy bread. Now what?"
     },
     {
@@ -323,12 +323,13 @@
       "kind": "fantasy",
       "angle": "You shout into a canyon and your echo replies tomorrow with your own words, now a different mood. Twist ending. Fantasy.",
       "priority": 25,
-      "status": "queued",
+      "status": "skipped",
       "added": "2026-12-07",
       "by": "strategist",
       "why": "2026-12-08: lane 2: strange-rule world",
       "hook_idea": "What if your echo answered a day late?",
-      "replanned": "2026-12-08: two-lane plan + topic test (owner video study) | 2026-12-08: style tall-tale -> block-town; script must pass playbook \"Stories that don't bore\" (second person, want, 3 escalations, unguessable twist)."
+      "replanned": "2026-12-08: two-lane plan + topic test (owner video study) | 2026-12-08: style tall-tale -> block-town; script must pass playbook \"Stories that don't bore\" (second person, want, 3 escalations, unguessable twist).",
+      "note": "2026-12-15: skipped, too close to buy-hours/time-thief (all time-shifted rules); replaced with a fresher world"
     },
     {
       "id": "pudding-miles",
@@ -399,6 +400,58 @@
       "by": "strategist",
       "why": "Timely winter everyday-feeling 'why' (lane 1, KEEP at 1.06x; static-shock, the winter-air topic, held ~1,010 YT / IG 164); post ~Dec 17-19 as temps drop.",
       "hook_idea": "Open on a runny-nose close-up: 'You aren't sick. Your nose is running a heater.'"
+    },
+    {
+      "id": "why-hands-hurt-warming",
+      "topic": "Why do your hands ache when they warm up after the cold",
+      "style": "deep-dive",
+      "kind": "fact",
+      "angle": "Why do your hands ache when they warm up after the cold? Cold narrows blood vessels and chills nerves; as warm blood rushes back, pain and tingling nerves fire. Verify with a medical source (e.g. Cleveland Clinic / Healthline on 'hot aches'). No frostbite scares; mention when to see a doctor only briefly.",
+      "priority": 3,
+      "status": "queued",
+      "added": "2026-12-15",
+      "by": "strategist",
+      "why": "Winter feeling everyone has had; deep-dive KEEP lane; timely for cold December.",
+      "hook_idea": "Why do your fingers hurt more when they warm up than when they were cold?"
+    },
+    {
+      "id": "why-tongue-sticks-frozen",
+      "topic": "Why does your tongue stick to frozen metal",
+      "style": "deep-dive",
+      "kind": "fact",
+      "angle": "Why does your tongue stick to frozen metal? Saliva freezes into an instant glue between the cold metal and your wet tongue; metal pulls heat out faster than wood. Verify (physics of heat conduction, a science source). Include the safe fix: warm water, never pull.",
+      "priority": 4,
+      "status": "queued",
+      "added": "2026-12-15",
+      "by": "strategist",
+      "why": "A Christmas Story-style winter dare people have heard of but never explained; fits lane 1.",
+      "hook_idea": "Why does frozen metal grab your tongue but a frozen wooden fence doesn't?"
+    },
+    {
+      "id": "why-fireworks-colors",
+      "topic": "Why are fireworks different colors",
+      "style": "deep-dive",
+      "kind": "fact",
+      "angle": "Why are fireworks different colors? Each metal salt burns a different color: strontium red, copper blue, sodium yellow, barium green; blue is the hardest to make. Verify with ACS / Science Friday. Post ~Dec 26 for New Year's Eve.",
+      "priority": 5,
+      "status": "queued",
+      "added": "2026-12-15",
+      "by": "strategist",
+      "why": "Timing rule: queue for about 5 days before New Year's Eve; a universal everyday sight.",
+      "hook_idea": "The hardest color in fireworks to make isn't red."
+    },
+    {
+      "id": "fantasy-sleep-lender",
+      "topic": "In this town you can lend your sleep to a neighbor",
+      "style": "block-town",
+      "kind": "fantasy",
+      "angle": "In this town you can lend your sleep to a neighbor. Want: the tired baker needs a night of sleep. Escalation 1: lenders get dreamy, borrowers get sharp; 2: a hoarder lends out the whole street's sleep; 3: the town goes quiet. Twist: the baker sleeps through the interest payment due at dawn. Fantasy, framed as a story.",
+      "priority": 6,
+      "status": "queued",
+      "added": "2026-12-15",
+      "by": "strategist",
+      "why": "Follow-up to the fantasy hit; sleep is our best-performing deep-dive topic (no-sleep 1,655 YouTube views).",
+      "hook_idea": "In this town, you can lend your sleep to a neighbor."
     }
   ]
 }

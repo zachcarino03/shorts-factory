@@ -13,11 +13,11 @@
     "state": "idle",
     "step": 8,
     "steps": 8,
-    "label": "Monday review: numbers, playbook, queue",
-    "detail": "13 posted, no new hit; 10 queued",
+    "label": "Daily review: numbers, queue",
+    "detail": "15 posted, fantasy still the hit; 10 queued",
     "video_id": null,
-    "started": "2026-12-14T00:06:00Z",
-    "updated": "2026-12-14T00:25:00Z"
+    "started": "2026-12-15T00:06:00Z",
+    "updated": "2026-12-15T00:07:17Z"
   },
   "reporter": {
     "state": "idle",
