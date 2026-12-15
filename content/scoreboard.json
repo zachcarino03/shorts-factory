@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "network_medians": {
-    "instagram": 145.0,
-    "youtube": 1095.0
+    "instagram": 141,
+    "youtube": 1089
   },
   "blocked_networks": [
     "tiktok"
@@ -10,54 +10,54 @@
   "styles": {
     "block-town": {
       "videos": 1,
-      "median_score": 1.06,
+      "median_score": 1.08,
       "verdict": "TEST"
     },
     "deep-dive": {
-      "videos": 6,
-      "median_score": 1.03,
+      "videos": 7,
+      "median_score": 1.02,
       "verdict": "KEEP"
     },
     "inside-out": {
       "videos": 2,
-      "median_score": 1.08,
+      "median_score": 1.1,
       "verdict": "TEST"
     },
     "night-file": {
       "videos": 2,
-      "median_score": 0.52,
+      "median_score": 0.53,
       "verdict": "TEST"
     },
     "paper-atlas": {
       "videos": 2,
-      "median_score": 0.78,
+      "median_score": 0.79,
       "verdict": "TEST"
     },
     "stick-story": {
       "videos": 2,
-      "median_score": 1.15,
+      "median_score": 1.17,
       "verdict": "TEST"
     },
     "tall-tale": {
       "videos": 3,
-      "median_score": 1.21,
+      "median_score": 1.23,
       "verdict": "KEEP"
     }
   },
   "kinds": {
     "fact": {
-      "videos": 15,
-      "median_score": 1.03,
+      "videos": 16,
+      "median_score": 1.04,
       "verdict": "KEEP"
     },
     "fantasy": {
       "videos": 2,
-      "median_score": 4.3,
+      "median_score": 4.42,
       "verdict": "TEST"
     },
     "mystery": {
       "videos": 1,
-      "median_score": 0.98,
+      "median_score": 1.0,
       "verdict": "TEST"
     }
   },
@@ -67,25 +67,14 @@
       "title": "What If Your Shadow Quit?",
       "style": "tall-tale",
       "kind": "fantasy",
-      "score": 7.55,
+      "score": 7.75,
       "best": {
-        "instagram": 13.9,
+        "instagram": 14.3,
         "youtube": 1.2
       }
     }
   ],
   "flops": [
-    {
-      "id": "2026-12-02-eiffel-tower-sold",
-      "title": "The Man Who Sold The Eiffel Tower",
-      "style": "tall-tale",
-      "kind": "fact",
-      "score": 0.5,
-      "best": {
-        "instagram": 0.0,
-        "youtube": 1.0
-      }
-    },
     {
       "id": "2026-12-02-mary-celeste",
       "title": "The Ship That Sailed On Without Its Crew",
@@ -96,6 +85,17 @@
         "instagram": 0.0,
         "youtube": 0.1
       }
+    },
+    {
+      "id": "2026-12-10-hiccups",
+      "title": "Why Do We Hiccup? Nobody Knows",
+      "style": "deep-dive",
+      "kind": "fact",
+      "score": 0.29,
+      "best": {
+        "instagram": 0.6,
+        "youtube": 0.0
+      }
     }
   ],
   "videos": [
@@ -104,9 +104,9 @@
       "title": "What If Your Shadow Quit?",
       "style": "tall-tale",
       "kind": "fantasy",
-      "score": 7.55,
+      "score": 7.75,
       "best": {
-        "instagram": 13.9,
+        "instagram": 14.3,
         "youtube": 1.2
       }
     },
@@ -115,7 +115,7 @@
       "title": "What Happens If You Never Sleep?",
       "style": "deep-dive",
       "kind": "fact",
-      "score": 1.24,
+      "score": 1.26,
       "best": {
         "instagram": 1.0,
         "youtube": 1.5
@@ -126,7 +126,7 @@
       "title": "The Kid Who Tried to Buy a Fighter Jet With Pepsi Points",
       "style": "tall-tale",
       "kind": "fact",
-      "score": 1.21,
+      "score": 1.23,
       "best": {
         "instagram": 1.5,
         "youtube": 0.9
@@ -137,7 +137,7 @@
       "title": "Lost in the Woods? Don't Keep Wandering",
       "style": "stick-story",
       "kind": "fact",
-      "score": 1.18,
+      "score": 1.21,
       "best": {
         "instagram": 1.4,
         "youtube": 1.0
@@ -148,7 +148,7 @@
       "title": "Why Do You Get Goosebumps?",
       "style": "inside-out",
       "kind": "fact",
-      "score": 1.13,
+      "score": 1.15,
       "best": {
         "instagram": 1.1,
         "youtube": 1.2
@@ -159,20 +159,9 @@
       "title": "Stop Fighting a Rip Current",
       "style": "stick-story",
       "kind": "fact",
-      "score": 1.11,
+      "score": 1.13,
       "best": {
         "instagram": 1.1,
-        "youtube": 1.1
-      }
-    },
-    {
-      "id": "2026-12-01-brain-freeze",
-      "title": "Why Does Ice Cream Give You Brain Freeze?",
-      "style": "deep-dive",
-      "kind": "fact",
-      "score": 1.06,
-      "best": {
-        "instagram": 1.0,
         "youtube": 1.1
       }
     },
@@ -181,10 +170,21 @@
       "title": "In This Town, You Can Buy an Extra Hour",
       "style": "block-town",
       "kind": "fantasy",
-      "score": 1.06,
+      "score": 1.08,
       "best": {
         "instagram": 1.2,
         "youtube": 0.9
+      }
+    },
+    {
+      "id": "2026-12-01-brain-freeze",
+      "title": "Why Does Ice Cream Give You Brain Freeze?",
+      "style": "deep-dive",
+      "kind": "fact",
+      "score": 1.07,
+      "best": {
+        "instagram": 1.0,
+        "youtube": 1.1
       }
     },
     {
@@ -192,9 +192,9 @@
       "title": "Why Do Veins Look Blue If Blood Is Red?",
       "style": "deep-dive",
       "kind": "fact",
-      "score": 1.05,
+      "score": 1.07,
       "best": {
-        "instagram": 1.1,
+        "instagram": 1.2,
         "youtube": 1.0
       }
     },
@@ -203,21 +203,10 @@
       "title": "Why Do Doorknobs Zap You in Winter?",
       "style": "inside-out",
       "kind": "fact",
-      "score": 1.03,
+      "score": 1.05,
       "best": {
-        "instagram": 1.1,
+        "instagram": 1.2,
         "youtube": 0.9
-      }
-    },
-    {
-      "id": "2026-12-01-swallow-gum",
-      "title": "What Happens If You Swallow Gum?",
-      "style": "deep-dive",
-      "kind": "fact",
-      "score": 1.01,
-      "best": {
-        "instagram": 0.9,
-        "youtube": 1.1
       }
     },
     {
@@ -225,9 +214,20 @@
       "title": "How 20,000 Emus Beat the Australian Army",
       "style": "paper-atlas",
       "kind": "fact",
-      "score": 1.01,
+      "score": 1.03,
       "best": {
         "instagram": 1.0,
+        "youtube": 1.1
+      }
+    },
+    {
+      "id": "2026-12-01-swallow-gum",
+      "title": "What Happens If You Swallow Gum?",
+      "style": "deep-dive",
+      "kind": "fact",
+      "score": 1.02,
+      "best": {
+        "instagram": 0.9,
         "youtube": 1.1
       }
     },
@@ -236,7 +236,7 @@
       "title": "What Was in the Somerton Man's Secret Pocket?",
       "style": "night-file",
       "kind": "mystery",
-      "score": 0.98,
+      "score": 1.0,
       "best": {
         "instagram": 0.9,
         "youtube": 1.1
@@ -247,7 +247,7 @@
       "title": "Why Does Your Stomach Growl?",
       "style": "deep-dive",
       "kind": "fact",
-      "score": 0.92,
+      "score": 0.94,
       "best": {
         "instagram": 0.9,
         "youtube": 0.9
@@ -258,9 +258,9 @@
       "title": "Why Is the Earliest Sunset Before the Shortest Day?",
       "style": "deep-dive",
       "kind": "fact",
-      "score": 0.69,
+      "score": 0.71,
       "best": {
-        "instagram": 1.0,
+        "instagram": 1.1,
         "youtube": 0.4
       }
     },
@@ -269,9 +269,9 @@
       "title": "The Shortest War in History Lasted 38 Minutes",
       "style": "paper-atlas",
       "kind": "fact",
-      "score": 0.54,
+      "score": 0.55,
       "best": {
-        "instagram": 0.8,
+        "instagram": 0.9,
         "youtube": 0.2
       }
     },
@@ -280,10 +280,21 @@
       "title": "The Man Who Sold The Eiffel Tower",
       "style": "tall-tale",
       "kind": "fact",
-      "score": 0.5,
+      "score": 0.51,
       "best": {
         "instagram": 0.0,
         "youtube": 1.0
+      }
+    },
+    {
+      "id": "2026-12-10-hiccups",
+      "title": "Why Do We Hiccup? Nobody Knows",
+      "style": "deep-dive",
+      "kind": "fact",
+      "score": 0.29,
+      "best": {
+        "instagram": 0.6,
+        "youtube": 0.0
       }
     },
     {

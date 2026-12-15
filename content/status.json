@@ -40,13 +40,13 @@
     "updated": "2026-12-15T01:37:30Z"
   },
   "director": {
-    "state": "working",
-    "step": 4,
+    "state": "idle",
+    "step": 8,
     "steps": 8,
-    "label": "Fixing and re-rendering",
-    "detail": "Rent a cloud: 3 shots reworked, 1023 frames",
+    "label": "Screened 1 video: fixed, ready",
+    "detail": "In This Town, You Can Rent a Cloud: 3 shots fixed",
     "video_id": "2026-12-15-fantasy-clouds-rent",
     "started": "2026-12-15T11:10:45Z",
-    "updated": "2026-12-15T11:15:30Z"
+    "updated": "2026-12-15T11:22:40Z"
   }
 }

@@ -168,7 +168,7 @@ function label(text, w, h, bg, fg) {
 }
 export function sign(text, w, h, bg = '#2E4E8A', fg = '#FFFFFF') {
   const k = pm('#141418');
-  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.08), [k, k, k, k, new THREE.MeshStandardMaterial({ map: label(text, w, h, bg, fg), roughness: 0.6 }), k]); m.castShadow = true; return m;
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.08), [k, k, k, k, new THREE.MeshStandardMaterial({ map: label(text, w, h, bg, fg), roughness: 0.6 }), pm(bg)]); m.castShadow = true; return m; // back face = plain bg (a black back read as a black box)
 }
 function prism(w, h, d, color) {
   const s = new THREE.Shape(); s.moveTo(-d / 2, 0); s.lineTo(d / 2, 0); s.lineTo(0, h); s.closePath();

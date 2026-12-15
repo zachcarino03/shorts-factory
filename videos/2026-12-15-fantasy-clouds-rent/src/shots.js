@@ -157,7 +157,7 @@ export function buildShots(E) {
       y.at(5.05, 0, 8.95).face2(6.35, 9.3).set({ mood: 'smug', armR: [75 - pay * 10, 0], armL: [0, 6], blink: blink(t) });
       kp.at(6.35, 0, 9.3).yaw(-Math.PI / 2 + 0.4).set({ mood: t > tR ? 'grin' : 'happy', armR: [80, 0], armL: [0, 6], blink: blink(t, 1) });
       holdBill(y); if (pay > 0) MYBILL.position.lerp(V3(5.7, 1.03, 8.8), pay);
-      shoot(V3(3.9, 2.4, 6.2), V3(4.2, 2.2, 6.8), V3(5.9, 1.3, 9.2), null, k, { fov: 46, aperture: 0.0008 }, V3(5.7, 1.3, 8.9));
+      shoot(V3(2.3, 3.1, 4.9), V3(2.8, 2.9, 5.5), V3(5.7, 1.4, 9.1), V3(6.2, 2.3, 8.8), k, { fov: 48, aperture: 0.0004 }, V3(5.7, 1.4, 9.0));
       blit(); pill('RENT A CLOUD', (t - tR + 0.05) / 0.15, 300);
     } });
     cue(st, 'whoosh', { gain: 0.4 }); cue(tR, 'slam', { gain: 0.5 }); cue(tR + 0.25, 'ding', { gain: 0.5 });
@@ -298,14 +298,16 @@ export function buildShots(E) {
       n.at(NB.x + 0.9, 0, NB.z + 3.0).yaw(-Math.PI / 2 - 0.2).set({ mood: 'sad', armR: [70, 0], armL: [0, 6], blink: blink(t) });
       CAN.visible = true; CAN.position.copy(hand(n)).add(V3(-0.05, -0.2, 0)); CAN.rotation.set(0, n.group.rotation.y, 0); CAN.rotateX(0.2 + tip * 0.7);
       const df = ((t - st - 0.6) % 1.4) / 1.4; DROP.visible = t > st + 0.6 && df < 0.6; DROP.position.copy(CAN.localToWorld(V3(0, 0.48, 0.6))).add(V3(0, -df * 1.2, 0));
-      shoot(at(NB, -3.0, 1.3, 7.4), at(NB, -2.3, 1.1, 6.6), at(NB, -0.4, 0.8, 3.0), null, k, { fov: 48, aperture: 0.0008 }, at(NB, -0.2, 0.9, 3.0));
+      shoot(at(NB, -4.4, 2.7, 9.8), at(NB, -3.7, 2.3, 8.8), at(NB, -0.7, 0.9, 3.0), null, k, { fov: 48, aperture: 0.0004 }, at(NB, -0.2, 0.9, 3.0));
       blit(); pill('NO RAIN: 1 MONTH', (t - tM + 0.1) / 0.15, 300);
     } });
     cue(st, 'whoosh', { gain: 0.4 }); cue(st + 0.9, 'plop', { gain: 0.5 }); cue(tM, 'pop', { gain: 0.4 });
-    add({ id: 'S12b', at: t2, note: 'macro, low across a flower bed: the flowers droop all the way and go brown; slow dolly', draw(lt, d, t, blit) {
+    add({ id: 'S12b', at: t2, note: 'wide raised: the whole dry garden droops and browns, neighbour slumps with her empty can', draw(lt, d, t, blit) {
       setC = NB; base(t); const k = eio(clamp(lt / d)); wilt(0.55 + 0.45 * eio(clamp((t - t2) / (tD - t2 + 0.3))));
-      const b0 = at(NB, -2.2, 0, 3.4);
-      shoot(b0.clone().add(V3(-0.6, 0.45, 1.5)), b0.clone().add(V3(0.5, 0.4, 1.3)), b0.clone().add(V3(1.0, 0.35, 0.15)), b0.clone().add(V3(1.8, 0.35, 0.15)), k, { fov: 44, aperture: 0.0016 }, b0.clone().add(V3(1.2, 0.4, 0.2)));
+      // wide, raised: the whole dry garden, the house and the neighbour slumping with her empty can (was an unreadable macro)
+      const n = show(P.nb); n.at(NB.x + 0.9, 0, NB.z + 3.0).yaw(-Math.PI / 2 + 0.5).set({ mood: 'sad', armR: [10, 0], armL: [0, 6], blink: blink(t), tilt: -0.12 });
+      CAN.visible = true; CAN.position.copy(hand(n)).add(V3(0, -0.25, 0)); CAN.rotation.set(0, n.group.rotation.y, 0);
+      shoot(at(NB, -1.6, 4.8, 10.6), at(NB, -0.8, 3.6, 8.8), at(NB, -0.6, 0.6, 3.0), null, k, { fov: 50, aperture: 0.0003 }, at(NB, -1.2, 0.6, 3.0));
       blit(); pill('EVERY GARDEN', (t - Wd('garden', 11) + 0.05) / 0.15, 300, '#FF5A7A');
     } });
     cue(t2, 'whoosh', { gain: 0.3 }); cue(tD, 'thud', { gain: 0.5 }); }
