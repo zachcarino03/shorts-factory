@@ -40,13 +40,13 @@
     "updated": "2026-12-15T01:37:30Z"
   },
   "director": {
-    "state": "idle",
-    "step": 8,
+    "state": "working",
+    "step": 1,
     "steps": 8,
-    "label": "Fixed and passed 1 video",
-    "detail": "Gravity Sundays: 4 shots fixed, ready",
-    "video_id": "2026-12-15-fantasy-gravity-sundays",
-    "started": "2026-12-15T05:10:40Z",
-    "updated": "2026-12-15T05:24:31Z"
+    "label": "Screening new videos",
+    "detail": "In This Town, You Can Rent a Cloud",
+    "video_id": "2026-12-15-fantasy-clouds-rent",
+    "started": "2026-12-15T11:10:45Z",
+    "updated": "2026-12-15T11:10:45Z"
   }
 }
