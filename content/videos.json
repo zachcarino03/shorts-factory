@@ -1668,6 +1668,67 @@
         ],
         "date": "2026-12-15"
       }
+    },
+    {
+      "id": "2026-12-15-fantasy-clouds-rent",
+      "title": "In This Town, You Can Rent a Cloud",
+      "style": "block-town",
+      "topic": "In this town, you can rent a cloud",
+      "created": "2026-12-15",
+      "duration_s": 42.6,
+      "file": "out/2026-12-15-fantasy-clouds-rent.mp4",
+      "caption": "What if you could rent a cloud? In your town one cloud costs $5 an hour, and your birthday pool party is Saturday.\nYou want sun. So you rent the cloud over your house and drag it across town on a rope. Then the next one drifts in. You rent that too. And the next.\nBy Friday your birthday money is gone and you're towing every cloud in town behind your bike.\n\nSaturday: blue sky. Then the doorbell rings, and the whole town is on your lawn holding cash.\n\nFollow for more weird little towns.",
+      "hashtags": [
+        "thewhyshow",
+        "inthistown",
+        "whatif",
+        "rentacloud",
+        "animatedstory",
+        "storytime"
+      ],
+      "hashtags_ig": [
+        "inthistown",
+        "whatifstory",
+        "rentacloud",
+        "animatedstory",
+        "thewhyshow"
+      ],
+      "youtube_title": "What If You Could Rent a Cloud for $5 an Hour?",
+      "hashtags_yt": [
+        "shorts",
+        "inthistown",
+        "whatif"
+      ],
+      "youtube_url": null,
+      "hook_score": 84.4,
+      "quality": {
+        "hook_first_second": 4,
+        "voice_energy": 4,
+        "frame_fill": 3,
+        "brightness": 5,
+        "angle_variety": 4,
+        "title_card": 4,
+        "visual_change_rate": 4,
+        "subject_clear": 3,
+        "story_payoff": 4,
+        "caption_readability": 4,
+        "background_calm": 3,
+        "sound_design": 4,
+        "style_polish": 3,
+        "fact_confidence": 5
+      },
+      "experiment": null,
+      "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-15-fantasy-clouds-rent.mp4",
+      "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-15-fantasy-clouds-rent.jpg",
+      "status": "review",
+      "slot": null,
+      "scheduled_for": null,
+      "posted": null,
+      "tiktok_url": null,
+      "instagram_url": null,
+      "sources": [],
+      "kind": "fantasy",
+      "notes": "Fantasy what-if (fiction, no sources needed; title card, caption and youtube_title frame it as 'What if'). Stories rules: second person, present tense; want = sun for your Saturday birthday pool party (line 2); 3 escalations (rent the cloud over your house and drag it away -> the next one drifts in so you rent it and the next -> by Friday every birthday dollar is gone and you're towing every cloud in town behind your bike); twist = the whole town is at your door waving cash because it hasn't rained in a month, and you own every cloud (the cost becomes the prize; foreshadowed by the neighbour with an empty watering can and droopy flower beds); last line 'So now it's ten dollars an hour' echoes the $5 hook. Hook 'Five dollars an hour is what one cloud costs in your town.' scored 84.4 (Cost Confession formula; the queue's 'In this town...' shape scored 53.5). Voice qwen3 Aiden with per-line emotion (engine qwen3, not fallback), 42.6 s. Words.json: fixed 2 zero-length words by hand ('Five' L0, 'And' L12). Search phrase 'rent a cloud' spoken (line 3), on screen (RENT A CLOUD pill + title card) and in the caption's first line and youtube_title. QA: 3 rounds (round 1: camera inside the pool walls on 'want is sun' (black/teal frames) and inside the house on 'whole town', a crowd member's body filling the doorbell shot, the payoff shot buried in crowd heads, piggy bank unreadable, cover cloud off frame; round 2: balloon blocking the party shot, 'want sun' shot mostly wall, kid on the float feet-first, DING DONG clipped; round 3: payoff reframed to the kid winking with the $10/HR sign and rain reviving the bed). Known minor: S03a 'rent a cloud' counter shot has the kid's shoulder big in the right foreground; the cloud tag in the cover shows its dark back; the town street's own flower beds are still fresh in the bike shot. Caption lint REVIEW (only warning: 2nd search term), humanizer 65.4, no em dashes. framecheck PASS avg luma 134, 0% dark. Render 1023 frames in 457 s. kit: added rentCloud, bike, pool, floatRing, balloon, banner, piggyBank, cashBill, wateringCan, wiltBed (wilts/revives), rain to block-town blocky.js (+ STYLE.md row)."
     }
   ]
 }

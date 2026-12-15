@@ -1,0 +1,92 @@
+{
+ "duration": 42.64,
+ "voice": "am_fenrir",
+ "speed": 1.0,
+ "engine": "qwen3",
+ "lines": [
+  {
+   "i": 0,
+   "text": "Five dollars an hour is what one cloud costs in your town.",
+   "start": 0.3,
+   "end": 3.668
+  },
+  {
+   "i": 1,
+   "text": "And Saturday is your birthday pool party, so all you want is sun.",
+   "start": 3.868,
+   "end": 8.262
+  },
+  {
+   "i": 2,
+   "text": "So you rent a cloud, the one over your house,",
+   "start": 8.462,
+   "end": 12.055
+  },
+  {
+   "i": 3,
+   "text": "and drag it across town on a rope.",
+   "start": 12.055,
+   "end": 14.71
+  },
+  {
+   "i": 4,
+   "text": "But the next cloud drifts right in.",
+   "start": 14.91,
+   "end": 16.667
+  },
+  {
+   "i": 5,
+   "text": "So you rent that one too. And the next one.",
+   "start": 16.867,
+   "end": 19.274
+  },
+  {
+   "i": 6,
+   "text": "By Friday, you've spent every birthday dollar,",
+   "start": 19.474,
+   "end": 22.844
+  },
+  {
+   "i": 7,
+   "text": "towing every cloud in town behind your bike.",
+   "start": 23.214,
+   "end": 25.717
+  },
+  {
+   "i": 8,
+   "text": "Saturday: not one cloud in the sky.",
+   "start": 25.917,
+   "end": 29.045
+  },
+  {
+   "i": 9,
+   "text": "Then the doorbell rings.",
+   "start": 29.245,
+   "end": 30.588
+  },
+  {
+   "i": 10,
+   "text": "It's the whole town, waving cash.",
+   "start": 30.788,
+   "end": 32.618
+  },
+  {
+   "i": 11,
+   "text": "It hasn't rained in a month, and every garden is dying.",
+   "start": 32.818,
+   "end": 37.198
+  },
+  {
+   "i": 12,
+   "text": "And you own every cloud.",
+   "start": 37.398,
+   "end": 39.632
+  },
+  {
+   "i": 13,
+   "text": "So now it's ten dollars an hour.",
+   "start": 39.832,
+   "end": 41.44
+  }
+ ]
+}

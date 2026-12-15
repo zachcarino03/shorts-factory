@@ -554,3 +554,91 @@ export function wallWindow(night = false, w = 1.4, h = 1.2) {
   bx(w + 0.3, 0.1, 0.22, '#FFFFFF', 0, -h / 2 - 0.06, 0.1, g, 0.015);
   return g;
 }
+
+// ---------- props for weather / party stories (added 2026-12-15, "rent a cloud") ----------
+/** a rentable cloud: kit cloud(s) + a swinging price tag on a string; origin = cloud centre.
+ *  .tag (rotate .z to swing), .hook() = world point under the cloud where a rope ties on */
+export function rentCloud(s = 0.6, tag = '$5/HR', tagBg = '#FFD43B') {
+  const g = new THREE.Group(); const c = cloud(s); g.add(c); g.userData.c = c;
+  const tg = new THREE.Group(); tg.position.set(0.6 * s, -1.0 * s, 1.2 * s); g.add(tg);
+  bx(0.03, 0.5, 0.03, '#3A3A44', 0, -0.25, 0, tg, 0); const sg = sign(tag, 0.9, 0.42, tagBg, '#141418'); sg.position.y = -0.7; tg.add(sg);
+  g.tag = tg; g.hook = () => { g.updateMatrixWorld(true); return g.localToWorld(new THREE.Vector3(0, -1.0 * s, 0)); };
+  return g;
+}
+/** a blocky kid's bike, front = +z, origin = ground under the middle. .wheels (spin .rotation.x), .pedal */
+export function bike(col = '#D8343F') {
+  const g = new THREE.Group(); g.wheels = [];
+  [-0.55, 0.55].forEach((z) => { const w = new THREE.Group(); w.position.set(0, 0.34, z); const tire = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.06, 6, 18), pm('#2A2A30')); tire.rotation.y = Math.PI / 2; w.add(tire);
+    [0, Math.PI / 3, -Math.PI / 3].forEach((a) => { const sp = bx(0.03, 0.56, 0.03, '#C9CCD3', 0, 0, 0, w, 0); sp.rotation.x = a; }); g.add(w); g.wheels.push(w); });
+  const bar = (x1, y1, z1, x2, y2, z2) => { const a = new THREE.Vector3(x1, y1, z1), b = new THREE.Vector3(x2, y2, z2), m = bx(0.07, 0.07, a.distanceTo(b), col, 0, 0, 0, g, 0.012); m.position.copy(a).lerp(b, 0.5); m.lookAt(b.clone().add(g.position)); return m; };
+  bar(0, 0.34, -0.55, 0, 0.42, 0.0); bar(0, 0.42, 0.0, 0, 0.75, -0.2); bar(0, 0.75, -0.2, 0, 0.78, 0.42); bar(0, 0.42, 0.0, 0, 0.78, 0.42); bar(0, 0.34, 0.55, 0, 0.95, 0.45);
+  bx(0.22, 0.07, 0.3, '#2A2A30', 0, 0.82, -0.24, g, 0.012); bx(0.62, 0.06, 0.06, '#2A2A30', 0, 0.98, 0.44, g, 0.012);
+  const pd = new THREE.Group(); pd.position.set(0, 0.42, 0.0); bx(0.5, 0.05, 0.05, '#3A3A44', 0, 0, 0, pd, 0); [-1, 1].forEach((s) => bx(0.1, 0.04, 0.16, '#2A2A30', s * 0.26, s * 0.1, 0, pd, 0)); g.add(pd); g.pedal = pd;
+  return g;
+}
+/** above-ground toy pool (w x d, wall h 0.7): tiled sides, bright water; origin = ground centre. .water */
+export function pool({ w = 4, d = 3, h = 0.7, wall = '#3C7BE0', rim = '#FFFFFF', water = '#4FC3F7' } = {}) {
+  const g = new THREE.Group();
+  [[w, 0, d / 2], [w, 0, -d / 2]].forEach(([l, x, z]) => bx(l + 0.2, h, 0.2, wall, x, h / 2, z, g, 0.03));
+  [[-w / 2], [w / 2]].forEach(([x]) => bx(0.2, h, d, wall, x, h / 2, 0, g, 0.03));
+  [[w + 0.3, 0.12, 0.32, 0, h + 0.03, d / 2], [w + 0.3, 0.12, 0.32, 0, h + 0.03, -d / 2], [0.32, 0.12, d, -w / 2, h + 0.03, 0], [0.32, 0.12, d, w / 2, h + 0.03, 0]].forEach(([a, b, c, x, y, z]) => bx(a, b, c, rim, x, y, z, g, 0.02));
+  g.water = bx(w - 0.1, 0.05, d - 0.1, new THREE.MeshStandardMaterial({ color: water, roughness: 0.12, metalness: 0.05, emissive: water, emissiveIntensity: 0.18 }), 0, h - 0.12, 0, g, 0);
+  for (let i = 0; i < 6; i++) bx(0.5 + (i % 3) * 0.2, 0.012, 0.06, '#BDEBFF', -w / 2 + 0.6 + i * (w - 1.2) / 5, h - 0.09, Math.sin(i * 2.3) * d * 0.3, g, 0);
+  return g;
+}
+/** striped pool float ring, origin = centre, lies flat */
+export function floatRing(col = '#FF5A7A', s = 1) {
+  const g = new THREE.Group(); const r = new THREE.Mesh(new THREE.TorusGeometry(0.42 * s, 0.17 * s, 8, 20), pm(col)); r.rotation.x = Math.PI / 2; r.castShadow = true; g.add(r);
+  const o = new THREE.Mesh(r.geometry, INK); o.scale.setScalar(1.06); r.add(o);
+  for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2, b = bx(0.2 * s, 0.36 * s, 0.36 * s, '#FFFFFF', Math.cos(a) * 0.42 * s, 0, Math.sin(a) * 0.42 * s, g, 0); b.rotation.y = -a; }
+  return g;
+}
+/** a party balloon on a string; origin = bottom of the string. .ball */
+export function balloon(col = '#FF5A7A', len = 1.4) {
+  const g = new THREE.Group(); bx(0.015, len, 0.015, '#FFFFFF', 0, len / 2, 0, g, 0);
+  const b = new THREE.Mesh(new THREE.SphereGeometry(0.28, 14, 10), new THREE.MeshStandardMaterial({ color: col, roughness: 0.25 })); b.scale.set(1, 1.2, 1); b.position.y = len + 0.33; b.castShadow = true; const o = new THREE.Mesh(b.geometry, INK); o.scale.setScalar(1.07); b.add(o); g.add(b);
+  bx(0.08, 0.08, 0.08, col, 0, len + 0.02, 0, g, 0); g.ball = b; return g;
+}
+/** a banner on two poles (text on the +z face), origin = ground centre */
+export function banner(text = 'HAPPY BIRTHDAY', w = 4.4, h = 0.75, bg = '#FF5A7A', fg = '#FFFFFF') {
+  const g = new THREE.Group(); const s = sign(text, w, h, bg, fg); s.position.y = 2.2; g.add(s);
+  [-1, 1].forEach((k) => bx(0.1, 2.6, 0.1, '#FFFFFF', k * (w / 2 + 0.05), 1.3, 0, g, 0.015));
+  for (let i = 0; i < 9; i++) { const f = bx(0.26, 0.3, 0.02, ['#FFD43B', '#4FC3F7', '#2E9A6A'][i % 3], -w / 2 + 0.25 + i * (w - 0.5) / 8, 1.7, 0.05, g, 0.01); f.rotation.z = Math.PI / 4; }
+  return g;
+}
+/** pink blocky piggy bank, front = +z, origin = ground centre. s = scale */
+export function piggyBank(s = 1) {
+  const g = new THREE.Group(), P = '#F59CB8';
+  bx(0.7 * s, 0.55 * s, 0.9 * s, P, 0, 0.42 * s, 0, g, 0.03); bx(0.34 * s, 0.26 * s, 0.14 * s, '#F28CB8', 0, 0.42 * s, 0.5 * s, g, 0.02);
+  [-0.07, 0.07].forEach((x) => bx(0.06 * s, 0.08 * s, 0.03 * s, '#B5536E', x * s, 0.42 * s, 0.58 * s, g, 0));
+  [-0.22, 0.22].forEach((x) => { bx(0.16 * s, 0.16 * s, 0.08 * s, P, x * s, 0.76 * s, 0.32 * s, g, 0.015); bx(0.06 * s, 0.05 * s, 0.02 * s, '#141418', x * s * 0.6, 0.56 * s, 0.46 * s, g, 0); });
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, c]) => bx(0.16 * s, 0.18 * s, 0.16 * s, P, a * 0.22 * s, 0.09 * s, c * 0.3 * s, g, 0.015));
+  bx(0.3 * s, 0.03 * s, 0.06 * s, '#2A2A30', 0, 0.7 * s, -0.05 * s, g, 0);
+  return g;
+}
+/** a dollar bill (thin green card), origin = centre, face = +z */
+export function cashBill(s = 1, text = '$5') { const m = sign(text, 0.5 * s, 0.24 * s, '#7CCB6A', '#1E5A2A'); m.scale.z = 0.4; return m; }
+/** a watering can, spout = +z */
+export function wateringCan(col = '#3C7BE0') {
+  const g = new THREE.Group(); bx(0.4, 0.42, 0.34, col, 0, 0.21, 0, g, 0.02); const sp = bx(0.07, 0.07, 0.5, col, 0, 0.32, 0.36, g, 0.01); sp.rotation.x = -0.6;
+  bx(0.06, 0.22, 0.3, col, 0, 0.52, -0.02, g, 0.012); bx(0.14, 0.14, 0.05, col, 0, 0.48, 0.6, g, 0.01); return g;
+}
+/** a flower bed that can wilt: .set(k) 0 = fresh & bright, 1 = brown, drooping; dry soil under it */
+export function wiltBed(n = 8, seed = 1) {
+  const g = new THREE.Group(), F = [];
+  bx(n * 0.35 + 0.2, 0.06, 0.7, '#7A5233', (n - 1) * 0.175, 0.03, 0.15, g, 0.01);
+  for (let i = 0; i < n; i++) { const r = Math.sin(i * 91.7 + seed) * 0.5 + 0.5, f = new THREE.Group(); f.position.set(i * 0.35, 0.06, r * 0.3); g.add(f);
+    const st = new THREE.MeshStandardMaterial({ color: '#3E9A3A', roughness: 0.6 }), hd = new THREE.MeshStandardMaterial({ color: ['#FF5A7A', '#FFD43B', '#FFFFFF', '#B98ACF', '#FF8C42'][i % 5], roughness: 0.5 });
+    const stem = bx(0.1, 0.36, 0.1, st, 0, 0.18, 0, f, 0), top = new THREE.Group(); top.position.y = 0.36; f.add(top); bx(0.26, 0.26, 0.26, hd, 0, 0.1, 0, top, 0.02);
+    F.push({ f, top, st, hd, c0: hd.color.clone(), dir: i % 2 ? 1 : -1 }); }
+  const dry = new THREE.Color('#9A7A4A'), dryH = new THREE.Color('#8A6A44'), grn = new THREE.Color('#3E9A3A');
+  g.set = (k) => F.forEach((o) => { o.top.rotation.z = o.dir * k * 1.9; o.f.rotation.z = o.dir * k * 0.35; o.st.color.copy(grn).lerp(dry, k); o.hd.color.copy(o.c0).lerp(dryH, k * 0.85); });
+  g.set(0); return g;
+}
+/** falling rain under a cloud: rain(scene, n).draw(t, centre(world), w, d, fall, on) */
+export function rain(scene, n = 60) {
+  const m = new THREE.InstancedMesh(new THREE.BoxGeometry(0.04, 0.32, 0.04), new THREE.MeshBasicMaterial({ color: '#7FC8F8' }), n); m.frustumCulled = false; scene.add(m); const o = new THREE.Object3D();
+  return { mesh: m, draw(t, c, w = 3, d = 2, fall = 5, on = true) { m.visible = on; if (!on) return;
+    for (let i = 0; i < n; i++) { const a = Math.sin(i * 12.99) * 0.5 + 0.5, b = Math.sin(i * 78.2) * 0.5 + 0.5, ph = ((t * 1.6 + Math.sin(i * 4.1) * 0.5 + 0.5) % 1);
+      o.position.set(c.x + (a - 0.5) * w, c.y - ph * fall, c.z + (b - 0.5) * d); o.updateMatrix(); m.setMatrixAt(i, o.matrix); } m.instanceMatrix.needsUpdate = true; } };
+}

@@ -1,0 +1,86 @@
+{
+  "title": "In This Town, You Can Rent a Cloud",
+  "title_card": "WHAT IF YOU COULD | *RENT A CLOUD?",
+  "kind": "fantasy",
+  "voice": "am_fenrir",
+  "engine": "qwen3",
+  "speaker": "Aiden",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.2,
+  "music": "bounce",
+  "sources": [],
+  "lines": [
+    {
+      "text": "Five dollars an hour is what one cloud costs in your town.",
+      "caps": "*Five dollars | an *hour | is what | one *cloud | costs in | your *town.",
+      "emotion": "Wide-eyed and excited, letting a friend in on a crazy secret."
+    },
+    {
+      "text": "And Saturday is your birthday pool party, so all you want is sun.",
+      "caps": "And *Saturday | is your | *birthday | pool *party, | so all | you *want | is *sun.",
+      "emotion": "Dreamy and happy, picturing the perfect day."
+    },
+    {
+      "text": "So you rent a cloud, the one over your house,",
+      "caps": "So you | *rent | a *cloud, | the one | over your | *house,",
+      "emotion": "Sly and clever, like you just had a genius idea."
+    },
+    {
+      "text": "and drag it across town on a rope.",
+      "caps": "and *drag it | across *town | on a *rope.",
+      "emotion": "Straining and proud, half laughing at yourself."
+    },
+    {
+      "text": "But the next cloud drifts right in.",
+      "caps": "But the | *next cloud | drifts | right *in.",
+      "emotion": "Deadpan, annoyed, a little uh-oh."
+    },
+    {
+      "text": "So you rent that one too. And the next one.",
+      "caps": "So you | rent *that | one *too. | And the | *next one.",
+      "emotion": "Stubborn and getting faster, refusing to lose."
+    },
+    {
+      "text": "By Friday, you've spent every birthday dollar,",
+      "caps": "By *Friday, | you've spent | *every | birthday *dollar,",
+      "emotion": "Wincing, a bit worried, but still determined."
+    },
+    {
+      "text": "towing every cloud in town behind your bike.",
+      "caps": "towing | *every cloud | in *town | behind your | *bike.",
+      "emotion": "Out of breath and wildly excited, almost laughing."
+    },
+    {
+      "text": "Saturday: not one cloud in the sky.",
+      "caps": "*Saturday: | not *one | cloud | in the *sky.",
+      "emotion": "Triumphant and smug, a big satisfied grin."
+    },
+    {
+      "text": "Then the doorbell rings.",
+      "caps": "Then the | *doorbell | *rings.",
+      "emotion": "Slowing right down, tense and suspicious."
+    },
+    {
+      "text": "It's the whole town, waving cash.",
+      "caps": "It's the | whole *town, | waving *cash.",
+      "emotion": "Totally shocked, voice rising."
+    },
+    {
+      "text": "It hasn't rained in a month, and every garden is dying.",
+      "caps": "It hasn't | *rained | in a *month, | and every | *garden | is *dying.",
+      "emotion": "Realizing it slowly, then a sly grin creeping in."
+    },
+    {
+      "text": "And you own every cloud.",
+      "caps": "And *you | own *every | *cloud.",
+      "emotion": "Quiet and delighted, letting it sink in."
+    },
+    {
+      "text": "So now it's ten dollars an hour.",
+      "caps": "So *now | it's *ten | dollars | an *hour.",
+      "emotion": "Grinning, cheeky and confident, cracking up at the end."
+    }
+  ]
+}
