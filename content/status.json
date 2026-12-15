@@ -1,13 +1,13 @@
 {
   "producer": {
     "state": "working",
-    "step": 7,
+    "step": 10,
     "steps": 12,
-    "label": "Recording the voice",
-    "detail": "In This Town, Gravity Quits Every Sunday",
+    "label": "Rendering the video",
+    "detail": "38 s, ~915 frames",
     "video_id": "2026-12-15-fantasy-gravity-sundays",
     "started": "2026-12-15T02:08:03Z",
-    "updated": "2026-12-15T02:15:26Z"
+    "updated": "2026-12-15T02:28:26Z"
   },
   "strategist": {
     "state": "idle",
