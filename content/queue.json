@@ -257,7 +257,7 @@
       "style": "block-town",
       "angle": "A town where clouds are rented by the hour; twist: the renter who wanted sunshine discovers everyone else wanted rain.",
       "priority": 2,
-      "status": "queued",
+      "status": "producing",
       "added": "2026-12-05",
       "by": "strategist",
       "kind": "fantasy",

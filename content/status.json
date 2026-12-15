@@ -1,13 +1,13 @@
 {
   "producer": {
-    "state": "idle",
-    "step": 12,
+    "state": "working",
+    "step": 2,
     "steps": 12,
-    "label": "Made a new video for review",
-    "detail": "In This Town, Gravity Quits Every Sunday (38 s)",
-    "video_id": "2026-12-15-fantasy-gravity-sundays",
-    "started": "2026-12-15T02:08:03Z",
-    "updated": "2026-12-15T02:35:24Z"
+    "label": "Picked the topic",
+    "detail": "In this town, you can rent a cloud",
+    "video_id": "2026-12-15-fantasy-clouds-rent",
+    "started": "2026-12-15T08:08:05Z",
+    "updated": "2026-12-15T08:08:05Z"
   },
   "strategist": {
     "state": "idle",
