@@ -1,13 +1,13 @@
 {
   "producer": {
-    "state": "idle",
-    "step": 12,
+    "state": "working",
+    "step": 2,
     "steps": 12,
-    "label": "Made a new video for review",
-    "detail": "In This Town, Every Lie Is a Bird (First Date) (44 s)",
-    "video_id": "2026-12-14-fantasy-lies-birds",
-    "started": "2026-12-14T08:07:59Z",
-    "updated": "2026-12-14T08:33:06Z"
+    "label": "Picked the topic",
+    "detail": "In this town, gravity takes Sundays off",
+    "video_id": "2026-12-15-fantasy-gravity-sundays",
+    "started": "2026-12-15T02:08:03Z",
+    "updated": "2026-12-15T02:08:03Z"
   },
   "strategist": {
     "state": "idle",
