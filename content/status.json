@@ -41,12 +41,12 @@
   },
   "director": {
     "state": "working",
-    "step": 1,
+    "step": 4,
     "steps": 8,
-    "label": "Screening new videos",
-    "detail": "In This Town, You Can Rent a Cloud",
+    "label": "Fixing and re-rendering",
+    "detail": "Rent a cloud: 3 shots reworked, 1023 frames",
     "video_id": "2026-12-15-fantasy-clouds-rent",
     "started": "2026-12-15T11:10:45Z",
-    "updated": "2026-12-15T11:10:45Z"
+    "updated": "2026-12-15T11:15:30Z"
   }
 }
