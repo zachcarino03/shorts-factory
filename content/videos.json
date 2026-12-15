@@ -1649,7 +1649,7 @@
       "experiment": null,
       "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-15-fantasy-gravity-sundays.mp4",
       "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-15-fantasy-gravity-sundays.jpg",
-      "status": "review",
+      "status": "ready",
       "slot": null,
       "scheduled_for": null,
       "posted": null,
@@ -1657,7 +1657,17 @@
       "instagram_url": null,
       "sources": [],
       "kind": "fantasy",
-      "notes": "Fantasy what-if (fiction, no sources needed; caption and title card frame it as 'What if'). Stories rules: second person; want = sleep in (line 5) with the rule set by Grandma tying everything down; 3 escalations (blanket floats off -> bed drifts out the window -> above the rooftops heading for the clouds with nothing to grab); twist = Grandma is already up there sipping tea, 40 years of tying everything down but never herself; last line 'Same time next Sunday?' loops into line 1. Hook 'In your town, gravity quits every Sunday. You didn't tie down your bed.' scored 62.4 (round 2; round-1 best 43.4, the queue's hook_idea scored 27.6). Voice qwen3 Aiden with per-line emotion (engine qwen3, not fallback), 38.1 s. Search phrase 'what if gravity' in the title card, caption first line and youtube_title. QA: 3 rounds (round 1: camera under the bed in S02, inside a cloud for the teacup and reveal shots, inside Grandma at the cookie jar, Grandma cropped at frame edge; round 2: cover bed below the roofline, upside-down Grandma shot all legs, teacup hidden inside the fist; round 3: teacup macro too close). Known minor: the yard floaters (car, cans, cat on ropes) are small in the cover; the wink reads small in the last two-shot. Caption lint READY, humanizer 63.2. framecheck PASS avg luma 150, 0% dark. Render 915 frames in 307 s. kit: added wink mood, ropeLine/ropeWrap, bed, couch, BlockCat, cookieJar, teacup, toyCar/trashCan/mailbox, wallWindow to block-town blocky.js (+ STYLE.md row)."
+      "notes": "Fantasy what-if (fiction, no sources needed; caption and title card frame it as 'What if'). Stories rules: second person; want = sleep in (line 5) with the rule set by Grandma tying everything down; 3 escalations (blanket floats off -> bed drifts out the window -> above the rooftops heading for the clouds with nothing to grab); twist = Grandma is already up there sipping tea, 40 years of tying everything down but never herself; last line 'Same time next Sunday?' loops into line 1. Hook 'In your town, gravity quits every Sunday. You didn't tie down your bed.' scored 62.4 (round 2; round-1 best 43.4, the queue's hook_idea scored 27.6). Voice qwen3 Aiden with per-line emotion (engine qwen3, not fallback), 38.1 s. Search phrase 'what if gravity' in the title card, caption first line and youtube_title. QA: 3 rounds (round 1: camera under the bed in S02, inside a cloud for the teacup and reveal shots, inside Grandma at the cookie jar, Grandma cropped at frame edge; round 2: cover bed below the roofline, upside-down Grandma shot all legs, teacup hidden inside the fist; round 3: teacup macro too close). Known minor: the yard floaters (car, cans, cat on ropes) are small in the cover; the wink reads small in the last two-shot. Caption lint READY, humanizer 63.2. framecheck PASS avg luma 150, 0% dark. Render 915 frames in 307 s. kit: added wink mood, ropeLine/ropeWrap, bed, couch, BlockCat, cookieJar, teacup, toyCar/trashCan/mailbox, wallWindow to block-town blocky.js (+ STYLE.md row).",
+      "director": {
+        "verdict": "fixed",
+        "found": [
+          "Opening 0-3 s: close shot of the bed with the roof filling the bottom, so the floating bed read as a bed parked on a roof and nothing moved but the Zzz. Fixed: wide low view with sky and roofs below, bed visibly rising and swaying from frame 0.",
+          "3.3-4.7 s 'didn't tie down your bed': shot from under a bed leg (brown post + thin rope, no bed). Fixed: whole bed with the sleeper, rope end swinging, 'NOT TIED DOWN' pill.",
+          "24-25.5 s 'nothing to grab': camera inside the flailing arm, one yellow block filled the frame. Fixed: camera 3+ units out, worried face and grabbing hands in frame.",
+          "25.8-28 s 'sipping tea on a cloud': teacup macro on white, no cloud or person. Fixed: Grandma seated on her cloud with the cup, then the reveal punch-in on 'Grandma'."
+        ],
+        "date": "2026-12-15"
+      }
     }
   ]
 }

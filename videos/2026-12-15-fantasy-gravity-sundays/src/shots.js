@@ -147,8 +147,8 @@ export function buildShots(E) {
   { const tS = Wd('Sunday', 0);
     add({ id: 'S01', at: 0, note: 'cover: your bed floats past the roofline, you asleep; tied-down car/cans/cat bob on ropes; crane up', draw(lt, d, t, blit) {
       base(t); only(BEDG); yard(t); const k = eio(clamp(lt / d));
-      bedPlace(V3(-4.6, 6.0 + t * 0.3, 0.6), 0.15, Math.sin(t * 0.9) * 0.05); BED.blanket.visible = true; blanket(0, t); lie(); BEDROPE.visible = false;
-      shoot(BL(4.7, 1.5, 2.6), BL(4.1, 1.4, 1.8), BL(0, 0.95, 0.1), BL(0, 0.9, -0.1), k, { fov: 50, aperture: 0.0004 }, BL(0, 0.7, -0.3));
+      bedPlace(V3(-4.6, 5.4 + t * 0.9, 0.6), 0.15 + t * 0.08, Math.sin(t * 1.6) * 0.09); BED.blanket.visible = true; blanket(0, t); lie(); BEDROPE.visible = false;
+      shoot(V3(-0.4, 5.0, 5.8), V3(-1.0, 5.9, 4.8), V3(-4.6, 6.9, 0.6), V3(-4.6, 8.2, 0.6), k, { fov: 52, aperture: 0.0002 }, BL(0, 0.7, 0));
       blit(); zzz(t, 1); pill('SUNDAY', (t - tS + 0.1) / 0.15, 330);
     } });
     cue(0.02, 'boing', { gain: 0.5 }); cue(tS, 'ding', { gain: 0.6 }); }
@@ -158,9 +158,9 @@ export function buildShots(E) {
     add({ id: 'S02', at: st, note: 'close: you snoring on the floating bed, the untied rope dangling from the leg swings; push in', draw(lt, d, t, blit) {
       base(t); only(BEDG); yard(t); const k = eio(clamp(lt / d));
       bedPlace(V3(-4.6, 6.0 + t * 0.3, 0.6), 0.15, Math.sin(t * 0.9) * 0.05); blanket(0, t); lie({ talk: 0.25 + 0.15 * Math.sin(t * 3) }); BEDROPE.visible = false;
-      const leg = BEDG.localToWorld(V3(0.48, 0.02, 0.98)); bedTail.span(leg, leg.clone().add(V3(Math.sin(t * 2.2) * 0.35, -1.1, Math.cos(t * 1.7) * 0.25)));
-      shoot(BL(1.5, 0.1, 2.7), BL(1.8, 2.0, 0.5), BL(0.45, -0.4, 1.0), BL(0, 0.75, -0.7), k, { fov: 46, aperture: 0.0006 }, BL(0, 0.6, 0));
-      blit(); zzz(t, 1);
+      const leg = BEDG.localToWorld(V3(0.48, 0.02, 0.98)); bedTail.span(leg, leg.clone().add(V3(Math.sin(t * 2.2) * 0.45, -1.6, Math.cos(t * 1.7) * 0.3)));
+      shoot(BL(3.3, 1.5, 3.6), BL(2.7, 1.6, 2.9), BL(0.2, 0.2, 0.3), BL(0.1, 0.35, 0.1), k, { fov: 48, aperture: 0.0004 }, BL(0.2, 0.4, 0.3));
+      blit(); zzz(t, 1); pill('NOT TIED DOWN', (t - Wd('tie', 1) + 0.1) / 0.15, 330);
     } });
     cue(st, 'whoosh', { gain: 0.4 }); cue(tB, 'boing', { gain: 0.5 }); }
 
@@ -258,7 +258,7 @@ export function buildShots(E) {
       base(t); only(BEDG); yard(t); const k = eo(clamp(lt / d)), bp = rise(t);
       bedPlace(bp, Math.PI / 2 + 0.55, Math.sin(t * 1.1) * 0.06); BED.blanket.visible = false; BEDROPE.visible = false;
       const g = Math.sin(t * 11); sitUp({ mood: 'worried', armL: [110 + g * 40, 20], armR: [110 - g * 40, 20], lean: -0.1, tilt: g * 0.06 }); sweat(t);
-      const h = HY(); shoot(h.clone().add(V3(1.5, 0.2, 1.0)), h.clone().add(V3(1.15, 0.05, 0.7)), h.clone().add(V3(0, -0.05, 0)), null, k, { fov: 44, aperture: 0.0014 }, h);
+      const h = HY(); shoot(BL(3.0, 2.3, 3.2), BL(2.4, 2.0, 2.5), h.clone().add(V3(0, -0.3, 0)), null, k, { fov: 46, aperture: 0.0008 }, h);
       blit();
     } });
     cue(t2, 'whoosh', { gain: 0.4 }); cue(tG, 'heartbeat', { gain: 0.6 }); }
@@ -273,7 +273,7 @@ export function buildShots(E) {
       base(t); only(BEDG, P.gran); yard(t, false); const k = eio(clamp(lt / d));
       bedNear(t); sitUp({ mood: 'worried' }); granSit(t, { armR: [70 + Math.sin(t * 1.5) * 6, 6] });
       cupOn(); const c = CUP.localToWorld(V3(0, 0.12, 0));
-      shoot(c.clone().add(V3(0.65, 0.05, 1.3)), c.clone().add(V3(0.5, 0.1, 1.0)), c.clone().add(V3(0, -0.1, 0)), null, k, { fov: 40, aperture: 0.0018, maxblur: 0.01 }, c);
+      shoot(c.clone().add(V3(-2.6, 0.7, 3.2)), c.clone().add(V3(-2.0, 0.5, 2.5)), c.clone().add(V3(-0.35, -0.4, 0)), null, k, { fov: 44, aperture: 0.0006 }, c);
       blit();
     } });
     cue(st, 'whoosh', { gain: 0.5 }); cue(tT, 'sparkle', { gain: 0.5 }); cue(tT + 0.6, 'heartbeat', { gain: 0.6 }); }

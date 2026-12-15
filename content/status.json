@@ -40,13 +40,13 @@
     "updated": "2026-12-15T01:37:30Z"
   },
   "director": {
-    "state": "working",
-    "step": 1,
+    "state": "idle",
+    "step": 8,
     "steps": 8,
-    "label": "Screening new videos",
-    "detail": "2026-12-15-fantasy-gravity-sundays",
+    "label": "Fixed and passed 1 video",
+    "detail": "Gravity Sundays: 4 shots fixed, ready",
     "video_id": "2026-12-15-fantasy-gravity-sundays",
     "started": "2026-12-15T05:10:40Z",
-    "updated": "2026-12-15T05:10:40Z"
+    "updated": "2026-12-15T05:24:31Z"
   }
 }
