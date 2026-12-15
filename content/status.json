@@ -1,13 +1,13 @@
 {
   "producer": {
     "state": "working",
-    "step": 7,
+    "step": 10,
     "steps": 12,
-    "label": "Recording the voice",
-    "detail": "In This Town, You Can Rent a Cloud (14 lines)",
+    "label": "Rendering the video",
+    "detail": "In This Town, You Can Rent a Cloud (43 s, ~1,020 frames)",
     "video_id": "2026-12-15-fantasy-clouds-rent",
     "started": "2026-12-15T08:08:05Z",
-    "updated": "2026-12-15T08:09:52Z"
+    "updated": "2026-12-15T08:30:19Z"
   },
   "strategist": {
     "state": "idle",
