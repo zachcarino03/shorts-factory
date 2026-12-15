@@ -1,10 +1,15 @@
 {
-  "mailed": "2026-12-14",
+  "mailed": "2026-12-15",
   "pending": [
     {
-      "id": "2026-12-13-pudding-miles",
-      "slot": "2026-12-15T09:00:00+07:00",
-      "offered_at": "2026-12-14T08:36:00+07:00"
+      "id": "2026-12-14-why-nose-runs-cold",
+      "slot": "2026-12-16T09:00:00+07:00",
+      "offered_at": "2026-12-15T08:37:00+07:00"
+    },
+    {
+      "id": "2026-12-14-fantasy-lies-birds",
+      "slot": "2026-12-16T18:00:00+07:00",
+      "offered_at": "2026-12-15T08:37:00+07:00"
     }
   ],
   "processed": [
@@ -57,6 +62,11 @@
       "file": "approvals/2026-12-09.txt",
       "at": "2026-12-13T17:37:00+07:00",
       "result": "OK: 2026-12-09-stomach-growl (already posted 2026-12-10 18:00 from approvals/2026-12-10.txt; not re-created)"
+    },
+    {
+      "file": "approvals/2026-12-14.txt",
+      "at": "2026-12-15T08:37:00+07:00",
+      "result": "OK: 2026-12-13-pudding-miles (scheduled on Buffer, all 3 channels, 2026-12-15 18:00; 09:00 slot was under 30 min away)"
     }
   ],
   "rejected": [
@@ -141,6 +151,11 @@
       "id": "2026-12-10-hiccups",
       "slot": "2026-12-14T18:00:00+07:00",
       "note": "all 3 channels at the same time"
+    },
+    {
+      "id": "2026-12-13-pudding-miles",
+      "slot": "2026-12-15T18:00:00+07:00",
+      "note": "all 3 channels at the same time; offered 12-15 09:00 was under 30 min away"
     }
   ]
 }

@@ -8,7 +8,7 @@
       "created": "2026-12-01",
       "duration_s": 38.0,
       "file": "out/2026-12-01-swallow-gum.mp4",
-      "caption": "What really happens if you swallow gum? Everyone says it sits in your stomach for 7 years. It doesn't. The real trip takes a day or two, and honestly it's a weirder story than the myth.\n\nSend this to the friend who still believes it \ud83d\ude05\n\nChewing gum myths, busted.",
+      "caption": "What really happens if you swallow gum? Everyone says it sits in your stomach for 7 years. It doesn't. The real trip takes a day or two, and honestly it's a weirder story than the myth.\n\nSend this to the friend who still believes it 😅\n\nChewing gum myths, busted.",
       "hashtags": [
         "thewhyshow",
         "whathappensif",
@@ -71,7 +71,7 @@
       "created": "2026-12-01",
       "duration_s": 40.9,
       "file": "out/2026-12-01-brain-freeze.mp4",
-      "caption": "Your brain isn't actually cold... so why does brain freeze hurt so much? \ud83e\udde0 Here's what really happens (and the 5-second fix). Follow for more.",
+      "caption": "Your brain isn't actually cold... so why does brain freeze hurt so much? 🧠 Here's what really happens (and the 5-second fix). Follow for more.",
       "hashtags": [
         "thewhyshow",
         "explained",
@@ -1423,9 +1423,9 @@
       "experiment": null,
       "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-13-pudding-miles.mp4",
       "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-13-pudding-miles.jpg",
-      "status": "ready",
-      "slot": null,
-      "scheduled_for": null,
+      "status": "scheduled",
+      "slot": "2026-12-15T18:00:00+07:00",
+      "scheduled_for": "2026-12-15T18:00:00+07:00",
       "posted": null,
       "tiktok_url": null,
       "instagram_url": null,
@@ -1444,7 +1444,13 @@
           "S14 'call the Salvation Army' (30-33 s): handset on the far ear, hidden behind the head, so sound-off you couldn't tell it was a call; camera moved to show the red handset"
         ],
         "date": "2026-12-13"
-      }
+      },
+      "buffer_post_ids": {
+        "tiktok": "6b209988de170f7913c1040b",
+        "instagram": "6b209989ac21d036a8ce0dc4",
+        "youtube": "6b20998af00666398b9ce8b9"
+      },
+      "approved": "approvals/2026-12-14.txt (owner button)"
     },
     {
       "id": "2026-12-14-why-nose-runs-cold",
@@ -1455,7 +1461,7 @@
       "created": "2026-12-14",
       "duration_s": 42.3,
       "file": "out/2026-12-14-why-nose-runs-cold.mp4",
-      "caption": "Why your nose runs when it's cold: you're not sick. Your nose is heating every breath, and some of it drips back out.\n\nWinter air is dry. So your nose pumps out extra fluid and warms each breath to around 96\u00b0F before it reaches your lungs. Then you breathe out, and that warm, wet air meets the icy tip of your nose and turns back into drops, like fog on a car window in January. Johns Hopkins sinus doctor Andrew Lane explains it the same way. Doctors call a runny nose in the cold \"skier's nose.\" Totally harmless.\n\nFollow for more if your nose is dripping right now.",
+      "caption": "Why your nose runs when it's cold: you're not sick. Your nose is heating every breath, and some of it drips back out.\n\nWinter air is dry. So your nose pumps out extra fluid and warms each breath to around 96°F before it reaches your lungs. Then you breathe out, and that warm, wet air meets the icy tip of your nose and turns back into drops, like fog on a car window in January. Johns Hopkins sinus doctor Andrew Lane explains it the same way. Doctors call a runny nose in the cold \"skier's nose.\" Totally harmless.\n\nFollow for more if your nose is dripping right now.",
       "hashtags": [
         "thewhyshow",
         "runnynose",

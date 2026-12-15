@@ -30,14 +30,14 @@
     "updated": "2026-12-15T01:13:18Z"
   },
   "approver": {
-    "state": "failed",
+    "state": "idle",
     "step": 3,
     "steps": 3,
-    "label": "Could not schedule 2026-12-13-pudding-miles",
-    "detail": "Buffer upload_asset refused: connector needs reconnecting. Video stays ready; retries next run.",
+    "label": "Scheduled 1 approved video, sent today's approval email",
+    "detail": "The Man Who Turned Pudding Into Free Flights at 18:00; 2 videos offered",
     "video_id": "2026-12-13-pudding-miles",
-    "started": "2026-12-14T12:36:21+07:00",
-    "updated": "2026-12-14T17:36:17+07:00"
+    "started": "2026-12-15T01:35:00Z",
+    "updated": "2026-12-15T01:37:30Z"
   },
   "director": {
     "state": "idle",
