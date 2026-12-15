@@ -1,0 +1,81 @@
+{
+  "title": "In This Town, Gravity Quits Every Sunday",
+  "title_card": "WHAT IF GRAVITY | QUIT ON *SUNDAYS?",
+  "kind": "fantasy",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.2,
+  "music": "bounce",
+  "sources": [],
+  "lines": [
+    {
+      "text": "In your town, gravity quits every Sunday.",
+      "caps": "In your | *town, | gravity *quits | every *Sunday.",
+      "emotion": "Wide-eyed and excited, letting a friend in on a crazy secret."
+    },
+    {
+      "text": "And you didn't tie down your bed.",
+      "caps": "And you | *didn't | tie down | your *bed.",
+      "emotion": "Wincing, half laughing, like you already know how this ends."
+    },
+    {
+      "text": "Every Saturday night, Grandma ties down the couch,",
+      "caps": "Every | *Saturday | night, | *Grandma | ties down | the *couch,",
+      "emotion": "Fond and amused, describing a strict but lovable grandma."
+    },
+    {
+      "text": "the cat, even the cookies.",
+      "caps": "the *cat, | even the | *cookies.",
+      "emotion": "Deadpan, trying not to laugh at how far she goes."
+    },
+    {
+      "text": "But all you want is to sleep in.",
+      "caps": "But all | you *want | is to | sleep *in.",
+      "emotion": "Dreamy and lazy, a big happy sigh."
+    },
+    {
+      "text": "Sunday morning, your blanket floats away.",
+      "caps": "Sunday | *morning, | your *blanket | floats *away.",
+      "emotion": "Soft and sneaky, like a little uh-oh."
+    },
+    {
+      "text": "Then your whole bed drifts out the window.",
+      "caps": "Then your | whole *bed | drifts out | the *window.",
+      "emotion": "Getting worried, speeding up."
+    },
+    {
+      "text": "Now you're above the rooftops, in your pajamas,",
+      "caps": "Now you're | above the | *rooftops, | in your | *pajamas,",
+      "emotion": "Building panic, louder and faster."
+    },
+    {
+      "text": "heading for the clouds with nothing to grab.",
+      "caps": "heading for | the *clouds | with *nothing | to *grab.",
+      "emotion": "Full panic, almost shouting, then a little scared."
+    },
+    {
+      "text": "And up there, sipping tea on a cloud...",
+      "caps": "And up | *there, | sipping *tea | on a *cloud...",
+      "emotion": "Slowing right down, tense and suspicious, a dramatic pause."
+    },
+    {
+      "text": "is Grandma.",
+      "caps": "is *Grandma.",
+      "emotion": "Totally shocked, then cracking up."
+    },
+    {
+      "text": "Forty years of tying everything down. Never herself.",
+      "caps": "*Forty years | of tying | *everything down. | Never *herself.",
+      "emotion": "Laughing in disbelief, then a sly reveal."
+    },
+    {
+      "text": "She winks: \"Same time next Sunday?\"",
+      "caps": "She *winks: | Same time | next *Sunday?",
+      "emotion": "Grinning, then speaking as a cheeky grandma, sweet and mischievous."
+    }
+  ],
+  "engine": "qwen3",
+  "speaker": "Aiden"
+}

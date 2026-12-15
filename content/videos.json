@@ -1597,6 +1597,67 @@
         ],
         "date": "2026-12-14"
       }
+    },
+    {
+      "id": "2026-12-15-fantasy-gravity-sundays",
+      "title": "In This Town, Gravity Quits Every Sunday",
+      "style": "block-town",
+      "topic": "In this town, gravity takes Sundays off",
+      "created": "2026-12-15",
+      "duration_s": 38.1,
+      "file": "out/2026-12-15-fantasy-gravity-sundays.mp4",
+      "caption": "What if gravity quit every Sunday? Grandma ties down the whole house on Saturday night. You didn't tie down your bed.\nShe ropes the couch at 9pm. The cat gets a harness. Even the cookie jar gets knotted shut. You just wanted to sleep till noon.\nSunday at 7am your blanket floats off, then the bed drifts out the window with you still in it, right past the rooftops in your pajamas.\n\nGuess who's already up there on a cloud with a cup of tea. She's been doing this for 40 years.\n\nFollow for more weird little towns.",
+      "hashtags": [
+        "thewhyshow",
+        "inthistown",
+        "whatif",
+        "gravity",
+        "animatedstory",
+        "storytime"
+      ],
+      "hashtags_ig": [
+        "inthistown",
+        "whatifstory",
+        "gravity",
+        "animatedstory",
+        "thewhyshow"
+      ],
+      "youtube_title": "What If Gravity Quit Every Sunday and You Didn't Tie Down Your Bed?",
+      "hashtags_yt": [
+        "shorts",
+        "inthistown",
+        "whatif"
+      ],
+      "youtube_url": null,
+      "hook_score": 62.4,
+      "quality": {
+        "hook_first_second": 4,
+        "voice_energy": 4,
+        "frame_fill": 4,
+        "brightness": 5,
+        "angle_variety": 4,
+        "title_card": 4,
+        "visual_change_rate": 4,
+        "subject_clear": 4,
+        "story_payoff": 4,
+        "caption_readability": 4,
+        "background_calm": 4,
+        "sound_design": 4,
+        "style_polish": 4,
+        "fact_confidence": 5
+      },
+      "experiment": null,
+      "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-15-fantasy-gravity-sundays.mp4",
+      "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-15-fantasy-gravity-sundays.jpg",
+      "status": "review",
+      "slot": null,
+      "scheduled_for": null,
+      "posted": null,
+      "tiktok_url": null,
+      "instagram_url": null,
+      "sources": [],
+      "kind": "fantasy",
+      "notes": "Fantasy what-if (fiction, no sources needed; caption and title card frame it as 'What if'). Stories rules: second person; want = sleep in (line 5) with the rule set by Grandma tying everything down; 3 escalations (blanket floats off -> bed drifts out the window -> above the rooftops heading for the clouds with nothing to grab); twist = Grandma is already up there sipping tea, 40 years of tying everything down but never herself; last line 'Same time next Sunday?' loops into line 1. Hook 'In your town, gravity quits every Sunday. You didn't tie down your bed.' scored 62.4 (round 2; round-1 best 43.4, the queue's hook_idea scored 27.6). Voice qwen3 Aiden with per-line emotion (engine qwen3, not fallback), 38.1 s. Search phrase 'what if gravity' in the title card, caption first line and youtube_title. QA: 3 rounds (round 1: camera under the bed in S02, inside a cloud for the teacup and reveal shots, inside Grandma at the cookie jar, Grandma cropped at frame edge; round 2: cover bed below the roofline, upside-down Grandma shot all legs, teacup hidden inside the fist; round 3: teacup macro too close). Known minor: the yard floaters (car, cans, cat on ropes) are small in the cover; the wink reads small in the last two-shot. Caption lint READY, humanizer 63.2. framecheck PASS avg luma 150, 0% dark. Render 915 frames in 307 s. kit: added wink mood, ropeLine/ropeWrap, bed, couch, BlockCat, cookieJar, teacup, toyCar/trashCan/mailbox, wallWindow to block-town blocky.js (+ STYLE.md row)."
     }
   ]
 }

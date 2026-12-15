@@ -1,0 +1,86 @@
+{
+ "duration": 38.139,
+ "voice": "am_fenrir",
+ "speed": 1.0,
+ "engine": "qwen3",
+ "lines": [
+  {
+   "i": 0,
+   "text": "In your town, gravity quits every Sunday.",
+   "start": 0.3,
+   "end": 3.099
+  },
+  {
+   "i": 1,
+   "text": "And you didn't tie down your bed.",
+   "start": 3.299,
+   "end": 4.804
+  },
+  {
+   "i": 2,
+   "text": "Every Saturday night, Grandma ties down the couch,",
+   "start": 5.004,
+   "end": 8.46
+  },
+  {
+   "i": 3,
+   "text": "the cat, even the cookies.",
+   "start": 8.46,
+   "end": 10.03
+  },
+  {
+   "i": 4,
+   "text": "But all you want is to sleep in.",
+   "start": 10.23,
+   "end": 13.599
+  },
+  {
+   "i": 5,
+   "text": "Sunday morning, your blanket floats away.",
+   "start": 13.799,
+   "end": 17.083
+  },
+  {
+   "i": 6,
+   "text": "Then your whole bed drifts out the window.",
+   "start": 17.283,
+   "end": 19.557
+  },
+  {
+   "i": 7,
+   "text": "Now you're above the rooftops, in your pajamas,",
+   "start": 19.757,
+   "end": 22.777
+  },
+  {
+   "i": 8,
+   "text": "heading for the clouds with nothing to grab.",
+   "start": 23.207,
+   "end": 25.517
+  },
+  {
+   "i": 9,
+   "text": "And up there, sipping tea on a cloud...",
+   "start": 25.717,
+   "end": 28.242
+  },
+  {
+   "i": 10,
+   "text": "is Grandma.",
+   "start": 28.442,
+   "end": 29.129
+  },
+  {
+   "i": 11,
+   "text": "Forty years of tying everything down. Never herself.",
+   "start": 29.329,
+   "end": 34.366
+  },
+  {
+   "i": 12,
+   "text": "She winks: \"Same time next Sunday?\"",
+   "start": 34.566,
+   "end": 36.939
+  }
+ ]
+}

@@ -32,6 +32,7 @@ function faceTex(mood, open, blink) {
   if (blink || mood === 'laugh') { shut(L, EY); shut(R, EY); }
   else if (mood === 'smug') { eye(L, EY + 6, 16, 13); eye(R, EY + 6, 16, 13); }
   else if (mood === 'shock') { eye(L, EY, 20, 30); eye(R, EY, 20, 30); }
+  else if (mood === 'wink') { eye(L, EY, 16, 24); shut(R, EY); }
   else { eye(L, EY, 16, 24); eye(R, EY, 16, 24); }
   if (mood === 'smug') { g.lineWidth = 9; g.beginPath(); g.moveTo(L - 22, EY - 8); g.lineTo(L + 20, EY - 4); g.moveTo(R - 20, EY - 4); g.lineTo(R + 22, EY - 8); g.stroke(); }
   if (mood === 'worried' || mood === 'sad') { brow(L, EY - 40, -9); brow(R, EY - 40, 9); }
@@ -41,13 +42,13 @@ function faceTex(mood, open, blink) {
   const openMouth = (w, h) => { g.fillStyle = '#141418'; g.beginPath(); g.ellipse(128, MY, w, h, 0, 0, 7); g.fill(); g.fillStyle = '#E2505E'; g.beginPath(); g.ellipse(128, MY + h * 0.45, w * 0.6, h * 0.4, 0, 0, 7); g.fill(); g.fillStyle = '#141418'; };
   if (mood === 'shock') openMouth(20, 26 + open * 6);
   else if (open > 0.15) openMouth(22 + open * 10, 8 + open * 20);
-  else if (mood === 'laugh' || mood === 'grin') { g.beginPath(); g.moveTo(84, MY - 14); g.quadraticCurveTo(128, MY + 52, 172, MY - 14); g.closePath(); g.fill(); g.fillStyle = '#FFFFFF'; g.fillRect(96, MY - 13, 64, 10); g.fillStyle = '#141418'; }
+  else if (mood === 'laugh' || mood === 'grin' || mood === 'wink') { g.beginPath(); g.moveTo(84, MY - 14); g.quadraticCurveTo(128, MY + 52, 172, MY - 14); g.closePath(); g.fill(); g.fillStyle = '#FFFFFF'; g.fillRect(96, MY - 13, 64, 10); g.fillStyle = '#141418'; }
   else if (mood === 'smug') { g.beginPath(); g.moveTo(92, MY + 2); g.quadraticCurveTo(140, MY + 18, 176, MY - 16); g.stroke(); }
   else if (mood === 'sad') { g.beginPath(); g.moveTo(96, MY + 14); g.quadraticCurveTo(128, MY - 12, 160, MY + 14); g.stroke(); }
   else if (mood === 'worried') { g.beginPath(); g.moveTo(94, MY + 4); g.bezierCurveTo(110, MY - 10, 120, MY + 14, 132, MY); g.bezierCurveTo(144, MY - 12, 152, MY + 10, 162, MY + 2); g.stroke(); }
   else if (mood === 'determined' || mood === 'angry') { g.beginPath(); g.moveTo(100, MY + 4); g.lineTo(156, MY + 4); g.stroke(); }
   else { g.beginPath(); g.moveTo(92, MY - 8); g.quadraticCurveTo(128, MY + 26, 164, MY - 8); g.stroke(); }
-  if (mood === 'grin' || mood === 'laugh') { g.fillStyle = 'rgba(240,110,120,0.45)'; g.beginPath(); g.ellipse(58, 150, 20, 12, 0, 0, 7); g.ellipse(198, 150, 20, 12, 0, 0, 7); g.fill(); }
+  if (mood === 'grin' || mood === 'laugh' || mood === 'wink') { g.fillStyle = 'rgba(240,110,120,0.45)'; g.beginPath(); g.ellipse(58, 150, 20, 12, 0, 0, 7); g.ellipse(198, 150, 20, 12, 0, 0, 7); g.fill(); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; FACES[key] = t; return t;
 }
 
@@ -459,4 +460,97 @@ export function restaurant({ name = 'BELLA BLOCK', menu = 'TODAY: SPAGHETTI', w 
   [[-3.0, -1.9, '#3C7BE0'], [3.0, -1.9, '#2E9A6A']].forEach(([x, z, c]) => { const t = dinerTable({ cloth: c }); t.position.set(x, 0, z); g.add(t); const cd = candle(); cd.position.set(x, 0.9, z); g.add(cd); [-1, 1].forEach((sx) => { const ch = blockChair('#8A5A36'); ch.position.set(x + sx * 0.85, 0, z); ch.rotation.y = -sx * Math.PI / 2; g.add(ch); }); tables.push(new THREE.Vector3(x, 0, z)); });
   const light = new THREE.PointLight('#FFC88A', 6, 9, 1.6); light.position.set(0, h - 0.6, 0.5); g.add(light);
   return { g, light, tables };
+}
+
+// ── added 2026-12-15 (fantasy-gravity-sundays): ropes, a bed, a couch, a cat, a cookie jar, a teacup, small yard props ──
+const ROPE = new THREE.MeshStandardMaterial({ color: '#D9B26F', roughness: 0.8 });
+/** a rope between two world points: const r = ropeLine(scene); r.span(a, b) each frame (r.visible to hide) */
+export function ropeLine(parent, thick = 0.025, col) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(thick, thick, 1, 6), col ? pm(col) : ROPE); m.castShadow = true; outline(m, 1.35);
+  const up = new THREE.Vector3(0, 1, 0), d = new THREE.Vector3();
+  m.span = (a, b) => { d.subVectors(b, a); const L = d.length(); m.position.copy(a).addScaledVector(d, 0.5); m.scale.set(1, Math.max(L, 1e-3), 1); m.quaternion.setFromUnitVectors(up, d.normalize()); m.visible = true; return m; };
+  if (parent) parent.add(m); return m;
+}
+/** two rope bands around a box of size w x h x d centred at (x, y, z) in parent (the "tied down" look) */
+export function ropeWrap(parent, w, h, d, x = 0, y = 0, z = 0, t = 0.05) {
+  [-0.25, 0.25].forEach((k) => bx(t, h + 0.04, d + 0.04, ROPE, x + k * w, y, z, parent, 0.012));
+  bx(w + 0.04, t, d + 0.04, ROPE, x, y + h * 0.15, z, parent, 0.012);
+}
+/** a bed (origin = floor centre, headboard at -z, mattress top at y 0.55). g.blanket, g.pillow; L = 2.1 long, 1.1 wide */
+export function bed({ frame = '#8A5A36', sheet = '#FFFFFF', blanket = '#3C7BE0', stripe = '#FFD43B' } = {}) {
+  const g = new THREE.Group();
+  bx(1.1, 0.18, 2.1, frame, 0, 0.3, 0, g, 0.03); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, c]) => bx(0.12, 0.22, 0.12, frame, a * 0.48, 0.11, c * 0.98, g, 0.02));
+  bx(1.18, 0.95, 0.12, frame, 0, 0.62, -1.06, g, 0.03); bx(1.18, 0.12, 0.16, '#6B4428', 0, 1.12, -1.06, g, 0.02); bx(1.18, 0.5, 0.1, frame, 0, 0.5, 1.06, g, 0.03);
+  bx(1.04, 0.16, 2.0, sheet, 0, 0.47, 0, g, 0.02);
+  g.pillow = bx(0.75, 0.14, 0.38, '#FFFDF4', 0, 0.62, -0.78, g, 0.02);
+  const bl = (g.blanket = new THREE.Group()); bx(1.14, 0.08, 1.3, blanket, 0, 0, 0, bl, 0.025); bx(1.15, 0.085, 0.18, stripe, 0, 0, -0.45, bl, 0); bx(1.15, 0.085, 0.18, stripe, 0, 0, 0.35, bl, 0);
+  bl.position.set(0, 0.78, 0.35); g.add(bl);
+  return g;
+}
+/** a chunky sofa (origin floor centre, front +z, 2.2 wide, seat top ~0.5) */
+export function couch(col = '#2E9A6A', cush = '#47B884') {
+  const g = new THREE.Group();
+  bx(2.2, 0.36, 0.95, col, 0, 0.26, 0, g, 0.03); bx(2.2, 0.75, 0.25, col, 0, 0.7, -0.38, g, 0.03);
+  [-1, 1].forEach((s) => bx(0.25, 0.62, 0.95, col, s * 1.0, 0.4, 0, g, 0.03));
+  [-0.45, 0.45].forEach((x) => { bx(0.86, 0.14, 0.78, cush, x, 0.5, 0.06, g, 0.02); bx(0.8, 0.5, 0.16, cush, x, 0.82, -0.2, g, 0.02); });
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, c]) => bx(0.1, 0.1, 0.1, '#5A3A22', a * 1.0, 0.04, c * 0.4, g, 0.01));
+  return g;
+}
+/** a blocky cat (faces +z, feet at y 0, ~0.55 tall at s 1). set({ tail, blink, annoyed 0..1, look }) */
+export class BlockCat {
+  constructor(s = 1, col = '#FF9F43', dark = '#D9772A') {
+    const g = (this.group = new THREE.Group()); g.scale.setScalar(s);
+    bx(0.32, 0.24, 0.52, col, 0, 0.28, 0, g, 0.025); [0.1, -0.06].forEach((z) => bx(0.33, 0.25, 0.05, dark, 0, 0.29, z, g, 0));
+    [[-1, 1], [1, 1], [-1, -1], [1, -1]].forEach(([a, c]) => bx(0.08, 0.17, 0.08, col, a * 0.1, 0.085, c * 0.19, g, 0.015));
+    bx(0.33, 0.02, 0.36, '#FFFDF4', 0, 0.165, 0.06, g, 0);
+    this.head = new THREE.Group(); this.head.position.set(0, 0.47, 0.25); g.add(this.head);
+    bx(0.34, 0.27, 0.26, col, 0, 0, 0, this.head, 0.025); bx(0.16, 0.08, 0.05, '#FFFDF4', 0, -0.07, 0.13, this.head, 0); bx(0.05, 0.035, 0.03, '#F28CB8', 0, -0.035, 0.16, this.head, 0);
+    [-1, 1].forEach((k) => { const e = bx(0.09, 0.09, 0.07, col, k * 0.11, 0.17, -0.02, this.head, 0.015); e.rotation.z = Math.PI / 4; });
+    this.eyes = [-1, 1].map((k) => { const e = new THREE.Group(); e.position.set(k * 0.08, 0.035, 0.131); bx(0.075, 0.08, 0.01, '#C8F07A', 0, 0, 0, e, 0); bx(0.022, 0.07, 0.012, '#141418', 0, 0, 0.003, e, 0); this.head.add(e); return e; });
+    this.lids = [-1, 1].map((k) => bx(0.085, 0.045, 0.014, col, k * 0.08, 0.06, 0.138, this.head, 0));
+    [-1, 1].forEach((k) => [0, 1].forEach((j) => { const w = bx(0.12, 0.008, 0.008, '#FFFFFF', k * 0.16, -0.05 - j * 0.025, 0.13, this.head, 0); w.rotation.z = k * (j ? -0.15 : 0.15); }));
+    this.tail = new THREE.Group(); this.tail.position.set(0, 0.34, -0.25); g.add(this.tail); bx(0.06, 0.36, 0.06, col, 0, 0.16, 0, this.tail, 0.012);
+    this.set({});
+  }
+  set({ tail = 0, blink = 0, annoyed = 0, look = 0, nod = 0 } = {}) {
+    this.tail.rotation.set(-0.5, 0, Math.sin(tail) * 0.5); this.head.rotation.set(nod, look, 0);
+    const a = blink ? 1 : annoyed * 0.55; this.lids.forEach((l) => { l.scale.y = 0.2 + a * 1.6; l.position.y = 0.075 - a * 0.03; });
+    this.eyes.forEach((e) => (e.scale.y = blink ? 0.1 : 1)); return this;
+  }
+}
+/** a glass cookie jar full of cookies (origin bottom centre) */
+export function cookieJar(s = 1) {
+  const g = new THREE.Group();
+  for (let i = 0; i < 7; i++) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.075 * s, 0.075 * s, 0.025 * s, 14), pm('#C98A4A')); c.position.set(Math.sin(i * 2.1) * 0.05 * s, (0.03 + i * 0.032) * s, Math.cos(i * 2.1) * 0.04 * s); c.rotation.set(0.3 * Math.sin(i), 0, 0.3 * Math.cos(i * 1.3)); g.add(c); bx(0.022 * s, 0.012 * s, 0.022 * s, '#5A3A22', c.position.x + 0.02 * s, c.position.y + 0.012 * s, c.position.z + 0.03 * s, g, 0); }
+  const jar = new THREE.Mesh(new THREE.BoxGeometry(0.26 * s, 0.3 * s, 0.26 * s), glassM); jar.position.y = 0.15 * s; g.add(jar);
+  jar.add(new THREE.LineSegments(new THREE.EdgesGeometry(jar.geometry), new THREE.LineBasicMaterial({ color: '#141418' })));
+  bx(0.29 * s, 0.06 * s, 0.29 * s, '#D8343F', 0, 0.33 * s, 0, g, 0.01 * s); bx(0.1 * s, 0.05 * s, 0.1 * s, '#F2C230', 0, 0.38 * s, 0, g, 0.008 * s);
+  const l = sign('COOKIES', 0.22 * s, 0.07 * s, '#FFFDF4', '#D8343F'); l.position.set(0, 0.2 * s, 0.135 * s); g.add(l);
+  return g;
+}
+/** a teacup on a saucer (origin bottom centre). g.steam = 3 cubes to animate */
+export function teacup(s = 1, col = '#F28CB8') {
+  const g = new THREE.Group(); bx(0.2 * s, 0.02 * s, 0.2 * s, '#FFFDF4', 0, 0.01 * s, 0, g, 0.008 * s);
+  bx(0.12 * s, 0.1 * s, 0.12 * s, col, 0, 0.07 * s, 0, g, 0.01 * s); bx(0.105 * s, 0.01 * s, 0.105 * s, '#9A5A2A', 0, 0.118 * s, 0, g, 0);
+  bx(0.03 * s, 0.06 * s, 0.025 * s, col, 0.075 * s, 0.075 * s, 0, g, 0.006 * s);
+  const sm = new THREE.MeshStandardMaterial({ color: '#FFFFFF', transparent: true, opacity: 0.7, emissive: '#FFFFFF', emissiveIntensity: 0.4 });
+  g.steam = [0, 1, 2].map((i) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.035 * s, 0.035 * s, 0.035 * s), sm); g.add(m); return m; });
+  g.puff = (t) => g.steam.forEach((m, i) => { const a = (t * 0.6 + i / 3) % 1; m.position.set(Math.sin(t * 3 + i * 2) * 0.03 * s, (0.14 + a * 0.25) * s, 0); m.scale.setScalar(1 - a * 0.6); });
+  return g;
+}
+/** a toy car (nose +x), a trash can, a mailbox, a garden gnome: small yard props (origin bottom centre) */
+export function toyCar(col = '#D8343F') { const g = new THREE.Group(); bx(1.9, 0.5, 0.95, col, 0, 0.45, 0, g, 0.03); bx(1.0, 0.42, 0.85, col, -0.15, 0.9, 0, g, 0.03); [-1, 1].forEach((s) => bx(0.8, 0.3, 0.02, '#9FD8F2', -0.15, 0.92, s * 0.43, g, 0.01)); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, c]) => bx(0.36, 0.36, 0.16, '#2A2A30', a * 0.6, 0.2, c * 0.45, g, 0.02)); bx(0.06, 0.12, 0.7, '#FFF2B0', 0.96, 0.5, 0, g, 0); return g; }
+export function trashCan(col = '#6F7686') { const g = new THREE.Group(); bx(0.5, 0.7, 0.5, col, 0, 0.35, 0, g, 0.02); bx(0.56, 0.08, 0.56, '#4E5460', 0, 0.74, 0, g, 0.015); bx(0.16, 0.05, 0.05, '#4E5460', 0, 0.8, 0, g, 0.01); return g; }
+export function mailbox(col = '#3C6FB6') { const g = new THREE.Group(); bx(0.1, 1.0, 0.1, '#8A5A36', 0, 0.5, 0, g, 0.015); bx(0.32, 0.3, 0.5, col, 0, 1.12, 0, g, 0.02); bx(0.04, 0.2, 0.04, '#D8343F', 0.18, 1.25, -0.1, g, 0.008); return g; }
+/** a night window (navy sky, moon, stars) or a day window (sky + sun) for a room wall. Front = +z */
+export function wallWindow(night = false, w = 1.4, h = 1.2) {
+  const g = new THREE.Group(); const t = canvasTex('win' + night + w, 256, Math.round(256 * h / w), (c, W, H) => {
+    const gr = c.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, night ? '#14204A' : '#5FB4F0'); gr.addColorStop(1, night ? '#2E3E7A' : '#CDEEFF'); c.fillStyle = gr; c.fillRect(0, 0, W, H);
+    if (night) { c.fillStyle = '#FFF2B0'; c.beginPath(); c.arc(W * 0.7, H * 0.3, 26, 0, 7); c.fill(); c.fillStyle = '#14204A'; c.beginPath(); c.arc(W * 0.7 + 12, H * 0.3 - 8, 22, 0, 7); c.fill(); c.fillStyle = '#FFFFFF'; for (let i = 0; i < 14; i++) c.fillRect((Math.sin(i * 7.3) * 0.5 + 0.5) * W, (Math.cos(i * 3.1) * 0.5 + 0.5) * H * 0.8, 4, 4); }
+    else { c.fillStyle = '#FFE680'; c.beginPath(); c.arc(W * 0.3, H * 0.3, 30, 0, 7); c.fill(); c.fillStyle = '#FFFFFF'; c.fillRect(W * 0.55, H * 0.55, 80, 22); c.fillRect(W * 0.6, H * 0.5, 50, 22); }
+  });
+  const k = pm('#FFFFFF'); const pane = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.04), [k, k, k, k, new THREE.MeshBasicMaterial({ map: t, toneMapped: false }), k]); g.add(pane);
+  bx(w + 0.16, 0.1, 0.1, '#FFFFFF', 0, h / 2, 0.04, g, 0.015); bx(w + 0.16, 0.1, 0.1, '#FFFFFF', 0, -h / 2, 0.04, g, 0.015); [-1, 0, 1].forEach((s) => bx(0.08, h, 0.1, '#FFFFFF', s * w / 2, 0, 0.04, g, 0.01)); bx(w, 0.07, 0.08, '#FFFFFF', 0, 0, 0.04, g, 0);
+  bx(w + 0.3, 0.1, 0.22, '#FFFFFF', 0, -h / 2 - 0.06, 0.1, g, 0.015);
+  return g;
 }
