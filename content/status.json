@@ -24,10 +24,10 @@
     "step": 4,
     "steps": 4,
     "label": "Sent the daily report",
-    "detail": "3 ready to post, email sent",
+    "detail": "4 ready to post, email sent",
     "video_id": null,
-    "started": "2026-12-15T01:13:05Z",
-    "updated": "2026-12-15T01:13:18Z"
+    "started": "2026-12-16T01:13:49Z",
+    "updated": "2026-12-16T01:13:49Z"
   },
   "approver": {
     "state": "idle",
