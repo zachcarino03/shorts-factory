@@ -1,13 +1,13 @@
 {
   "producer": {
     "state": "working",
-    "step": 2,
+    "step": 8,
     "steps": 12,
-    "label": "Picked the topic",
-    "detail": "What happens if you eat moldy food?",
+    "label": "Building the shots",
+    "detail": "What happens if you eat moldy bread? 46.6 s voice (qwen3)",
     "video_id": "2026-12-16-moldy-food",
     "started": "2026-12-16T02:07:37Z",
-    "updated": "2026-12-16T02:07:37Z"
+    "updated": "2026-12-16T02:18:56Z"
   },
   "strategist": {
     "state": "idle",
