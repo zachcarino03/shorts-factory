@@ -1,0 +1,86 @@
+{
+ "duration": 46.622,
+ "voice": "am_michael",
+ "speed": 1.0,
+ "engine": "qwen3",
+ "lines": [
+  {
+   "i": 0,
+   "text": "Stop cutting the moldy corner off your bread.",
+   "start": 0.35,
+   "end": 2.79
+  },
+  {
+   "i": 1,
+   "text": "The roots already went deeper.",
+   "start": 3.03,
+   "end": 4.957
+  },
+  {
+   "i": 2,
+   "text": "That green fuzz is just the top of the mold, little stalks full of spores,",
+   "start": 5.197,
+   "end": 11.837
+  },
+  {
+   "i": 3,
+   "text": "and underneath, thin threads spread through the soft, spongy bread.",
+   "start": 12.347,
+   "end": 17.867
+  },
+  {
+   "i": 4,
+   "text": "Worse, some molds can make poisons called mycotoxins,",
+   "start": 18.107,
+   "end": 22.267
+  },
+  {
+   "i": 5,
+   "text": "and you can't tell which ones just by looking.",
+   "start": 23.057,
+   "end": 25.913
+  },
+  {
+   "i": 6,
+   "text": "But wait, people eat mold on purpose!",
+   "start": 26.153,
+   "end": 28.548
+  },
+  {
+   "i": 7,
+   "text": "Blue cheese gets its veins from a safe mold.",
+   "start": 28.788,
+   "end": 31.546
+  },
+  {
+   "i": 8,
+   "text": "So what happens if you eat moldy bread?",
+   "start": 31.786,
+   "end": 34.035
+  },
+  {
+   "i": 9,
+   "text": "If you're healthy and not allergic, probably nothing.",
+   "start": 34.275,
+   "end": 37.282
+  },
+  {
+   "i": 10,
+   "text": "Stomach acid and your immune system handle a small bite.",
+   "start": 37.522,
+   "end": 40.731
+  },
+  {
+   "i": 11,
+   "text": "Just don't sniff it, and toss the whole loaf,",
+   "start": 40.971,
+   "end": 43.461
+  },
+  {
+   "i": 12,
+   "text": "instead of cutting off the corner.",
+   "start": 43.531,
+   "end": 45.422
+  }
+ ]
+}

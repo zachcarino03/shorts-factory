@@ -8,7 +8,7 @@
       "created": "2026-12-01",
       "duration_s": 38.0,
       "file": "out/2026-12-01-swallow-gum.mp4",
-      "caption": "What really happens if you swallow gum? Everyone says it sits in your stomach for 7 years. It doesn't. The real trip takes a day or two, and honestly it's a weirder story than the myth.\n\nSend this to the friend who still believes it \ud83d\ude05\n\nChewing gum myths, busted.",
+      "caption": "What really happens if you swallow gum? Everyone says it sits in your stomach for 7 years. It doesn't. The real trip takes a day or two, and honestly it's a weirder story than the myth.\n\nSend this to the friend who still believes it 😅\n\nChewing gum myths, busted.",
       "hashtags": [
         "thewhyshow",
         "whathappensif",
@@ -71,7 +71,7 @@
       "created": "2026-12-01",
       "duration_s": 40.9,
       "file": "out/2026-12-01-brain-freeze.mp4",
-      "caption": "Your brain isn't actually cold... so why does brain freeze hurt so much? \ud83e\udde0 Here's what really happens (and the 5-second fix). Follow for more.",
+      "caption": "Your brain isn't actually cold... so why does brain freeze hurt so much? 🧠 Here's what really happens (and the 5-second fix). Follow for more.",
       "hashtags": [
         "thewhyshow",
         "explained",
@@ -1461,7 +1461,7 @@
       "created": "2026-12-14",
       "duration_s": 42.3,
       "file": "out/2026-12-14-why-nose-runs-cold.mp4",
-      "caption": "Why your nose runs when it's cold: you're not sick. Your nose is heating every breath, and some of it drips back out.\n\nWinter air is dry. So your nose pumps out extra fluid and warms each breath to around 96\u00b0F before it reaches your lungs. Then you breathe out, and that warm, wet air meets the icy tip of your nose and turns back into drops, like fog on a car window in January. Johns Hopkins sinus doctor Andrew Lane explains it the same way. Doctors call a runny nose in the cold \"skier's nose.\" Totally harmless.\n\nFollow for more if your nose is dripping right now.",
+      "caption": "Why your nose runs when it's cold: you're not sick. Your nose is heating every breath, and some of it drips back out.\n\nWinter air is dry. So your nose pumps out extra fluid and warms each breath to around 96°F before it reaches your lungs. Then you breathe out, and that warm, wet air meets the icy tip of your nose and turns back into drops, like fog on a car window in January. Johns Hopkins sinus doctor Andrew Lane explains it the same way. Doctors call a runny nose in the cold \"skier's nose.\" Totally harmless.\n\nFollow for more if your nose is dripping right now.",
       "hashtags": [
         "thewhyshow",
         "runnynose",
@@ -1739,6 +1739,75 @@
         ],
         "date": "2026-12-15"
       }
+    },
+    {
+      "id": "2026-12-16-moldy-food",
+      "title": "What Happens If You Eat Moldy Bread?",
+      "style": "deep-dive",
+      "topic": "What happens if you accidentally eat moldy food?",
+      "kind": "fact",
+      "created": "2026-12-16",
+      "duration_s": 46.6,
+      "file": "out/2026-12-16-moldy-food.mp4",
+      "caption": "What happens if you eat moldy bread? Cutting off the green corner won't save it. The roots already went deeper.\n\nThat fuzz is just stalks full of spores. Under it, thin threads run through the soft crumb, which is why the USDA says to throw out moldy bread instead of trimming it. Some molds also make poisons called mycotoxins (aflatoxin is the famous one), and you can't tell which by looking.\n\nWeird part: Roquefort and Stilton get their blue veins from a safe Penicillium mold on purpose.\n\nOne small bite? If you're healthy and not allergic, probably nothing. Basic food safety: don't sniff it, toss the whole loaf.\n\nFollow if you want tomorrow's why.\n\n#moldybread #foodsafety #thewhyshow #explained",
+      "hashtags": [
+        "thewhyshow",
+        "moldybread",
+        "foodsafety",
+        "mold",
+        "kitchenhacks",
+        "explained",
+        "didyouknow"
+      ],
+      "hashtags_ig": [
+        "moldybread",
+        "foodsafety",
+        "mold",
+        "kitchentips",
+        "thewhyshow"
+      ],
+      "youtube_title": "What Happens If You Eat Moldy Bread? Don't Cut Off the Corner",
+      "youtube_description": "What happens if you eat moldy bread: the fuzz is only the top of the mold, its root threads spread through soft bread, and some molds make mycotoxins. One small bite usually does nothing to a healthy person who isn't allergic, but toss the whole loaf.",
+      "hashtags_yt": [
+        "shorts",
+        "moldybread",
+        "foodsafety"
+      ],
+      "youtube_url": null,
+      "hook_score": 84.2,
+      "quality": {
+        "hook_first_second": 4,
+        "voice_energy": 4,
+        "frame_fill": 4,
+        "brightness": 5,
+        "angle_variety": 4,
+        "title_card": 4,
+        "visual_change_rate": 4,
+        "subject_clear": 4,
+        "story_payoff": 4,
+        "caption_readability": 4,
+        "background_calm": 3,
+        "sound_design": 4,
+        "style_polish": 4,
+        "fact_confidence": 5
+      },
+      "experiment": null,
+      "media_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-16-moldy-food.mp4",
+      "cover_url": "https://zachcarino03.github.io/thewhyshow-media/2026-12-16-moldy-food.jpg",
+      "status": "review",
+      "slot": null,
+      "scheduled_for": null,
+      "posted": null,
+      "tiktok_url": null,
+      "instagram_url": null,
+      "sources": [
+        "USDA FSIS, 'Molds on Food: Are They Dangerous?': mold has root threads that invade the food, a stalk, and spores that give it its colour; you only see part of the mold on the surface, root threads can be deep; some molds make mycotoxins; don't sniff moldy food (respiratory trouble); bread and baked goods: discard, porous foods can be contaminated below the surface; blue cheeses (Roquefort, Gorgonzola, Stilton) are made with P. roqueforti and those molds are safe to eat",
+        "Verywell Health, 'What Happens to Your Body When You Eat Moldy Bread': a small amount is unlikely to harm most healthy people; stomach acid and the immune system deal with it; allergies and weak immune systems are the exceptions",
+        "Everyday Health, 'What Happens if You Eat Moldy Bread': a little moldy bread once or twice and you'll probably be okay; risk is allergies and mycotoxins at larger doses",
+        "Delish (food-safety experts quoted), 'Is it safe to eat moldy bread': the root-like threads (hyphae) penetrate deep into bread beyond what you can see; you can't tell by looking whether a mold makes mycotoxins; toss the whole loaf",
+        "TED-Ed, 'What happens if you accidentally eat moldy food?' (Josephine Wee): most molds eaten in small amounts are not dangerous; risks are mycotoxins, allergies and infections in people with very weak immune systems"
+      ],
+      "notes": "Deep-dive 'Why' lane, built on the queue hook_idea's topic. Hook score 84.2 STRONG ('Stop cutting the moldy corner off your bread. The roots already went deeper.'; 5 candidates, next best 46.8; a softer 'roots go deeper than you can see' variant scored 64.3). Voice engine qwen3 (Aiden), no Kokoro fallback. Search phrase 'what happens if you eat moldy bread' spoken (line 9), on screen in captions, caption line 1 and youtube_title. Last line loops to the hook ('instead of cutting off the corner' -> 'Stop cutting the moldy corner'). Health framing: small bite probably harmless for healthy, non-allergic people; no gore, no scare. QA: 3 rounds (x-ray bread washed out on the bright set -> moved x-ray shots to the dark x-ray stage; two-slice shot reframed so both spots show; cheese wedge pulled back; slice in hand turned so the mold faces camera; '?' pills moved off the face and the SAFE? pill; immune cell and bin shots pulled back; bin lid hidden). framecheck PASS (luma 141, dark 3%). kit: added core/mold.js to the deep-dive example (tabletop set, bread slice with instanced mold fuzz + growable root threads + x-ray/toxic modes, knife, loaf, blue-cheese wedge, pedal bin, crumb tunnel, immune cell) and a STYLE.md row."
     }
   ]
 }

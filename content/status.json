@@ -1,13 +1,13 @@
 {
   "producer": {
-    "state": "working",
-    "step": 10,
+    "state": "idle",
+    "step": 12,
     "steps": 12,
-    "label": "Rendering the video",
-    "detail": "46.6 s, 1119 frames",
+    "label": "Made a new video for review",
+    "detail": "What Happens If You Eat Moldy Bread? (47 s)",
     "video_id": "2026-12-16-moldy-food",
     "started": "2026-12-16T02:07:37Z",
-    "updated": "2026-12-16T02:29:07Z"
+    "updated": "2026-12-16T02:40:48Z"
   },
   "strategist": {
     "state": "idle",

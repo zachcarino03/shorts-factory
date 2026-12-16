@@ -1,0 +1,35 @@
+{
+  "title": "What Happens If You Eat Moldy Bread?",
+  "title_card": "MOLDY BREAD? | DON'T *CUT IT",
+  "kind": "fact",
+  "voice": "am_michael",
+  "engine": "qwen3",
+  "speaker": "Aiden",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.24,
+  "music": "bed",
+  "sources": [
+    "USDA FSIS, 'Molds on Food: Are They Dangerous?': mold has root threads that invade the food, a stalk, and spores that give it its colour; you only see part of the mold on the surface, root threads can be deep; some molds make mycotoxins; don't sniff moldy food (respiratory trouble); bread and baked goods: discard, porous foods can be contaminated below the surface; blue cheeses (Roquefort, Gorgonzola, Stilton) are made with P. roqueforti and those molds are safe to eat",
+    "Verywell Health, 'What Happens to Your Body When You Eat Moldy Bread': a small amount is unlikely to harm most healthy people; stomach acid and the immune system deal with it; allergies and weak immune systems are the exceptions",
+    "Everyday Health, 'What Happens if You Eat Moldy Bread': a little moldy bread once or twice and you'll probably be okay; risk is allergies and mycotoxins at larger doses",
+    "Delish (food-safety experts quoted), 'Is it safe to eat moldy bread': the root-like threads (hyphae) penetrate deep into bread beyond what you can see; you can't tell by looking whether a mold makes mycotoxins; toss the whole loaf",
+    "TED-Ed, 'What happens if you accidentally eat moldy food?' (Josephine Wee): most molds eaten in small amounts are not dangerous; risks are mycotoxins, allergies and infections in people with very weak immune systems"
+  ],
+  "lines": [
+    { "text": "Stop cutting the moldy corner off your bread.", "caps": "Stop *cutting | the moldy *corner | off your *bread", "emotion": "Urgent and wide-eyed, grabbing your friend's arm mid-sandwich" },
+    { "text": "The roots already went deeper.", "caps": "The *roots | already went *deeper", "emotion": "Dropping the voice, ominous, letting it sink in" },
+    { "text": "That green fuzz is just the top of the mold, little stalks full of spores,", "caps": "That green *fuzz | is just | the *top | little *stalks | full of *spores", "emotion": "Curious and a bit grossed out, leaning in close" },
+    { "text": "and underneath, thin threads spread through the soft, spongy bread.", "caps": "and *underneath | thin *threads | *spread | through the *bread", "emotion": "Slow and creepy, like describing something sneaking around" },
+    { "text": "Worse, some molds can make poisons called mycotoxins,", "caps": "*Worse | some molds | make *poisons | called *mycotoxins", "emotion": "Tense, serious, building suspense" },
+    { "text": "and you can't tell which ones just by looking.", "caps": "and you *can't tell | just by *looking", "emotion": "Hushed, a little nervous" },
+    { "text": "But wait, people eat mold on purpose!", "caps": "But *wait | people eat *mold | on *purpose", "emotion": "Sudden surprise, eyebrows up, almost laughing" },
+    { "text": "Blue cheese gets its veins from a safe mold.", "caps": "*Blue cheese | gets its *veins | from a *safe mold", "emotion": "Delighted, like sharing a fun secret" },
+    { "text": "So what happens if you eat moldy bread?", "caps": "So what *happens | if you eat | *moldy bread?", "emotion": "Playful, asking the big question to a friend" },
+    { "text": "If you're healthy and not allergic, probably nothing.", "caps": "If you're *healthy | not *allergic | probably *nothing", "emotion": "Relieved and reassuring, a big exhale" },
+    { "text": "Stomach acid and your immune system handle a small bite.", "caps": "Stomach *acid | your *immune system | handle a *small bite", "emotion": "Confident and warm, proud of the body" },
+    { "text": "Just don't sniff it, and toss the whole loaf,", "caps": "Just don't *sniff it | toss the *whole loaf", "emotion": "Grinning, friendly warning" },
+    { "text": "instead of cutting off the corner.", "caps": "instead of *cutting | off the *corner", "emotion": "Knowing smirk, landing the loop back to the start", "gap": 0.2 }
+  ]
+}
