@@ -33,11 +33,11 @@
     "state": "idle",
     "step": 3,
     "steps": 3,
-    "label": "Scheduled 1 approved video, sent today's approval email",
-    "detail": "The Man Who Turned Pudding Into Free Flights at 18:00; 2 videos offered",
-    "video_id": "2026-12-13-pudding-miles",
-    "started": "2026-12-15T01:35:00Z",
-    "updated": "2026-12-15T01:37:30Z"
+    "label": "Sent today's approval email (3 videos)",
+    "detail": "No new approvals; 3 ready videos offered",
+    "video_id": null,
+    "started": "2026-12-16T08:35:00+07:00",
+    "updated": "2026-12-16T08:35:00+07:00"
   },
   "director": {
     "state": "idle",
