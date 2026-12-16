@@ -1,5 +1,15 @@
 # Insights (newest first)
 
+## 2026-12-16
+- **Verdicts:** unchanged. MORE block-town fantasy "In this town" what-ifs (shadow-quit IG 2,011 stays the only hit; buy-hours has the best IG watch, 28.7 s). KEEP deep-dive (YouTube 850-1,280 on non-broken videos). Nothing cut; night-file and paper-atlas stay off the queue. TikTok stays blocked: 0-3 views on every video (distribution problem, topics unchanged).
+- New numbers: pudding-miles (true story, posted 12-15 18:00) IG 214 views at ~6 h, already 1.5x the IG median of 141, 14.7 s avg watch; TikTok 0. Hiccups YT 850 / IG 130; earliest-sunset YT 581 / IG 149 (both still ramping). YouTube median ~1,050 across 12 videos; flops unchanged (shortest-war 267).
+- Reconciled: pudding-miles is `posted` (IG and TikTok links filled; YouTube link still blank, Metricool lags). Nothing else is scheduled and overdue.
+- Followers not returned by Metricool or Buffer; YouTube subs last known 13. Monetization is far off (13 of 1,000 YT subs).
+- Top vs bottom: the 3 ready videos (nose-runs-cold, lies-birds, gravity-sundays, clouds-rent) are not posted yet, so no new comparison today.
+- Trend and competitor scans skipped today to save budget (light pass only); the full scan is due Monday 12-21. Nothing invented.
+- Re-planned: fantasy-time-thief priority 25 -> 3. Queue has 9 queued items (5 Why / 4 Stories), all with why and hook_idea.
+- Next week: half deep-dive winter "whys" (hands-hurt, tongue-frozen, fireworks for NYE), half block-town (one-rule worlds first, then Hedy Lamarr and the Whisky War true stories with the cold-open experiment).
+
 ## 2026-12-15
 - **Verdicts:** MORE fantasy 'In this town' what-ifs (shadow quit: 2,011 Instagram views = 14x the IG median of 141, YouTube 1,345). KEEP deep-dive (YouTube 1,000-1,650 each). Dropped fantasy-echo-lag (too close to other time-shift worlds). TikTok stays blocked (0-3 views on all 17 videos, a distribution problem; topics unchanged).
 - Numbers (Buffer for YouTube, Metricool for TikTok/Instagram): YouTube median ~1,100 views, 13 subs; Instagram median 141, but only the shadow-quit reel broke out (44 likes vs 0-4 on the rest). Watch time on IG is flat at roughly 11-20 s raw.

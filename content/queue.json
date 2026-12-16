@@ -308,13 +308,13 @@
       "style": "block-town",
       "kind": "fantasy",
       "angle": "A town where one Tuesday a week goes missing; the twist: the thief is the one person who never had a day off. Fantasy, framed as a story.",
-      "priority": 25,
+      "priority": 3,
       "status": "queued",
       "added": "2026-12-07",
       "by": "strategist",
       "why": "2026-12-08: lane 2: strange-rule world",
       "hook_idea": "In this town, someone steals every Tuesday.",
-      "replanned": "2026-12-08: two-lane plan + topic test (owner video study) | 2026-12-08: style tall-tale -> block-town; script must pass playbook \"Stories that don't bore\" (second person, want, 3 escalations, unguessable twist)."
+      "replanned": "2026-12-16: priority 25->3; fantasy what-ifs hold the best IG watch time (buy-hours 28.7 s) and shadow-quit is our only hit."
     },
     {
       "id": "fantasy-echo-lag",
