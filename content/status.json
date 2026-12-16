@@ -1,13 +1,13 @@
 {
   "producer": {
-    "state": "idle",
-    "step": 12,
+    "state": "working",
+    "step": 2,
     "steps": 12,
-    "label": "Made a new video for review",
-    "detail": "In This Town, You Can Rent a Cloud (43 s)",
-    "video_id": "2026-12-15-fantasy-clouds-rent",
-    "started": "2026-12-15T08:08:05Z",
-    "updated": "2026-12-15T08:39:40Z"
+    "label": "Picked the topic",
+    "detail": "What happens if you eat moldy food?",
+    "video_id": "2026-12-16-moldy-food",
+    "started": "2026-12-16T02:07:37Z",
+    "updated": "2026-12-16T02:07:37Z"
   },
   "strategist": {
     "state": "idle",
