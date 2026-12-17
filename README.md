@@ -2,7 +2,9 @@
 
 **Five scheduled AI agents that run a real faceless short-video channel by themselves. They plan topics, write and fact-check scripts, animate in 3D, review each other's work, track views and email me a report. My only job is to tap "approve".**
 
-📺 **The channel:** The Why Show ([TikTok](https://www.tiktok.com/@thewhyshow.tv) · [YouTube](https://www.youtube.com/@thewhyshow_tv) · [Instagram](https://www.instagram.com/thewhyshow.tv/)) · **23 videos made, 19 posted** so far
+> **Status: paused (Dec 16, 2026).** I shut the cloud agents down after a 16-day run to review what worked. The code, the videos and every decision are here to read. To restart it, I'd put my email back in `bin/approval.py` and the two prompt files, then turn the five routines back on.
+
+📺 **The channel:** The Why Show ([TikTok](https://www.tiktok.com/@thewhyshow.tv) · [YouTube](https://www.youtube.com/@thewhyshow_tv) · [Instagram](https://www.instagram.com/thewhyshow.tv/)) · **25 videos made, 20 posted** in 16 days
 
 ![Videos the agents made](docs/screenshots/covers.jpg)
 
@@ -45,13 +47,21 @@ flowchart LR
 - `content/playbook.md`: the living quality standard, which gets better every week
 - `content/status.json`: a live "what is each agent doing right now" feed for the dashboard
 
-Each agent commits and pushes at the end of every run (`producer: <id>`, `director: <id>` …). If someone else pushed first, it pulls with rebase and tries again. The repo has **280+ commits**, almost all made by the agents.
+Each agent commits and pushes at the end of every run (`producer: <id>`, `director: <id>` …). If someone else pushed first, it pulls with rebase and tries again. The repo has **299 commits**, almost all made by the agents.
 
 ## The control dashboard
 
 A local web app (`dashboard/`) to see the week, approve videos, read reports and watch the agents work live.
 
 ![Dashboard](docs/screenshots/shorts-dashboard.jpg)
+
+## What I changed after the first two weeks
+
+I read the numbers and a creator's study of ~800 viral Shorts, then changed the system itself:
+- **Six styles to two lanes** ("Why" explainers and "Stories"), so each lane's audience can learn what it is.
+- **A topic test and a six-beat script** (surprise first, answer last, last line loops to the first) written into the Producer's and Director's prompts.
+- **Story rules** after my own verdict that the first stories were boring: viewer in the story, a want, three escalations, a twist you can't guess.
+- **A more human voice:** swapped the TTS for Qwen3-TTS, where every line gets its own acting direction ("deadpan, trying not to laugh").
 
 ## Hardest problems I solved
 
@@ -72,13 +82,13 @@ The agents run on overlapping schedules and all push to `main`. Rules that keep 
 
 ## Stack
 
-Claude Code (scheduled cloud agents) · three.js / canvas · headless Chrome · ffmpeg · Kokoro / Qwen3 TTS · Whisper · Python · Node.js · Buffer API · Gmail · GitHub as the coordination layer
+Claude Code (scheduled cloud agents) · three.js / canvas · headless Chrome · ffmpeg · Kokoro and Qwen3-TTS (emotion-directed voice) · Whisper · Python · Node.js · Buffer API · Gmail · GitHub as the coordination layer
 
 ## Repo layout
 
 ```
 prompts/      one playbook per agent (producer, director, strategist, reporter, approver)
-pipeline/     the video pipeline: SKILL.md manual, scripts (voice, words, mix), 7 visual styles
+pipeline/     the video pipeline: SKILL.md manual, scripts (voice, words, mix), 7 visual styles (the last one, Block Town, is a Roblox-style blocky look I built in a day)
 videos/<id>/  one project per video: script.json, shots.js, renders
 content/      queue, videos, stats, insights, playbook, status, reports
 bin/          setup, new-video, review sheets, scoreboard, approval verification
