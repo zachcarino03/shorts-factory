@@ -8,7 +8,7 @@
 import json, subprocess, sys, urllib.parse
 
 REPO = "https://github.com/zachcarino03/shorts-factory"
-OWNER_EMAILS = {"zach.carino03@gmail.com"}
+OWNER_EMAILS = {"owner@example.com"}
 OWNER_NOREPLY_SUFFIX = "zachcarino03@users.noreply.github.com"
 CH = {"tiktok": "6b0ed74e8541f09ecb09b3f8", "instagram": "6b0ed70e8541f09ecb09b0c6", "youtube": "6b101ae18541f09ecb1c5e6e"}
 

@@ -3,7 +3,7 @@
 1. `git pull` in the factory repo. List the `ready` videos not yet scheduled and the next open slots per
    `prompts/poster.md` (18:00 today, 9:00 tomorrow, ...). Check `list_posts` in Buffer so nothing is double-booked.
    If nothing is ready, send nothing and stop.
-2. Email the owner ONE short plain-text email with the Gmail connector, to zach.carino03@gmail.com only, subject
+2. Email the owner ONE short plain-text email with the Gmail connector, to owner@example.com only, subject
    `The Why Show: <n> new videos to approve`. Body: per video the slot, the platforms (TikTok, Instagram, YouTube Shorts), title, style, the caption's first line and the
    link https://zachcarino03.github.io/thewhyshow-media/<id>.mp4, then: "Open Claude and reply yes in today's
    'The Why Show: approve posts' session." Never send to anyone else; never read, forward or reply to other mail.

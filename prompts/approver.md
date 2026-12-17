@@ -29,7 +29,7 @@ Setup: `cd` into the repo, `git pull --rebase -q`. Local time: `TZ=UTC-7 date "+
 1. Ready videos with no approval yet (oldest first, max 3). None → set nothing, skip.
 2. Offer slots: next open 18:00 today, then 9:00 tomorrow, then 18:00 tomorrow... (same Buffer check as A.2).
 3. `python3 bin/approval.py links <today> <id> [<id>...]` prints the links.
-4. ONE plain-text email to zach.carino03@gmail.com only, subject `The Why Show: tap to approve <n> videos`. Body:
+4. ONE plain-text email to owner@example.com only, subject `The Why Show: tap to approve <n> videos`. Body:
    ```
    APPROVE ALL (<n>): <links.all>
 
